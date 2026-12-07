@@ -27,26 +27,23 @@ These pages describe **kp-engine 1.22.0-rc.1** and **kp-refgl 1.2.0**. The [chan
 
 There are two ways to use the modern features. kp-engine is the full set. kp-refgl alone is the original `kingpin.exe` 1.21 with the new renderer in place of `ref_gl.dll`: it gives you the renderer's features and nothing that belongs to the engine.
 
-| Feature | Original `kingpin.exe` 1.21 with kp-refgl | kp-engine |
+| What you get | Original `kingpin.exe` 1.21 with kp-refgl | kp-engine |
 |---|---|---|
-| glTF replacements and glTF-only models | yes | yes |
-| MD3 replacements and MD3-only models | yes | yes |
-| hires/ models | yes | yes |
-| `.props` for models, textures, world surfaces and effects | yes | yes |
-| PNG / JPEG and hires/ texture replacements | yes | yes |
+| glTF and MD3 models, including models with no original | yes | yes |
+| Hi-res models and PNG / JPEG / hi-res textures | yes | yes |
+| Property files (`.props`) for models, textures, world surfaces and effects | yes | yes |
 | Texture clarity | yes | yes |
-| Map overlays (`maps/NAME.overlay.glb`), including fog, bloom and drips | yes | yes |
-| `.frames` `range` lines (glTF and MD3 frame mapping) | yes | yes |
-| Game-directory priority (a mod's own file beats `main`'s replacement) | no: every file has the same rank | yes (`FS_FileGamedir`) |
-| `vid_size` (a window size in place of the `gl_mode` size) | no: the retail engine ignores it | yes |
-| A separate field of view for the view weapon | no: the weapon uses the view's field of view | yes, when the engine passes one (`refdef_t.gun_fov_y`) |
-| Animation layer: `state`, `blend`, `layer` lines (`ModelAnimDef`, `SetEntityAnims`, `entity_t.anim`) | no: parsed, no effect | yes, when the engine declares `REFEX_HOST_ENTITY_ANIM` |
-| Animation events, `mute sound`, eject events | no | yes (played by the engine from `ModelAnimDef`; the engine reads `X.eject`) |
-| Scaled 2D drawing (`Set2DScale`) | no | yes |
-| Coloured console text (`DrawCharColor`) | no | yes |
-| Structured logging (`Log_Event`, `LogFields`) | no: plain console lines | yes |
-| Ogg Vorbis music, extended sound formats, sound sets | no | yes |
+| Map overlays, with fog, bloom and drips | yes | yes |
+| Mapping a model's animation clips to the game's frames (`range` lines) | yes | yes |
+| A mod's own files win over replacements in `main` | no: every file has the same rank | yes |
+| Window size setting (`vid_size`) | no | yes |
+| A separate field of view for the view weapon | no | yes |
+| Weapon animation states, blends and layers | no | yes |
+| Sounds and casings tied to weapon animation | no | yes |
+| Per-model player sounds, Ogg music, extended sound formats, sound sets | no | yes |
 | Shell casings (`.eject`) | no | yes |
+| Scaled menus and HUD, coloured console text | no | yes |
+| Log files by area and level | no: plain console lines | yes |
 
 Each page of the modding guide starts with a line that says which setup it needs.
 

@@ -2,15 +2,17 @@
 title: "Changelog"
 ---
 
-Changes in kp-engine for players and modders. Each item links to the page with the details.
+Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-refgl](#kp-refgl). Each item links to the page with the details where there is one.
 
-## 1.22.0-rc.1 (2026-12-07)
+## kp-engine
+
+### 1.22.0-rc.1 (2026-12-07)
 
 The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads
 `1.21`, because servers and server browsers depend on it. The release number appears at the bottom left of the menus, in
 the output of the `version` command and in the start-up log.
 
-### Added
+#### Added
 
 **Models**
 
@@ -83,7 +85,7 @@ the output of the `version` command and in the start-up log.
 - Model conversion and other modding tools in [kp-tools](https://github.com/kp-community/kp-tools). See
   [Tools](/modding/tools/).
 
-### Changed
+#### Changed
 
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
@@ -93,9 +95,28 @@ the output of the `version` command and in the start-up log.
 - `exec retail.cfg` restores the original 1.21 settings and look.
 - `timescale` is exact at any frame rate. Previously, values below about 0.12 played too fast at 120 fps.
 
-### Fixed
+#### Fixed
 
 - A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
 - A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
   overflow the query reply.
 - Parsing an unterminated quoted string at the end of a text could read past its end.
+
+## kp-refgl
+
+Releases of the renderer, newest first. Earlier releases are not listed.
+
+### 1.2.0
+
+- Problem reports: when the game crashes in the renderer or the graphics driver, or the renderer stops with an error, it writes a report folder (`report.txt`, and a minidump for a crash) in `main\kp-refgl-reports\`. `r_bugreport` makes one on demand, with an optional note. Nothing is sent anywhere: to report a problem, zip the folder and attach it. See [Problem reports](/players/problem-reports/).
+- Images are uploaded at their own size by default (`gl_pow2 0`), as with the 1.2 community patch; the game's own 2D pictures are still rescaled as before. `gl_pow2 1` gives the original behaviour. A `config.cfg` saved by an earlier version keeps `gl_pow2 1`: type `set gl_pow2 0` and then `vid_restart` to get the new default.
+- Every build names its version and commit in the start-up line, its version resource and its reports, and ships with its symbols. The same commit built with the same compiler gives the same DLL.
+- Fixes: paletted textures with an odd width upload correctly; the glTF colour note names the `intensity` cvar; the replacement-alpha warning no longer loses its last word. The [Settings](/players/settings/) and [original look](/players/original-look/) pages list the picture settings that are on by default, with their original values; the MD3 normals and the `lighting` key are corrected in the modding pages.
+
+### 1.1.2
+
+- Model lighting as the 1.2 community patch: `r_directional_lighting 2` (the new default) adds an ambient floor from the world's light, so models no longer go black on their shadow side; the view weapon is lit by its own muzzle flash (`r_gunflashlight`), over-bright light keeps its colour (`r_lightkeephue`), glowing items pulse (`r_glowpulse`). `r_directional_lighting 1` and the others at 0 give the original look.
+- Fullscreen as the community patch: an on-top window that minimises on Alt+Tab; at the desktop resolution (`vid_nativefs 1`) the display mode is never changed. The borderless mode is gone.
+- Defaults as the community patch: vertical sync off, anisotropic filtering 16x, screenshots as JPEG at 95% (`screenshot_quality 0` for PNG / TGA), `gl_round_down 0`, `gl_finish 0`. Brush entities get their lightmap pass (`r_alphalightmaps`), pictures are drawn blended (`r_picblend`).
+- Out of memory now stops the game with the size and the place that asked, instead of crashing later; hardened loaders (glTF, overlays, file lists, TGA) and several smaller fixes.
+- Extended interface: new export `DrawPicColor` (slot 38) for tinted HUD pictures such as a coloured crosshair; the original interface is unchanged. See [The renderer interface](/engine-authors/renderer-interface/).

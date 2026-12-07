@@ -472,3 +472,28 @@ else
 ```
 
 In a retail-loaded renderer every extended slot is NULL, so the same code works with both interfaces.
+
+## What each host gets
+
+The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; kp-engine is an extended host.
+
+| Feature | Retail host (`GetRefAPI`) | Extended host (`GetRefAPIEx`) |
+|---|---|---|
+| glTF replacements and glTF-only models | yes | yes |
+| MD3 replacements and MD3-only models | yes | yes |
+| hires/ models | yes | yes |
+| `.props` for models, textures, world surfaces and effects | yes | yes |
+| PNG / JPEG and hires/ texture replacements | yes | yes |
+| Texture clarity | yes | yes |
+| Map overlays (`maps/NAME.overlay.glb`), including fog, bloom and drips | yes | yes |
+| `.frames` `range` lines (glTF and MD3 frame mapping) | yes | yes |
+| Game-directory priority (a mod's own file beats `main`'s replacement) | no: every file has the same rank | yes (`FS_FileGamedir`) |
+| `vid_size` (a window size in place of the `gl_mode` size) | no: the retail engine ignores it | yes |
+| A separate field of view for the view weapon | no: the weapon uses the view's field of view | yes, when the engine passes one (`refdef_t.gun_fov_y`) |
+| Animation layer: `state`, `blend`, `layer` lines (`ModelAnimDef`, `SetEntityAnims`, `entity_t.anim`) | no: parsed, no effect | yes, when the engine declares `REFEX_HOST_ENTITY_ANIM` |
+| Animation events, `mute sound`, eject events | no | yes (played by the engine from `ModelAnimDef`; the engine reads `X.eject`) |
+| Scaled 2D drawing (`Set2DScale`) | no | yes |
+| Coloured console text (`DrawCharColor`) | no | yes |
+| Structured logging (`Log_Event`, `LogFields`) | no: plain console lines | yes |
+| Ogg Vorbis music, extended sound formats, sound sets | no | yes |
+| Shell casings (`.eject`) | no | yes |

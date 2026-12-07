@@ -56,4 +56,4 @@ reason.
 
 The community patch's `wsock32.dll` is in the game folder,
 and it only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Support for
-this renderer in the patch depends on the patch's author. kp-engine has the patch's features built in and does not need it. 
+this renderer in the patch depends on the patch's author. 
