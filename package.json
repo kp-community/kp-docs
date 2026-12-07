@@ -1,0 +1,25 @@
+{
+  "name": "kp-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Documentation for the kp-community Kingpin projects: kp-engine, kp-refgl and kp-tools.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-content.mjs && astro build"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14",
+    "mdast-util-to-string": "4.0.0",
+    "starlight-links-validator": "0.27.1",
+    "unist-util-visit": "5.0.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

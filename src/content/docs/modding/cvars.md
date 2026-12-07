@@ -1,0 +1,192 @@
+---
+title: "Console variables"
+---
+
+**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are kp-engine's.
+
+This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default.
+
+Where the original 1.21 game and the community patch differ, the default here follows the patch. `exec retail.cfg` sets the original 1999 look back: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off. Put that line in `main\autoexec.cfg` to keep it. Some values it sets are not archived, so they need the line at every start.
+
+Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defaults in the renderer. Where the engine creates a cvar first, the engine's default applies (`vid_gamma`, `vid_nativefs`, `gl_maxtexsize`). The renderer's settings are listed in [Players: Settings](/players/settings/).
+
+## Display and interface
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `vid_size` | empty | yes | `"WxH"`: a custom resolution. When valid it overrides `gl_mode`. Changing `gl_mode` clears it. In a resizable window the engine writes the window size into it. |
+| `vid_nativefs` | 1 | yes | 1: fullscreen runs at the desktop resolution and the display mode is never changed (the community patch's "fullscreen resolution: desktop"). In a window it makes the window resizable. 0: fullscreen uses the size from `vid_size` or `gl_mode`, with a display mode change. |
+| `win_allowalttab` | 1 | yes | 1: Alt+Tab and Alt+Enter work, as in the community patch. 0: the game swallows them while it has the focus, as the original did. The console command `minimize` minimises the game. |
+| `gl_swapinterval` | 0 | yes | Vertical sync: 0 off, 1 on. The value is passed to the driver's swap control extension, so -1 asks for adaptive sync where the driver supports it. Applies at once. `retail.cfg` sets 1. |
+| `gl_anisotropy` | 16 | yes | Anisotropic filtering level. 0 or 1 is off. Values above the driver's maximum are lowered to it. Applies at once. `retail.cfg` sets 0. |
+| `gl_multisample` | 0 | yes | 0 off, 2 or more: that many MSAA samples, if the driver offers them. Needs `vid_restart`. |
+| `vid_gamma` | 0.5 | yes | Brightness of the textures. Lower is brighter. Applied when textures load, so it needs `vid_restart`. The engine's default is -1, which picks 0.5 on the first start (1.2 with the `3dfxgl` driver). 0.5 is the community patch's value; the original game used 0.6 (`retail.cfg`). |
+| `hudsize` | 5 | yes | HUD size, with the same values and default as the community patch. 0 is the original size and 10 is the largest (screen height / 600 times the original). Values in between grow in equal steps of the HUD's virtual screen height. Values above 10 act as 10. It has an effect only above 600 pixels of screen height. Items keep their distance from the screen edges. -1 is classic: laid out as in the 1999 game, with positions stretched with the screen and pictures at their own size. |
+| `menusize` | 0 | yes | Menu scale. 0 is automatic, as in the community patch: screen height / 600, never below 1. 1 or more is that factor (console only). `retail.cfg` sets 1, the original size. |
+| `con_scale` | 0 | yes | Console text scale. 0 is automatic (screen height / 480, in quarter steps), anything else is that factor. The options menu's "console font size" offers auto and 100% to 200% (1 to 2). |
+| `con_brightness` | 1 | yes | Console background brightness, 0 to 1, as in the community patch. 1 is the original. |
+| `con_alpha` | 1 | yes | Console background opacity in a running game, 0 to 1, as in the community patch. 1 is the original. |
+| `con_maxwidth` | 0 | yes | Console line width in characters (38 or more), as in the community patch. 0 is the full width, as in the original. |
+| `con_notifylines` | 4 | yes | Console lines shown at the top of the screen in game, 0 to 32, as in the community patch. 4 is the original. |
+| `cl_chatlines` | 8 | yes | Chat lines shown at once (wrapped lines counted), as in the community patch. 8 is the original. |
+| `crosshairsize` | 1 | yes | Size of the crosshair picture as a multiple of its own size, 0.5 to 8, as in the community patch's "crosshair size". 1 is the original. |
+| `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
+| `r_lightflares` | 1 | yes | The maps' light flares (coronas). Menu entry "flares" (Video), as in the community patch. |
+| `crosshaircolor` | 0 | yes | Crosshair colour, as in the community patch's "crosshair color". 0 is the original (untinted), 1 white, 2 green, 3 blue, 4 yellow, 5 magenta, 6 cyan. The colour multiplies the picture's own colour. Crosshair 1 is white, while 2 and 3 are red, so on those only white, yellow and magenta show. It needs a renderer with `DrawPicColor` (the one shipped with this engine). With any other renderer, or with `crosshairsize` below 1, the crosshair is drawn untinted. |
+| `showfps` | 0 | yes | 1 shows frames per second and the longest frame of the last second. |
+| `cl_adjustfov` | 1 | yes | Wide screens widen the horizontal angle (Hor+). `fov` is the angle at 4:3. Menu label "fov scaling". `retail.cfg` sets 0. |
+| `fov` | 75 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 75 gives 91 x 60 degrees. The original default was 90. **An existing `config.cfg` keeps its archived value**, usually `fov 90`: set `fov 75` once to change it. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
+| `cl_gunanyfov` | 1 | yes | The view weapon keeps its own projection (`cl_gunfov`) at any `fov`. 0 draws it with the world's projection, as in 1999, which hides it above `fov` 90. |
+| `cl_gunfov` | 90 | yes | The view weapon's own field of view (4:3 basis, like `fov`). The weapon looks the same at any `fov`. Range 1 to 179; any other value is refused with a console line. |
+| `cl_demofov` | 0 | yes | Demo playback. 0 plays the fov the demo was recorded with. 1 to 179 plays demos at this fov; a zoom in the demo keeps its ratio. Live play is not affected. Any other value is refused with a console line. |
+| `cl_demofov_base` | 90 | no | The recording player's own `fov`, which `cl_demofov` replaces (1 to 179). |
+| `r_gunnear` | 4 | yes | The view weapon's near clipping distance in units, 0.1 to 4. Arms and parts of a first-person model nearer than this to the eye are cut. 4 is the 1999 value. The world always uses 4. Lower values such as 1 keep a weapon that comes close to the eye from being cut open. Any other value is refused with a console line. |
+
+## Textures and files
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `r_hires` | 1 | yes | Use the `hires/` overlay for images and models. Needs `vid_restart`. |
+| `r_gltf` | 1 | no | 0 ignores `.glb` replacement models. Read when a model loads. |
+| `r_md3` | 1 | no | 0 ignores `.md3` replacement models ([MD3 models](/modding/models/#md3)). Read when a model loads. |
+| `r_pbr` | 1 | yes | 0 draws [PBR materials](/modding/models/#pbr) with the 1999 shading, as if the files had no `shading = pbr`. Their normal and occlusion maps are not loaded. Read when a model loads. |
+| `gl_maxtexsize` | 4096 | yes | Size limit for original-format images (TGA, PCX). See [Textures](/modding/textures/#sizes). The original default was 256 (`retail.cfg`). On a machine with less than 128 MB of memory the game sets it to 128. |
+| `gl_pow2` | 0 | yes | 0 uploads images at their own size, as the community patch (the game's own 2D pictures are still rescaled). 1 rescales every image to a power of two, as in 1999 (`retail.cfg`). A `config.cfg` saved before this default keeps 1. Needs `vid_restart`. |
+| `gl_tex_clarity` | 0 | yes | 0 to 4: the [clarity filter](/modding/textures/#clarity) (local contrast at upload) for stock world textures. 0 is off; 1.4 is the preset. Needs `vid_restart`. |
+| `gl_tex_clarity_radius` | 2 | yes | 0.5 to 8: the clarity blur radius, in 1/32 of the texture's smaller side. Needs `vid_restart`. |
+| `gl_tex_sharpen` | 0.5 | yes | 0 to 4: the light sharpen that goes with clarity. Needs `vid_restart`. |
+| `gl_tex_clarity_limit` | 0.06 | yes | 0.01 to 1: the local contrast above which the clarity boost fades. Needs `vid_restart`. |
+| `cfg_version` | 0 | yes | Records the one-time check of an archived `gl_maxtexsize` of 128 or 256 (the old defaults), which is ignored once with a console message. The engine sets it to 1. Do not change it. |
+| `intensity` | 2 | no | The factor of the intensity table (a 1999 cvar). See [colour handling](/modding/textures/#colour). |
+| `gl_picmip` | 0 | no | 1999 cvar: halves texture sizes this many times. |
+| `gl_round_down` | 0 | no | 1999 cvar: when an image must be rescaled to a power of two, 1 rounds the size down and 0 rounds it up. 0 is the community patch's value; the original used 1 (`retail.cfg`). |
+
+## Bloom and the post-frame pipeline { #bloom }
+
+Bloom is the glow round bright lights: lamp bulbs, glints on water and metal, muzzle flashes. It adds light only where something is bright. The HUD and console are never bloomed. Each value is checked: a bad one is refused with a console line and the last good value is kept. All of them apply at once. Background and the overlay key: [Map overlays, Bloom](/modding/environment/#bloom).
+
+Bloom is off by default. It needs the post-processing frame, which `r_post` switches on, and it needs OpenGL 3.0 framebuffer objects. Without them the console says so once and the picture is drawn without bloom. To use it:
+
+- `r_post 1` and `r_bloom 1`: bloom on the maps whose [overlay asks for it](/modding/environment/#bloom), with the overlay's values.
+- `r_post 1` and `r_bloom 2`: bloom on every map, with the `r_bloom_*` values below.
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `r_post` | 0 | no | 0: never use the post-processing frame, so there is no bloom. 1: use it when an effect needs it (bloom). 2: always use it; with no effect the picture does not change (a test). Post-processing is also off in stereo mode and while `gl_ztrick` is set. |
+| `r_bloom` | 0 | yes | 0: off. 1: on the maps whose overlay asks for it, with the overlay's values. 2: on every map, with the `r_bloom_*` values below. Works only with `r_post` 1 or 2. Use 2 to tune a look (then write the numbers into the overlay). |
+| `r_bloom_strength` | 1 | yes | 0 to 4: how much of the bright light is spread as glow. |
+| `r_bloom_threshold` | 0.65 | yes | 0 to 1: the screen value (largest of red, green, blue) above which a pixel feeds the glow. |
+| `r_bloom_radius` | 4 | yes | 0.5 to 25: how far the glow reaches, in % of the view's height (the same at any resolution). A wider glow is fainter at the same strength. |
+| `r_bloom_emissive` | 1 | yes | 0 to 16: the glow of an overlay's emissive surfaces (bulbs), per unit of their emission (`emissiveFactor` x `KHR_materials_emissive_strength`). A bulb seen through fog can be darker on screen than the threshold, so its glow comes from its emission, not from its pixels. |
+| `r_post_frame` | 0 | no | 0: the view is drawn into the window and the glow is added on top. 1: the view is drawn into an offscreen frame and composited. Results can differ slightly on edges and filtered textures. |
+| `r_post_resolve` | 1 | no | With multisampling: 1 averages the samples in linear light (as gamma-correct antialiasing does); 0 averages them as stored. |
+
+## Rendering (1999 cvars that still matter)
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `gl_specular` | 1 | no | 1: dynamic lights do not light surfaces flagged as shiny, unless the texture's `.props` file says otherwise. |
+| `gl_test_specular` | 0 | no | 1999 test cvar for the shiny-surface handling. |
+| `gl_reflections` | 1 | no | Surfaces flagged as reflective get their extra reflection pass. |
+| `gl_fog` | 1 | yes | Map fog. A map overlay can also turn fog off for its map. |
+| `r_painskins` | 1 | yes | Damage skins on characters: 0 never, 1 only the heavier one, 2 both. |
+| `gl_dynamic` | 1 | no | 1: dynamic lights (muzzle flashes, explosions) light the world. |
+| `gl_modulate` | 1 | yes | Scales lightmap brightness on the world and on models. |
+| `gl_shadows` | 2 | yes | Model shadows on the ground. 0 off, 1 always, 2 only while the frame rate allows (on above 40 fps, off at 20 fps or below). |
+
+Model lighting follows the community patch by default. `retail.cfg` sets the original back.
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `r_directional_lighting` | 2 | yes | 0: flat Quake II lighting. 1: the original directional lighting (the lights near a model; faces turned away go dark). 2: as the community patch, directional plus an ambient floor taken from the world's light under the model (sideways and downward faces at least 0.6 of it, upward faces up to 1.1). The menu's "directional lighting" sets 0 or 2; 1 is console only. |
+| `r_gunflashlight` | 1 | yes | The view weapon is lit by your own muzzle flash, and a dynamic light on a model lights it, as in the community patch. 0: as the original. |
+| `r_lightkeephue` | 1 | yes | Model light brighter than full is scaled down keeping its colour, as in the community patch. 0: each channel is cut at full, as the original did. |
+| `r_glowpulse` | 1 | yes | Glowing models (bonus items) pulse slightly, as in the community patch. 0: as the original. |
+| `r_alphalightmaps` | 1 | yes | Brush entities with see-through parts (bars, grates) get the map's light like the walls around them, as in the community patch. 0: as the original, which draws them at full texture brightness. |
+| `r_picblend` | 1 | yes | HUD and menu pictures are drawn blended (smooth edges), as in the community patch. 0: alpha-tested hard edges, as the original. |
+
+## Audio
+
+The audio cvars are described on the [Audio](/modding/audio/) page: [music](/modding/audio/#music-console), [mixer rate](/modding/audio/#mixer-rate), [player sounds](/modding/audio/#player-sounds) and [sound sets](/modding/audio/#sound-sets).
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `ogg_enable` | 1 | yes | Play CD tracks from `music/TrackNN.ogg` or `music/NN.ogg`. 0 uses the CD only. |
+| `ogg_volume` | 0.7 | yes | Music volume, 0 to 1. Separate from `s_volume`. |
+| `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
+| `s_khz` | 22 | yes | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
+| `s_focus` | 1 | yes | 1: silent while the window is not active, as in the original. 0: the sound keeps playing in the background (a DirectSound secondary buffer; not with `s_primary 1` or `s_wavonly 1`). Menu entry "mute when inactive", as in the community patch. |
+| `s_models` | 1 | yes | Custom model sounds. See [Player sounds](/modding/audio/#player-sounds). |
+| `s_sets` | 1 | yes | Read [sound sets](/modding/audio/#sound-sets). 0 reads none. Takes effect at the next map or `snd_restart`. |
+
+The command `ogg play N | loop N | stop | pause | resume | info` controls the music. The original `cd` command acts on the music too. The names follow Yamagi Quake II.
+
+## Network and frame rate
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `cl_async` | 1 | yes | Render and network rates run apart. 0 is the 1999 loop: one command per frame. |
+| `r_maxfps` | 120 | yes | Frame rate limit with `cl_async 1` (menu "fps limit"). 0 is no limit (vertical sync still applies). 120 is the community patch's value; `retail.cfg` sets 0. With `cl_async 0` the frame rate is `cl_maxfps`. |
+| `cl_maxfps` | 90 | no | Command rate. With `cl_async 0` it is also the frame rate. |
+| `rate` | 25000 | yes | Network rate. The original default was 4000. |
+| `download_main` | 1 | yes | `maps/` downloads go to `main`, not to the mod directory. |
+| `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
+| `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
+| `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
+| `max_download_rate` | 0 | yes | Bytes per second the client may request while downloading. 0 is no limit of its own. Downloads are not limited by `rate`, `cl_maxfps` or vertical sync; they are paced in KB/s. See [Online play](/modding/online/#fast-downloads). |
+| `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
+| `net_compress` | 1 | no | 1 announces `cmp=1` to kpded2 servers: compressed packets and the 1366-byte, usually compressed download form. See [Online play](/modding/online/#kpded2). 0 uses the 1999 forms. |
+| `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
+
+## Screenshots and input
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `screenshot_quality` | 95 | yes | 0 is lossless (`screenshot_format`); 1 to 100 is JPEG at that quality. 95 is the community patch's value (menu "jpeg (95% qual)"). |
+| `screenshot_format` | `png` | yes | The lossless format: `png` or `tga`. |
+| `screenshot_name` | 0 | yes | 1 uses the map's name instead of `kingpin` in file names. |
+| `win_f12quit` | 0 | yes | 1: F12 quits the game, whatever it is bound to. Menu entry "allow f12 to quit", as in the community patch. |
+| `m_interpolate` | 1 | no | Averages float mouse deltas. Every raw mouse count is kept. |
+
+The keys `MOUSE4`, `MOUSE5`, `MWHEEL_L` and `MWHEEL_R` can be bound.
+
+## Renamed cvars
+
+| Old | New |
+|---|---|
+| `cl_showfps` | `showfps` |
+| `fov_auto` | `cl_adjustfov` |
+
+There are no aliases. A config line that sets an old name creates an unused plain cvar, and the new name keeps its default.
+
+## Development cvars and commands
+
+These are for people debugging the engine or checking a mod. They are not archived, and they may change.
+
+| Name | Meaning |
+|---|---|
+| `developer` | 1 prints the replacement and rank messages. |
+| `timescale` | Game speed (default 1): 0.05 plays a demo or the game at a twentieth of real time, 2 at double speed. It is exact at any frame rate. The game clock counts whole milliseconds, so the frame rate is at most 1000 x `timescale`: a frame that would advance the game by less than a millisecond is not drawn. Connecting and loading are slowed too. It is a cheat on a multiplayer server (reset to 1). |
+| `r_sfx_gametime` | 1 takes the age of sprite effects from game time instead of the wall clock (deterministic timedemo shots). Default 0. |
+| `r_profile`, `r_profreport` | Timings of each step of the renderer's frame: the cvar switches it on, the command prints the report. |
+| `r_framecap N`, `r_framecap_pics`, `r_framecap_gap`, `r_framecap_from` | The next N frames (at most 32) as shown, copied on the GPU without slowing the game, then written to `framecap/RUN/` with a log of frame times, view and changed pixels. `r_framecap_pics` (default 1): -1 logs up to 20000 frames without pictures. `r_framecap_from T` starts at the game time T in seconds. |
+| `r_frametrace`, `cl_lagtrace`, `r_lagdump`, `cl_lagdump` | Frame trace files. The `*dump` names are commands. |
+| `cl_animdebug`, `cl_animlog`, `cl_animstats` | Animation tracker logs and counters. See [Animation](/modding/animation/). `cl_animstats` is a command. |
+| `r_animdebug` | Renderer-side animation debug output. Default 0. |
+| `cl_casings` | Default 1 (archived). Read `X.eject` files and eject casings; 0 is none, effective at the next map. See [Casings](/modding/casings/). |
+| `cl_casingmax` | Default 64 (archived). Upper limit on live casings, 1 to 64, on top of each file's `max`. |
+| `cl_casinghandoff` | Default 250 (archived). Milliseconds over which a casing goes from the gun's projection (`cl_gunfov`) to the world's (`fov`). 0 keeps it in the world's projection from the ejection. See [Casings](/modding/casings/). |
+| `cl_casingseed`, `cl_casingdebug`, `cl_casinglog`, `cl_casingeject [N]`, `cl_casinglist` | A fixed seed for the generator; one console line per ejection and impact; the same lines into a file; N ejections now (command); the loaded ejectors with their values and counters (command). |
+| `r_dripstats` | Default 0. 1: one console line per frame with the [drip emitters](/modding/environment/#drips) drawn, culled and over the cap. 2: also each emitter's lit colour. |
+| `r_overlay_relief` | Default 1. Map overlay materials with a normal map draw their [relief](/modding/environment/#relief); 0 draws them without it (the lightmap alone), to compare. Takes effect at once. |
+| `r_overlay_reliefmax` | Default 2048. The largest side, in texels, of an overlay relief normal map's upload (16 to 4096). A larger map is halved at load, because of the 32-bit engine's memory. Read when the map loads. |
+| `r_overlay_detail` | Default 1. Map overlay materials with a detail map draw their [detail](/modding/environment/#detail); 0 draws them without it (their relief stays), to compare. Takes effect at once. |
+| `r_testdl`, `r_testdl2`, `r_testlp` | Scripted dynamic light and lightpaint. |
+| `r_fxdigest`, `r_fxdigest_range`, `r_fxtest` | Effect digest and test tiles (`r_fxtest` is a command). |
+| `r_modeldigest`, `r_modeltest` | Commands: a digest of every model, and model draw tests. |
+| `in_statsframes`, `in_stats` | Raw mouse statistics (`in_stats` is a command). |
+| `gl_selftest` | Command: self test of the GL layer. |
+| `s_setlist` | Command: the loaded [sound sets](/modding/audio/#sound-sets-console): layers, files, memory, triggers. |
+| `s_setplay NAME [own\|other] [DISTANCE] [indoor\|outdoor]` | Command: plays a sound set without a firefight. See [Sound sets, Console](/modding/audio/#sound-sets-console). |
+| `s_setenv` | Default -1. See [Sound sets, Console](/modding/audio/#sound-sets-console). |
+| `s_capture` | `s_capture FILE` writes the mixer's output to `FILE` (a WAV file in the game directory) and the sounds started to `FILE.log`. The mixer clock then follows the frame time, so a timedemo with `fixedtime` gives the same file on every run. `s_capture ""` closes it. While your gun's `.frames` has events, the log also gets `event`, `evcancel` and `evanchor` lines and one `frame` line per frame (`cl.time`, `soundtime`), from which an event's timing can be measured. |

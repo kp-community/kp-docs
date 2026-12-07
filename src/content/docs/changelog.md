@@ -1,0 +1,101 @@
+---
+title: "Changelog"
+---
+
+Changes in kp-engine for players and modders. Each item links to the page with the details.
+
+## 1.22.0-rc.1 (2026-12-07)
+
+The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads
+`1.21`, because servers and server browsers depend on it. The release number appears at the bottom left of the menus, in
+the output of the `version` command and in the start-up log.
+
+### Added
+
+**Models**
+
+- glTF 2.0 models (`.glb`, `.gltf`) beside the original `.mdx` and `.md2` models. Supported: material factors, double-sided
+  materials, samplers, emissive materials, texture transforms, shape-key animation and every mesh node. Models can also
+  be glTF-only. See [Models](/modding/models/) and [New models](/modding/models/#new-models).
+- PBR materials: normal maps and metallic-roughness, enabled per material with `shading = pbr`. See
+  [Models](/modding/models/#pbr).
+- Quake III MD3 models, used in place of an original model or on their own. Frames can be remapped to game frames
+  (`range` lines in `.frames`) and tags serve as emitter points, such as the muzzle flash. `r_md3 0` turns them off. See
+  [Models](/modding/models/#md3), [MD3 frames](/modding/models/#md3-range) and [Tags as emitter points](/modding/models/#md3-tags).
+- Properties files (`.props`): one property model for models, textures and world surfaces, each file named after what it
+  describes (`X.mdx.props`, `X.tga.props`). See [Properties](/modding/props/).
+
+**View weapons and animation**
+
+- An animation layer for view weapons: states, loops, cross-fades and a `.frames` sidecar file with sound and eject
+  events. See [Animation](/modding/animation/).
+- Shell casings thrown from the view weapon (`.eject` files), with bounces and impact sounds by surface. A casing leaves
+  the gun at the gun's scale and blends into the world (`cl_casinghandoff`). See [Casings](/modding/casings/).
+- A separate near clipping plane for the view weapon (`r_gunnear`), so arms and gun close to the eye are not cut open,
+  and a separate field of view for it (`cl_gunfov`). See [Console variables](/modding/cvars/).
+
+**Textures and effects**
+
+- PNG and JPEG textures beside the originals, uploaded at their own size, up to 4096 pixels a side (`gl_maxtexsize`),
+  as the community patch does (`gl_pow2 1` rescales to a power of two as the original); and the `hires/` folder. Very large maps can run out of memory in the 32-bit engine; 4096 or smaller is recommended. See
+  [Textures](/modding/textures/) and [Texture sizes](/modding/textures/#sizes).
+- Texture clarity (`gl_tex_clarity`, off by default): local contrast and light sharpening of the stock world textures,
+  applied once when they load. See [Textures](/modding/textures/#clarity).
+- A world lighting shader with per-pixel dynamic lights, off by default (`r_worldshader 1`).
+- Bloom around bright lamps, water glints and bright metal, off by default (`r_bloom` with `r_post`). Dark areas and the
+  HUD are left unchanged. See [Console variables](/modding/cvars/#bloom).
+- A single renderer path for sprites, particles, beams and the muzzle flash, configured in `effects.props`. See
+  [Effects](/modding/effects/).
+
+**Map overlays (draft format)**
+
+- glTF overlays that redraw a map's look while the BSP keeps collision and gameplay, with relief from normal maps, detail
+  maps, drip emitters and bloom. The format is a draft and may still change. See [Map overlays](/modding/environment/).
+
+**Audio**
+
+- CD music from `music/NN.ogg` or `music/TrackNN.ogg`; Ogg Vorbis sounds beside `.wav`; stereo, 24-bit, float and 48 kHz
+  WAV. See [Audio](/modding/audio/).
+- Sound sets: variations, layers, pitch and volume ranges and distance fades. See [Audio](/modding/audio/#sound-sets).
+- Per-model player sounds (`s_models`, on by default): a model's own sounds in `sound/actors/player/<model>/` are played
+  for that model, and any it lacks come from `male/` or `female/`. See [Console variables](/modding/cvars/).
+
+**Online**
+
+- The Join Server menu lists public servers from `servers.txt` and from the master server (`cl_master`). See
+  [Online play](/modding/online/#master).
+- Faster downloads: not limited by `rate`, `cl_maxfps` or vertical sync (`max_download_rate` sets a limit), PAK files
+  first, and missing files can be downloaded again. From kpded2 community servers, larger and compressed download packets
+  (`net_compress`), paced to follow packet loss. See [Online play](/modding/online/#fast-downloads).
+- Downloads of sounds, sky, skins and player extras over the original protocol, larger client limits, and asynchronous
+  rendering and networking (`cl_async`, `r_maxfps`). See [Online play](/modding/online/).
+
+**Interface**
+
+- Menus organised like the community patch's, including crosshair colour (needs kp-refgl), flares, per-model sounds and
+  a three-way directional lighting setting.
+- Mouse buttons 4 and 5 and the horizontal wheel.
+- Demos can be played at another field of view (`cl_demofov`).
+
+**Tools**
+
+- `kpvalidate`, a validator for the formats above. See [The validator](/modding/validate/).
+- Model conversion and other modding tools in [kp-tools](https://github.com/kp-community/kp-tools). See
+  [Tools](/modding/tools/).
+
+### Changed
+
+- Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
+  anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
+  crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
+- The default field of view is 75 (it was 90). With Hor+ scaling, this gives 91 x 60 degrees at 16:9. An existing
+  `config.cfg` keeps its own `fov`.
+- `exec retail.cfg` restores the original 1.21 settings and look.
+- `timescale` is exact at any frame rate. Previously, values below about 0.12 played too fast at 120 fps.
+
+### Fixed
+
+- A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
+- A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
+  overflow the query reply.
+- Parsing an unterminated quoted string at the end of a text could read past its end.

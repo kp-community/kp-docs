@@ -1,0 +1,70 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightLinksValidator from 'starlight-links-validator';
+import { unified } from '@astrojs/markdown-remark';
+import remarkHeadingIds from './plugins/heading-ids.mjs';
+import remarkBaseLinks from './plugins/base-links.mjs';
+
+const base = '/kp-docs';
+
+export default defineConfig({
+  site: 'https://kp-community.github.io',
+  base,
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkHeadingIds, [remarkBaseLinks, { base }]],
+      smartypants: false,
+    }),
+  },
+  integrations: [
+    starlight({
+      title: 'Kingpin community docs',
+      description:
+        'Guides for kp-engine, kp-refgl and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kp-community' }],
+      plugins: [
+        // Fails the build on a broken internal link or anchor.
+        starlightLinksValidator({ errorOnRelativeLinks: false }),
+      ],
+      sidebar: [
+        {
+          label: 'Players',
+          items: [
+            { label: 'Install', slug: 'players/install' },
+            { label: 'Requirements', slug: 'players/requirements' },
+            { label: 'Settings', slug: 'players/settings' },
+            { label: 'The original look', slug: 'players/original-look' },
+            { label: 'Problem reports', slug: 'players/problem-reports' },
+            { label: 'Troubleshooting', slug: 'players/troubleshooting' },
+          ],
+        },
+        {
+          label: 'Modding',
+          items: [
+            { label: 'Getting started', slug: 'modding/getting-started' },
+            { label: 'How files are found', slug: 'modding/lookup' },
+            { label: 'Properties (.props)', slug: 'modding/props' },
+            { label: 'Models (glTF and MD3)', slug: 'modding/models' },
+            { label: 'Animation (.frames)', slug: 'modding/animation' },
+            { label: 'Textures', slug: 'modding/textures' },
+            { label: 'Effects', slug: 'modding/effects' },
+            { label: 'Audio', slug: 'modding/audio' },
+            { label: 'Casings (.eject)', slug: 'modding/casings' },
+            { label: 'Map overlays (draft)', slug: 'modding/environment' },
+            { label: 'Online play', slug: 'modding/online' },
+            { label: 'Screenshots', slug: 'modding/screenshots' },
+            { label: 'Console variables', slug: 'modding/cvars' },
+            { label: 'The validator', slug: 'modding/validate' },
+            { label: 'Tools', slug: 'modding/tools' },
+            { label: 'Console messages', slug: 'modding/troubleshooting' },
+          ],
+        },
+        {
+          label: 'Engine authors',
+          items: [{ label: 'The renderer interface', slug: 'engine-authors/renderer-interface' }],
+        },
+        { label: 'Changelog', slug: 'changelog' },
+      ],
+    }),
+  ],
+});
