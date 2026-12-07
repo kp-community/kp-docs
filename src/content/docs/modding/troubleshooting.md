@@ -1,22 +1,22 @@
 ---
-title: "Troubleshooting"
+title: "Console messages"
+description: "Console messages from the engine and the renderer about your mod files, what they mean and how to fix them."
 ---
 
 **Works with:** messages from the renderer (both setups) and from the engine (kp-engine).
 
-This page lists console messages from the engine and the renderer, what they mean and how to fix them. Messages marked **(developer)** print only with `developer 1`. The others always print.
+This page lists the console messages that your mod files, a start-up or the graphics driver can cause, what they mean and how to fix them. For a game that does not start or looks wrong without a mod, see [Troubleshooting](/players/troubleshooting/). Messages marked **(developer)** print only with `developer 1`. The others always print.
 
 ## Images
 
 | Message | Meaning and fix |
 |---|---|
 | `GL_FindImage: can't decode PATH: REASON` | the PNG or JPEG is damaged, unsupported, or larger than 8192 pixels on a side. The next candidate (and finally the original) is used. |
-| `GL_FindImage: can't load NAME` | no file for that name exists. |
+| `GL_FindImage: can't load NAME` | the original `.wal` texture that a map or model names is not in any game directory, so there is nothing to show (and no original to replace). Check the name. |
 | `GL_FindImage: X ignored, Y comes from a higher-priority game directory` **(developer)** | the [rank rule](/modding/lookup/#the-game-directory-rank-rule). Move the replacement to the original's directory or a higher one. |
 | `GL_FindImage: X ignored: JPEG cannot replace Y, which has alpha` **(developer)** | save a PNG with alpha instead. |
 | `GL_FindImage: warning: X has alpha, the original Y has none` (or `X has no alpha, the original Y has alpha`) **(developer)** | the replacement changes how the model or surface is drawn. See [alpha rules](/modding/lookup/#alpha-rules). |
 | `gl_maxtexsize 256 from config.cfg ignored once: the default is now 4096. Set it again to keep a limit.` | your old config saved the 1999 limit (128 or 256). It is replaced by 4096 once, on a machine with at least 128 MB of memory. |
-| `GL_Upload32: too big` (fatal) | an image above the upload cap reached an upload path that does not allow it. The cap is the driver's maximum texture size, at most 4096. Keep images at or below 4096. |
 
 My texture does not change: check the name and extension (`b.png` beside `b.tga`, lower case), the directory rank, and run `vid_restart`.
 
@@ -36,11 +36,9 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `... unknown key extras.kingpin.X` / `... must be a whole number` | fix the key in the extras. The known keys are on [Models](/modding/models/#extras-keys). |
 | `... material 'X': its normalTexture needs shading = pbr: set extras.kingpin.shading to "pbr" on the material (or shading = pbr in the .props), or remove the map` (or `occlusionTexture needs`) | normal and occlusion maps are drawn only by [PBR materials](/modding/models/#pbr). Opt the material in, or export without the map. |
 | `... morph target N has TANGENT deltas but the primitive has no TANGENT` | export the tangents too (Blender: *Data > Mesh > Tangents*), or export the shape keys without tangent deltas. |
-| `pbr materials: not available (REASON): drawn with retail shading` **(developer)** | the graphics driver lacks what the pbr shader needs (the reason names it). Pbr materials are drawn as if they had no `shading = pbr`. Nothing to fix in the model. |
-| `Mod_ForName: X: its pbr materials are drawn with retail shading (REASON)` **(developer)** | the same, per model. The reason is the driver's, or `r_pbr 0`. |
+| `pbr materials: not available (REASON): drawn with retail shading` and `Mod_ForName: X: its pbr materials are drawn with retail shading (REASON)` **(developer)** | the graphics driver lacks what the pbr shader needs (the reason names it), or `r_pbr` is 0. Pbr materials are drawn as if they had no `shading = pbr`. Nothing to fix in the model. |
 | The dents of a normal map look like bumps (lit from the wrong side) | the map is DirectX / -Y. glTF and the engine read OpenGL / +Y up. Invert the map's green channel, or re-bake with Blender's default swizzle. |
 | A pbr metal is almost black on an actor (directional lighting) | between its lights it only has the ambient highlight, whose level is `lighting ambient` (0.05). Raise `lighting ambient` in the model's `.props`, or lower `metallic`. |
-| A pbr model looks like its 1999 self, flat | `r_pbr` is 0, or the driver cannot run the pbr shader. With `developer 1` the console names each model drawn with retail shading. |
 | `FILE: deprecated: extras key "kingpin_subobject" is deprecated (removed in the next format version): write extras.kingpin.subobject` | the old flat key still works. Move it into `extras.kingpin`. |
 | `... frame mapping names the clip 'X', which the file does not have` | the clip name in a `range` line is wrong. Names are matched without case. |
 | `... frame mapping: 'X' ends at T s, the clip is S s long` | the `END` time is longer than the clip. |
@@ -59,25 +57,24 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 
 | Message | Meaning and fix |
 |---|---|
-| `FILE line N: REASON` | see the list on [Properties](/modding/props/#error-reporting). |
+| `FILE line N: REASON`, then `FILE rejected: N error(s), none of the file is applied` | a bad line in a `.props` file rejects the whole file. The reasons are listed on [Properties](/modding/props/#error-reporting). |
+| `FILE: deprecated: the bare name is deprecated (removed in the next format version): rename it X` | the file `foo.props` is still read. Rename it as the line says, for example `foo.mdx.props`. |
 | `FILE ignored: MODEL comes from a higher-priority game directory` | the `.props` is in a lower-ranked directory than the file it describes. |
 | `FILE is larger than 64 KB (ignored)` | split or shorten the file. |
 | `FILE line N: more than 256 lines` | too many lines. The rest of the file is not read. |
 | `effect N: texture PATH not found (the original stays)` | wrong path in an effect's `texture`. |
 | `FILE line N: lifetime applies to SFX sprite types only (line ignored here)` | `lifetime` only works for effect types 0 to 255. |
 | `FILE line N: ramp applies to particle 50, 51 and 52 only (line ignored here)` | use `ramp` on those three particle types only. |
-| `fx: program NAME built (an effect's .props asks for it)` | normal: the effect shader was built. |
 | `soft effects: ...: drawn hard` | the driver has no framebuffer objects, the depth framebuffer is incomplete, or the depth copy failed (a multisampled window can cause that). Soft effects are drawn without depth fading. |
-| `world lighting: CPU lightmap path (REASON)` | the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
+| `world lighting: CPU lightmap path (REASON)` | printed when `r_worldshader 1` is set or a map overlay is loaded: the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
 | `world lighting: the PROPS program did not build: texture .props are not drawn` | the shader for texture `.props` did not build. |
 
 ## Start-up
 
-| Message | Meaning |
+| Message | Meaning and fix |
 |---|---|
-| `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | update the graphics driver. |
-| `... has incompatible api_version` | the engine and renderer are from different builds. Use matching files. |
-| `model buffers: N models, X MB ...` **(developer)** | normal: printed at every map load. |
+| `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | the game quits. Install your graphics card maker's driver (see [Troubleshooting](/players/troubleshooting/#the-game-quits-at-startup-with-opengl-21-with-glsl-120-is-required)). |
+| `NAME has incompatible api_version` | the DLL that `vid_ref` names does not speak the Kingpin renderer interface (for example a renderer from another Quake II based game). Put the `ref_gl.dll` from the kp-engine or kp-refgl download, or the original one, in the game folder. |
 | `basedir is too long: "..." has N characters, the limit is M` (also `cddir`, `game directory path`) | the engine keeps a game directory path in a 128-character buffer, and adds `/main` and `/pak0.pak`. Move the game to a shorter folder. |
 | `command line argument N is too long (... the limit is 127)` | a single command line word (a `+set basedir` path, for example) must be shorter than 128 characters. |
 | `basedir is too long for the game DLL: "..." has N characters ...` (when a map starts; also `cddir`) | the game DLL (stock or a mod's) builds names such as `BASEDIR/main/navdata/MAP.nav` and `BASEDIR/main/teammaps.lst` in 64-character buffers. The message gives the number of characters left for `basedir`. Start the server from the game folder without `+set basedir`, or use a shorter folder. |

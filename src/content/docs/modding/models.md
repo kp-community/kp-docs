@@ -350,9 +350,7 @@ which image is the base colour, that the normal map is read as +Y up, and whethe
 such a set from nothing, bakes it and exports it with and without tangents is [`tools/models/mkblender_pbr.py`](https://github.com/kp-community/kp-tools/tree/main/tools/models/mkblender_pbr.py) (run it with
 `blender --background --factory-startup --python tools/models/mkblender_pbr.py -- OUTDIR`).
 
-If the dents of the normal map look like bumps, the map is DirectX / -Y (invert its green channel). If a dark metal goes nearly black on an
-actor with directional lighting, raise `lighting ambient` in the `.props` (the ambient highlight is all the light it has between the 12
-lights). See [Troubleshooting](/modding/troubleshooting/).
+A normal map that looks inverted, or a dark metal that goes nearly black, has a known cause: see [Console messages](/modding/troubleshooting/#models).
 
 ### What is ignored today
 

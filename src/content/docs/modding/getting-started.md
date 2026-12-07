@@ -103,23 +103,18 @@ developer 1
 vid_restart
 ```
 
-What you see:
+What you see when it works:
 
 | Message | Meaning |
 |---|---|
 | `GL_FindImage: X replaces Y (decoded WxH, reported WxH)` | a replacement image was taken (developer mode). A second form ends `(uploaded at WxH, reported WxH)`. |
 | `GL_FindImage: X uploaded at WxH, has_alpha N` | the size the image was uploaded at (developer mode) |
-| `GL_FindImage: can't decode X: REASON` | a PNG or JPEG could not be decoded; the search goes on with the next file. Always printed. |
 | `Mod_ForName: X replaced by its glTF file` | a `.glb` or `.gltf` was accepted (developer mode). `its MD3 file` for an MD3. |
-| `Mod_ForName: replacement for X rejected: REASON (using the original)` | the replacement model was refused. Always printed. |
-| `FILE line N: REASON` then `FILE rejected: N error(s), none of the file is applied` | a bad line in a `.props` file rejects the whole file. Always printed. |
-| `FILE: deprecated: the bare name is deprecated ...` | a `foo.props` that is still read; rename it as the line says. |
-| `Mod_ForName: animation declaration for X rejected: REASON (the model loads without it)` | a bad `.frames` file. Always printed. |
 | `... ignored, ... comes from a higher-priority game directory` | the rank rule skipped your file (developer mode) |
 | `textures/x.tga: material from its .props (differs N)` | a map texture has a `.props` that changes a value. Printed at map load. |
 | `effect NAME: K .props line(s) apply (differs N)` | an effect has `.props` lines. Printed at map load. When more than 12 effects differ, one summary line is printed instead. |
 
-The [Troubleshooting](/modding/troubleshooting/) page lists more messages. To check your files before you start the game, use
+Messages about a file that was refused (a bad image, model, `.props` or `.frames` file) are always printed and are listed on [Console messages](/modding/troubleshooting/). To check your files before you start the game, use
 [the validator](/modding/validate/).
 
 ## A first replacement
