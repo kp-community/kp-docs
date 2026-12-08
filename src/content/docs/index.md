@@ -7,8 +7,8 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 
 | Project | What it is | Licence |
 |---|---|---|
-| [kp-engine](https://github.com/kp-community/kp-engine) | The game engine, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
-| [kp-refgl](https://github.com/kp-community/kp-refgl) | The OpenGL renderer, `ref_gl.dll`. It works inside kp-engine, and also inside the original `kingpin.exe` 1.21. | GPL |
+| [kp-engine](https://github.com/kp-community/Kingpin) | The game engine, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
+| [kp-refgl](https://github.com/kp-community/Kingpin/tree/main/ref_gl) | The OpenGL renderer, `ref_gl.dll`. It works inside kp-engine, and also inside the original `kingpin.exe` 1.21. | GPL |
 | [kp-tools](https://github.com/kp-community/kp-tools) | Converters, a validator, Blender add-ons and tests for modders. | MIT |
 
 ## Where to start

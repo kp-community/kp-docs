@@ -2,8 +2,8 @@
 
 The documentation site for the kp-community projects around *Kingpin: Life of Crime* (1999, Quake II engine):
 
-- [kp-engine](https://github.com/kp-community/kp-engine): the game engine (GPL)
-- [kp-refgl](https://github.com/kp-community/kp-refgl): the OpenGL renderer, `ref_gl.dll` (GPL)
+- [kp-engine](https://github.com/kp-community/Kingpin): the game engine (GPL), in the Kingpin repository
+- [kp-refgl](https://github.com/kp-community/Kingpin/tree/main/ref_gl): the OpenGL renderer, `ref_gl.dll` (GPL), in `ref_gl/` of the same repository
 - [kp-tools](https://github.com/kp-community/kp-tools): modding tools (MIT)
 
 The site has four parts: **Players** (install, settings, the original look, problem reports, troubleshooting), **Modding**
