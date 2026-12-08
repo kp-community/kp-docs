@@ -55,6 +55,38 @@ The renderer's version line at startup (`ref_gl: kp-refgl 1.2.0 (abcdef123456, .
   `log_file`, `log_level` and `con_loglevel` settings choose what goes to a file and to the console. The retail
   `kingpin.exe` does not have this; there, everything goes to the console.
 
+### A log of a laggy or stuttering session
+
+For lag, hitches or motion that does not look smooth, a recording of every frame says far more than a description.
+This needs the modern engine (kp-engine 1.22 or later) for the log and the engine's frame trace; the renderer's frame
+trace works with any engine.
+
+1. Put these lines in a file `logon.cfg` in the `main` folder:
+
+   ```
+   set log_file full.log
+   set log_level "debug,perf=debug"
+   set log_flush 1
+   set cl_lagtrace 20000
+   set r_frametrace 20000
+   ```
+
+2. In the game (on the server or map where the problem happens), open the console and type `exec logon.cfg`. The `.cfg`
+   is needed: `exec logon` does not find the file.
+3. Play until the problem has shown itself, then type `cl_lagdump` and `r_lagdump`. Each recording also saves itself
+   after 20000 frames, and at quit. To record again, type the two `set ... 20000` lines again.
+4. Quit and send:
+   - `full.log`, in the game folder you played in;
+   - `kplag_eng.csv`, `kplag_eng_events.csv` (the engine's frames) and `kplag_ref.csv`, `kplag_ref_events.csv`,
+     `kplag_ref_types.csv` (the renderer's frames).
+
+   They are in `main`, or in the mod's folder when you played a mod (for example `crash` for the Crash mod).
+
+Say roughly when the problem happened and what you were doing, and your monitor's refresh rate. The files grow with
+every run (`full.log` is appended to), so delete the old ones before the session you want to send. `log_flush 1` writes
+each line at once, so the log is complete even if the game hangs; it costs a little speed, so leave it out of your normal
+settings.
+
 ## Screenshots
 
 `screenshot` saves the whole window to `scrnshot/` in the game directory (for example `main/scrnshot/`). Files are
