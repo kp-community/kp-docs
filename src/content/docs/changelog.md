@@ -10,9 +10,9 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 #### Changed
 
-- Building from source uses CMake. `build.cmd` and `ref_gluild.cmd` are still the way in, and `kingpin.exe` and
+- Building from source uses CMake. `build.cmd` and `ref_gl\build.cmd` are still the way in, and `kingpin.exe` and
   `ref_gl.dll` come out at the same paths, byte for byte the same as before. The Visual Studio 2022 Build Tools'
-  own CMake and Ninja do the work. `engine.mak`, `ref_gl/refgl.mak` and `build.cmd nmake` are removed. See
+  own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
 
 ### 1.22.0-rc.1 (2026-12-07)

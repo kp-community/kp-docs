@@ -5,7 +5,7 @@ description: "What you need to build the engine and the renderer from source on 
 
 This page is for people who build kp-engine and kp-refgl from the [Kingpin repository](https://github.com/kp-community/Kingpin).
 The build is CMake, driven by two scripts, `build.cmd` (the engine) and `ref_gl\build.cmd` (the renderer). The makefiles
-(`engine.mak`, `refgl.mak`) and the `build.cmd nmake` route are gone; CMake gives the same `kingpin.exe` and `ref_gl.dll`,
+(`engine.mak`, `refgl.mak`) are gone; CMake gives the same `kingpin.exe` and `ref_gl.dll`,
 byte for byte, for the same commit and compiler.
 
 ## What you need
@@ -35,6 +35,9 @@ From the repository root:
 ```text
 build.cmd
 ```
+
+In PowerShell, run `.uild.cmd` (and `.ef_gluild.cmd`): PowerShell does not run a script from the current folder
+by name alone.
 
 This configures CMake (preset `win32-release`, Ninja) and builds `kingpin.exe`. The files are:
 
@@ -80,5 +83,4 @@ are not new; the renderer builds without any.
 - **Cannot find `cmake` or `ninja`**: install the "C++ CMake tools for Windows" component of the Build Tools, or set
   `VSCMAKE` and `VSNINJA`.
 - **`windows.h` or a library is not found**: install Windows SDK 10.0.26100 or set `WSDK` and `WV`.
-- **The build behaves oddly after a compiler update**: run `build.cmd clean` and build again. Relinking over an old PDB
-  can change the binary.
+- **The build behaves oddly after a compiler update**: run `build.cmd clean` and build again.
