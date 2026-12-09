@@ -5,8 +5,9 @@ title: "Online play and compatibility"
 **Works with:** kp-engine. Replacement files are client-side with either setup.
 
 :::note[Online compatibility]
-kp-engine does not change the network protocol, the demo format or the game API. 1999 servers and clients, and
-community servers such as kpded2, see the same bytes as before.
+kp-engine does not change the network protocol (32), the demo format or the game API. It plays on 1999 servers and on
+community servers such as kpded2, and 1999 clients play on its servers. What it adds to the connect request and the version it
+reports to servers are described under [kpded2](#kpded2) and [kpded2: update rate, snap rounding, version](#kpded2-rate).
 :::
 ## What stays client-side
 
@@ -30,7 +31,7 @@ The client asks a server for files it is missing, using the stock `download` req
 - **the skins named inside every model** of the map (`.md2` and `.mdx` files);
 - **sounds**, under `sound/`. A name starting with `#` is a full path and is requested as it is. Per-model player sounds (names
   starting `*`) are skipped;
-- **images** the server lists;
+- **images** the server lists (on a server with [the download list](#download-list), these slots name other files to download);
 - **player models** the client lacks: the three body parts (`head`, `legs`, `body`), the eight weapon models and the three
   skins (head, body and legs, found through the model's `skinfolder.txt`). For a model whose parts had to be downloaded, the
   model's `skinfolder.txt` and `extras.txt` are asked for as well, and so are the extras models that the player's variant selects;
@@ -55,8 +56,9 @@ do not distribute replacements.
 ## Async render and network
 
 With `cl_async 1` (the default) the frame rate is limited by `r_maxfps` (default 120, 0 = no limit), and the command rate is
-`cl_maxfps` (default 90). A command is also sent at once when you press fire, and only every 100 ms while nothing is pressed,
-moved or turned. The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
+`cl_maxfps` (default 90). A command is also sent at once when you press fire, and only once a server frame while nothing is
+pressed, moved or turned: every 100 ms, or more often on a kpded2 server that runs above 10 frames a second (see
+[update rate](#kpded2-rate)). The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
 before the game is running (including connecting), use the synchronous path: one command per frame, at `cl_maxfps`.
 
 ## Entity limits
@@ -160,13 +162,15 @@ arrives. `max_download_rate` applies there too.
 
 ### kpded2: larger and compressed downloads, compressed packets { #kpded2 }
 
-**The handshake.** When `net_compress` is not 0, the client adds ` cmp=1` after the userinfo of its connect request:
-`connect 32 <qport> <challenge> "<userinfo>" cmp=1`. That is the only signal: there is no userinfo key and no other protocol
-number. The 1999 server reads only the first four arguments, so any server accepts it. A kpded2 server may also stuff
+**The handshake.** After the userinfo of its connect request the client adds the words ` fps snp` (always) and ` cmp=1` (when
+`net_compress` is not 0): `connect 32 <qport> <challenge> "<userinfo>" fps snp cmp=1`. `fps` and `snp` are described in
+[the next section](#kpded2-rate); `cmp=1` is the download and compression signal. There is no other protocol number. The 1999
+server reads only the first four arguments, so any server accepts it. A kpded2 server may also stuff
 `\x7Fp cmp` (the client then answers with the command `\x7Fp cmp <net_compress>`) and `\x7Fp dlr <KB/s> <flags>` (its download
 rate cap; flags bit 0: the last chunk may be asked for while others are outstanding). These `\x7Fp ...` texts never reach the
-console's command buffer, because an unknown command would be sent back to the server. `\x7Fp error <text>` is printed. The
-other commands (`fps`, `upd`, `snp`) are not download features and are ignored.
+console's command buffer, because an unknown command would be sent back to the server. `\x7Fp error <text>` is printed.
+`\x7Fp fps`, `\x7Fp upd` and `\x7Fp snp` are described in [the next section](#kpded2-rate). Any other `\x7Fp` word is
+ignored (`developer 1` prints `kpded2 command not used: ...`).
 
 **What kpded2 then sends differently:**
 
@@ -200,6 +204,115 @@ Set net_compress 0 and connect again to play without compression.`
 - A failed temp-file open does not lose the parser's place in the packet.
 - A send error (such as WSAENOBUFS) is reported on the console and does not drop the connection.
 
+
+### kpded2: update rate, snap rounding, version { #kpded2-rate }
+
+**Update rate.** A kpded2 server can run above 10 frames a second. To a client that sent the connect word `fps` it then says
+`\x7Fp fps N`, and the console shows `kpded2: the server runs at N frames a second`. The server sends 10 snapshots a second until
+the client asks for more with the command `\x7Fp upd N`. The client asks for `cl_updaterate`: 0 (the default), or a value above
+the server's rate, asks for the server's rate; the lowest is 10. It asks again when you change `cl_updaterate` while connected.
+The server answers `\x7Fp upd N` with the rate it settled on, and the console shows `kpded2: N updates a second`. kpded2 rounds
+the request down to a divisor of its own rate that is a multiple of 10, and lowers the rate by itself for a client whose `rate` is
+below 15000 or whose delta frames keep failing (it says so with another `\x7Fp upd`).
+
+- The client asks only a server that announced its rate. The 1999 server hands unknown commands to the game.
+- The client's clock, the interpolation of moving things and the start of temporary effects follow the time between two
+  snapshots. Model animation frames are still blended from one snapshot to the next.
+- While nothing is pressed, moved or turned, the client sends one command a server frame (see
+  [Async render and network](#async-render-and-network)).
+- A demo recorded above 10 updates a second begins with `\x7Fp upd N 1`, as kpded2's own demos do, and this engine plays it back
+  at that rate. The 1999 client does not play such a demo correctly, nor one recorded by kpded2 itself.
+- On a server running at 10 (any 1999 server, and this engine's own server) nothing changes.
+
+**Snap rounding.** The connect word `snp` asks kpded2 to round the player's position to the nearest eighth of a unit instead of
+cutting it towards zero. The server confirms with `\x7Fp snp`, and the client's prediction then rounds the same way.
+`developer 1` prints `kpded2: positions rounded to the nearest eighth`. This engine's own server does the same for a client that
+sent `snp` (see [Hosting](#game-features)).
+
+**Version.** The userinfo key `ver` tells servers the client's version: the release's major x 100 + minor, so 122 for 1.22.x
+(the 1999 client sends 121). The `version` cvar still reads `1.21`. Servers and game DLLs test `ver` for at least a value: the
+original game DLL for 114 and 120, kpded2 for 120. For a client above 121 kpded2 drops the workarounds it has for the 1999
+client: it does not send its `centerview` fix for the view after a respawn, does not strip the money bag from players, and leaves sound and sky files
+for the client to request, which this client does (see [What the client downloads](#what-the-client-downloads)). kpded2 also
+sends the configstrings and baselines one acknowledged message at a time and no longer nudges such a client to answer; the client
+acknowledges each one at once.
+
+**Print levels.** kpded2 lets game DLLs set bits above the print level for coloured text. The client takes the level from the low
+two bits, so a coloured chat line still plays the chat sound and counts as chat. The colour is not drawn.
+
+**`nocurse`.** kpded2 reads this cvar, with the parental lock, to keep a mod's cursing sounds from the player. The client
+registers it (default 0, saved) so that it can be set and kept.
+
+| Cvar | Default | Saved | Meaning |
+|---|---|---|---|
+| `cl_updaterate` | 0 | yes | Snapshots a second to ask a kpded2 server above 10 for. 0 = the server's rate. See above. |
+| `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds from mods that have them. |
+
+## Hosting: game DLLs written for kpded2 { #game-features }
+
+kpded2 offers game DLLs a set of extensions, which a game switches on with the cvar `g_features`. This engine's server
+(`kingpin.exe` as a dedicated or listen server) has some of them. With `g_features` 0, as the original game DLL leaves it, none
+of this section applies and the server does what the 1.21 server did.
+
+| Cvar | Default | Who sets it | Meaning |
+|---|---|---|---|
+| `sv_features` | 777 | read only | The extensions this server has, as a bit mask (the bits below). |
+| `g_features` | 0 | the game DLL, in its `Init` | The extensions the game uses. Read only from the console. It is reset to 0 before the game's `Init` and when the game is unloaded. |
+| `g_idle` | 0 | the game DLL | 1 suspends the game while the server is empty. Read only from the console. |
+| `sv_uptime` | 0 | the server admin | 1 adds the key `uptime` to the server info sent to server browsers. |
+
+| Bit | Name | What the server does |
+|---|---|---|
+| 1 | pov | The player a client looks through (`pov`, a client number, -1 none) is sent to that client without a model and not solid, so it does not block the view and its name is not shown under the crosshair. Its sounds and effects stay. |
+| 8 | all disconnects | `ClientDisconnect` is called also for a client that never entered the game or was between levels. A client that connects again from the same address has its old connection ended first, with `ping` set to -1 ("reconnecting"). |
+| 256 | team | The player's `team` is sent in the GameSpy player list, as `team_N`. |
+| 512 | no entities | A client with `noents` set gets no entities, and no positioned effects or sounds. |
+
+kpded2's other bits (country, variable frame rate) are not offered. The bits a game asks for are AND-ed with `sv_features`.
+The server console shows the ones in use, `Game features: pov all-disconnects team no-entities`, and
+`Game features not supported by this server: N` for requested bits it lacks.
+
+**The `gclient_s` fields.** A game that sets pov, team or no entities keeps three fields directly after `ping` in its
+`gclient_s`, in this order, as kpded2 expects: `int pov; int team; qboolean noents;`. The server reads a field only while its
+bit is set. The engine's `game.h` does not list them, because the original game DLL does not have them.
+
+**Detecting support.** In `Init`, read `sv_features` (`gi.cvar ("sv_features", "0", 0)`). Non-zero means a server with these
+extensions; then set `g_features` with `gi.cvar_forceset` to the bits you use AND-ed with it. The same test works on kpded2, so
+one code path serves both. Do not test the `version` cvar for this: this server's `version` stays `1.21`. Monkey Mod 2.0 as
+released looks for a `version` that starts with `kpded`, so on this server it keeps the extensions off and runs as on the 1.21
+server.
+
+**Also for any game DLL:**
+
+- **`rejmsg`.** When `ClientConnect` refuses a player and has put a reason in the userinfo key `rejmsg`, the player sees that
+  reason, then `Connection refused.`
+- **`g_idle`.** A game that sets it to 1 on an empty server is suspended: no game frames run, while the server keeps answering
+  queries and sending heartbeats. The console shows `Game suspended until a client connects (g_idle)`. The server clears it when
+  a client connects, when any player slot is in use, and when the game is unloaded.
+- **`uptime`.** With `sv_uptime 1`, status replies and GameSpy rules carry `uptime` in kpded2's form: `3d 4h 12m`, `4h 12m`,
+  `12m` or `45s`.
+- **kpded2's client commands.** `\x7Fp`, `\x7Fc` and `\x7Fn`, which patched clients send, are not handed to the game.
+- **Snap rounding.** A client that sent the connect word `snp` is told `\x7Fp snp` once, and the game's `Pmove` then rounds its
+  position to the nearest eighth, as its prediction does. Other clients are unchanged.
+
+This server runs at 10 frames a second and never sends `\x7Fp fps`, so `cl_updaterate` has no effect on it.
+
+### The download list { #download-list }
+
+For a game that set `g_features`, `gi.imageindex` works as on kpded2:
+
+- Only a name that starts with `/pics/` becomes an image configstring. For any other name the call returns 0.
+- Every name given while the level loads (leading slash removed) is offered for download, when `allow_download` is on. Not
+  offered: a file in a PAK, a name with `..`, a name without a directory, and `.dll` or `.exe` files. The last three print
+  `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
+  `WARNING: no room to offer <file> for download`.
+- A connecting client gets those names in the image configstrings, and every client, the 1999 one too, downloads the files
+  named there. The real image names follow when the client sends `begin`, a packet at a time: the server stuffs
+  `cmd begin <spawncount> <next>`, which any client sends back.
+- The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,
+  `allow_download_sounds`, `allow_download_maps`).
+
+With `g_features` 0, `imageindex` is unchanged.
 
 ## PAK files and `redownload` { #pak-files }
 

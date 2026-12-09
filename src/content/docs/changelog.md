@@ -8,6 +8,20 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 ### Next release
 
+#### Added
+
+- kpded2 servers that run above 10 frames a second: the client asks for their update rate (`cl_updaterate`, 0 = the
+  server's rate) and follows it. Demos recorded above 10 updates a second play back at their rate. See
+  [Online play](/modding/online/#kpded2-rate).
+- Snap rounding: on kpded2, and on this engine's server, the player's position is rounded to the nearest eighth, and the
+  client's prediction rounds the same way. See [Online play](/modding/online/#kpded2-rate).
+- `nocurse`, the kpded2 cvar for mods with cursing sounds, can be set and is saved.
+- The server supports kpded2's game-feature extensions for game DLLs written for them (`sv_features`, `g_features`): the
+  viewed player hidden from a chase camera, all disconnects, the team in the server list, no entities, the reason for a
+  refused connection (`rejmsg`), a suspended game on an empty server (`g_idle`), uptime in the server info (`sv_uptime`) and
+  the download list through `imageindex`. The original game DLL does not use them. See
+  [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
+
 #### Changed
 
 - Building from source uses CMake. `build.cmd` and `ref_gl\build.cmd` are still the way in, and `kingpin.exe` and
@@ -15,10 +29,17 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
   own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. The renderer is a target of the
   top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
-  
+- The userinfo key `ver` is now the release's version, 122, instead of the 1999 client's 121. kpded2 drops its workarounds
+  for old clients for it. The `version` cvar still reads `1.21`. See [Online play](/modding/online/#kpded2-rate).
+
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- After a respawn or a teleport the view no longer faces the ceiling or the floor.
+- A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
+- While connecting, the client acknowledges each reliable message from the server at once, so kpded2 servers, which send
+  the configstrings one acknowledged message at a time, no longer wait for the client's once-a-second keep-alive.
+- A coloured print from a kpded2 game DLL keeps its print level: coloured chat plays the chat sound. The colour is not drawn.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
