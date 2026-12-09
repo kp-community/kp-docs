@@ -220,8 +220,8 @@ below 15000 or whose delta frames keep failing (it says so with another `\x7Fp u
   snapshots. Model animation frames are still blended from one snapshot to the next.
 - While nothing is pressed, moved or turned, the client sends one command a server frame (see
   [Async render and network](#async-render-and-network)).
-- A demo recorded above 10 updates a second begins with `\x7Fp upd N 1`, as kpded2's own demos do, and this engine plays it back
-  at that rate. The 1999 client does not play such a demo correctly, nor one recorded by kpded2 itself.
+- A demo recorded above 10 updates a second begins with `\x7Fp fps N` (the server's rate) and `\x7Fp upd N 1`; kpded2's own
+  demos carry the `upd` line. This engine plays both back at their rate. The 1999 client does not play such a demo correctly, nor one recorded by kpded2 itself.
 - On a server running at 10 (any 1999 server, and this engine's own server) nothing changes.
 
 **Snap rounding.** The connect word `snp` asks kpded2 to round the player's position to the nearest eighth of a unit instead of
