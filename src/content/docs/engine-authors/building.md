@@ -1,6 +1,6 @@
 ---
 title: "Building kingpin.exe and ref_gl.dll"
-description: "What you need to build the engine and the renderer from source on Windows, the build.cmd scripts, where the files go, and how to build the renderer on its own."
+description: "What you need to build the engine and the renderer from source on Windows, the build.cmd scripts and where the files go."
 ---
 
 This page is for people who build kp-engine and kp-refgl from the [Kingpin repository](https://github.com/kp-community/Kingpin).
@@ -36,7 +36,7 @@ From the repository root:
 build.cmd
 ```
 
-In PowerShell, run `.uild.cmd` (and `.ef_gluild.cmd`): PowerShell does not run a script from the current folder
+In PowerShell, run `.\build.cmd` (and `.\ref_gl\build.cmd`): PowerShell does not run a script from the current folder
 by name alone.
 
 This configures CMake (preset `win32-release`, Ninja) and builds `kingpin.exe`. The files are:
@@ -57,13 +57,14 @@ the objects that include it).
 ref_gl\build.cmd
 ```
 
-The result is `ref_gl\build\ref_gl\ref_gl.dll`, with `ref_gl.pdb`, `ref_gl.map`, the import library and the export file
-beside it, and the build identity header in `ref_gl\build\ref_gl\gen\`. CMake's build tree is `ref_gl\build\cmake-win32\`.
-`ref_gl\build.cmd clean` deletes `ref_gl\build`.
+The renderer is a target of the same CMake build: `ref_gl\CMakeLists.txt` is part of the top-level
+`CMakeLists.txt`, and there is no separate renderer build. `ref_gl\build.cmd` configures the top-level build (preset
+`win32-release`, the engine's build tree `build\cmake-win32\`) and builds just the `ref_gl` target; `build.cmd` builds
+just the engine, and `cmake --build --preset win32-release` builds both.
 
-The renderer also builds on its own. `ref_gl\` has its own `CMakeLists.txt`, and on its own it reads only its own
-folder, the shared `cmake\` files and the headers in `qcommon\`. The top-level `CMakeLists.txt` includes it, but
-`build.cmd` builds only the engine; run `ref_gl\build.cmd` for the renderer. `-DREF_GL_OUTPUT_DIR=<folder>` puts the DLL and its companions in another folder.
+The result is copied to `ref_gl\build\ref_gl\ref_gl.dll`, with `ref_gl.pdb`, `ref_gl.map`, the import library and the
+export file beside it, and the build identity header to `ref_gl\build\ref_gl\gen\`. Options go to CMake as for the
+engine. `ref_gl\build.cmd clean` deletes `ref_gl\build`; `build.cmd clean` deletes the shared build tree.
 
 ## Build identity
 
