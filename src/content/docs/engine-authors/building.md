@@ -1,0 +1,84 @@
+---
+title: "Building kingpin.exe and ref_gl.dll"
+description: "What you need to build the engine and the renderer from source on Windows, the build.cmd scripts, where the files go, and how to build the renderer on its own."
+---
+
+This page is for people who build kp-engine and kp-refgl from the [Kingpin repository](https://github.com/kp-community/Kingpin).
+The build is CMake, driven by two scripts, `build.cmd` (the engine) and `ref_gl\build.cmd` (the renderer). The makefiles
+(`engine.mak`, `refgl.mak`) and the `build.cmd nmake` route are gone; CMake gives the same `kingpin.exe` and `ref_gl.dll`,
+byte for byte, for the same commit and compiler.
+
+## What you need
+
+- Windows, 64-bit. The scripts use the x64-hosted x86 compiler.
+- Visual Studio 2022 Build Tools with the C++ x86 compiler, MSVC 14.44 (14.44.35207 is what the scripts expect), and the
+  CMake tools. The CMake and Ninja that come with the Build Tools do the build, so you install nothing else.
+- Windows SDK 10.0.26100.
+- Git, if you want the commit in the build's name (see [Build identity](#build-identity)).
+
+The scripts find the compiler through `tools\vc14env.cmd`, which puts the x86 compiler, the SDK, CMake and Ninja on the
+path for that one command. You do not need a Developer Command Prompt. For another installation, set these before
+running a script:
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `VCT` | MSVC tools folder | `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207` |
+| `WSDK` | Windows Kits root | `C:\Program Files (x86)\Windows Kits\10` |
+| `WV` | SDK version | `10.0.26100.0` |
+| `VSCMAKE` | folder with the Build Tools' `cmake.exe` | under `...\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin` |
+| `VSNINJA` | folder with the Build Tools' `ninja.exe` | under `...\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja` |
+
+## The engine
+
+From the repository root:
+
+```text
+build.cmd
+```
+
+This configures CMake (preset `win32-release`, Ninja) and builds `kingpin.exe`. The files are:
+
+| File | Where |
+|---|---|
+| `kingpin.exe`, `kingpin.pdb`, `kingpin.map` | `build\` |
+| the build identity header, `kp_build.h` | `build\gen\` |
+| CMake's own build tree | `build\cmake-win32\` |
+
+Anything after the script name goes to CMake, for example `build.cmd -DKP_BUILDID_OVERRIDE=test`. `build.cmd clean` deletes
+the `build` folder. The first build compiles everything; later builds recompile what changed (a changed header rebuilds
+the objects that include it).
+
+## The renderer
+
+```text
+ref_gl\build.cmd
+```
+
+The result is `ref_gl\build\ref_gl\ref_gl.dll`, with `ref_gl.pdb`, `ref_gl.map`, the import library and the export file
+beside it, and the build identity header in `ref_gl\build\ref_gl\gen\`. CMake's build tree is `ref_gl\build\cmake-win32\`.
+`ref_gl\build.cmd clean` deletes `ref_gl\build`.
+
+The renderer also builds on its own. `ref_gl\` has its own `CMakeLists.txt`, and on its own it reads only its own
+folder, the shared `cmake\` files and the headers in `qcommon\`. The top-level `CMakeLists.txt` includes it, but
+`build.cmd` builds only the engine; run `ref_gl\build.cmd` for the renderer. `-DREF_GL_OUTPUT_DIR=<folder>` puts the DLL and its companions in another folder.
+
+## Build identity
+
+Each build records the commit it was built from, with a `+` after it when tracked files have uncommitted changes. The
+exe's version resource, the start-up log and problem reports show it (`1.22.0-rc.2+<commit>`). The same commit with the
+same compiler gives the same file, and a matching PDB. `-DKP_BUILDID_OVERRIDE=<text>` replaces the commit with your text,
+to compare two builds file for file.
+
+## Warnings
+
+A build is expected to add no warnings. The engine's existing warnings (59 at this writing, mostly in `client\cl_tent.c`)
+are not new; the renderer builds without any.
+
+## If the build stops
+
+- **`vc14env: no compiler under ...`**: the MSVC folder is not where the script looks. Install MSVC 14.44 x86 or set `VCT`.
+- **Cannot find `cmake` or `ninja`**: install the "C++ CMake tools for Windows" component of the Build Tools, or set
+  `VSCMAKE` and `VSNINJA`.
+- **`windows.h` or a library is not found**: install Windows SDK 10.0.26100 or set `WSDK` and `WV`.
+- **The build behaves oddly after a compiler update**: run `build.cmd clean` and build again. Relinking over an old PDB
+  can change the binary.
