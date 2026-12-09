@@ -6,6 +6,12 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 ## kp-engine
 
+### Next release
+
+#### Fixed
+
+- A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+
 ### 1.22.0-rc.1 (2026-12-07)
 
 The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads
