@@ -227,7 +227,7 @@ below 15000 or whose delta frames keep failing (it says so with another `\x7Fp u
 **Snap rounding.** The connect word `snp` asks kpded2 to round the player's position to the nearest eighth of a unit instead of
 cutting it towards zero. The server confirms with `\x7Fp snp`, and the client's prediction then rounds the same way.
 `developer 1` prints `kpded2: positions rounded to the nearest eighth`. This engine's own server does the same for a client that
-sent `snp` (see [Hosting](#game-features)).
+sent `snp` only when `sv_snap_nearest` is 1 (see [Hosting](#game-features)).
 
 **Version.** The userinfo key `ver` tells servers the client's version: the release's major x 100 + minor, so 122 for 1.22.x
 (the 1999 client sends 121). The `version` cvar still reads `1.21`. Servers and game DLLs test `ver` for at least a value: the
@@ -292,8 +292,9 @@ server.
 - **`uptime`.** With `sv_uptime 1`, status replies and GameSpy rules carry `uptime` in kpded2's form: `3d 4h 12m`, `4h 12m`,
   `12m` or `45s`.
 - **kpded2's client commands.** `\x7Fp`, `\x7Fc` and `\x7Fn`, which patched clients send, are not handed to the game.
-- **Snap rounding.** A client that sent the connect word `snp` is told `\x7Fp snp` once, and the game's `Pmove` then rounds its
-  position to the nearest eighth, as its prediction does. Other clients are unchanged.
+- **Snap rounding.** With `sv_snap_nearest 1`, a client that sent the connect word `snp` is told `\x7Fp snp` once, and the game's
+  `Pmove` then rounds its position to the nearest eighth, as its prediction does. Other clients are unchanged. The default is 0:
+  rounding moves players by up to an eighth of a unit against Kingpin 1.21, so the game no longer plays exactly as the original.
 
 This server runs at 10 frames a second and never sends `\x7Fp fps`, so `cl_updaterate` has no effect on it.
 

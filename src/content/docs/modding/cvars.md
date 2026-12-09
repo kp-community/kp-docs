@@ -151,6 +151,7 @@ For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#ga
 | `g_features` | 0 | no | Set by the game DLL in its `Init` to the extensions it uses; read only from the console. 0, as the original game DLL leaves it, turns all of them off. |
 | `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
 | `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
+| `sv_snap_nearest` | 0 | no | 1 rounds the position of clients that sent the connect word `snp` to the nearest eighth, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
 
 ## Screenshots and input
 
