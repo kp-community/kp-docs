@@ -49,6 +49,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `r_hires` | 1 | yes | Use the `hires/` overlay for images and models. Needs `vid_restart`. |
 | `r_gltf` | 1 | no | 0 ignores `.glb` replacement models. Read when a model loads. |
 | `r_md3` | 1 | no | 0 ignores `.md3` replacement models ([MD3 models](/modding/models/#md3)). Read when a model loads. |
+| `r_dewobble` | 1 | yes | 1 smooths the vertex positions of standard `.md2` / `.mdx` models with more than 20 frames in time, never more than half a step from the stored position, and averages the normals at the seams of player models. HD files are drawn as stored. 0 draws every model exactly as its file has it. Read when a model loads ([HD frames and smoothing](/modding/models/#hd-frames)). |
 | `r_pbr` | 1 | yes | 0 draws [PBR materials](/modding/models/#pbr) with the 1999 shading, as if the files had no `shading = pbr`. Their normal and occlusion maps are not loaded. Read when a model loads. |
 | `gl_maxtexsize` | 4096 | yes | Size limit for original-format images (TGA, PCX). See [Textures](/modding/textures/#sizes). The original default was 256 (`retail.cfg`). On a machine with less than 128 MB of memory the game sets it to 128. |
 | `gl_pow2` | 0 | yes | 0 uploads images at their own size, as the community patch (the game's own 2D pictures are still rescaled). 1 rescales every image to a power of two, as in 1999 (`retail.cfg`). A `config.cfg` saved before this default keeps 1. Needs `vid_restart`. |

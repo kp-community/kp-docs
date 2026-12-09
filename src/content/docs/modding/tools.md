@@ -169,3 +169,34 @@ kpvalidate --report --game INSTALL OUTDIR
 ```
 
 Copy OUTDIR into the install as a mod folder and start with `+set game NAME`. Replace the tones with your recordings, keeping the names or editing the `.props`.
+
+## `refvideo` { #refvideo }
+
+`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: kp-refgl, or the original
+`ref_gl.dll`. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
+so on), its own model files (a folder or a `.pak` searched first) or its own skins. Every frame is posed with the game's
+interpolation at a fixed time step, so a recording comes out the same on every run.
+
+It is a C program. Build it with `tools\build.cmd ... refvideo` (see the kp-tools README). It reads the game folder
+without changing it, and needs a desktop, because the renderer opens its window while it records.
+
+```
+refvideo.exe REF_GL.DLL GAMEDIR OUT.mp4 --seq tgun_rdy_ --slow 3 --focus 30 --dist 55
+    --variant "Stored|r_dewobble=0" --variant "Smoothed|r_dewobble=1"
+```
+
+| Option | Meaning |
+|---|---|
+| `--variant "LABEL\|CVARS\|FILES\|SKINS"` | one panel: a label, `cvar=value` pairs separated by commas, an optional folder or `.pak`, and optional skins (one per part) |
+| `--model DIR`, `--parts LIST` | the model folder and its parts (default `players/female_chick`, parts `legs,body,head`) |
+| `--seq NAME`, `--frames A-B` | the animation: a sequence by name, or a frame range. `--list` prints the sequences |
+| `--slow X`, `--loops N`, `--fps N` | slow motion factor, how many times the animation plays, video frame rate |
+| `--yaw`, `--pitch`, `--dist`, `--focus`, `--target X,Y,Z` | the camera around the model, or aimed at a point of it. `--mark` rings that point |
+| `--add PATH`, `--skins LIST` | a folder or `.pak` searched first for every variant (a test skin, say), and the skins of every part |
+| `--tga DIR` | also write every frame as a TGA file |
+
+The source file's header lists every option.
+
+:::caution[Converted game data]
+A video of the game's models shows the game's data. Use it to check your work, and **do not redistribute it**.
+:::

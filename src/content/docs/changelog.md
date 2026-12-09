@@ -106,6 +106,18 @@ the output of the `version` command and in the start-up log.
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 
+### Next release
+
+- HD `.md2` and `.mdx` models: frames that carry the fraction of each step (frame size `40 + 7 × num_xyz`) are drawn at
+  that precision. Such files still load in the original renderer, at byte precision. See
+  [HD frames and smoothing](/modding/models/#hd-frames).
+- `r_dewobble` (default 1): when a standard `.md2` or `.mdx` model loads, the positions of its vertices are smoothed in
+  time. This takes out the step-by-step wobble of slowly moving parts, and the normals at the seams of player models are
+  averaged. `r_dewobble 0` gives the models exactly as stored. Based on hypov8's de-wobble of the player models, with MH's
+  sequence smoothing. See [Settings](/players/settings/#models).
+- `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
+  records made before it existed.
+
 ### 1.2.0
 
 - Problem reports: when the game crashes in the renderer or the graphics driver, or the renderer stops with an error, it writes a report folder (`report.txt`, and a minidump for a crash) in `main\kp-refgl-reports\`. `r_bugreport` makes one on demand, with an optional note. Nothing is sent anywhere: to report a problem, zip the folder and attach it. See [Problem reports](/players/problem-reports/).
