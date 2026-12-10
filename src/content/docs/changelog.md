@@ -15,6 +15,10 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
   own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. The renderer is a target of the
   top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
+  
+#### Fixed
+
+- A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
