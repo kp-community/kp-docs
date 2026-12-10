@@ -19,6 +19,8 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
   They come out side by side in `build\win32-release\`, laid out as in the game folder (no more copies in `build\` and
   `ref_gl\build\ref_gl\`), and `cmake --install build\win32-release --prefix <game folder>` copies `kingpin.exe`,
   `ref_gl.dll` and `main\retail.cfg` into a Kingpin folder. `-DKP_BUILDID_OVERRIDE` now holds for one configure only.
+- The renderer's own release script, `ref_gl\tools\package.cmd`, is removed. The renderer has no release zip of its
+  own: `ref_gl.dll` and `ref_gl.pdb` ship in the kp-engine release zip, built from the same commit.
 
 #### Fixed
 
