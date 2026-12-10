@@ -19,6 +19,8 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
+  each server update at once. See [Online play](/modding/online/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 

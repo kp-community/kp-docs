@@ -55,8 +55,9 @@ do not distribute replacements.
 ## Async render and network
 
 With `cl_async 1` (the default) the frame rate is limited by `r_maxfps` (default 120, 0 = no limit), and the command rate is
-`cl_maxfps` (default 90). A command is also sent at once when you press fire, and only every 100 ms while nothing is pressed,
-moved or turned. The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
+`cl_maxfps` (default 90). A command is also sent at once when you press fire. While nothing is pressed,
+moved or turned, about 20 commands a second are sent: one as soon as each server update arrives, so that the server measures
+your ping correctly, and one in between. The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
 before the game is running (including connecting), use the synchronous path: one command per frame, at `cl_maxfps`.
 
 ## Entity limits
