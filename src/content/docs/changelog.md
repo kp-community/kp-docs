@@ -10,12 +10,16 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 #### Changed
 
-- Building from source uses CMake. `build.cmd` and `ref_gl\build.cmd` are still the way in, and `kingpin.exe` and
-  `ref_gl.dll` come out at the same paths, byte for byte the same as before. The Visual Studio 2022 Build Tools'
-  own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. The renderer is a target of the
-  top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
+- Building from source uses CMake. The Visual Studio 2022 Build Tools' own CMake and Ninja do the work, and
+  `kingpin.exe` and `ref_gl.dll` are byte for byte the same as before. `engine.mak` and `ref_gl/refgl.mak` are removed.
+  The renderer is a target of the top-level CMake build and no longer builds on its own. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
-  
+- The build scripts `build.cmd` and `ref_gl\build.cmd` are removed. In a Command Prompt, `tools\vc14env.cmd` sets up
+  the compiler, then `cmake --preset win32-release` and `cmake --build --preset win32-release` build both programs.
+  They come out side by side in `build\win32-release\`, laid out as in the game folder (no more copies in `build\` and
+  `ref_gl\build\ref_gl\`), and `cmake --install build\win32-release --prefix <game folder>` copies `kingpin.exe`,
+  `ref_gl.dll` and `main\retail.cfg` into a Kingpin folder. `-DKP_BUILDID_OVERRIDE` now holds for one configure only.
+
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
