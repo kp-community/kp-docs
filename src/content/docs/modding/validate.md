@@ -21,10 +21,10 @@ An unknown option, or no `PATH`, prints the usage and exits with code 2.
 
 ## Building it
 
-`kpvalidate` is in the [kp-tools](https://github.com/kp-community/kp-tools) repository (`tools/validate/kpvalidate.c`). It needs Windows, the Visual Studio C++ x86 build tools (MSVC 14.x), and checkouts of the kp-engine and kp-refgl sources, because it links their loaders. From the kp-tools root:
+`kpvalidate` is in the [kp-tools](https://github.com/kp-community/kp-tools) repository (`tools/validate/kpvalidate.c`). It needs Windows, the Visual Studio C++ x86 build tools (MSVC 14.x), and a checkout of the [Kingpin repository](https://github.com/kp-community/Kingpin) (the engine, with the renderer in `ref_gl/`), because it links their loaders. From the kp-tools root:
 
 ```text
-tools\build.cmd ENGINE=C:\path\to\kp-engine REFGL=C:\path\to\kp-refgl validate
+tools\build.cmd ENGINE=C:\path\to\Kingpin RS=C:\path\to\Kingpin\ref_gl validate
 ```
 
 This writes `build\validate\kpvalidate.exe`. `tools\build.cmd ... validatetest` builds it and runs its test corpus (`tools\validate\corpus.py`). The root `README.md` of kp-tools lists the other requirements.

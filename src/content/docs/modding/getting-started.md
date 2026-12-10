@@ -11,13 +11,13 @@ that tell you whether a file was accepted.
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. kp-engine does not include any game data.
 
-1. Make a backup copy of the original `kingpin.exe` in your Kingpin folder.
+1. Make a backup copy of the original `kingpin.exe` and `ref_gl.dll` in your Kingpin folder: the release zip replaces both.
 2. Extract the release zip into the Kingpin folder. It contains:
 
     | File | Purpose |
     |---|---|
     | `kingpin.exe`, `kingpin.pdb` | the engine and its symbols. Crash reports name functions and lines when the `.pdb` sits beside the exe. |
-    | `ref_gl.dll` | the kp-refgl renderer. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
+    | `ref_gl.dll`, `ref_gl.pdb` | the kp-refgl renderer and its symbols. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
     | `main\retail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look. |
     | `README.md`, `LICENSE`, `CREDITS.md`, `kp-refgl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
 
