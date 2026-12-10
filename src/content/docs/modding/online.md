@@ -304,8 +304,8 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
 
 - Only a name that starts with `/pics/` becomes an image configstring. For any other name the call returns 0.
 - Every name given while the level loads (leading slash removed) is offered for download, when `allow_download` is on. Not
-  offered: a file in a PAK, a name with `..`, a name without a directory, and `.dll` or `.exe` files. The last three print
-  `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
+  offered: a file in a PAK, a name without a directory (the call returns 0 and nothing is printed), a name with `..`, and
+  `.dll` or `.exe` files. The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - A connecting client gets those names in the image configstrings, and every client, the 1999 one too, downloads the files
   named there. The real image names follow when the client sends `begin`, a packet at a time: the server stuffs
