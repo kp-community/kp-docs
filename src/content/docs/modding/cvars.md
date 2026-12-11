@@ -2,7 +2,7 @@
 title: "Console variables"
 ---
 
-**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are kp-engine's.
+**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are Community Kingpin's.
 
 This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default.
 
@@ -35,7 +35,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `crosshaircolor` | 0 | yes | Crosshair colour, as in the community patch's "crosshair color". 0 is the original (untinted), 1 white, 2 green, 3 blue, 4 yellow, 5 magenta, 6 cyan. The colour multiplies the picture's own colour. Crosshair 1 is white, while 2 and 3 are red, so on those only white, yellow and magenta show. It needs a renderer with `DrawPicColor` (the one shipped with this engine). With any other renderer, or with `crosshairsize` below 1, the crosshair is drawn untinted. |
 | `showfps` | 0 | yes | 1 shows frames per second and the longest frame of the last second. |
 | `cl_adjustfov` | 1 | yes | Wide screens widen the horizontal angle (Hor+). `fov` is the angle at 4:3. Menu label "fov scaling". `retail.cfg` sets 0. |
-| `fov` | 75 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 75 gives 91 x 60 degrees. The original default was 90. **An existing `config.cfg` keeps its archived value**, usually `fov 90`: set `fov 75` once to change it. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
+| `fov` | 90 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 90 gives 106 x 74 degrees. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
 | `cl_gunanyfov` | 1 | yes | The view weapon keeps its own projection (`cl_gunfov`) at any `fov`. 0 draws it with the world's projection, as in 1999, which hides it above `fov` 90. |
 | `cl_gunfov` | 90 | yes | The view weapon's own field of view (4:3 basis, like `fov`). The weapon looks the same at any `fov`. Range 1 to 179; any other value is refused with a console line. |
 | `cl_demofov` | 0 | yes | Demo playback. 0 plays the fov the demo was recorded with. 1 to 179 plays demos at this fov; a zoom in the demo keeps its ratio. Live play is not affected. Any other value is refused with a console line. |
@@ -133,10 +133,25 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
-| `max_download_rate` | 0 | yes | Bytes per second the client may request while downloading. 0 is no limit of its own. Downloads are not limited by `rate`, `cl_maxfps` or vertical sync; they are paced in KB/s. See [Online play](/modding/online/#fast-downloads). |
+| `max_download_rate` | 0 | yes | The most bytes per second to download. 0 is no limit of your own. See [Online play](/modding/online/#fast-downloads). |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
-| `net_compress` | 1 | no | 1 announces `cmp=1` to kpded2 servers: compressed packets and the 1366-byte, usually compressed download form. See [Online play](/modding/online/#kpded2). 0 uses the 1999 forms. |
+| `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads. 0 uses the original kind. See [Online play](/modding/online/#kpded2). |
 | `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
+| `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
+| `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
+| `ver` | 122 | no | The client's version, as servers and game DLLs see it. Set by the engine. See [Hosting](/modding/online/#game-features). |
+
+## Server
+
+For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#game-features).
+
+| Cvar | Default | Archived | Meaning |
+|---|---|---|---|
+| `sv_features` | 777 | no | Read only. The kpded2 game-feature extensions this server has, as a bit mask: 1 pov, 8 all disconnects, 256 team, 512 no entities. |
+| `g_features` | 0 | no | Set by the game DLL in its `Init` to the extensions it uses; read only from the console. 0, as the original game DLL leaves it, turns all of them off. |
+| `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
+| `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
+| `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
 
 ## Screenshots and input
 

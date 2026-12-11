@@ -2,7 +2,7 @@
 title: "Casings (`.eject`)"
 ---
 
-**Works with:** kp-engine only. The original `kingpin.exe` does not read `.eject` files.
+**Works with:** Community Kingpin only. The original `kingpin.exe` does not read `.eject` files.
 
 A weapon can throw a spent casing out of its ejection port on every shot, each one a little different. The direction, the speed and the spin of every casing are
 drawn from **normal distributions** (a mean and a standard deviation per number). Then simple physics takes over: gravity, bounces off the world with a
@@ -120,7 +120,7 @@ bounce rhythm come from the physics.
 
 ### Field of view
 
-The gun is drawn with its own field of view (`cl_gunfov`, 90) and the world with yours (`fov`, 75 by default). A casing therefore
+The gun is drawn with its own field of view (`cl_gunfov`, 90) and the world with yours (`fov`, also 90 by default). A casing therefore
 starts in the gun's picture and ends in the world's. For its first `cl_casinghandoff` milliseconds (250) it is drawn as the gun's projection would draw
 it: the size and the path you see at `fov` 90, so it looks like part of the gun when it leaves the port. It then blends smoothly into the world object
 it is, with its true size, where it lands. When the vertical fields of view are equal (`fov` equal to `cl_gunfov`, or `cl_gunanyfov 0`) nothing changes. You can tune the port, speed and

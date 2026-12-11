@@ -1,33 +1,33 @@
 ---
 title: "Welcome"
-description: "Guides for kp-engine, kp-refgl and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime."
+description: "Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime."
 ---
 
 These pages are the single guide to the kp-community projects around *Kingpin: Life of Crime* (1999, built on the Quake II engine). You need your own copy of the game, patched to version 1.21. No project here contains game data.
 
 | Project | What it is | Licence |
 |---|---|---|
-| [kp-engine](https://github.com/kp-community/Kingpin) | The game engine, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
-| [kp-refgl](https://github.com/kp-community/Kingpin/tree/main/ref_gl) | The OpenGL renderer, `ref_gl.dll`. It works inside kp-engine, and also inside the original `kingpin.exe` 1.21. | GPL |
+| [Community Kingpin](https://github.com/kp-community/Kingpin) | The game engine, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
+| [Its renderer](https://github.com/kp-community/Kingpin/tree/main/ref_gl) | The OpenGL renderer, `ref_gl.dll`. It comes with Community Kingpin, and also works inside the original `kingpin.exe` 1.21. | GPL |
 | [kp-tools](https://github.com/kp-community/kp-tools) | Converters, a validator, Blender add-ons and tests for modders. | MIT |
 
 ## Where to start
 
-- **Players:** [install](/players/install/) kp-engine or kp-refgl, check the [requirements](/players/requirements/), learn the [settings](/players/settings/), get [the original look](/players/original-look/) back, and read how to send a [problem report](/players/problem-reports/) or fix a [common problem](/players/troubleshooting/).
+- **Players:** [install](/players/install/) Community Kingpin or just its renderer, check the [requirements](/players/requirements/), learn the [settings](/players/settings/), get [the original look](/players/original-look/) back, and read how to send a [problem report](/players/problem-reports/) or fix a [common problem](/players/troubleshooting/).
 - **Modders:** begin with [Getting started](/modding/getting-started/), then [How files are found](/modding/lookup/), then the page for what you make: [textures](/modding/textures/), [models](/modding/models/), [animation](/modding/animation/), [properties](/modding/props/), [effects](/modding/effects/), [casings](/modding/casings/), [audio](/modding/audio/) or [map overlays](/modding/environment/). Use the [tools](/modding/tools/) and [the validator](/modding/validate/) to make and check your files.
 - **Engine authors:** [building the engine and renderer](/engine-authors/building/) from source, and [the renderer interface](/engine-authors/renderer-interface/), which explains how an engine loads `ref_gl.dll`.
 
 ## Versions
 
 :::note[Versions]
-These pages describe **kp-engine 1.22.0-rc.1** and **kp-refgl 1.2.0**. The [changelog](/changelog/) lists what changed in kp-engine since the original 1.21 engine.
+These pages describe **Community Kingpin 1.22.0-rc.1**, with renderer **1.2.0**. The [changelog](/changelog/) lists what changed since the original 1.21 engine.
 :::
 
 ## Which setup do I need?
 
-There are two ways to use the modern features. kp-engine is the full set. kp-refgl alone is the original `kingpin.exe` 1.21 with the new renderer in place of `ref_gl.dll`: it gives you the renderer's features and nothing that belongs to the engine.
+There are two ways to use the modern features. Community Kingpin is the full set. Its renderer alone means the original `kingpin.exe` 1.21 with the new `ref_gl.dll` in place of its own: it gives you the renderer's features and nothing that belongs to the engine.
 
-| What you get | Original `kingpin.exe` 1.21 with kp-refgl | kp-engine |
+| What you get | Original `kingpin.exe` 1.21 with the new renderer | Community Kingpin |
 |---|---|---|
 | glTF and MD3 models, including models with no original | yes | yes |
 | Hi-res models and PNG / JPEG / hi-res textures | yes | yes |
@@ -47,9 +47,9 @@ There are two ways to use the modern features. kp-engine is the full set. kp-ref
 
 Each page of the modding guide starts with a line that says which setup it needs.
 
-## What kp-engine and kp-refgl add
+## What Community Kingpin adds
 
-kp-engine runs the 1999 game on a new engine and renderer (kp-refgl). It keeps the 1999 data formats and accepts industry-standard
+Community Kingpin runs the 1999 game on a new engine and renderer. It keeps the 1999 data formats and accepts industry-standard
 formats next to them:
 
 | Area | 1999 | Added in the modern build |

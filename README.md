@@ -2,14 +2,13 @@
 
 The documentation site for the kp-community projects around *Kingpin: Life of Crime* (1999, Quake II engine):
 
-- [kp-engine](https://github.com/kp-community/Kingpin): the game engine (GPL), in the Kingpin repository
-- [kp-refgl](https://github.com/kp-community/Kingpin/tree/main/ref_gl): the OpenGL renderer, `ref_gl.dll` (GPL), in `ref_gl/` of the same repository
+- [Community Kingpin](https://github.com/kp-community/Kingpin): the game engine and its OpenGL renderer, `ref_gl.dll` (GPL)
 - [kp-tools](https://github.com/kp-community/kp-tools): modding tools (MIT)
 
 The site has four parts: **Players** (install, settings, the original look, problem reports, troubleshooting), **Modding**
 (textures, models, animation, properties, effects, audio, casings, map overlays, online play, console variables, the
-validator and the tools), **Engine authors** (the renderer interface) and the **Changelog**. It describes kp-engine
-1.22.0-rc.1 and kp-refgl 1.2.0.
+validator and the tools), **Engine authors** (the renderer interface) and the **Changelog**. It describes Community
+Kingpin 1.22.0-rc.1, with renderer 1.2.0.
 
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The pages are Markdown files
 in `src/content/docs`. Search is Pagefind, built into Starlight.
@@ -35,8 +34,8 @@ npm run check     # check the pages for leftover `!!!` or `.md` link syntax, the
   (see `plugins/heading-ids.mjs`), so older `page#anchor` links keep working.
 - Link to another page with its route from the site root, for example `/modding/textures/#sizes`. The build adds the base path,
   and checks every internal link and anchor (`starlight-links-validator`).
-- Each modding page starts with a line that says whether it works with the original `kingpin.exe` 1.21 plus kp-refgl, or
-  needs kp-engine.
+- Each modding page starts with a line that says whether it works with the original `kingpin.exe` 1.21 plus Community Kingpin's
+  renderer, or needs Community Kingpin.
 
 ## Publishing
 

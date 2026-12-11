@@ -2,14 +2,14 @@
 title: "Getting started"
 ---
 
-**Works with:** these install steps are for kp-engine. With the original `kingpin.exe` 1.21 you install only kp-refgl (see [Install](/players/install/)); the other pages say what that setup supports.
+**Works with:** these install steps are for Community Kingpin. With the original `kingpin.exe` 1.21 you install only the renderer (see [Install](/players/install/)); the other pages say what that setup supports.
 
 This page covers installing the engine, where your files go, when the game reads them again, and the console messages
 that tell you whether a file was accepted.
 
 ## Install
 
-You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. kp-engine does not include any game data.
+You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include any game data.
 
 1. Make a backup copy of the original `kingpin.exe` and `ref_gl.dll` in your Kingpin folder: the release zip replaces both.
 2. Extract the release zip into the Kingpin folder. It contains:
@@ -17,7 +17,7 @@ You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. kp-
     | File | Purpose |
     |---|---|
     | `kingpin.exe`, `kingpin.pdb` | the engine and its symbols. Crash reports name functions and lines when the `.pdb` sits beside the exe. |
-    | `ref_gl.dll`, `ref_gl.pdb` | the kp-refgl renderer and its symbols. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
+    | `ref_gl.dll`, `ref_gl.pdb` | the renderer and its symbols. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
     | `main\retail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look. |
     | `README.md`, `LICENSE`, `CREDITS.md`, `kp-refgl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
 
@@ -26,7 +26,7 @@ You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. kp-
 
 The engine plays the original game's files, its `gamex86.dll`, savegames, demos and servers. The original 1.21
 `ref_gl.dll` also works with it, but without the modern features. Do not use the community `wsock32.dll` patch with
-this engine. That patch modifies the original executable, and its features are built into kp-engine.
+this engine. That patch modifies the original executable, and its features are built into Community Kingpin.
 
 To build the engine or the renderer yourself, see [Building kingpin.exe and ref_gl.dll](/engine-authors/building/). The changes since 1.21 are listed
 in the [Changelog](/changelog/).
@@ -113,6 +113,7 @@ What you see when it works:
 | `... ignored, ... comes from a higher-priority game directory` | the rank rule skipped your file (developer mode) |
 | `textures/x.tga: material from its .props (differs N)` | a map texture has a `.props` that changes a value. Printed at map load. |
 | `effect NAME: K .props line(s) apply (differs N)` | an effect has `.props` lines. Printed at map load. When more than 12 effects differ, one summary line is printed instead. |
+| `Game features: ...` | the server runs a game DLL that uses kpded2's game-feature extensions; the line names them. `Game features not supported by this server: N` lists requested bits the server lacks. See [Hosting](/modding/online/#game-features). |
 
 Messages about a file that was refused (a bad image, model, `.props` or `.frames` file) are always printed and are listed on [Console messages](/modding/troubleshooting/). To check your files before you start the game, use
 [the validator](/modding/validate/).

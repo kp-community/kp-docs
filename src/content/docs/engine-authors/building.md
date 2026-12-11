@@ -3,7 +3,7 @@ title: "Building kingpin.exe and ref_gl.dll"
 description: "What you need to build the engine and the renderer from source on Windows, the build.cmd scripts and where the files go."
 ---
 
-This page is for people who build kp-engine and kp-refgl from the [Kingpin repository](https://github.com/kp-community/Kingpin).
+This page is for people who build Community Kingpin, the engine and the renderer, from the [Kingpin repository](https://github.com/kp-community/Kingpin).
 The build is CMake, driven by two scripts, `build.cmd` (the engine) and `ref_gl\build.cmd` (the renderer). The makefiles
 (`engine.mak`, `refgl.mak`) are gone; CMake gives the same `kingpin.exe` and `ref_gl.dll`,
 byte for byte, for the same commit and compiler.

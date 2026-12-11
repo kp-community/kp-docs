@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Documentation for the kp-community Kingpin projects: kp-engine, kp-refgl and kp-tools.",
+  "description": "Documentation for Community Kingpin and kp-tools.",
   "license": "CC-BY-4.0",
   "scripts": {
     "dev": "astro dev",

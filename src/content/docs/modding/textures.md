@@ -2,7 +2,7 @@
 title: "Textures"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine. The rank rule needs kp-engine. `gl_maxtexsize` starts at 4096 with kp-engine and at 256 with the original `kingpin.exe`.
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. The rank rule needs Community Kingpin. `gl_maxtexsize` starts at 4096 with Community Kingpin and at 256 with the original `kingpin.exe`.
 
 This page covers every image the game draws: world textures, model skins, sprites, sky boxes, HUD and menu pictures.
 They all go through one loader, so everything here applies to all of them unless it says otherwise.

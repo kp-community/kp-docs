@@ -2,7 +2,7 @@
 title: "Effects (`sprites/effects.props`)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine.
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
 
 Effects are the game's sprites: fire, smoke, explosions, light flares, bullet impacts, rain, beams and the muzzle flash.
 They follow the same property model as models. Every key defaults to the 1999 look.

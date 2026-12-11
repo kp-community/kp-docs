@@ -2,7 +2,7 @@
 title: "Models (glTF and MD3)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine. Animation states, blends, layers and events need kp-engine (see [Animation](/modding/animation/)).
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. Animation states, blends, layers and events need Community Kingpin (see [Animation](/modding/animation/)).
 
 The engine loads glTF 2.0 files, binary (`.glb`) or JSON (`.gltf` with its `.bin` and image files), as **replacements** for `.mdx`
 and `.md2` models. A replacement `models/x/y.glb` sits next to `models/x/y.mdx` (or `y.md2`). If it is rejected, the console says why and

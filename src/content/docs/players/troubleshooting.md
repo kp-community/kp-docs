@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Common problems with kp-engine and kp-refgl and how to fix them."
+description: "Common problems with Community Kingpin and how to fix them."
 ---
 
 Problems with your own mod files print a console line that says what is wrong: see [Console messages](/modding/troubleshooting/). For a crash or a picture that looks wrong, send a [problem report](/players/problem-reports/).
@@ -12,7 +12,7 @@ fallback driver. Install your graphics card maker's driver. If you cannot, put t
 
 ## The game says `ref_gl.dll` is unrecognised and closes
 
-This happens with kp-refgl in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. kp-engine does not use the patch: remove its `wsock32.dll`.
+This happens with the new renderer in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
 
 ## The game starts in a window
 
@@ -20,7 +20,7 @@ This happens with kp-refgl in the original `kingpin.exe` when the community patc
 
 ## Fullscreen covers the whole desktop at desktop resolution, ignoring the video mode
 
-That is `vid_nativefs 1`, the default of kp-engine. For a display mode change at the menu's resolution, set `vid_nativefs 0`.
+That is `vid_nativefs 1`, the default of Community Kingpin. For a display mode change at the menu's resolution, set `vid_nativefs 0`.
 
 ## Too dark or too bright
 
