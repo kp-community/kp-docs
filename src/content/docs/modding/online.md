@@ -6,8 +6,8 @@ title: "Online play and compatibility"
 
 :::note[Online compatibility]
 Community Kingpin does not change the network protocol (32), the demo format or the game API. It plays on 1999 servers and on
-community servers such as kpded2, and 1999 clients play on its servers. What it adds to the connect request and the version it
-reports to servers are described under [kpded2](#kpded2) and [kpded2: update rate, snap rounding, version](#kpded2-rate).
+community servers such as kpded2, and 1999 clients play on its servers. For what players see on a kpded2 server, see
+[Playing online](/players/online/).
 :::
 ## What stays client-side
 
@@ -31,7 +31,7 @@ The client asks a server for files it is missing, using the stock `download` req
 - **the skins named inside every model** of the map (`.md2` and `.mdx` files);
 - **sounds**, under `sound/`. A name starting with `#` is a full path and is requested as it is. Per-model player sounds (names
   starting `*`) are skipped;
-- **images** the server lists (on a server with [the download list](#download-list), these slots name other files to download);
+- **images** the server lists (a mod can add other files to this list, see [the download list](#download-list));
 - **player models** the client lacks: the three body parts (`head`, `legs`, `body`), the eight weapon models and the three
   skins (head, body and legs, found through the model's `skinfolder.txt`). For a model whose parts had to be downloaded, the
   model's `skinfolder.txt` and `extras.txt` are asked for as well, and so are the extras models that the player's variant selects;
@@ -58,8 +58,7 @@ do not distribute replacements.
 With `cl_async 1` (the default) the frame rate is limited by `r_maxfps` (default 120, 0 = no limit), and the command rate is
 `cl_maxfps` (default 90). A command is also sent at once when you press fire. While nothing is pressed,
 moved or turned, about 20 commands a second are sent: one as soon as each server update arrives, so that the server measures
-your ping correctly, and one in between. On a kpded2 server that runs above 10 frames a second it is one a server frame (see
-[update rate](#kpded2-rate)). The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
+your ping correctly, and one in between. The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
 before the game is running (including connecting), use the synchronous path: one command per frame, at `cl_maxfps`.
 
 ## Entity limits
@@ -163,17 +162,7 @@ arrives. `max_download_rate` applies there too.
 
 ### kpded2: larger and compressed downloads, compressed packets { #kpded2 }
 
-**The handshake.** After the userinfo of its connect request the client adds the words ` fps snp` (always) and ` cmp=1` (when
-`net_compress` is not 0): `connect 32 <qport> <challenge> "<userinfo>" fps snp cmp=1`. `fps` and `snp` are described in
-[the next section](#kpded2-rate); `cmp=1` is the download and compression signal. There is no other protocol number. The 1999
-server reads only the first four arguments, so any server accepts it. A kpded2 server may also stuff
-`\x7Fp cmp` (the client then answers with the command `\x7Fp cmp <net_compress>`) and `\x7Fp dlr <KB/s> <flags>` (its download
-rate cap; flags bit 0: the last chunk may be asked for while others are outstanding). These `\x7Fp ...` texts never reach the
-console's command buffer, because an unknown command would be sent back to the server. `\x7Fp error <text>` is printed.
-`\x7Fp fps`, `\x7Fp upd` and `\x7Fp snp` are described in [the next section](#kpded2-rate). Any other `\x7Fp` word is
-ignored (`developer 1` prints `kpded2 command not used: ...`).
-
-**What kpded2 then sends differently:**
+**What kpded2 sends differently** when `net_compress` is not 0:
 
 - **svc_xdownload (26)** instead of `svc_pushdownload` (24): `[short len] [long id] [long blk]`, and in the first packet of a
   file (`blk <= 0`) also `[long size] [long usize]`, then `len` bytes. `id` is the `download5` id. The file goes in chunks of
@@ -205,49 +194,6 @@ Set net_compress 0 and connect again to play without compression.`
 - A failed temp-file open does not lose the parser's place in the packet.
 - A send error (such as WSAENOBUFS) is reported on the console and does not drop the connection.
 
-
-### kpded2: update rate, snap rounding, version { #kpded2-rate }
-
-**Update rate.** A kpded2 server can run above 10 frames a second. To a client that sent the connect word `fps` it then says
-`\x7Fp fps N`, and the console shows `kpded2: the server runs at N frames a second`. The server sends 10 snapshots a second until
-the client asks for more with the command `\x7Fp upd N`. The client asks for `cl_updaterate`: 0 (the default), or a value above
-the server's rate, asks for the server's rate; the lowest is 10. It asks again when you change `cl_updaterate` while connected.
-The server answers `\x7Fp upd N` with the rate it settled on, and the console shows `kpded2: N updates a second`. kpded2 rounds
-the request down to a divisor of its own rate that is a multiple of 10, and lowers the rate by itself for a client whose `rate` is
-below 15000 or whose delta frames keep failing (it says so with another `\x7Fp upd`).
-
-- The client asks only a server that announced its rate. The 1999 server hands unknown commands to the game.
-- The client's clock, the interpolation of moving things and the start of temporary effects follow the time between two
-  snapshots. Model animation frames are still blended from one snapshot to the next.
-- While nothing is pressed, moved or turned, the client sends one command a server frame (see
-  [Async render and network](#async-render-and-network)).
-- A demo recorded above 10 updates a second begins with `\x7Fp fps N` (the server's rate) and `\x7Fp upd N 1`; kpded2's own
-  demos carry the `upd` line. This engine plays both back at their rate. The 1999 client does not play such a demo correctly, nor one recorded by kpded2 itself.
-- On a server running at 10 (any 1999 server, and this engine's own server) nothing changes.
-
-**Snap rounding.** The connect word `snp` asks kpded2 to round the player's position to the nearest eighth of a unit instead of
-cutting it towards zero. The server confirms with `\x7Fp snp`, and the client's prediction then rounds the same way.
-`developer 1` prints `kpded2: positions rounded to the nearest eighth`. This engine's own server does the same for a client that
-sent `snp` only when `sv_snap_nearest` is 1 (see [Hosting](#game-features)).
-
-**Version.** The userinfo key `ver` tells servers the client's version: the release's major x 100 + minor, so 122 for 1.22.x
-(the 1999 client sends 121). The `version` cvar still reads `1.21`. Servers and game DLLs test `ver` for at least a value: the
-original game DLL for 114 and 120, kpded2 for 120. For a client above 121 kpded2 drops the workarounds it has for the 1999
-client: it does not send its `centerview` fix for the view after a respawn, does not strip the money bag from players, and leaves sound and sky files
-for the client to request, which this client does (see [What the client downloads](#what-the-client-downloads)). kpded2 also
-sends the configstrings and baselines one acknowledged message at a time and no longer nudges such a client to answer; the client
-acknowledges each one at once.
-
-**Print levels.** kpded2 lets game DLLs set bits above the print level for coloured text. The client takes the level from the low
-two bits, so a coloured chat line still plays the chat sound and counts as chat. The colour is not drawn.
-
-**`nocurse`.** kpded2 reads this cvar, with the parental lock, to keep a mod's cursing sounds from the player. The client
-registers it (default 0, saved) so that it can be set and kept.
-
-| Cvar | Default | Saved | Meaning |
-|---|---|---|---|
-| `cl_updaterate` | 0 | yes | Snapshots a second to ask a kpded2 server above 10 for. 0 = the server's rate. See above. |
-| `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds from mods that have them. |
 
 ## Hosting: game DLLs written for kpded2 { #game-features }
 
@@ -292,12 +238,17 @@ server.
   a client connects, when any player slot is in use, and when the game is unloaded.
 - **`uptime`.** With `sv_uptime 1`, status replies and GameSpy rules carry `uptime` in kpded2's form: `3d 4h 12m`, `4h 12m`,
   `12m` or `45s`.
-- **kpded2's client commands.** `\x7Fp`, `\x7Fc` and `\x7Fn`, which patched clients send, are not handed to the game.
-- **Snap rounding.** With `sv_snap_nearest 1`, a client that sent the connect word `snp` is told `\x7Fp snp`, and the game's
-  `Pmove` then rounds its position to the nearest eighth, as its prediction does. Other clients are unchanged. The default is 0:
-  rounding moves players by up to an eighth of a unit against Kingpin 1.21, so the game no longer plays exactly as the original.
+- **Position rounding.** With `sv_snap_nearest 1`, players whose client asks for it, as Community Kingpin does, have their
+  position rounded to the nearest eighth of a unit, as on kpded2. The default is 0, which keeps Kingpin 1.21's movement exactly.
 
-This server runs at 10 frames a second and never sends `\x7Fp fps`, so `cl_updaterate` has no effect on it.
+**What your mod sees from a Community Kingpin client:**
+
+- **`ver`.** The userinfo key is 122 (the 1999 client sends 121, the community patch `121p12`). Test it for at least a value, not
+  for an exact one.
+- **Coloured text.** On kpded2 a mod can add colour bits to the print level. The line prints normally and chat still plays its
+  sound, but the colour is not drawn.
+
+This server always runs at 10 frames a second.
 
 ### The download list { #download-list }
 
@@ -308,9 +259,7 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
   offered: a file in a PAK, a name without a directory (the call returns 0 and nothing is printed), a name with `..`, and
   `.dll`, `.so` or `.exe` files. The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
-- A connecting client gets those names in the image configstrings, and every client, the 1999 one too, downloads the files
-  named there. The real image names follow when the client sends `begin`, a packet at a time: the server stuffs
-  `cmd begin <spawncount> <next>`, which any client sends back.
+- Every client downloads these files when it connects, the 1999 one too.
 - The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,
   `allow_download_sounds`, `allow_download_maps`).
 

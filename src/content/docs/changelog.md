@@ -10,16 +10,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Added
 
-- kpded2 servers that run above 10 frames a second: the client asks for their update rate (`cl_updaterate`, 0 = the
-  server's rate) and follows it. Demos recorded above 10 updates a second play back at their rate. See
-  [Online play](/modding/online/#kpded2-rate).
-- Snap rounding: on kpded2, and on this engine's server, the player's position is rounded to the nearest eighth, and the
-  client's prediction rounds the same way. See [Online play](/modding/online/#kpded2-rate).
-- `nocurse`, the kpded2 cvar for mods with cursing sounds, can be set and is saved.
-- The server supports kpded2's game-feature extensions for game DLLs written for them (`sv_features`, `g_features`): the
-  viewed player hidden from a chase camera, all disconnects, the team in the server list, no entities, the reason for a
-  refused connection (`rejmsg`), a suspended game on an empty server (`g_idle`), uptime in the server info (`sv_uptime`) and
-  the download list through `imageindex`. The original game DLL does not use them. See
+- Smoother play on kpded2 servers that send more than 10 updates a second. It is automatic; `cl_updaterate` sets a lower
+  rate. See [Playing online](/players/online/#kpded2).
+- Movement prediction matches kpded2's way of rounding positions.
+- `nocurse 1` asks kpded2 servers for no cursing sounds, in mods that have them.
+- For mod authors: the server supports several of kpded2's extensions for game DLLs, such as hiding the viewed player from a
+  chase camera, giving a reason for a refused connection, and offering extra files for download. See
   [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
 
 #### Changed
@@ -29,17 +25,15 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. The renderer is a target of the
   top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
-- The userinfo key `ver` is now the release's version, 122, instead of the 1999 client's 121. kpded2 drops its workarounds
-  for old clients for it. The `version` cvar still reads `1.21`. See [Online play](/modding/online/#kpded2-rate).
+- The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
-- While connecting, the client acknowledges each reliable message from the server at once, so kpded2 servers, which send
-  the configstrings one acknowledged message at a time, no longer wait for the client's once-a-second keep-alive.
-- A coloured print from a kpded2 game DLL keeps its print level: coloured chat plays the chat sound. The colour is not drawn.
+- Connecting to a kpded2 server no longer waits up to a second between steps.
+- Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 

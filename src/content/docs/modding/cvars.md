@@ -137,9 +137,9 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
 | `net_compress` | 1 | no | 1 announces `cmp=1` to kpded2 servers: compressed packets and the 1366-byte, usually compressed download form. See [Online play](/modding/online/#kpded2). 0 uses the 1999 forms. |
 | `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
-| `cl_updaterate` | 0 | yes | Snapshots a second to ask a kpded2 server that runs above 10 frames a second for. 0 is the server's rate. The server may round it down or lower it. See [Online play](/modding/online/#kpded2-rate). |
-| `nocurse` | 0 | yes | Read by kpded2 servers, with the parental lock: 1 asks for no cursing sounds from mods that have them. |
-| `ver` | 122 | no | Userinfo: the client's version for servers, major x 100 + minor of the release (the 1999 client sent 121). Set by the engine. See [Online play](/modding/online/#kpded2-rate). |
+| `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
+| `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
+| `ver` | 122 | no | The client's version, as servers and game DLLs see it. Set by the engine. See [Hosting](/modding/online/#game-features). |
 
 ## Server
 
@@ -151,7 +151,7 @@ For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#ga
 | `g_features` | 0 | no | Set by the game DLL in its `Init` to the extensions it uses; read only from the console. 0, as the original game DLL leaves it, turns all of them off. |
 | `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
 | `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
-| `sv_snap_nearest` | 0 | no | 1 rounds the position of clients that sent the connect word `snp` to the nearest eighth, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
+| `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
 
 ## Screenshots and input
 

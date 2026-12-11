@@ -114,7 +114,6 @@ What you see when it works:
 | `textures/x.tga: material from its .props (differs N)` | a map texture has a `.props` that changes a value. Printed at map load. |
 | `effect NAME: K .props line(s) apply (differs N)` | an effect has `.props` lines. Printed at map load. When more than 12 effects differ, one summary line is printed instead. |
 | `Game features: ...` | the server runs a game DLL that uses kpded2's game-feature extensions; the line names them. `Game features not supported by this server: N` lists requested bits the server lacks. See [Hosting](/modding/online/#game-features). |
-| `kpded2: the server runs at N frames a second`, `kpded2: N updates a second` | a kpded2 server above 10 frames a second, and the snapshot rate it sends you. See [Update rate](/modding/online/#kpded2-rate). |
 
 Messages about a file that was refused (a bad image, model, `.props` or `.frames` file) are always printed and are listed on [Console messages](/modding/troubleshooting/). To check your files before you start the game, use
 [the validator](/modding/validate/).
