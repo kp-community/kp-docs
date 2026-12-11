@@ -16,8 +16,8 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
   top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
   [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
 - The default field of view is 90 again, as in the original game (it was 75 in 1.22.0-rc.1 and rc.2). Servers see `fov`,
-  and below 90 the weapons of the Crash Squad mod spray badly from the first shots. A `fov 75` saved in `config.cfg` is
-  changed to 90 once, with a console message; set it again to keep it. See [Console variables](/modding/cvars/).
+  and below 90 the weapons of the Crash Squad mod spray badly from the first shots. Those releases saved
+  `fov 75` in `config.cfg`, and a saved value is kept: type `fov 90` once to change it. See [Console variables](/modding/cvars/).
   
 #### Fixed
 
