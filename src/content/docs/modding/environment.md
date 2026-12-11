@@ -72,7 +72,7 @@ mymod/
   glTF files.
 - The renderer refuses a file whose `asset.extras.kingpin.units` is anything but `"kingpin"` (a file in metres, for example).
 - **Surface detail scale.** Repeating surface patterns (brick, block, tile) read as fine grain when they are drawn at their real size, because the
-  game's field of view (default `fov` 75, Hor+, see [Console variables](/modding/cvars/)) is wider than the angle the monitor fills. Author them larger than life
+  game's field of view (default `fov` 90, Hor+, see [Console variables](/modding/cvars/)) is wider than the angle the monitor fills. Author them larger than life
   (about twice their real size is a good start). The 1999 maps go further, with brick courses of about 8 units.
 
 ## Extras keys
