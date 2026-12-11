@@ -201,6 +201,7 @@ These are for people debugging the engine or checking a mod. They are not archiv
 | `r_fxdigest`, `r_fxdigest_range`, `r_fxtest` | Effect digest and test tiles (`r_fxtest` is a command). |
 | `r_modeldigest`, `r_modeltest` | Commands: a digest of every model, and model draw tests. |
 | `in_statsframes`, `in_stats` | Raw mouse statistics (`in_stats` is a command). |
+| `in_script` | Default 0, set on the command line only (`+set in_script 1`). For scripted plays that must be the same on every run: the keyboard, mouse, wheel and joystick are ignored and the game does not take the mouse pointer, while console commands such as `+forward` in a `.cfg` file still work. With `fixedtime` above 0, held keys are timed by a clock that gains `fixedtime` milliseconds per frame; with `fixedtime` 0 they follow the real time, as usual. |
 | `gl_selftest` | Command: self test of the GL layer. |
 | `s_setlist` | Command: the loaded [sound sets](/modding/audio/#sound-sets-console): layers, files, memory, triggers. |
 | `s_setplay NAME [own\|other] [DISTANCE] [indoor\|outdoor]` | Command: plays a sound set without a firefight. See [Sound sets, Console](/modding/audio/#sound-sets-console). |
