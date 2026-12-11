@@ -63,7 +63,6 @@ export default defineConfig({
         {
           label: 'Engine authors',
           items: [
-            { label: 'Building the engine and renderer', slug: 'engine-authors/building' },
             { label: 'The renderer interface', slug: 'engine-authors/renderer-interface' },
           ],
         },
