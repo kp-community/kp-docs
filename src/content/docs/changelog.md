@@ -2,9 +2,9 @@
 title: "Changelog"
 ---
 
-Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-refgl](#kp-refgl). Each item links to the page with the details where there is one.
+Changes for players and modders, in two parts: [Community Kingpin](#community-kingpin) and [its renderer](#renderer). Each item links to the page with the details where there is one.
 
-## kp-engine
+## Community Kingpin
 
 ### Next release
 
@@ -111,7 +111,7 @@ the output of the `version` command and in the start-up log.
 
 **Interface**
 
-- Menus organised like the community patch's, including crosshair colour (needs kp-refgl), flares, per-model sounds and
+- Menus organised like the community patch's, including crosshair colour (needs the new renderer), flares, per-model sounds and
   a three-way directional lighting setting.
 - Mouse buttons 4 and 5 and the horizontal wheel.
 - Demos can be played at another field of view (`cl_demofov`).
@@ -139,7 +139,7 @@ the output of the `version` command and in the start-up log.
   overflow the query reply.
 - Parsing an unterminated quoted string at the end of a text could read past its end.
 
-## kp-refgl
+## Renderer
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 

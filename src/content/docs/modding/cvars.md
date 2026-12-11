@@ -2,7 +2,7 @@
 title: "Console variables"
 ---
 
-**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are kp-engine's.
+**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are Community Kingpin's.
 
 This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default.
 

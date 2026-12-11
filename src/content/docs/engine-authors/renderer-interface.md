@@ -3,7 +3,7 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-kp-refgl 1.2.0. kp-engine uses the extended interface described here; the original `kingpin.exe` 1.21 uses the retail one.
+renderer 1.2.0. Community Kingpin uses the extended interface described here; the original `kingpin.exe` 1.21 uses the retail one.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
@@ -475,7 +475,7 @@ In a retail-loaded renderer every extended slot is NULL, so the same code works 
 
 ## What each host gets
 
-The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; kp-engine is an extended host.
+The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; Community Kingpin is an extended host.
 
 | Feature | Retail host (`GetRefAPI`) | Extended host (`GetRefAPIEx`) |
 |---|---|---|

@@ -2,10 +2,10 @@
 title: "Online play and compatibility"
 ---
 
-**Works with:** kp-engine. Replacement files are client-side with either setup.
+**Works with:** Community Kingpin. Replacement files are client-side with either setup.
 
 :::note[Online compatibility]
-kp-engine does not change the network protocol (32), the demo format or the game API. It plays on 1999 servers and on
+Community Kingpin does not change the network protocol (32), the demo format or the game API. It plays on 1999 servers and on
 community servers such as kpded2, and 1999 clients play on its servers. What it adds to the connect request and the version it
 reports to servers are described under [kpded2](#kpded2) and [kpded2: update rate, snap rounding, version](#kpded2-rate).
 :::

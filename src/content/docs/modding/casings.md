@@ -2,7 +2,7 @@
 title: "Casings (`.eject`)"
 ---
 
-**Works with:** kp-engine only. The original `kingpin.exe` does not read `.eject` files.
+**Works with:** Community Kingpin only. The original `kingpin.exe` does not read `.eject` files.
 
 A weapon can throw a spent casing out of its ejection port on every shot, each one a little different. The direction, the speed and the spin of every casing are
 drawn from **normal distributions** (a mean and a standard deviation per number). Then simple physics takes over: gravity, bounces off the world with a

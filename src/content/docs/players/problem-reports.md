@@ -1,6 +1,6 @@
 ---
 title: "Problem reports"
-description: "How kp-refgl writes problem reports, where the logs are, and how to send a useful report."
+description: "How the renderer writes problem reports, where the logs are, and how to send a useful report."
 ---
 
 This page covers the renderer. Console messages about your own mod files are listed on [Console messages](/modding/troubleshooting/).
@@ -58,7 +58,7 @@ The renderer's version line at startup (`ref_gl: kp-refgl 1.2.0 (abcdef123456, .
 ### A log of a laggy or stuttering session
 
 For lag, hitches or motion that does not look smooth, a recording of every frame says far more than a description.
-This needs the modern engine (kp-engine 1.22 or later) for the log and the engine's frame trace; the renderer's frame
+This needs the modern engine (Community Kingpin 1.22 or later) for the log and the engine's frame trace; the renderer's frame
 trace works with any engine.
 
 1. Put these lines in a file `logon.cfg` in the `main` folder:

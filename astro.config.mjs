@@ -20,7 +20,7 @@ export default defineConfig({
     starlight({
       title: 'Kingpin community docs',
       description:
-        'Guides for kp-engine, kp-refgl and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
+        'Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kp-community' }],
       plugins: [
         // Fails the build on a broken internal link or anchor.

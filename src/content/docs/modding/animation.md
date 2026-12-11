@@ -4,7 +4,7 @@ title: "Animation (`.frames`)"
 
 **Works with:**
 
-| Lines | Original `kingpin.exe` 1.21 with kp-refgl | kp-engine |
+| Lines | Original `kingpin.exe` 1.21 with the new renderer | Community Kingpin |
 |---|---|---|
 | `range` (glTF and MD3 frame mapping) | yes | yes |
 | `state`, `blend`, `blendmode`, `layer` | read, no effect | yes |

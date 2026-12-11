@@ -2,7 +2,7 @@
 title: "Properties (`.props`)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine. Sound-set `.props` files (see [Audio](/modding/audio/#sound-sets)) need kp-engine.
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. Sound-set `.props` files (see [Audio](/modding/audio/#sound-sets)) need Community Kingpin.
 
 A `.props` file changes how the renderer draws one model, one image or one effect. Every setting is a **property** with a
 default. For original models, the defaults reproduce the 1999 look, so a model without a `.props` file looks as it did in 1999.

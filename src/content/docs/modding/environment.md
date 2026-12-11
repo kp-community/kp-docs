@@ -2,7 +2,7 @@
 title: "Map overlays (draft format)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine.
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
 
 :::caution[Draft format]
 The overlay format is a draft and can still change. The engine reads it today. `kpvalidate` does not check overlays yet; use
