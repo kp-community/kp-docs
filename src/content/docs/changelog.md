@@ -40,6 +40,8 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 - While connecting, the client acknowledges each reliable message from the server at once, so kpded2 servers, which send
   the configstrings one acknowledged message at a time, no longer wait for the client's once-a-second keep-alive.
 - A coloured print from a kpded2 game DLL keeps its print level: coloured chat plays the chat sound. The colour is not drawn.
+- With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
+  each server update at once. See [Online play](/modding/online/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 

@@ -56,8 +56,9 @@ do not distribute replacements.
 ## Async render and network
 
 With `cl_async 1` (the default) the frame rate is limited by `r_maxfps` (default 120, 0 = no limit), and the command rate is
-`cl_maxfps` (default 90). A command is also sent at once when you press fire, and only once a server frame while nothing is
-pressed, moved or turned: every 100 ms, or more often on a kpded2 server that runs above 10 frames a second (see
+`cl_maxfps` (default 90). A command is also sent at once when you press fire. While nothing is pressed,
+moved or turned, about 20 commands a second are sent: one as soon as each server update arrives, so that the server measures
+your ping correctly, and one in between. On a kpded2 server that runs above 10 frames a second it is one a server frame (see
 [update rate](#kpded2-rate)). The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
 before the game is running (including connecting), use the synchronous path: one command per frame, at `cl_maxfps`.
 
@@ -292,7 +293,7 @@ server.
 - **`uptime`.** With `sv_uptime 1`, status replies and GameSpy rules carry `uptime` in kpded2's form: `3d 4h 12m`, `4h 12m`,
   `12m` or `45s`.
 - **kpded2's client commands.** `\x7Fp`, `\x7Fc` and `\x7Fn`, which patched clients send, are not handed to the game.
-- **Snap rounding.** With `sv_snap_nearest 1`, a client that sent the connect word `snp` is told `\x7Fp snp` once, and the game's
+- **Snap rounding.** With `sv_snap_nearest 1`, a client that sent the connect word `snp` is told `\x7Fp snp`, and the game's
   `Pmove` then rounds its position to the nearest eighth, as its prediction does. Other clients are unchanged. The default is 0:
   rounding moves players by up to an eighth of a unit against Kingpin 1.21, so the game no longer plays exactly as the original.
 
@@ -305,7 +306,7 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
 - Only a name that starts with `/pics/` becomes an image configstring. For any other name the call returns 0.
 - Every name given while the level loads (leading slash removed) is offered for download, when `allow_download` is on. Not
   offered: a file in a PAK, a name without a directory (the call returns 0 and nothing is printed), a name with `..`, and
-  `.dll` or `.exe` files. The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
+  `.dll`, `.so` or `.exe` files. The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - A connecting client gets those names in the image configstrings, and every client, the 1999 one too, downloads the files
   named there. The real image names follow when the client sends `begin`, a packet at a time: the server stuffs
