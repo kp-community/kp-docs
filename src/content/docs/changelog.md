@@ -20,11 +20,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Changed
 
-- Building from source uses CMake. `build.cmd` and `ref_gl\build.cmd` are still the way in, and `kingpin.exe` and
-  `ref_gl.dll` come out at the same paths, byte for byte the same as before. The Visual Studio 2022 Build Tools'
-  own CMake and Ninja do the work. `engine.mak` and `ref_gl/refgl.mak` are removed. The renderer is a target of the
-  top-level CMake build and no longer builds on its own; `ref_gl\build.cmd` builds that target. See
-  [Building kingpin.exe and ref_gl.dll](/engine-authors/building/).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed

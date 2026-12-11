@@ -28,7 +28,7 @@ The engine plays the original game's files, its `gamex86.dll`, savegames, demos 
 `ref_gl.dll` also works with it, but without the modern features. Do not use the community `wsock32.dll` patch with
 this engine. That patch modifies the original executable, and its features are built into Community Kingpin.
 
-To build the engine or the renderer yourself, see [Building kingpin.exe and ref_gl.dll](/engine-authors/building/). The changes since 1.21 are listed
+To build the engine or the renderer yourself, see [Building kingpin.exe and ref_gl.dll](https://github.com/kp-community/Kingpin#build). The changes since 1.21 are listed
 in the [Changelog](/changelog/).
 
 ## Game directories
