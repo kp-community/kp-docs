@@ -133,9 +133,9 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
-| `max_download_rate` | 0 | yes | Bytes per second the client may request while downloading. 0 is no limit of its own. Downloads are not limited by `rate`, `cl_maxfps` or vertical sync; they are paced in KB/s. See [Online play](/modding/online/#fast-downloads). |
+| `max_download_rate` | 0 | yes | The most bytes per second to download. 0 is no limit of your own. See [Online play](/modding/online/#fast-downloads). |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
-| `net_compress` | 1 | no | 1 announces `cmp=1` to kpded2 servers: compressed packets and the 1366-byte, usually compressed download form. See [Online play](/modding/online/#kpded2). 0 uses the 1999 forms. |
+| `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads. 0 uses the original kind. See [Online play](/modding/online/#kpded2). |
 | `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
 | `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
 | `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |

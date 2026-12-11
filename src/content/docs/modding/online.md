@@ -125,75 +125,33 @@ play.example.com:31500
 
 ## Faster downloads { #fast-downloads }
 
-The 1999 client was slow for three reasons, all in the client:
-
-1. It asked for **one** 1 KB chunk per rendered frame. At 60 frames per second (vertical sync) that is 60 KB/s at best.
-2. Its frame rate during a download was limited by `rate` and `cl_maxfps`.
-3. It allowed only a number of chunks in flight proportional to `rate` (`rate * 0.00125`), so on a link with a long round trip
-   the window was the limit.
-
-Now a download is served on **every pass of the main loop**, before any frame limit: the client reads the server's packets as
-soon as they arrive. It **sends** at most `download_pps` packets a second (60 by default). kpded2 servers kick a client that
-persistently sends more than their `sv_maxpps` (kpded2's readme suggests 120). Every packet of the client goes through the
-download loop while a download runs (requests, queued commands and the keep-alive), so that number is the whole client's rate.
-Each packet carries up to four `nextdl2 N` requests (1 KB chunks), or on a kpded2 server one `nextdl2 a b c` (three chunks of
-1366 bytes): a batch of about 4 KB.
-
-How often a batch goes is paced in KB/s. The pace starts at 100 KB/s. It is held to the server's cap (250 KB/s unless a kpded2
-server says otherwise) and to `max_download_rate`. It follows the loss (requests asked for again, divided by requests): it grows
-while the loss is low, faster until the first loss. At a loss of 10% or more it is cut by that share, by up to a fifth, and never
-goes below 60 KB/s. A chunk that has not arrived after the last measured round trip plus 50 ms (2 s before the first
-measurement) is asked for again. A late or repeated packet that carries a download chunk is used instead of thrown away.
-
-While a download runs, the main loop is not paced to `cl_maxfps` or vertical sync, and the screen is drawn every 50 ms (for the
-progress display). The receive buffer of the UDP socket is 256 KB, so a slow frame does not drop packets. The `rate` cvar does
-not limit the download.
+Files download much faster than in the original game. Downloads are no longer held back by `rate`, your frame rate,
+`cl_maxfps` or vertical sync, and an interrupted download carries on from where it stopped.
 
 | Cvar | Default | Saved | Meaning |
 |---|---|---|---|
-| `max_download_rate` | 0 | yes | Bytes per second the client may request. 0 = no limit of its own (the pacing above still applies). It limits only download traffic. |
-| `download_pps` | 60 | yes | Packets per second the client sends while downloading, 10 to 250. A value of 0 or less means 60; other values outside the range are clamped, and the console says so. Keep it well under the server's `sv_maxpps`. |
-| `net_compress` | 1 | no | 1 = tell kpded2 servers that this client takes compressed packets and the kpded2 download form (`cmp=1`, see below). 0 = do not, so the server sends the 1999 forms. The name and default match the community patch. |
+| `max_download_rate` | 0 | yes | The most bytes per second to download. 0 = no limit of your own. It limits only downloads. |
+| `download_pps` | 60 | yes | Packets per second the client sends while downloading, 10 to 250. kpded2 servers kick clients that keep going over their `sv_maxpps`, so stay well under it. |
+| `net_compress` | 1 | no | 1 = use kpded2's faster, compressed downloads. 0 = the original kind. |
 
-How fast a real download is also depends on the server (kpded2's `sv_bandwidth`).
+The speed also depends on the server, such as kpded2's `sv_bandwidth`.
 
-Servers that use the old one-block-at-a-time `download` / `nextdl` protocol (not Kingpin 1.21) are served as fast as each block
-arrives. `max_download_rate` applies there too.
+### kpded2 servers { #kpded2 }
 
-### kpded2: larger and compressed downloads, compressed packets { #kpded2 }
+kpded2 can compress files before it sends them. The console shows each one as it starts and ends:
 
-**What kpded2 sends differently** when `net_compress` is not 0:
+- `kpded2 download: maps/xyz.bsp, 1234 KB, compressed to 567 KB`
+- `kpded2 download: maps/xyz.bsp complete, 1234 KB in 6.1 s (567 KB sent, 93 KB/s)`
 
-- **svc_xdownload (26)** instead of `svc_pushdownload` (24): `[short len] [long id] [long blk]`, and in the first packet of a
-  file (`blk <= 0`) also `[long size] [long usize]`, then `len` bytes. `id` is the `download5` id. The file goes in chunks of
-  **1366 bytes** (1024 before). The first packet carries chunk 0, and `-blk` is the resume point in KB. With `usize != 0` the
-  chunks are a **raw DEFLATE stream** (RFC 1951, no zlib header; the server's `sv_compress_downloads` level) of `size` bytes whose
-  output is the file from the resume point on, `usize` being the whole file's size. With `usize == 0` they are the file's bytes.
-  The client asks for chunks with `nextdl2 a b c` (three per packet), keeps them in order, decodes the stream as it arrives and
-  writes the file as it goes, so an interrupted download resumes from what was written.
-- **svc_cpacket (25)**: `[short len]` and `len` bytes of raw DEFLATE. The output (up to 64 KB) is a run of ordinary server
-  messages, parsed as if they had come in the packet (the gamestate, `sv_compress`). A demo recorded on such a server keeps these
-  packets as they came. The 1999 client cannot play such a demo. This engine and the community patch's client can.
+It says `uncompressed` when the server has compression off (`sv_compress_downloads 0`).
 
-**The in-game check.** On a kpded2 server with `net_compress 1` the console shows, when a file starts:
-`kpded2 download: maps/xyz.bsp, 1234 KB, compressed to 567 KB` (or `uncompressed` when the server's `sv_compress_downloads` is 0),
-and when it ends: `kpded2 download: maps/xyz.bsp complete, 1234 KB in 6.1 s (567 KB sent, 93 KB/s)`. When the server compresses
-the gamestate: `kpded2: the server sends compressed packets (net_compress)`. A 1999 server or `net_compress 0` gives none of these
-lines (the download then runs in 1 KB chunks). `developer 1` adds `kpded2: download rate cap ...` when the server sends its cap.
+A demo recorded on a kpded2 server may not play in the original game. It plays in Community Kingpin and with the community patch.
 
-**Errors are reported.** A chunk of the wrong size, a stream that does not decode or decodes to another size, or a file that
-cannot be written stops that file with `Download of <file> failed: <why>`. Its partial file is removed, as it may be wrong, and
-the next file is asked for. A compressed packet that does not decode drops the connection with `Packet decompression error (...).
-Set net_compress 0 and connect again to play without compression.`
+### If a download fails
 
-**Other behaviour:**
-
-- A partial download file whose length is not a whole number of KB is cut back to the last whole KB before it is resumed,
-  because the server resumes by KB.
-- A 1 KB chunk is taken even when its request time was cleared.
-- A failed temp-file open does not lose the parser's place in the packet.
-- A send error (such as WSAENOBUFS) is reported on the console and does not drop the connection.
-
+- **`Download of <file> failed: <why>`**: the file arrived damaged or could not be written. The partial file is removed and the
+  next file is downloaded. Connect again to retry it.
+- **`Packet decompression error`**: the connection is dropped. Type `net_compress 0` and connect again.
 
 ## Hosting: game DLLs written for kpded2 { #game-features }
 
