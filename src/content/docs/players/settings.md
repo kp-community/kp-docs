@@ -190,7 +190,7 @@ These are for finding problems and comparing builds. They can change the picture
 | `r_pbrlightalt` | `0` | no | Alternative PBR light sum, for comparison. |
 | `r_lightlevel_log` | (empty) | no | A file name: append the view weapon's light level on each draw. |
 | `r_testdl`, `r_testdl2`, `r_testlp` | (empty) | no | Place test lights in front of the view. |
-| `r_lightlevel` | `0` | no | Not a setting: the renderer writes the light level at the view here for the game. |
+| `r_lightlevel` | `0` | no | Not a setting: the renderer writes the light level at the view here; the client sends it to the game, limited to 0..255. |
 
 ## Kept for old configs
 

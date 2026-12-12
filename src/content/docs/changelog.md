@@ -35,6 +35,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- The light level the client sends to the game (`r_lightlevel`) no longer wraps around above 255: a brightly lit
+  player (for example with a raised `gl_modulate`, or next to a muzzle flash) is reported as 255, not as nearly dark.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
