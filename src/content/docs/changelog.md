@@ -24,6 +24,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The special cases for 1990s graphics cards and drivers are gone: 3dfx's MiniGL (`3dfxgl`) and Voodoo cards, 3Dlabs,
+  PowerVR, Rendition, Riva 128 and Intergraph cards, 8-bit paletted textures and SGIS multitexturing. None of them has the
+  OpenGL 2.1 driver that the renderer needs, so every supported card draws as before. `gl_finish`,
+  `gl_ext_palettedtexture`, `gl_3dlabs_broken` and `gl_allow_software` no longer do anything; they stay so that old
+  configs load cleanly (see [Settings](/players/settings/#kept-for-old-configs)).
+- The video menu has no "driver" row: Kingpin has only the OpenGL renderer, so its "software" choice could not be used.
+- `gl_monolightmap` keeps the value you give it; the renderer no longer sets it back to 0 when it starts.
+- With Windows' own OpenGL ("GDI Generic") the game stops with the message that names the OpenGL 2.1 requirement. See
+  [Requirements](/players/requirements/).
+- `imagelist` no longer prints a PAL / RGB column.
 
 #### Fixed
 

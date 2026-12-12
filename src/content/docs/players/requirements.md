@@ -17,7 +17,8 @@ one of those functions is missing, the game stops with:
 OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL X.YY
 ```
 
-Windows' own fallback OpenGL ("GDI Generic", OpenGL 1.1) does not meet this: install the graphics card maker's driver.
+Windows' own fallback OpenGL ("GDI Generic", OpenGL 1.1) does not meet this, and the game stops with that message: install
+the graphics card maker's driver.
 
 ## What is optional
 
@@ -36,7 +37,6 @@ what was found at startup (lines beginning with `...`).
 | Faster buffer uploads | OpenGL 3.0 or `GL_ARB_map_buffer_range` | Uploads use `glBufferSubData`; the picture is the same. |
 | Multitexturing (`gl_ext_multitexture`) | `GL_ARB_multitexture` | The world is drawn with a separate lightmap pass. Map overlays, per-pixel world lighting (`r_worldshader`) and bloom are not available, and replacement models lose their metallic-roughness, emissive and custom environment images. The same happens with `gl_ext_multitexture 0`. |
 | Point parameters (`gl_ext_pointparameters`) | `GL_EXT_point_parameters` | The `gl_particle_*` point-size settings are not applied. |
-| Compiled vertex arrays | `GL_EXT_compiled_vertex_array` | Not needed. |
 
 The renderer also checks for `GL_ARB_vertex_array_object`, `GL_ARB_draw_elements_base_vertex` and
 `GL_ARB_instanced_arrays` (or the OpenGL version that includes them) and reports them, but the picture does not depend

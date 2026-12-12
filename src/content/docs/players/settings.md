@@ -33,8 +33,6 @@ the renderer restart the video system by itself at the next frame.
 | `vid_ref` | `gl` | saved | Which renderer the game loads. Leave it at `gl`. |
 | `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |
 | `gl_drawbuffer` | `GL_BACK` | no | Draw into `GL_BACK` (normal) or `GL_FRONT`. |
-| `gl_allow_software` | `0` | no | 1 = accept a pixel format the driver does not accelerate. |
-| `gl_3dlabs_broken` | `1` | saved | On 3Dlabs cards: 1 = do not change the display mode. Has no effect on other cards. |
 | `cl_stereo` | `0` | no | Stereo rendering, on drivers with a stereo pixel format. Turned off if the driver has none. |
 
 ## Textures
@@ -53,7 +51,6 @@ the renderer restart the video system by itself at the next frame.
 | `gl_tex_clarity_radius` | `2` | saved | Clarity blur radius, in 1/32 of the texture size (0.5 to 8). **vid_restart** |
 | `gl_tex_sharpen` | `0.5` | saved | Strength of the light sharpen that comes with clarity (0 to 4). **vid_restart** |
 | `gl_tex_clarity_limit` | `0.06` | saved | Local contrast above which the clarity boost is reduced (0.01 to 1). **vid_restart** |
-| `gl_ext_palettedtexture` | `0` | saved | Use 8-bit paletted textures, on old drivers that have `GL_EXT_shared_texture_palette`. |
 
 The four clarity settings refuse values outside their range: the console prints a line and keeps the last good value.
 
@@ -81,7 +78,7 @@ keeps the original's logical size, so texture alignment and HUD layout do not ch
 | `gl_shadows` | `2` | saved | Model shadows on the ground. 0 = off, 1 = always, 2 = only while the frame rate allows (they switch on above 40 fps and off at 20 fps or below). |
 | `gl_specular` | `1` | no | 1 = dynamic lights do not light surfaces flagged as shiny (unless the texture's `.props` file says otherwise). |
 | `gl_saturatelighting` | `0` | no | 1 = draw lightmaps fully bright. Switches the world to the older drawing path. |
-| `gl_monolightmap` | `0` | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. Set automatically on Permedia 2 cards. |
+| `gl_monolightmap` | `0` | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. |
 | `r_fullbright` | `0` | no | 1 = no lightmaps: the world is drawn fully bright. |
 | `gl_lightmap` | `0` | no | 1 = draw only the lightmaps (no textures). |
 
@@ -170,7 +167,6 @@ These are for finding problems and comparing builds. They can change the picture
 | `gl_showtris` | `0` | no | 1 = draw polygon outlines. |
 | `gl_clear` | `0` | no | 1 = clear the screen every frame. |
 | `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off. |
-| `gl_finish` | `0` | saved | Wait for the card to finish each frame. Only acts with a 3dfx driver. The original game used 1; this default matches the 1.2 community patch. |
 | `gl_nobind` | `0` | no | 1 = do not bind textures (performance test). |
 | `gl_log` | `0` | no | 1 = log every OpenGL call to `gl.log` in the game directory. Very slow. |
 | `r_showbbox` | `0` | no | 1 = draw model bounding boxes. |
@@ -195,8 +191,8 @@ These are for finding problems and comparing builds. They can change the picture
 ## Kept for old configs
 
 These are registered so that existing configs load cleanly, but this renderer does not use them: `gl_vertex_arrays`,
-`gl_ext_swapinterval`, `gl_ext_compiled_vertex_array`, `gl_nosubimage`, `gl_playermip`, `gl_skymip`,
-`gl_particle_size`, `r_detail_scale`, `r_detail_dist`. `r_detail_alpha` (default `0.2`) only gates the `r_speeds`
+`gl_ext_swapinterval`, `gl_ext_compiled_vertex_array`, `gl_ext_palettedtexture`, `gl_finish`, `gl_3dlabs_broken`,
+`gl_allow_software`, `gl_nosubimage`, `gl_playermip`, `gl_skymip`, `gl_particle_size`, `r_detail_scale`, `r_detail_dist`. `r_detail_alpha` (default `0.2`) only gates the `r_speeds`
 output. `gl_ext_multitexture` (default `1`, saved) should stay at 1: at 0, map overlays, per-pixel world lighting,
 bloom and some replacement-model images are not available (see [Requirements](/players/requirements/#what-is-optional)).
 
