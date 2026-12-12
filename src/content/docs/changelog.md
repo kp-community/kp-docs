@@ -35,6 +35,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- Running out of memory while resampling a sound stops the game with a message naming the size, instead of crashing.
+  See [Console messages](/modding/troubleshooting/#sound).
+- A `.frames` free state with a very short period can no longer stall the client while it steps through events.
+- Saving the server list after a write error no longer closes the file twice, and the message names the real cause.
+  See [Public server list](/modding/online/#servers-txt).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
