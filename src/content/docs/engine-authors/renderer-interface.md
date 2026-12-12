@@ -104,7 +104,7 @@ the macros `REF_EXPORTS_RETAIL` and `REF_IMPORTS_RETAIL`.
 |---|---|---|
 | `REF_API_VERSION_RETAIL` | 3 | `api_version` of the retail table |
 | `REFEX_ABI` | 1 | the extended interface's ABI number |
-| `REFDEF_SIZE_RETAIL` | `0x80` | size of the retail `refdef_t` (it ends after `lightpaints`, at `0x7C`) |
+| `REFDEF_SIZE_RETAIL` | `offsetof (refdef_t, gun_fov_y)` = `0x80` | size of the retail `refdef_t` fields: the offset of the first extension field (the retail fields end with `lightpaints`, at `0x7C`) |
 | `REFEXPORT_SIZE_RETAIL` | `REFEX_END (refexport_t, AddFogBrush)` = 140 bytes | an extended export table with only the retail slots |
 | `REFIMPORT_SIZE_RETAIL` | `REFEX_END (refimport_t, Com_ServerState)` = 84 bytes | an extended import table with only the retail slots |
 | `sizeof (refexport_t)` | 160 bytes | the export table of this version |
