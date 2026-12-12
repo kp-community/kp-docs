@@ -35,6 +35,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- For engine authors: the renderer no longer crashes on a `refdef_t` whose `lightstyles` is NULL; it draws every light
+  style at full. See [refdef_t](/engine-authors/renderer-interface/#refdef_t). The
+  [renderer interface](/engine-authors/renderer-interface/) now also says that the renderer must be called with the
+  floating-point exceptions masked.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
