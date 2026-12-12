@@ -25,6 +25,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
+- The player's flamethrower flame is reworked as in MonkeyHarris's community patch:
+  - The flame starts at the player's eye line and always reaches its full length in your own view. In the chase camera and
+    in other players' flames it ends a little short of a wall.
+  - In third person the flame's gun is lower for a player who ducks.
+  - The flame is half as wide where it starts, is stopped only by solid surfaces and liquids, and no longer by the
+    player who fires it, other players, monsters or player clip. It passes through see-through (alpha) surfaces and
+    objects, and through narrower gaps, and it bounces a little off walls. Doors, lifts and other moving brush models stop it.
+  - A burn mark is left on the wall only while the flame is on.
+  - A flame that was out of the game's view for half a second is not drawn again when it comes back.
+
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
@@ -36,9 +46,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 - The flamethrower's flame is put out by water, slime and lava: where it first meets a liquid it nearly stops and burns
-  out smaller (as in MonkeyHarris's community patch).
+  out smaller (as in MonkeyHarris's community patch, which does this for the player's flamethrower; this project does it
+  for the flame shooters in maps too).
 - The flamethrower's flame no longer freezes with `r_sfx_pause 1`: it keeps moving with its sprites (as in MonkeyHarris's
-  community patch). See [Settings](/players/settings/).
+  community patch, which does this for the player's flamethrower; this project does it for the flame shooters in maps
+  too). See [Settings](/players/settings/).
 - A player who dies while firing the flamethrower no longer has the flame cut off in their view: the burst already fired
   burns out (as in MonkeyHarris's community patch).
 
