@@ -35,6 +35,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- Windows sound: when no sound device can be opened, the console says `*** No sound device initialized ***`. If the sound buffer cannot be re-created when the game window is activated again, sound stops cleanly instead of staying silent; `snd_restart` starts it again.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
