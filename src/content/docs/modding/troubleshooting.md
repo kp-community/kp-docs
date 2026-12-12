@@ -52,6 +52,9 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `Mod_ForName: X: env PATH: no such image (the engine's reflection map is used)` / `reflection PATH: ...` | the named image is missing on a material with retail shading. The engine's map is used. |
 | `NAME: env PATH: no such file` / `skin N PATH: ...` / `mr texture PATH: ...` | the named image is missing on a pbr material. The whole replacement is rejected (the original is drawn), or, for a glTF-only model, loading stops with an error. |
 | `RMG_Upload: model too large for the GPU path (N MB), not drawn` | a model with more than 256 MB of vertex data is not drawn. |
+| `MDX_GetObjectBounds: MDX file "X" is damaged` (server) | the `.mdx` is shorter than its header, or its hit boxes (`num_frames`, `ofs_bboxframes`) lie outside the file. The server uses simple collision for the model, as when the file is missing. Re-export the model. |
+| `MDX_GetObjectBounds: MDX file name "X" is too long` (server) | the game asked for the hit boxes of a model whose path is 64 characters or longer. The server uses simple collision for the model. Use a shorter folder or file name. |
+| `WARNING: no room for skin S of MODEL` (server) | a model's skin names (`art_skins` of the actors that use it) share one 63-character list, and the map uses more different skins of that model than fit. The actor gets the model's first skin. Use fewer different skins of that model on the map. |
 
 ## Properties and effects
 

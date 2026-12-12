@@ -35,6 +35,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- When a map uses more different skins of one model than fit in its skin list, the extra ones get the model's first
+  skin, with a warning, and an empty skin name is ignored. See
+  [Troubleshooting](/modding/troubleshooting/#models).
+- A server checks a model's hit boxes against the `.mdx` file and uses simple collision, with a console line, for a damaged
+  file or a file name that is too long. See [Troubleshooting](/modding/troubleshooting/#models).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
