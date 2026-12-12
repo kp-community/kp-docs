@@ -113,7 +113,7 @@ neither key, and no `soft`, never builds it.
 `soft = D` copies the scene depth once per frame and fades an effect out within `D` units of the wall or floor behind it, so
 smoke does not cut into geometry. It needs OpenGL 3.0 or `GL_ARB_framebuffer_object`. If the driver cannot do it, the effect
 draws hard, and the console says why once, for example `soft effects: no framebuffer objects (GL 3.0 /
-ARB_framebuffer_object): drawn hard`. Sprites drawn with the depth hack, such as light flares, also draw hard.
+ARB_framebuffer_object): drawn hard`. Sprites drawn with the depth hack, such as light flares, also draw hard. So do all soft effects while `gl_ztrick` is set (the\ndepth buffer is then reversed on every other frame); the console says `soft effects: drawn hard while gl_ztrick is set` once.
 
 ## Sprite models
 

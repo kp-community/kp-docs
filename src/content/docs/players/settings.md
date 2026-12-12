@@ -169,7 +169,7 @@ These are for finding problems and comparing builds. They can change the picture
 | `gl_cull` | `1` | no | 0 = do not cull back faces. |
 | `gl_showtris` | `0` | no | 1 = draw polygon outlines. |
 | `gl_clear` | `0` | no | 1 = clear the screen every frame. |
-| `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off. |
+| `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off and draws soft effects hard. |
 | `gl_finish` | `0` | saved | Wait for the card to finish each frame. Only acts with a 3dfx driver. The original game used 1; this default matches the 1.2 community patch. |
 | `gl_nobind` | `0` | no | 1 = do not bind textures (performance test). |
 | `gl_log` | `0` | no | 1 = log every OpenGL call to `gl.log` in the game directory. Very slow. |

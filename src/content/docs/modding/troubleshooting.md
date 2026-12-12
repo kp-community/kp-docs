@@ -66,6 +66,7 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `FILE line N: lifetime applies to SFX sprite types only (line ignored here)` | `lifetime` only works for effect types 0 to 255. |
 | `FILE line N: ramp applies to particle 50, 51 and 52 only (line ignored here)` | use `ramp` on those three particle types only. |
 | `soft effects: ...: drawn hard` | the driver has no framebuffer objects, the depth framebuffer is incomplete, or the depth copy failed (a multisampled window can cause that). Soft effects are drawn without depth fading. |
+| `soft effects: drawn hard while gl_ztrick is set` | `gl_ztrick` is 1. Set it to 0 to get soft effects. |
 | `world lighting: CPU lightmap path (REASON)` | printed when `r_worldshader 1` is set or a map overlay is loaded: the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
 | `world lighting: the PROPS program did not build: texture .props are not drawn` | the shader for texture `.props` did not build. |
 
