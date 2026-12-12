@@ -20,6 +20,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- A server's per-gender player sounds (the `*` sounds, such as `*death1.wav`) are downloaded from its `sound/actors/player/male/`
+  and `female/` folders when you lack them (as in MonkeyHarris's community patch).
 
 #### Changed
 
