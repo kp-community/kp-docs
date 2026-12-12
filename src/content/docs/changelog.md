@@ -35,8 +35,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
-- With `s_loadas8bit 1` (also forced on machines with less than 128 MB of memory), a crash or a burst of noise when a sound
-  played while the echo of a large open area was on, such as the flamethrower outdoors. 8-bit sounds have no echo.
+- With `s_loadas8bit 1`, a crash or a burst of noise when one of your own sounds, such as the flamethrower, played while
+  the room echo was on (`s_khz 22`, under a ceiling). 8-bit sounds have no echo.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
