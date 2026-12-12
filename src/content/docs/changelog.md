@@ -39,7 +39,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   skin, with a warning, and an empty skin name is ignored. See
   [Troubleshooting](/modding/troubleshooting/#models).
 - A server checks a model's hit boxes against the `.mdx` file and uses simple collision, with a console line, for a damaged
-  file or a file name that is too long. See [Troubleshooting](/modding/troubleshooting/#models).
+  file or a file name that is too long. The line for a damaged or missing file is printed once per level. See
+  [Troubleshooting](/modding/troubleshooting/#models).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
