@@ -6,6 +6,14 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 ## kp-engine
 
+### Next release
+
+#### Added
+
+- For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
+  `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
+  [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
+
 ### 1.22.0-rc.1 (2026-12-07)
 
 The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads

@@ -79,7 +79,7 @@ typedef struct refexport_s
 {
     int       size;   // set by the engine before the call; the renderer writes no byte past it
     int       abi;    // REFEX_ABI, set by the renderer
-    unsigned  caps;   // renderer behaviours that are not a slot (none yet: 0)
+    unsigned  caps;   // REFEX_REF_* flags: renderer behaviours that are not a slot
     /* the 32 retail export slots, then the extensions */
 } refexport_t;
 
@@ -110,6 +110,8 @@ the macros `REF_EXPORTS_RETAIL` and `REF_IMPORTS_RETAIL`.
 | `sizeof (refexport_t)` | 160 bytes | the export table of this version |
 | `sizeof (refimport_t)` | 104 bytes | the import table of this version |
 | `REFEX_HOST_ENTITY_ANIM` | `0x00000001` | `refimport_t.caps`: `entity_t.anim` is valid (see below) |
+| `REFEX_HOST_SDL` | `0x00000002` | `refimport_t.caps`: the engine offers an SDL3 window (see [SDL3 window](#sdl3-window)) |
+| `REFEX_REF_SDL` | `0x00000001` | `refexport_t.caps`: the renderer accepted `REFEX_HOST_SDL` |
 
 ### How sizes are exchanged
 
@@ -275,7 +277,7 @@ slots 1 to 32 follow the three header fields (`size`, `abi`, `caps`), and slots 
 | 37 | `LogFields` | `int (int what, char *buf, int size)` | extended | See below. |
 | 38 | `DrawPicColor` | `void (int x, int y, char *name, const float *rgba)` | extended | See below. |
 
-`refexport_t.caps` holds renderer behaviours that are not a slot. None are defined yet; the renderer sets it to 0.
+`refexport_t.caps` holds renderer behaviours that are not a slot: `REFEX_REF_SDL` (see [SDL3 window](#sdl3-window)), or 0.
 
 ## What an extended engine enables
 
@@ -340,6 +342,22 @@ Call it when writing the one event of a startup, a video restart or a map load.
   level, and cost nothing when no sink wants them.
 - `Con_PrintfArea` (import 21): the renderer's console prints carry a log area.
 
+## SDL3 window
+
+An engine whose window, input and sound come from SDL3 sets `REFEX_HOST_SDL` in `refimport_t.caps`. It promises that
+SDL3 is loaded in the process, that its video is started before `Init`, and that the engine pumps SDL's events.
+
+- The renderer accepts by setting `REFEX_REF_SDL` in `refexport_t.caps`. It then makes the window and the GL context with
+  SDL3, and ignores the two arguments of `Init` (the engine passes NULL). The engine finds the window when the renderer
+  calls `Vid_NewWindow`, from the current GL context.
+- On Windows the renderer accepts only when the engine's `SDL3.dll` is already in the process and is at least the minor
+  release the renderer was built with. `ref_gl.dll` delay-loads `SDL3.dll`, so it still loads where there is none (the
+  original `kingpin.exe`), and it calls SDL3 only after accepting.
+- Without the bit, or through `GetRefAPI`, a Windows renderer makes its own Win32 window from `Init`'s arguments, as the
+  original renderer does.
+- An engine that needs an SDL3 window refuses a renderer that has no `GetRefAPIEx`, declines it, or leaves
+  `REFEX_REF_SDL` clear. Renderers 1.0 to 1.2 never set it.
+
 ## Detecting the renderer
 
 1. `LoadLibrary` the DLL.
@@ -348,7 +366,7 @@ Call it when writing the one event of a startup, a video restart or a map load.
    extended slots you have). Set `re.size = sizeof (re)`.
 4. Call `GetRefAPIEx (&ri, &re)`. Accept the renderer when it returns `REFEX_ABI`, `re.abi == REFEX_ABI` and
    `re.size >= REFEXPORT_SIZE_RETAIL`. Then call `RefEx_Clip (&re, re.size)`.
-5. Test `re.caps` for renderer behaviours (none are defined yet) and test each extended slot for NULL. Done.
+5. Test `re.caps` for renderer behaviours (`REFEX_REF_SDL`) and test each extended slot for NULL. Done.
 6. Fallback: `GetProcAddress (dll, "GetRefAPI")`, call it with the 17 retail imports, check
    `api_version == REF_API_VERSION_RETAIL`, and use no extension. If the DLL had no `GetRefAPIEx`, treat slot 32
    (`AddFogBrush`) as absent.
