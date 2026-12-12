@@ -3,13 +3,13 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-kp-refgl 1.2.0. kp-engine uses the extended interface described here; the original `kingpin.exe` 1.21 uses the retail one.
+renderer 1.2.0. Community Kingpin uses the extended interface described here; the original `kingpin.exe` 1.21 uses the retail one.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
 `GetRefAPIEx` is the extended interface: an engine that knows it gets extra features (scaled 2D, an animation layer,
-coloured console text, structured logging). Everything here comes from `src/ref_gl/ref_ex.h`, `src/ref_gl/ref.h`,
-`src/ref_gl/ref_gl.def`, `src/ref_gl/gl_rmain.c` and `src/engine/qcommon/kplog.h`. Include `ref.h` (it includes
+coloured console text, structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
+`ref_gl/ref_gl.def`, `ref_gl/gl_rmain.c` and `qcommon/kplog.h` in the [Kingpin repository](https://github.com/kp-community/Kingpin). Include `ref.h` (it includes
 `ref_ex.h`) to get every type named below.
 
 The DLL is 32-bit x86. All functions use the default C calling convention (`__cdecl`). All sizes below are for x86.
@@ -289,7 +289,7 @@ next `BeginFrame` or `RenderFrame`, which set it back to 1.
 
 ### ModelAnimDef and SetEntityAnims (exports 34 and 35)
 
-The animation layer. Its types are in `src/ref_gl/ranim.h`, which has no engine types so the engine can include it too.
+The animation layer. Its types are in `ref_gl/ranim.h`, which has no engine types so the engine can include it too.
 
 - `const ranim_def_t *ModelAnimDef (struct model_s *model)`: the animation declaration of a model, read from its
   `X.frames` sidecar file when the model loads. It returns NULL for a model without one, and for a model that is not an
@@ -475,7 +475,7 @@ In a retail-loaded renderer every extended slot is NULL, so the same code works 
 
 ## What each host gets
 
-The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; kp-engine is an extended host.
+The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; Community Kingpin is an extended host.
 
 | Feature | Retail host (`GetRefAPI`) | Extended host (`GetRefAPIEx`) |
 |---|---|---|

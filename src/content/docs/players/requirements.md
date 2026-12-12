@@ -1,6 +1,6 @@
 ---
 title: "Requirements"
-description: "What kp-refgl needs from Windows and the graphics driver, and what it uses when present."
+description: "What the renderer needs from Windows and the graphics driver, and what it uses when present."
 ---
 
 - **Windows.** The renderer is a 32-bit Windows DLL.

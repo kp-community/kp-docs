@@ -2,9 +2,39 @@
 title: "Changelog"
 ---
 
-Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-refgl](#kp-refgl). Each item links to the page with the details where there is one.
+Changes for players and modders, in two parts: [Community Kingpin](#community-kingpin) and [its renderer](#renderer). Each item links to the page with the details where there is one.
 
-## kp-engine
+## Community Kingpin
+
+### Next release
+
+#### Added
+
+- Smoother play on kpded2 servers that send more than 10 updates a second. It is automatic; `cl_updaterate` sets a lower
+  rate. See [Playing online](/players/online/#kpded2).
+- Movement prediction matches kpded2's way of rounding positions.
+- `nocurse 1` asks kpded2 servers for no cursing sounds, in mods that have them.
+- For mod authors: the server supports several of kpded2's extensions for game DLLs, such as hiding the viewed player from a
+  chase camera, giving a reason for a refused connection, and offering extra files for download. See
+  [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
+- The console opens anywhere, also in the menus and in single player, without `developer 1`.
+- `con_start 1` starts the game in the console instead of at the logo.
+- `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+
+#### Changed
+
+- The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+
+#### Fixed
+
+- A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- After a respawn or a teleport the view no longer faces the ceiling or the floor.
+- A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
+- Connecting to a kpded2 server no longer waits up to a second between steps.
+- Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
+- A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
+- With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
+  each server update at once. See [Online play](/modding/online/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
@@ -74,7 +104,7 @@ the output of the `version` command and in the start-up log.
 
 **Interface**
 
-- Menus organised like the community patch's, including crosshair colour (needs kp-refgl), flares, per-model sounds and
+- Menus organised like the community patch's, including crosshair colour (needs the new renderer), flares, per-model sounds and
   a three-way directional lighting setting.
 - Mouse buttons 4 and 5 and the horizontal wheel.
 - Demos can be played at another field of view (`cl_demofov`).
@@ -102,7 +132,7 @@ the output of the `version` command and in the start-up log.
   overflow the query reply.
 - Parsing an unterminated quoted string at the end of a text could read past its end.
 
-## kp-refgl
+## Renderer
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 

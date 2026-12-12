@@ -20,7 +20,7 @@ export default defineConfig({
     starlight({
       title: 'Kingpin community docs',
       description:
-        'Guides for kp-engine, kp-refgl and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
+        'Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kp-community' }],
       plugins: [
         // Fails the build on a broken internal link or anchor.
@@ -33,6 +33,7 @@ export default defineConfig({
             { label: 'Install', slug: 'players/install' },
             { label: 'Requirements', slug: 'players/requirements' },
             { label: 'Settings', slug: 'players/settings' },
+            { label: 'Playing online', slug: 'players/online' },
             { label: 'The original look', slug: 'players/original-look' },
             { label: 'Problem reports', slug: 'players/problem-reports' },
             { label: 'Troubleshooting', slug: 'players/troubleshooting' },
@@ -61,7 +62,9 @@ export default defineConfig({
         },
         {
           label: 'Engine authors',
-          items: [{ label: 'The renderer interface', slug: 'engine-authors/renderer-interface' }],
+          items: [
+            { label: 'The renderer interface', slug: 'engine-authors/renderer-interface' },
+          ],
         },
         { label: 'Changelog', slug: 'changelog' },
       ],

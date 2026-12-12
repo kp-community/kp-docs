@@ -2,7 +2,7 @@
 title: "Screenshots"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with kp-refgl, and kp-engine.
+**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
 
 The `screenshot` console command (or the key bound to it) saves the whole window to the `scrnshot` folder of the game directory, for example `main/scrnshot/`. The renderer writes the file, at the window's resolution.
 
@@ -42,7 +42,7 @@ Files are named `kingpin000.jpg` to `kingpin999.jpg`, or `<map>000.jpg` with `sc
 
 ## Capturing frames for video
 
-`r_shot` is a renderer cvar for capturing exact frames. It is not saved. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the renderer writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`). The user guide in `ext/kp-refgl/manual/` describes it.
+`r_shot` is a renderer cvar for capturing exact frames. It is not saved. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the renderer writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`).
 
 :::note[Not supported]
 The community patch's `screenshot nomsg`, `nohud` and `nogun` variants are not supported. See [Online play and compatibility](/modding/online/).

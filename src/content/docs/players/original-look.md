@@ -3,7 +3,7 @@ title: "The original look"
 description: "Switch the modern features off and get the look of the 1999 game back."
 ---
 
-With **kp-engine**, type this in the console to restore the original 1.21 settings and look: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off.
+With **Community Kingpin**, type this in the console to restore the original 1.21 settings and look: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off.
 
 ```
 exec retail.cfg
@@ -11,7 +11,7 @@ exec retail.cfg
 
 Put the line in `main\autoexec.cfg` to keep it. Some values it sets are not saved, so they need the line at every start.
 
-With **kp-refgl in the original `kingpin.exe`**, `retail.cfg` does not exist. Use the block of settings at the end of the next section instead.
+With **just the renderer, in the original `kingpin.exe`**, `retail.cfg` does not exist. Use the block of settings at the end of the next section instead.
 
 ## The classic look and the modern features
 
