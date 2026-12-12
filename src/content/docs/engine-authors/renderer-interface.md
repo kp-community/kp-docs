@@ -168,6 +168,8 @@ the engine declares them in `refimport_t`.
 - A host loaded through `GetRefAPI` always has `refdef_size = REFDEF_SIZE_RETAIL`, so `gun_fov_y` reads as 0.
 - `gun_fov_y`: when it is greater than 0 and differs from `fov_y`, the view weapon is drawn with that vertical field of
   view. When it is 0 (or equal to `fov_y`), the weapon uses `fov_y`.
+- `num_dlights`: the renderer draws at most `MAX_DLIGHTS` (32) dynamic lights a frame. When `num_dlights` is larger, it
+  uses the first 32 entries of `dlights` and ignores the rest. The engine never sends more than 32.
 
 ### entity_t
 
