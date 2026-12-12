@@ -24,6 +24,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The muzzle flash light is 12 units above and 4 to the right of the player and 18 units ahead, and stops at a wall in front
+  of the player (it was 18 ahead and 16 to the right, and could be behind a wall). It also lasts 11 ms longer, so it is not
+  lost between two frames. As in MonkeyHarris's community patch.
+- Rocket trails under water, in lava and in slime are thin, not as dense as in the air (as in MonkeyHarris's community patch).
+- The particles of the login, logout and respawn flashes spread 72 units high, not 56 (as in MonkeyHarris's community patch).
 
 #### Fixed
 
