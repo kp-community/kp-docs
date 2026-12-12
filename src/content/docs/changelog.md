@@ -35,6 +35,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- Adaptive vertical sync (`gl_swapinterval -1`, "adaptive" in the video menu) did nothing on drivers without the
+  `WGL_EXT_swap_control_tear` extension. Ordinary vertical sync (1) is used there, and the console says so. See
+  [Settings](/players/settings/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
@@ -135,10 +138,6 @@ the output of the `version` command and in the start-up log.
 ## Renderer
 
 Releases of the renderer, newest first. Earlier releases are not listed.
-
-### Next release
-
-- Adaptive vertical sync (`gl_swapinterval -1`, the "adaptive" choice in the video menu) needs the driver's `WGL_EXT_swap_control_tear` extension. Without it the renderer uses ordinary vertical sync (1) and the console says so; before, the setting silently did nothing. See [Settings](/players/settings/).
 
 ### 1.2.0
 
