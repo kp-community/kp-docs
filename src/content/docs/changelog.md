@@ -35,6 +35,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- The flamethrower's flame is put out by water, slime and lava: where it first meets a liquid it nearly stops and burns
+  out smaller (as in MonkeyHarris's community patch).
+- The flamethrower's flame no longer freezes with `r_sfx_pause 1`: it keeps moving with its sprites (as in MonkeyHarris's
+  community patch). See [Settings](/players/settings/).
+- A player who dies while firing the flamethrower no longer has the flame cut off in their view: the burst already fired
+  burns out (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 

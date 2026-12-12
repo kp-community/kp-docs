@@ -99,7 +99,7 @@ When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelight
 | `gl_particle_min_size` | `2` | no | Smallest particle size, in pixels, with point parameters. |
 | `gl_particle_max_size` | `40` | no | Largest particle size, in pixels, with point parameters. |
 | `gl_particle_att_a`, `gl_particle_att_b`, `gl_particle_att_c` | `0.01`, `0.0`, `0.01` | no | Particle distance attenuation (constant, linear, quadratic terms). |
-| `r_sfx_pause` | `0` | no | 1 = freeze sprite effects and model emitters (smoke, sparks). |
+| `r_sfx_pause` | `0` | no | 1 = freeze sprite effects and model emitters (smoke, sparks). The flamethrower's flame keeps going. |
 | `r_sfx_gametime` | `0` | no | Clock for effects: 0 = the wall clock, 1 = the game's time (useful for timedemos). |
 | `r_overlay_relief` | `1` | no | Map overlays: 0 = do not draw the relief (surface detail lighting). |
 | `r_overlay_detail` | `1` | no | Map overlays: 0 = do not draw the detail tiles (relief stays). |
