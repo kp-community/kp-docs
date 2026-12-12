@@ -106,6 +106,10 @@ the output of the `version` command and in the start-up log.
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 
+### Next release
+
+- Adaptive vertical sync (`gl_swapinterval -1`, the "adaptive" choice in the video menu) needs the driver's `WGL_EXT_swap_control_tear` extension. Without it the renderer uses ordinary vertical sync (1) and the console says so; before, the setting silently did nothing. See [Settings](/players/settings/).
+
 ### 1.2.0
 
 - Problem reports: when the game crashes in the renderer or the graphics driver, or the renderer stops with an error, it writes a report folder (`report.txt`, and a minidump for a crash) in `main\kp-refgl-reports\`. `r_bugreport` makes one on demand, with an optional note. Nothing is sent anywhere: to report a problem, zip the folder and attach it. See [Problem reports](/players/problem-reports/).
