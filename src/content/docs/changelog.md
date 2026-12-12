@@ -35,6 +35,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- With `s_loadas8bit 1`, an 8-bit sound no longer starts a moment early with a short gap after its first part, and a
+  looping 8-bit sound no longer stutters where it loops.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
