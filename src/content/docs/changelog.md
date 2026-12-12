@@ -35,7 +35,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
-- With `gl_ztrick 1`, soft effects (the `soft` key) are drawn hard instead of vanishing on every other frame. See
+- With `gl_ztrick 1`, soft effects (the `soft` key) are drawn hard instead of almost or wholly vanishing. See
   [Soft effects](/modding/effects/#soft-effects).
 
 ### 1.22.0-rc.1 (2026-12-07)
