@@ -45,7 +45,13 @@ Also:
 - A file the server says it does not have is not asked for again in the same connection.
 - No directory is made until data arrives.
 - Downloads are not written into a recorded demo.
-- `download_main 1` (the default): `maps/` downloads go to `main`. Files under `players` always go to `main`.
+- `download_main 1` (the default): `maps/`, `textures/`, `env/` and `sound/` downloads go to `main`. Files under `players/`
+  and `models/actors/` always go to `main`. A `hires/` prefix is ignored when the folder is chosen.
+- A download answer with a negative size means the server does not have the file.
+- The sounds step also asks for the male and the female file of each `*` player sound, and for a fixed list of 77 files (the
+  armour, health and team pictures in `pics/`, some player, weapon and world sounds, and some weapon parts in
+  `models/weapons/`), as in MonkeyHarris's community patch.
+- A picture configstring is used only when it starts with `/`.
 - `skinfolder.txt` and `extras.txt` are read through the file system, so player models inside a pak work. The extras parser
   keeps the 1999 grammar and drops groups above 4.
 - With `allow_download_players` set to 0, the client does not download `players/` files or `.tga` files under `actors/`.
