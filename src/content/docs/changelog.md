@@ -35,6 +35,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- If no sound device worked when the game started (it was missing or busy, or you chose Cancel on the "sound hardware is
+  in use" box), `snd_restart` now tries DirectSound and wave output again instead of only printing "No sound device
+  initialized". After `s_wavonly 0` and `snd_restart`, a game that was started with `s_wavonly 1` tries DirectSound; after
+  `s_wavonly 1` and `snd_restart`, a game that was using DirectSound switches to wave output.
+- A DirectSound start-up that fails while reading the device's capabilities, or those of the primary buffer with
+  `s_primary 1`, no longer keeps the device busy.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
