@@ -5,6 +5,8 @@ description: "Install kp-engine, or kp-refgl in the original kingpin.exe 1.21."
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Neither project includes game data. Choose one of the two setups; [Which setup do I need?](/#which-setup-do-i-need) compares them.
 
+These steps are for Windows. On x86-64 Linux, see [Linux](/players/linux/).
+
 ## kp-engine
 
 kp-engine is the full set of features. It comes with kp-refgl as its renderer.

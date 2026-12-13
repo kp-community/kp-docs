@@ -6,6 +6,14 @@ Changes for players and modders, in two parts: [kp-engine](#kp-engine) and [kp-r
 
 ## kp-engine
 
+### Next release
+
+#### Added
+
+- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), built from the source for now,
+  with dedicated servers. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is
+  `gamex86_64.so`. See [Linux](/players/linux/).
+
 ### 1.22.0-rc.1 (2026-12-07)
 
 The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads

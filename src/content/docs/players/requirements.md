@@ -3,7 +3,8 @@ title: "Requirements"
 description: "What kp-refgl needs from Windows and the graphics driver, and what it uses when present."
 ---
 
-- **Windows.** The renderer is a 32-bit Windows DLL.
+- **Windows.** The renderer is a 32-bit Windows DLL. On x86-64 Linux the engine and renderer are built from the
+  source: see [Linux](/players/linux/).
 - **Kingpin: Life of Crime 1.21.** It plugs into the retail `kingpin.exe` 1.21. You need your own copy of the game.
 - **An OpenGL 2.1 driver with GLSL 1.20.** This is the one hard requirement.
 
