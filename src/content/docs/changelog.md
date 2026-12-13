@@ -24,6 +24,15 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The console's text size and line width match the community patch (as in MonkeyHarris's community patch). With
+  `con_scale 0` each character is screen height / 111 pixels wide, so 9 instead of 18 pixels at 1080, and `con_maxwidth`
+  is 126 characters by default (0 is the full width). A config saved by an earlier version keeps `con_maxwidth 0`.
+  `exec retail.cfg` sets it back to the original. See [Cvars](/modding/cvars/).
+- An explicit `con_scale` is no longer held to a 640x480 virtual screen, so `con_scale 2` or `3` is bigger at 1280x720 (as in
+  MonkeyHarris's community patch). The menus keep that limit.
+- Chat lines wrap at a number of characters that follows the shape of the screen (62 at 16:9), not one that grew with the
+  resolution, with the rows after the first indented, and are drawn brighter and in the community patch's colours (as in
+  MonkeyHarris's community patch). `hudsize -1` keeps the 1999 game's chat.
 
 #### Fixed
 
