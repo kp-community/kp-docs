@@ -29,12 +29,13 @@ the renderer restart the video system by itself at the next frame.
 | `gl_bitdepth` | `0` | no | Colour depth for a fullscreen mode change; 0 = the desktop's. |
 | `gl_multisample` | `0` | saved | Multisample anti-aliasing: 0 = off, 2 or more = that many samples (at most 16), if the driver offers them. |
 | `gl_swapinterval` | `0` | saved | Vertical sync: 1 = wait for the display's refresh, 0 = do not. Applies at once. |
-| `vid_gamma` | `1.0` | saved | Brightness curve applied to textures as they load. Lower values are brighter, down to 0.5 (a lower value is set to 0.5). **vid_restart** |
+| `vid_gamma` | `1.0` | saved | Brightness curve applied to textures as they load. Lower values are brighter, down to 0.5 (a lower value is set to 0.5). The sky is drawn a little darker (the curve's exponent plus 0.4, as in the community patch). **vid_restart** |
 | `vid_ref` | `gl` | saved | Which renderer the game loads. Leave it at `gl`. |
 | `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |
 | `gl_drawbuffer` | `GL_BACK` | no | Draw into `GL_BACK` (normal) or `GL_FRONT`. |
 | `gl_allow_software` | `0` | no | 1 = accept a pixel format the driver does not accelerate. |
 | `gl_3dlabs_broken` | `1` | saved | On 3Dlabs cards: 1 = do not change the display mode. Has no effect on other cards. |
+| `cl_gunalpha` | `1` | no | Opacity of the weapon in your hands: 1 = solid, between 0 and 1 = see-through (the muzzle flash too), 0 = not drawn. |
 | `cl_stereo` | `0` | no | Stereo rendering, on drivers with a stereo pixel format. Turned off if the driver has none. |
 
 ## Textures
