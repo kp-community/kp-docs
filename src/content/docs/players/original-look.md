@@ -37,9 +37,10 @@ files they do nothing. These settings that change the picture are on by default;
 The block at the end of this section sets all of them, and the rest, back to the original look, with one exception: the font.
 
 **The 1.21 font of the console and the HUD text cannot be restored.** As in MonkeyHarris's community patch, the console, the
-notes at the top of the screen and the HUD's text (`DrawString`) are drawn with the scoreboard font: capital letters only
-(lowercase letters are shown as capitals), no alternate font behind the high bit, and tinted. No cvar or `retail.cfg` brings
-the 1999 characters back; `con_scale 1` gives the original size. Console lines are coloured by their log level: errors red,
+notes at the top of the screen and the HUD's text (`DrawString`) are drawn with the scoreboard font, with no alternate font
+behind the high bit, and tinted. The HUD's text is in capitals (lowercase letters are shown as capitals); the console keeps
+lowercase letters, and its rows are 13 pixels high instead of 8. No cvar or `retail.cfg` brings
+the 1999 characters back; `con_scale 1` gives the smallest console text. Console lines are coloured by their log level: errors red,
 warnings yellow, debug messages grey and everything else the default tint.
 
 To use a modern feature, set its cvar, for example in the console or in `autoexec.cfg` in the game's `main` folder:
