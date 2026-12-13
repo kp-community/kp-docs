@@ -214,7 +214,7 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 | Key | Values | Default | Effect |
 |---|---|---|---|
-| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.666); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass. |
+| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.666); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass and keeps its lightmap. |
 | `reflection strength` | 0 to 4 | 0.1 for one reflective flag, 0.3 for the other, else 0 | how strongly the surface reflects. Applies to the original reflection pass. |
 | `flow speed` | 0 to 4096 (units per second) | 32 for flowing surfaces, else 0 | speed of a surface that scrolls. A non-flowing water surface can be made to flow. |
 | `dlight` | `auto`, `on`, `off` | `auto`: none on a specular surface while `gl_specular` is on | whether dynamic lights (muzzle flashes, explosions) light the surface |
