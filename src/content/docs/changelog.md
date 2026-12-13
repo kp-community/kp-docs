@@ -20,10 +20,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- The network graph (`netgraph 1`) no longer counts idle packets as lag with `cl_async 1`; the new `net_noidle` plots them
+  again (as in MonkeyHarris's community patch). Its bars are in steps of 15 ms. See [Cvars](/modding/cvars/#network-and-frame-rate).
+- The graph keeps 4096 samples, is as wide as the screen, and has a translucent background set by the new `graphalpha`; a bar
+  taller than `graphheight` is cut off instead of wrapping around (as in MonkeyHarris's community patch).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- `showfps` reads "FPS: n | m" (frames in the last second and the longest frame in milliseconds), in larger characters that
+  grow with the screen height (as in MonkeyHarris's community patch).
 
 #### Fixed
 

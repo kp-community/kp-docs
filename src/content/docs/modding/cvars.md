@@ -34,7 +34,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
 | `r_lightflares` | 1 | yes | The maps' light flares (coronas). Menu entry "flares" (Video), as in the community patch. |
 | `crosshaircolor` | 0 | yes | Crosshair colour, as in the community patch's "crosshair color". 0 is the original (untinted), 1 white, 2 green, 3 blue, 4 yellow, 5 magenta, 6 cyan. The colour multiplies the picture's own colour. Crosshair 1 is white, while 2 and 3 are red, so on those only white, yellow and magenta show. It needs a renderer with `DrawPicColor` (the one shipped with this engine). With any other renderer, or with `crosshairsize` below 1, the crosshair is drawn untinted. |
-| `showfps` | 0 | yes | 1 shows frames per second and the longest frame of the last second. |
+| `showfps` | 0 | yes | 1 shows "FPS: n | m" near the bottom centre: the frames of the last second and the longest frame in it, in milliseconds. The characters are a 96th of the screen height tall (at least 8 pixels), as in the community patch. |
 | `cl_adjustfov` | 1 | yes | Wide screens widen the horizontal angle (Hor+). `fov` is the angle at 4:3. Menu label "fov scaling". `retail.cfg` sets 0. |
 | `fov` | 90 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 90 gives 106 x 74 degrees. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
 | `cl_gunanyfov` | 1 | yes | The view weapon keeps its own projection (`cl_gunfov`) at any `fov`. 0 draws it with the world's projection, as in 1999, which hides it above `fov` 90. |
@@ -129,6 +129,12 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `cl_async` | 1 | yes | Render and network rates run apart. 0 is the 1999 loop: one command per frame. |
 | `r_maxfps` | 120 | yes | Frame rate limit with `cl_async 1` (menu "fps limit"). 0 is no limit (vertical sync still applies). 120 is the community patch's value; `retail.cfg` sets 0. With `cl_async 0` the frame rate is `cl_maxfps`. |
 | `cl_maxfps` | 90 | no | Command rate. With `cl_async 0` it is also the frame rate. |
+| `netgraph` | 0 | no | 1 draws the network graph along the bottom of the screen: one column for each packet, drawn as a bar of its ping in steps of 15 ms (the bar for a ping of 480 ms or more fills the height). Dropped packets and packets the server held back for the rate limit show as full-height columns of their own colours. A packet that answered a command with no movement counts as zero, so an idle player does not look laggy with `cl_async 1`; `net_noidle 1` plots them too. The graph keeps the last 4096 packets and is as wide as the screen, as in the community patch. |
+| `net_noidle` | 0 | no | 1 plots the ping of every packet in the `netgraph`, also those that answered a command with no movement. 0 plots them as zero. With a server of your own running on the same machine all packets are plotted, whatever this says. |
+| `debuggraph`, `timegraph` | 0 | no | `debuggraph` 1 draws the graph for mods that fill it; `timegraph` 1 draws the length of each frame in it (in a different colour from the network graph). |
+| `graphheight` | 32 | no | Height of the graph in pixels. A bar taller than this is cut at the top. |
+| `graphscale`, `graphshift` | 1, 0 | no | A graph value is drawn as value times `graphscale` plus `graphshift` pixels. |
+| `graphalpha` | 0.5 | no | Opacity of the graph's black background, 0 to 1. 0 draws no background. The original game drew an opaque grey one. |
 | `rate` | 25000 | yes | Network rate. The original default was 4000. |
 | `download_main` | 1 | yes | `maps/` downloads go to `main`, not to the mod directory. |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
