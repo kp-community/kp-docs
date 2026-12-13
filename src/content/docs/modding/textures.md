@@ -226,20 +226,18 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 Notes:
 
-- Translucent surfaces (`trans33`, `trans66`) are lit when they are part of the map's structure: the engine tests each face
-  when the map loads, and a face with a solid or window brush of the world just behind it (a window in a wall) is lit. It
+- Translucent surfaces (`trans33`, `trans66`) are lit, in the world and on doors and other brush models alike. A face
   starts at the texture's own brightness (the light the map baked on it is ignored), and dynamic lights and light paint add
-  to it. A translucent face with nothing behind it (a light ray, a chain, and the faces of doors and other brush models that
-  stand clear of the world's brushes) is drawn flat: no lightmap, no dynamic light, no light paint. The same holds for a
-  translucent face the map has no light data for. Water (`warp`) is never lit.
+  to it. A translucent face the map has no light data for is drawn flat: no lightmap, no dynamic light, no light paint.
+  Water (`warp`) is never lit.
 - The surface flag `0x10000` (bit 16) on a translucent face keeps the light the map baked on it, as the `alpha` flag does:
   the face is lit from that light instead of the texture's own brightness. No map of the original game uses it; the original
   tools give the bit no name.
 - Fences (the `alpha` flag) are lit by the map's baked light like any wall, in one of two ways that follow their texture. A
   texture whose edges are transparent all round (a picture that does not tile; at each pair of opposite edge texels at least
   one has an alpha under 32, except for one pair in 16 along the two sizes together) is drawn with the translucent surfaces,
-  alpha-tested above 0.03. Any other texture with alpha is drawn with the opaque surfaces, alpha-tested above 0.6. A `.props`
-  `alpha = mask CUTOFF` replaces the test (pixels at or above CUTOFF stay). A fence whose face is no taller than one tile of
+  alpha-tested above 0.03. Any other texture with alpha is drawn with the opaque surfaces, alpha-tested above 0.6. An `alpha`
+  key in the texture's `.props` replaces the test (with `alpha = mask CUTOFF`, pixels at or above CUTOFF stay). A fence whose face is no taller than one tile of
   its texture (to within half a texel) is drawn with the texture clamped to its edge, so the wire along the opposite edge
   does not show along the face's border. Without multitexture every fence is drawn with the translucent surfaces and not lit.
 - The world has no light direction, so a specular highlight comes from **dynamic lights only**. `specular = 1` on its own
