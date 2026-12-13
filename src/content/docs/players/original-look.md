@@ -39,7 +39,7 @@ The block at the end of this section sets all of them, and the rest, back to the
 **The 1.21 font of the console and the HUD text cannot be restored.** As in MonkeyHarris's community patch, the console, the
 notes at the top of the screen and the HUD's text (`DrawString`) are drawn with the scoreboard font, with no alternate font
 behind the high bit, and tinted. The HUD's text is in capitals (lowercase letters are shown as capitals); the console keeps
-lowercase letters, and its rows are 13 pixels high instead of 8. No cvar or `retail.cfg` brings
+lowercase letters, and its rows are 13 pixels high instead of 8. Messages in the middle of the screen are drawn in the same font, in grey. No cvar or `retail.cfg` brings
 the 1999 characters back; `con_scale 1` gives the smallest console text. Console lines are coloured by their log level: errors red,
 warnings yellow, debug messages grey and everything else the default tint.
 
