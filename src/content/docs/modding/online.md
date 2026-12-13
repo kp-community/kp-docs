@@ -118,8 +118,11 @@ play.example.com:31500
   appears once, by its game address. The file is read again at every refresh, so you can edit it while the game runs and press
   "refresh server list".
 - The menu keeps up to 128 servers and shows as many rows as fit the screen (up to 40). A row shows the name, the map, the
-  players, the game type (GameSpy replies only) and the ping. Servers are ordered by ping; one without a measured ping comes
-  last, in arrival order. Servers that do not answer are not listed. The ping is the time from sending the query to the first
+  players, the game type (GameSpy replies only) and the ping. Servers are ordered by the players, most first (as in
+  MonkeyHarris's community patch): empty servers come last, servers with the same count are ordered by name, ignoring case, then by
+  arrival order, and one that does not report its players comes after the empty ones. A server that answers again can move to
+  another row; the cursor stays on the server it was on. With a server selected, the status line shows its address. Servers that
+  do not answer are not listed. The ping is the time from sending the query to the first
   reply datagram of that address. Up, down, Page Up, Page Down and the mouse wheel scroll; Enter connects.
 - The address book menu is unchanged.
 
