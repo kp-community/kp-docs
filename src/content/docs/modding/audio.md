@@ -129,8 +129,8 @@ The impact sounds of [casings](/modding/casings/) are ordinary sound names (and 
 
 With `s_async 1` (the default, as in MonkeyHarris's community patch) a sound that is not loaded yet is loaded by a second thread
 instead of in the game frame, so the first shot of a new weapon in a big map does not stall the game. The sound starts as soon
-as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay waits its whole
-delay from then on, as in the community patch. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
+as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay plays after what is
+left of its delay (at once when it is past), as in the community patch. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
 load when they are first used, and so do all sounds while `s_capture` is on. A sound is never loaded when the game registers it: with
 `s_async 0` it loads in the game frame when it is first played (the first use can stall the game), as in the community patch.
 `s_async` is not saved to `config.cfg`; set it in the console or on the command line (`+set s_async 0`). Up to 32 sounds can
