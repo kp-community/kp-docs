@@ -24,11 +24,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
-- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch).
+- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch). With the original `kingpin.exe` 1.21 the window keeps that version's plain title bar, also with `vid_nativefs 1`: 1.21 does not quit when its window is closed.
 
 #### Fixed
 
-- Closing the window with its close button or Alt+F4 runs `quit`, so your settings are saved. Before, the window disappeared and the game kept running (as in MonkeyHarris's community patch).
+- Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
