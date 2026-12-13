@@ -30,6 +30,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `con_maxwidth` | 0 | yes | Console line width in characters (38 or more), as in the community patch. 0 is the full width, as in the original. |
 | `con_notifylines` | 4 | yes | Console lines shown at the top of the screen in game, 0 to 32, as in the community patch. 4 is the original. |
 | `cl_chatlines` | 8 | yes | Chat lines shown at once (wrapped lines counted), as in the community patch. 8 is the original. |
+| `crosshair` | 0 | yes | The crosshair: 0 is none, 1 to 30 picks the picture `pics/ch<n>.pcx` (or `pics/ch<n>.tga`). The original game has 1 to 3; any value without a picture shows no crosshair. The options menu lists "none", then the numbers of the pictures there are. See [Crosshair pictures](/modding/textures/#crosshairs). |
 | `crosshairsize` | 1 | yes | Size of the crosshair picture as a multiple of its own size, 0.5 to 8, as in the community patch's "crosshair size". 1 is the original. |
 | `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
 | `r_lightflares` | 1 | yes | The maps' light flares (coronas). Menu entry "flares" (Video), as in the community patch. |

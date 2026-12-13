@@ -20,9 +20,20 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- More crosshairs (as in MonkeyHarris's community patch): `crosshair` is no longer limited to 1 to 3. The options menu lists
+  every picture `pics/ch1`, `ch2` and so on, up to 30, as `.pcx` or `.tga`. See
+  [Crosshair pictures](/modding/textures/#crosshairs).
 
 #### Changed
 
+- In the keys menu, binding a command to a new key removes its old key or keys (as in MonkeyHarris's community patch).
+  Before, the new key was added, and the old one only went when the command had two. Pressing Esc keeps the keys.
+- Closing a menu in a way other than Esc (the console key, joining a game) now applies the open menu as Esc does, so the
+  player setup, options, address book and server menus keep what was entered (as in MonkeyHarris's community patch).
+- Text fields in menus start with the cursor at the end of their text, and a list takes a value inside its names (as in
+  MonkeyHarris's community patch).
+- The Multiplayer menu no longer has "play on heat.net", as in MonkeyHarris's community patch; the service is gone.
+- The options menu names the crosshairs by number ("none", 1, 2, 3, ...) instead of "cross", "dot" and "angle".
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed
