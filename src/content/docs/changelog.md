@@ -21,7 +21,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
-  MonkeyHarris's community patch). `cl_demowait 1` keeps a demo on its last frame instead of ending it. The speed and the
+  MonkeyHarris's community patch). A demo stays on its last frame when it ends (`cl_demowait`, 1 by default; 0 ends it as before), where it can be wound back. `cl_demowait` and `cl_async` are not saved to `config.cfg`, as in MonkeyHarris's community patch: a value left in an old `config.cfg` is used for that session, and the setting is 1 again after the next save and restart. The speed and the
   time into the demo show on the screen. See [Watching demos](/players/demos/).
 - A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
   MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is

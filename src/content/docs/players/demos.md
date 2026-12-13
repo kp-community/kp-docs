@@ -45,7 +45,7 @@ to it.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `cl_demowait` | 0 | 1: a demo that reaches its end stops on its last frame instead of ending, so you can look around and wind it back. A `timedemo` still ends. Saved. |
+| `cl_demowait` | 1 | 1: a demo that reaches its end stops on its last frame instead of ending, so you can look around and wind it back. 0 ends it, as in the original game. A `timedemo` always ends. Not saved: it is 1 at every start unless you set it. |
 
 With `cl_demowait 1`, `disconnect` (or a new `demomap`) leaves the demo.
 
