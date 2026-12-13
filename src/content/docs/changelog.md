@@ -24,12 +24,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
-- Changing the game (`game`, for example `game mymod`) no longer restarts the video and the sound, so the window stays as it
-  is (as in MonkeyHarris's community patch). Your settings are saved first. Pictures, textures and sounds that were already
-  loaded keep their look or sound until `vid_restart` or `snd_restart`; see
-  [Game directories](/modding/getting-started/#game-directories).
+- Changing the game while it runs (`game mymod`, or joining a server that runs a mod) works as in MonkeyHarris's community
+  patch: the window and the sound device are not restarted; the binds go back to those of `main` (`Reloaded binds`); the
+  playing sounds stop, and sounds, pictures and textures load again from the new directory, so a mod's console background
+  and textures show at once. Your settings are saved first, to the `config.cfg` the game started with, and not after the
+  change; see [Changing the game while it runs](/modding/getting-started/#changing-the-game-while-it-runs).
 - After a game change, the Options, Customize Controls, Video and Player Setup menus show a note that changes made now are
-  lost the next time Kingpin is run without the mod (as in MonkeyHarris's community patch).
+  lost the next time Kingpin is run (as in MonkeyHarris's community patch).
 - The game's `.pak` files are opened so that other programs can read them while the game runs (as in MonkeyHarris's
   community patch).
 - The `path` command no longer prints the empty "Links:" list at the end (as in MonkeyHarris's community patch).
