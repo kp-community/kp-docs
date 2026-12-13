@@ -458,7 +458,7 @@ emitter node, when the original has no entry *n*, or when another node marks ent
 | Skins (images) of an original model | 64 |
 | Image size | up to 8192 pixels a side to decode; uploaded at most 4096 (or the driver's limit) a side |
 
-The renderer also has a global limit of 1024 loaded images. Embedded glTF images count against it.
+The renderer has no limit on the number of models loaded at once (it dropped you with `mod_numknown == MAX_MOD_KNOWN` at 513 models before). It has a global limit of 1024 loaded images. Embedded glTF images count against it.
 
 **When replacements load.** A model loads with the map that lists it. A view weapon's other parts (the hands `lhand.mdx` and `rhand.mdx`
 beside the gun in `models/weapons/v_NAME/`) are named by the game only when the weapon is first picked up. When that folder holds `.glb`

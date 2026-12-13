@@ -36,6 +36,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 - Larger maps load: a map may take 24 MB of the renderer's memory (it was 16 MB), as in MonkeyHarris's community patch.
+- The renderer no longer stops with `mod_numknown == MAX_MOD_KNOWN` when more than 512 models are loaded at once: it has no
+  limit on the number of models. (The community patch frees every model when its table is full; here the limit is gone
+  instead.)
 - A damaged map whose leaf face or visibility numbers are out of range is refused with a message
   (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`, see [Console messages](/modding/troubleshooting/#maps))
   instead of crashing the renderer; the leaf face
