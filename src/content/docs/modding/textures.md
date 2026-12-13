@@ -87,6 +87,7 @@ Which images get which table (the `texture scale = auto` rule, which is the orig
 | MDX model skins | gamma only |
 | Sprites | gamma only |
 | Pictures (not mipmapped) | gamma only |
+| `pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga` | none: uploaded as they are (console fonts and background) |
 | Sky images (not mipmapped) | gamma only, with the exponent raised by 0.4 (the sky is a little darker than the world at the same `vid_gamma`) |
 
 A picture or sky image that is already a power of two and within the size cap is uploaded unchanged, without either
