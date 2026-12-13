@@ -30,7 +30,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - `intensity` is kept between 1 and 2, and `vid_gamma` is at least 0.5, when textures load (as in MonkeyHarris's community patch).
 - The muzzle flash of the view weapon is drawn in the front part of the depth range, as the weapon is, so a wall does not hide it (as in MonkeyHarris's community patch).
-- Sky images take the `vid_gamma` curve with its exponent raised by 0.4, so the sky is a little darker (as in MonkeyHarris's community patch). See [Textures](/modding/textures/#colour).
+- Sky images take the `vid_gamma` curve with its exponent raised by 0.4, at any size (as in MonkeyHarris's community patch). The explosion and smoke sheets and the fire screen overlay, which load the same way, take it too. Before, a sky image at a power-of-two size was not changed by `vid_gamma` at all: now it is a little brighter at the default `vid_gamma` 0.5, the same at 0.6 (`retail.cfg`) and darker above. See [Textures](/modding/textures/#colour).
 - The console fonts and the console background (`pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga`) are not changed by `vid_gamma` or `intensity` (as in MonkeyHarris's community patch). See [Textures](/modding/textures/#colour).
 - Lightmaps are uploaded in the layout graphics drivers keep textures in. The picture does not change (as in MonkeyHarris's community patch).
 
