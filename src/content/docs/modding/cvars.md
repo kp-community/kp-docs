@@ -6,7 +6,7 @@ title: "Console variables"
 
 This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default.
 
-Where the original 1.21 game and the community patch differ, the default here follows the patch. `exec retail.cfg` sets the original 1999 look back: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off. Put that line in `main\autoexec.cfg` to keep it. Some values it sets are not archived, so they need the line at every start.
+Where the original 1.21 game and the community patch differ, the default here follows the patch. `exec retail.cfg` sets the original 1999 look back: the original brightness, texture size, view angle, HUD, menu and console size, the console line width, and every extra off. Put that line in `main\autoexec.cfg` to keep it. Some values it sets are not archived, so they need the line at every start.
 
 Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defaults in the renderer. Where the engine creates a cvar first, the engine's default applies (`vid_gamma`, `vid_nativefs`, `gl_maxtexsize`). The renderer's settings are listed in [Players: Settings](/players/settings/).
 
