@@ -24,8 +24,8 @@ the renderer restart the video system by itself at the next frame.
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
 | `vid_fullscreen` | `0` | saved | 1 = fullscreen, 0 = a window. Fullscreen is a topmost window at the top left corner, the size of the chosen mode. When it loses focus (Alt-Tab) it minimises, and it comes back to the front when you return. If fullscreen is not possible in the chosen mode, the renderer falls back to a window. |
-| `gl_mode` | `3` | no | The video mode number from the game's mode list. An invalid mode is refused and the previous one is kept. |
-| `vid_size` | (empty) | saved | A window size written as `WxH`, in place of the `gl_mode` size. Only an engine with the extended interface reads it; the retail `kingpin.exe` 1.21 ignores it. With `vid_nativefs 1` the renderer writes the window's size here when you resize the window. |
+| `gl_mode` | `3` | no | The video mode number from the game's mode list. An invalid mode is refused and the previous one is kept. Not saved: to keep a size, use `vid_size` (the video menu writes it). |
+| `vid_size` | (empty) | saved | A window size written as `WxH`, in place of the `gl_mode` size. Only an engine with the extended interface reads it; the retail `kingpin.exe` 1.21 ignores it. The video menu writes the size you choose here. With `vid_nativefs 1` the renderer writes the window's size here when you resize the window. |
 | `vid_nativefs` | `0` | saved | With `vid_fullscreen 1`: `1` ("desktop") = fullscreen at the desktop's own resolution; the Windows display mode is never changed or touched. `0` ("same") = the `vid_size` / `gl_mode` size, with a display mode change; this is the only case where the Windows resolution changes, and it is restored when the game exits or loses focus. In a window: with `1` the window gets a normal frame and can be resized by dragging; the picture follows the window size (at least 320x240). |
 | `vid_xpos`, `vid_ypos` | `0`, `0` | no | The window's position on the desktop, in windowed mode. |
 | `gl_bitdepth` | `0` | no | Colour depth for a fullscreen mode change; 0 = the desktop's. |

@@ -29,7 +29,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   `gl_texturemode`, `gl_vertex_arrays`, `gl_maxtexsize` and the `gl_ext_swapinterval`, `gl_ext_palettedtexture`,
   `gl_ext_multitexture`, `gl_ext_pointparameters`, `gl_ext_compiled_vertex_array` and `gl_3dlabs_broken` settings.
   An old `config.cfg` that sets them still applies them once, and the game does not write them back; set one in
-  `autoexec.cfg` to keep it. `msg` now defaults to 0. The `soundlistout` command is removed. See
+  `autoexec.cfg` to keep it. The video menu writes every size it offers to `vid_size`, which is saved, so a size
+  chosen there is kept; a size from an old config's `gl_mode` lasts one start. `msg` now defaults to 0. The `soundlistout` command is removed. See
   [Console variables](/modding/cvars/).
 
 #### Fixed
