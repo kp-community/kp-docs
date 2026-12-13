@@ -24,6 +24,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- `cvarlist` and the `config.cfg` the game saves list the cvars alphabetically, newest no longer first (as in MonkeyHarris's community patch). Typing the start of a cvar name and pressing Tab completes to the first match in that order.
 
 #### Fixed
 
