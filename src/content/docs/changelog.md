@@ -37,10 +37,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   each server update at once. See [Online play](/modding/online/).
 - If no sound device worked when the game started (it was missing or busy, or you chose Cancel on the "sound hardware is
   in use" box), `snd_restart` now tries DirectSound and wave output again instead of only printing "No sound device
-  initialized". After `s_wavonly 0` and `snd_restart`, a game that was started with `s_wavonly 1` tries DirectSound; after
-  `s_wavonly 1` and `snd_restart`, a game that was using DirectSound switches to wave output.
-- A DirectSound start-up that fails while reading the device's capabilities, or those of the primary buffer with
-  `s_primary 1`, no longer keeps the device busy.
+  initialized". After `s_wavonly 0` and `snd_restart`, sound that was last started with `s_wavonly 1` tries DirectSound;
+  after `s_wavonly 1` and `snd_restart`, sound that was using DirectSound switches to wave output.
+- When DirectSound cannot report the device's capabilities, the start-up no longer reads an unset value that could make it
+  give up on DirectSound. With `s_primary 1`, a failure to read the primary buffer's capabilities no longer keeps the
+  device busy.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
