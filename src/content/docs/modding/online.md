@@ -117,8 +117,8 @@ play.example.com:31500
 - An address listed twice is queried once. A server reached by two routes (broadcast or address book, and `servers.txt`)
   appears once, by its game address. The file is read again at every refresh, so you can edit it while the game runs and press
   "refresh server list".
-- The menu keeps up to 128 servers and shows as many rows as fit the screen (up to 40). A row shows the name, the map, the
-  players, the game type (GameSpy replies only) and the ping. Servers are ordered by the players, most first (as in
+- The menu keeps up to 128 servers and shows as many rows as fit the screen (up to 40). A row shows the players (`n/m`), the
+  ping and the name, which has the rest of the row. Servers are ordered by the players, most first (as in
   MonkeyHarris's community patch): empty servers come last, servers with the same count are ordered by name, ignoring case, then by
   arrival order, and one that does not report its players comes after the empty ones. A server that answers again can move to
   another row; the cursor stays on the server it was on. With a server selected, the status line shows its address. Servers that
