@@ -28,8 +28,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - In the keys menu, binding a command to a new key removes its old key or keys (as in MonkeyHarris's community patch).
   Before, the new key was added, and the old one only went when the command had two. Pressing Esc keeps the keys.
-- Closing a menu in a way other than Esc (the console key, joining a game) now applies the open menu as Esc does, so the
-  player setup, options, address book and server menus keep what was entered (as in MonkeyHarris's community patch).
+- Closing a menu in a way other than Esc (the console key, joining or starting a game, loading or saving, disconnecting)
+  now applies the open menu as Esc does, so the player setup, options, address book and server menus keep what was
+  entered, and the menu sounds play (as in MonkeyHarris's community patch).
 - Text fields in menus start with the cursor at the end of their text, and a list takes a value inside its names (as in
   MonkeyHarris's community patch).
 - The Multiplayer menu no longer has "play on heat.net", as in MonkeyHarris's community patch; the service is gone.

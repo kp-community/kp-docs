@@ -70,6 +70,7 @@ stock textures, as the community patch does not either.
 :::note[Online compatibility]
 Texture size does not change anything on the network.
 :::
+
 ## Crosshair pictures { #crosshairs }
 
 The `crosshair` cvar picks the picture `pics/ch<n>.pcx`, where `<n>` is its value. The original game ships 1 to 3. A mod
