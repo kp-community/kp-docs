@@ -24,9 +24,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch).
 
 #### Fixed
 
+- Closing the window with its close button or Alt+F4 runs `quit`, so your settings are saved. Before, the window disappeared and the game kept running (as in MonkeyHarris's community patch).
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
