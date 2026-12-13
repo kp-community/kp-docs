@@ -121,7 +121,7 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 | `s_khz` | 22 | yes | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
 | `s_volume` | 0.7 | yes | (original) sound effect volume |
 | `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit |
-| `s_async` | 1 | yes | loads sounds on a thread, see [Loading sounds](#s-async) |
+| `s_async` | 1 | no | loads sounds on a thread, see [Loading sounds](#s-async) |
 
 The impact sounds of [casings](/modding/casings/) are ordinary sound names (and may have sound sets): `sound`, `sound wood` and so on in an `X.eject`.
 
@@ -129,10 +129,11 @@ The impact sounds of [casings](/modding/casings/) are ordinary sound names (and 
 
 With `s_async 1` (the default, as in MonkeyHarris's community patch) a sound that is not loaded yet is loaded by a second thread
 instead of in the game frame, so the first shot of a new weapon in a big map does not stall the game. The sound starts as soon
-as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay keeps what is left of
-it. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
-load when they are first used, and so do all sounds while `s_capture` is on. With `s_async 0` every sound loads when it
-is registered, as in the original game. Up to 32 sounds can
+as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay waits its whole
+delay from then on, as in the community patch. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
+load when they are first used, and so do all sounds while `s_capture` is on. A sound is never loaded when the game registers it: with
+`s_async 0` it loads in the game frame when it is first played (the first use can stall the game), as in the community patch.
+`s_async` is not saved to `config.cfg`; set it in the console or on the command line (`+set s_async 0`). Up to 32 sounds can
 wait; a further one is dropped with the console line `AsyncSound dropped: <name>`. `stopsound`, `snd_restart`, a map change and
 quitting wait for the loading in progress and drop the queue. A file that cannot be loaded is reported once in the console, as
 before.

@@ -21,8 +21,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - Sounds load on a separate thread (`s_async`, on by default, as in MonkeyHarris's community patch): a sound that has not
-  been used yet no longer stalls the game the first time it plays. `s_async 0` loads them when the server announces them,
-  as the original game does. See [Audio](/modding/audio/#s-async).
+  been used yet no longer stalls the game the first time it plays. `s_async 0` loads each sound in the game
+  frame when it first plays. The setting is not saved to `config.cfg`. See [Audio](/modding/audio/#s-async).
 
 #### Changed
 

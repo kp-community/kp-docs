@@ -117,7 +117,7 @@ The audio cvars are described on the [Audio](/modding/audio/) page: [music](/mod
 | `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
 | `s_khz` | 22 | yes | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
 | `s_focus` | 1 | yes | 1: silent while the window is not active, as in the original. 0: the sound keeps playing in the background (a DirectSound secondary buffer; not with `s_primary 1` or `s_wavonly 1`). Menu entry "mute when inactive", as in the community patch. |
-| `s_async` | 1 | yes | Loads sounds on a thread. See [Loading sounds](/modding/audio/#s-async). |
+| `s_async` | 1 | no | Loads sounds on a thread. See [Loading sounds](/modding/audio/#s-async). |
 | `s_models` | 1 | yes | Custom model sounds. See [Player sounds](/modding/audio/#player-sounds). |
 | `s_sets` | 1 | yes | Read [sound sets](/modding/audio/#sound-sets). 0 reads none. Takes effect at the next map or `snd_restart`. |
 
