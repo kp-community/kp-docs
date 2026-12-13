@@ -33,8 +33,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - `showfps` reads "FPS: n | m" (frames in the last second and the longest frame in milliseconds), in larger characters that
   grow with the screen height (as in MonkeyHarris's community patch). The speed line of a demo is drawn the same way.
-- `fixedtime` no longer fixes the length of a frame in normal play (as in MonkeyHarris's community patch). A console script
-  run (`in_script 1` on the command line) still uses it.
 
 #### Fixed
 

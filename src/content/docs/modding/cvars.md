@@ -137,7 +137,6 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `graphalpha` | 0.5 | no | Opacity of the graph's black background, 0 to 1. 0 draws no background. The original game drew an opaque grey one. |
 | `cl_stats` | 0 | no | 1 prints a line each frame with the counts the client draws: `ent` entities, `lt` lights, `part` particles (the weather particles included, as in MonkeyHarris's community patch) and `fent`, the number of entities in the current server frame. The renderer's `r_speeds` line adds the live effect sprites (see [Settings](/players/settings/)). |
 | `host_speeds` | 0 | no | 1 prints the time of each frame in milliseconds, as `all sv gm cl rf` (the whole frame, the server, the game, the client and the renderer). It prints only for a frame that took time, and without a frames-per-second figure; use `showfps` for that (as in MonkeyHarris's community patch). |
-| `fixedtime` | 0 | no | No longer changes the length of a frame in normal play (as in MonkeyHarris's community patch; it fixed every frame to that many milliseconds). It is still the frame length of a console script run, started with `in_script 1` on the command line, so scripted tests and benchmarks stay exact. |
 | `rate` | 25000 | yes | Network rate. The original default was 4000. |
 | `download_main` | 1 | yes | `maps/` downloads go to `main`, not to the mod directory. |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
