@@ -35,6 +35,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- Translucent models, such as ghosts and blended effects, are drawn far to near and between the translucent windows and water
+  by depth: a model behind a window is no longer painted over the glass in front of it, and overlapping translucent models
+  blend in the right order (as in MonkeyHarris's community patch).
+- The translucent faces of moving brush models, such as a glass door, are drawn where the model is and not at its starting position
+  (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
