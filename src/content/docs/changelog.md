@@ -22,6 +22,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The Join Server menu measures the pings again while it is open, and a new search (clearing the list and asking the master
   server) happens at most once every 60 seconds, as in MonkeyHarris's community patch. See
   [Online play](/modding/online/#servers-txt).
+- A search also queries the address book cvars `adr16` to `adr126` (the original game stopped at `adr15`), and asks an address
+  set twice only once, as in MonkeyHarris's community patch.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 
 #### Changed

@@ -126,7 +126,10 @@ play.example.com:31500
   sent until the next search.
 - A new search clears the list and asks the master server. Within 60 seconds of the last one, opening the menu again or pressing
   "refresh server list" keeps the servers listed and only sends the queries again, so the pings are measured again.
-- The address book menu is unchanged.
+- The search queries the address book cvars `adr0` to `adr126` (the original game used `adr0` to `adr15`); an address set in
+  more than one of them is queried once (the first 50 distinct addresses are checked for repeats). The address book menu still
+  shows and edits its nine entries; set the others in the console (`set adr20 203.0.113.7:31510 a`) or in your config. The
+  console command `pingservers` follows the same 60-second limit as the menu.
 
 ## Faster downloads { #fast-downloads }
 
