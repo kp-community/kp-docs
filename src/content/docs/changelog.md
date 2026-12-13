@@ -20,10 +20,18 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- The console and chat lines have a cursor (as in MonkeyHarris's community patch): Left, Right, Ctrl+Left, Ctrl+Right, Home,
+  End, Delete, and typing and pasting at the cursor. See [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
+- The mouse wheel scrolls the console (as in MonkeyHarris's community patch).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- PgUp and PgDn scroll the console three lines, not two (as in MonkeyHarris's community patch).
+- Pressing Enter on a line the console history already holds drops the older copy, so each line appears once in the
+  history (as in MonkeyHarris's community patch).
+- In the console, Home scrolls to the oldest line that has text, not to a blank part of the buffer.
+- A chat line is at most 130 characters (as in MonkeyHarris's community patch).
 
 #### Fixed
 
