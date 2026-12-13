@@ -21,9 +21,9 @@ wheel is for the demo only when the game view is showing: with the console open 
 | Shift + wheel down, when stopped | Plays the demo again from its start. |
 
 Speed 1 is the normal speed. A stopped demo is silent, and a fast one is quieter the faster it plays; going back plays no
-sounds. While the demo is not at its normal speed, the bottom of the screen shows the speed, the time into the demo and how
-much of the file has played, for example `SPEED: 2x | 1:05 | 40%`. `showfps 1` shows it at normal speed too, in place of the
-frame rate.
+sounds, prints nothing again and runs none of the demo's commands again. While the demo is not at its normal speed, the
+bottom of the screen shows the speed, the time into the demo and how much of the file has played, for example
+`SPEED: 2x | 1:05 | 40%`. At normal speed, `showfps 1` shows the frame rate as usual.
 
 The server hands the demo to the game one recorded frame at a time, so a demo plays at most as fast as the screen draws:
 about one recorded frame per drawn frame, which is 16 times the speed only at a high frame rate. A slower computer plays it
