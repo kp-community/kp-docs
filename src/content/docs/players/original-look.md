@@ -31,6 +31,7 @@ files they do nothing. These settings that change the picture are on by default;
 | `r_glowpulse` | `1` | `0` | Glowing items pulse under directional lighting. |
 | `r_alphalightmaps` | `1` | `0` | Masked and translucent brush entities get the lightmap pass. |
 | `r_picblend` | `1` | `0` | Pictures (HUD, menus) have smooth see-through edges. |
+| (none) | blended | alpha-tested | Characters of the console, notes and the scoreboard have smooth edges. No cvar turns this off. |
 
 The block at the end of this section sets all of them, and the rest, back to the original look.
 

@@ -24,6 +24,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- Text and pictures are drawn with smooth edges, as in MonkeyHarris's community patch: the console, notes and scoreboard characters are blended instead of cut at the alpha test, which is now off in 2D drawing. There is no cvar for the old look of the characters; `r_picblend 0` still gives pictures their hard edges.
 
 #### Fixed
 
