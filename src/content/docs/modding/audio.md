@@ -121,7 +121,7 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 | `s_khz` | 22 | yes | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
 | `s_volume` | 0.7 | yes | (original) sound effect volume |
 | `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit. The pitch variation the game asks for plays on 8-bit sounds too, as in the community patch. |
-| `s_reverb` | 1 | yes | 0: no reverb. 1: the original's room echo (see above). 2 or more: the [room reverb](#reverb). |
+| `s_reverb` | 2 | no | 0: no reverb. 1: the original's room echo (see above). 2 or more: the [room reverb](#reverb), as in the community patch. Not saved to `config.cfg`. |
 
 The impact sounds of [casings](/modding/casings/) are ordinary sound names (and may have sound sets): `sound`, `sound wood` and so on in an `X.eject`.
 
@@ -133,7 +133,7 @@ wide-open place, or one under the sky, gets almost none. A soft floor (fabric or
 water the whole sound is dulled. Inside a solid brush there is no reverb.
 
 The reverb is added to everything you hear in a game, sound sets and music included, after the sounds are mixed. It is on the sound you hear only: a sound
-capture (`s_capture`) records the mix without it. `s_reverb 1` (the default, as the original) keeps the original's echo and `s_reverb 0` turns both off. The
+capture (`s_capture`) records the mix without it. `s_reverb 2` is the default. `s_reverb 1` keeps the original's echo (`exec retail.cfg` sets it) and `s_reverb 0` turns both off. The
 change takes effect at once, with no restart.
 
 The community patch does this with a Windows DirectSound effect; Community Kingpin mixes its own reverb, so it sounds alike but not the same, and it works at
