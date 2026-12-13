@@ -21,7 +21,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
-  (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. The setting is not saved to `config.cfg`. See
+  (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. See
   [Audio: room reverb](/modding/audio/#reverb).
 
 #### Changed
