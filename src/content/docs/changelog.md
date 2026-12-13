@@ -36,8 +36,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 - Larger maps load: a map may take 24 MB of the renderer's memory (it was 16 MB), as in MonkeyHarris's community patch.
-- A damaged or downloaded map whose leaf face or visibility numbers are out of range is refused with a message
-  (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`) instead of crashing the renderer; the leaf face
+- A damaged map whose leaf face or visibility numbers are out of range is refused with a message
+  (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`, see [Console messages](/modding/troubleshooting/#maps))
+  instead of crashing the renderer; the leaf face
   numbers of a map with more than 32767 leaf faces are read correctly (the community patch refuses such a map).
 
 ### 1.22.0-rc.1 (2026-12-07)

@@ -69,6 +69,13 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `world lighting: CPU lightmap path (REASON)` | printed when `r_worldshader 1` is set or a map overlay is loaded: the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
 | `world lighting: the PROPS program did not build: texture .props are not drawn` | the shader for texture `.props` did not build. |
 
+## Maps
+
+| Message | Meaning and fix |
+|---|---|
+| `Mod_LoadLeafs: bad firstleafface number N (M faces) in maps/NAME.bsp` / `Mod_LoadLeafs: bad cluster number N in maps/NAME.bsp` | the map file is damaged: a leaf's face list runs past the end of the map's list, or a leaf names a visibility cluster the map does not have. The map is not loaded and you are disconnected. Get or compile the map again. |
+| `Hunk_Alloc overflow` (the game quits) | the map needs more than 24 MB of the renderer's memory (48 MB in the 64-bit build). Split the map or reduce its faces and lighting. |
+
 ## Start-up
 
 | Message | Meaning and fix |
