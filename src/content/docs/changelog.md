@@ -32,8 +32,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   - The flame is half as wide where it starts, is stopped only by solid surfaces, windows and liquids, and no longer by
     the player who fires it, other players, monsters or player clip. It passes through models and moving brush models
     drawn see-through (alpha), and through narrower gaps, and it bounces a little off walls. Doors, lifts and other
-    moving brush models that are not see-through stop it, and so do the map's own see-through brushes (fences, grates),
-    which Kingpin 1.21's flame went through.
+    moving brush models that are not see-through stop it. As in Kingpin 1.21, it still passes through the map's own
+    see-through brushes (fences, grates).
   - A burn mark is left on the wall only while the flame is on.
   - A flame whose player was out of view for half a second is not drawn again, stale, when the player comes back.
 
