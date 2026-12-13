@@ -131,7 +131,8 @@ With `s_async 1` (the default, as in MonkeyHarris's community patch) a sound tha
 instead of in the game frame, so the first shot of a new weapon in a big map does not stall the game. The sound starts as soon
 as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay keeps what is left of
 it. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
-load when they are first used, and so do all sounds while the console variable is 0 or `s_capture` is on. Up to 32 sounds can
+load when they are first used, and so do all sounds while `s_capture` is on. With `s_async 0` every sound loads when it
+is registered, as in the original game. Up to 32 sounds can
 wait; a further one is dropped with the console line `AsyncSound dropped: <name>`. `stopsound`, `snd_restart`, a map change and
 quitting wait for the loading in progress and drop the queue. A file that cannot be loaded is reported once in the console, as
 before.
