@@ -31,7 +31,7 @@ data. The package also has the symbols of both programs (`kingpin.debug`, `ref_g
 (`LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SDL3-LICENSE.txt`), the `README.md`, and `SOURCE.txt`, which says where
 the release's source code is.
 
-Start `./kingpin` from that folder. The engine does not run as root, a dedicated server included.
+Start `./kingpin` from that folder.
 
 ## Where your files go
 
