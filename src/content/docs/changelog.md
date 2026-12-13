@@ -35,6 +35,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- `+set name my-name`, a negative number or a path with a `-` on the command line arrive whole: the command line is split only
+  at a `+` that starts a word (as in MonkeyHarris's community patch). Words after a `+` command that start with `-` are
+  now part of that command. See [Command line and scripts](/modding/getting-started/#command-line-and-scripts).
+- `exec` runs the last line of a `.cfg` file that does not end with a line break, instead of running it together with the
+  next command (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
