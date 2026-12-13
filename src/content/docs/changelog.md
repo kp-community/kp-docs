@@ -23,6 +23,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Changed
 
+- Holding a key repeats it in the menus, the console and the chat prompt, as in MonkeyHarris's community patch. In the game a held key is still sent once.
+- During the demo loop at the start, a key no longer opens the menu by itself; Esc does (as in MonkeyHarris's community patch).
+- Esc opens the menu while the scoreboard is shown; it only puts away the inventory or the help computer (as in MonkeyHarris's community patch).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed
