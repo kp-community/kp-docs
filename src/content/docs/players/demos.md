@@ -25,9 +25,11 @@ sounds, prints nothing again and runs none of the demo's commands again. While t
 bottom of the screen shows the speed, the time into the demo and how much of the file has played, for example
 `SPEED: 2x | 1:05 | 40%`. At normal speed, `showfps 1` shows the frame rate as usual.
 
-A speed is reached at any frame rate: above normal speed the demo server reads as many recorded frames in a drawn frame as the
-speed needs, so 16 times is 16 times whether the screen draws 30 or 300 frames a second. (A very long frame, such as a
-stall of several seconds, catches up only so far, so the demo does not stand still afterwards.)
+Every speed is kept at any frame rate, normal speed and slow motion included: the demo server reads as many recorded frames
+in a drawn frame as the time that has passed needs, so 16 times is 16 times whether the screen draws 30 or 300 frames a
+second, and a demo recorded at 20 updates a second plays in real time on a screen that draws fewer. (After a very long
+frame, such as a stall of several seconds, the demo catches up at most three seconds, so playback does not freeze while it
+reads.)
 
 ## Stopped demos
 

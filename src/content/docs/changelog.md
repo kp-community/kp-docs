@@ -24,8 +24,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   MonkeyHarris's community patch). `cl_demowait 1` keeps a demo on its last frame instead of ending it. The speed and the
   time into the demo show on the screen. See [Watching demos](/players/demos/).
 - A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
-  MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate: 16 times is 16 times, however few
-  frames a second the screen draws.
+  MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is
+  16 times, however few frames a second the screen draws.
 
 #### Changed
 
