@@ -93,7 +93,7 @@ Bloom is off by default. It needs the post-processing frame, which `r_post` swit
 | `r_painskins` | 1 | yes | Damage skins on characters: 0 never, 1 only the heavier one, 2 both. |
 | `gl_dynamic` | 1 | no | 1: dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_modulate` | 1 | yes | Scales lightmap brightness on the world and on models. |
-| `gl_shadows` | 2 | yes | Model shadows on the ground. 0 off, 1 always, 2 only while the frame rate allows (on above 40 fps, off at 20 fps or below). |
+| `gl_shadows` | 2 | yes | Model shadows on the ground. 0 off, 1 always, 2 only while the frame rate allows (on above 40 fps, off at 20 fps or below). The shadow is see-through, at most half dark, and fades out as the model rises from the floor (gone at about 175 units); a translucent model casts a shadow as faint as the model is. Where shadows overlap, the floor is darkened once. The overlap needs a stencil buffer, which the window asks for (8 bits); without one, overlapping shadows darken twice. |
 
 Model lighting follows the community patch by default. `retail.cfg` sets the original back.
 
