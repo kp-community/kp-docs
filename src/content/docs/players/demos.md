@@ -25,14 +25,19 @@ sounds, prints nothing again and runs none of the demo's commands again. While t
 bottom of the screen shows the speed, the time into the demo and how much of the file has played, for example
 `SPEED: 2x | 1:05 | 40%`. At normal speed, `showfps 1` shows the frame rate as usual.
 
-The server hands the demo to the game one recorded frame at a time, so a demo plays at most as fast as the screen draws:
-about one recorded frame per drawn frame, which is 16 times the speed only at a high frame rate. A slower computer plays it
-at a lower speed than the one shown.
+A speed is reached at any frame rate: above normal speed the demo server reads as many recorded frames in a drawn frame as the
+speed needs, so 16 times is 16 times whether the screen draws 30 or 300 frames a second. (A very long frame, such as a
+stall of several seconds, catches up only so far, so the demo does not stand still afterwards.)
 
 ## Stopped demos
 
 While the demo is stopped, hold the left mouse button and move the mouse to turn the view by hand. Letting go of the
 button puts the view back on the recording. The button does nothing while the demo plays.
+
+A stopped demo also names the player under the crosshair, as in a game (see `crosshairnames` in the
+[cvar list](/modding/cvars/)), also in a demo not recorded in deathmatch. Scorch marks and the other marks that light the
+map do not get darker while a demo stands still: a frame lights them once, whether you stop on it, step to it or wind back
+to it.
 
 ## Keeping the last frame
 
