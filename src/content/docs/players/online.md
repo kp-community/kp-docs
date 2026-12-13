@@ -38,5 +38,5 @@ answers `No game loaded.` Going from one to a map, or the other way, restarts th
 late from the previous map no longer restarts a demo, and while a demo plays the server ignores connection requests, queries
 and `rcon` from the network. Going from a map to a cinematic, demo or picture no longer writes an autosave of it.
 
-A path in a command line, such as `kingpin.exe +demomap "C:\Demos\run.dm2"`, must not contain spaces, `+` or `-`: the
-command line is split at those.
+A path on the command line, such as `kingpin.exe +demomap "C:\My Demos\run-1.dm2"`, can contain `-`, and spaces if it
+is in quotes. A `+` at the start of a word still begins a new command.
