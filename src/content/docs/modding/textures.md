@@ -78,7 +78,7 @@ adds more by putting `ch4.pcx`, `ch5.pcx` and so on in its `pics` folder, as the
 `pics/ch<n>.tga` works too, and is used when there is no `.pcx` of that number. The pictures are counted from 1 up to the first
 number that has neither file, and at most 30. The options menu lists them as "none", 1, 2, 3 and so on. A `crosshair` value
 that has no picture draws no crosshair. The picture is centred on the view and drawn at its own size, times
-[`crosshairsize`](/modding/cvars/) and tinted by `crosshaircolor`. A `hires/` or PNG version of a picture (see
+[`crosshairsize`](/modding/cvars/), tinted by `crosshaircolor` and made see-through by `crosshairalpha`. A `hires/` or PNG version of a picture (see
 [Formats](#formats)) works as for any other.
 
 ## Colour handling { #colour }

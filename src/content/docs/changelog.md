@@ -23,6 +23,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - More crosshairs (as in MonkeyHarris's community patch): `crosshair` is no longer limited to 1 to 3. The options menu lists
   every picture `pics/ch1`, `ch2` and so on, up to 30, as `.pcx` or `.tga`. See
   [Crosshair pictures](/modding/textures/#crosshairs).
+- `crosshaircolor` also takes a colour written as three digits, such as `090` (red, green, blue, 0 to 9 each), or two colours
+  joined by a dash, such as `090-900`, that blend with the player's health (as in MonkeyHarris's community patch). The whole
+  numbers 0 to 6 work as before. The new `crosshairalpha` sets the crosshair's opacity. The options menu's colour list has the
+  community patch's entries, including two health blends, and "custom" for any other value, and shows the crosshair beside the
+  list. See [Console variables](/modding/cvars/).
 
 #### Changed
 
