@@ -22,7 +22,7 @@ files they do nothing. These settings that change the picture are on by default;
 
 | Setting | Default | Original | What the default changes |
 |---|---|---|---|
-| `gl_anisotropy` | `16` | `1` | Textures stay sharp at grazing angles. |
+| `gl_anisotropy` | `16` | `1` | Textures stay sharp at grazing angles. Textures with a nearest filter, such as with `gl_texturemode GL_NEAREST`, are drawn as in the original either way. |
 | `gl_pow2` | `0` | `1` | Images are uploaded at their own size, as with the 1.2 community patch. |
 | `gl_round_down` | `0` | `1` | An image rescaled to a power of two is rounded up, as with the 1.2 community patch. |
 | `r_directional_lighting` | `2` | `1` | Models that ask for directional lighting get an ambient floor. |
