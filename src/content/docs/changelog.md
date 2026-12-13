@@ -27,6 +27,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Fixed
 
+- Textures with transparency (sprites, fences, some skins) are drawn the same whatever `gl_driver` names, including a
+  library given by its path, and in the SDL build.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
