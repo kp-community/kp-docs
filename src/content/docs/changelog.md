@@ -26,8 +26,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Online play](/modding/online/#async).
 - While a demo plays, holding the left mouse button turns the view by hand, as in MonkeyHarris's community patch. Let go
   and the view returns to the recording. See [Watching demos](/players/online/#demos).
-- The third person camera keeps its look-up angle in range, and the sound follows the camera's direction, as in
-  MonkeyHarris's community patch.
+- The third person camera keeps its look-up angle in range. Sound panning and the name under the crosshair follow the
+  camera's direction instead of the player's aim, as in MonkeyHarris's community patch.
 
 #### Changed
 
