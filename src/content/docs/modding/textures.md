@@ -46,10 +46,10 @@ Two cvars control sizes:
 
 | Cvar | Default | Meaning |
 |---|---|---|
-| `gl_maxtexsize` | `4096` | Upper limit for **original-format** mipmapped images (TGA, PCX), keeping the aspect ratio. PNG, JPEG and `hires/` images are limited by the 4096 cap and the driver only. On a machine with less than 128 MB of memory the engine sets it to `128`. Saved in `config.cfg`. |
+| `gl_maxtexsize` | `4096` | Upper limit for **original-format** mipmapped images (TGA, PCX), keeping the aspect ratio. PNG, JPEG and `hires/` images are limited by the 4096 cap and the driver only. On a machine with less than 128 MB of memory the engine sets it to `128`. Not saved in `config.cfg`: set it in `autoexec.cfg` to keep a value. |
 | `gl_pow2` | `0` | `0` uploads images at their own size, as the community patch does; the game's own 2D pictures are still rescaled. `1` rescales every upload to a power of two, as the original game did. Saved in `config.cfg` (a config saved before this default keeps `1`). Needs `vid_restart`. |
 
-An old `config.cfg` that saved `gl_maxtexsize 128` or `256` (the original defaults) is overridden once, with the console
+An old `config.cfg` that holds `gl_maxtexsize 128` or `256` (the original defaults) is overridden once, with the console
 line `gl_maxtexsize 256 from config.cfg ignored once: the default is now 4096. Set it again to keep a limit.` The
 `cfg_version` cvar remembers that this happened, so a value you set afterwards is kept.
 

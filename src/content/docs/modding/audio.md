@@ -118,9 +118,9 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 
 | Name | Default | Archived | Meaning |
 |---|---|---|---|
-| `s_khz` | 22 | yes | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
+| `s_khz` | 22 | no | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
 | `s_volume` | 0.7 | yes | (original) sound effect volume |
-| `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit |
+| `s_loadas8bit` | 0 | no | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit |
 
 The impact sounds of [casings](/modding/casings/) are ordinary sound names (and may have sound sets): `sound`, `sound wood` and so on in an `X.eject`.
 

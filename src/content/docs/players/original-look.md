@@ -46,7 +46,7 @@ To use a modern feature, set its cvar, for example in the console or in `autoexe
 | Bloom on every map | `r_bloom 2` |
 
 **A config saved by an older version keeps its values.** Kingpin saves most of these settings in `main/config.cfg`. If
-an older version of this renderer saved, for example, `r_gunnear 1` or `gl_maxtexsize 4096` there (older versions
+an older version of this renderer saved, for example, `r_gunnear 1` there (older versions
 used those as defaults), those values stay in force. In the same
 way a config saved by a version before 1.2.0 holds `gl_pow2 1` (the default then); `set gl_pow2 0` and `vid_restart`
 give images at their own size. To get the original look, whatever the config holds, paste this into the console:

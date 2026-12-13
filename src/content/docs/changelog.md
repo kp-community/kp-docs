@@ -24,6 +24,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- Some cvars are no longer saved to `config.cfg` (as in MonkeyHarris's community patch): `cam_zofs`, `cam_speed`, `cam_dist`,
+  `rate`, `msg`, `cl_vwep`, `s_loadas8bit`, `s_khz`, `s_primary`, `gl_mode`, `gl_modulate`, `gl_finish`,
+  `gl_texturemode`, `gl_vertex_arrays`, `gl_maxtexsize` and the `gl_ext_swapinterval`, `gl_ext_palettedtexture`,
+  `gl_ext_multitexture`, `gl_ext_pointparameters`, `gl_ext_compiled_vertex_array` and `gl_3dlabs_broken` settings.
+  An old `config.cfg` that sets them still applies them once, and the game does not write them back; set one in
+  `autoexec.cfg` to keep it. `msg` now defaults to 0. The `soundlistout` command is removed. See
+  [Console variables](/modding/cvars/).
 
 #### Fixed
 

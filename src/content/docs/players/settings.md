@@ -11,6 +11,8 @@ Type a setting's name in the console to see its value, or `name value` to change
 `CVAR_ARCHIVE` flag: the game writes them to your config and they survive a restart. The others go back to their
 default each time unless you set them in `autoexec.cfg`.
 
+Some settings that were saved before are not saved any more, as in the community patch: `gl_mode`, `gl_modulate`, `gl_finish`, `gl_texturemode`, `gl_maxtexsize` and the `gl_ext_*` and `gl_3dlabs_broken` settings. A `config.cfg` that already holds them still applies them at the next start, and the game does not write them back; set one in `autoexec.cfg` to keep it.
+
 Some settings only apply to things loaded after the change. Where the table says **vid_restart**, type `vid_restart`
 in the console (or restart the game) to see the change. Where it says **next map**, load a map again.
 
@@ -22,7 +24,7 @@ the renderer restart the video system by itself at the next frame.
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
 | `vid_fullscreen` | `0` | saved | 1 = fullscreen, 0 = a window. Fullscreen is a topmost window at the top left corner, the size of the chosen mode. When it loses focus (Alt-Tab) it minimises, and it comes back to the front when you return. If fullscreen is not possible in the chosen mode, the renderer falls back to a window. |
-| `gl_mode` | `3` | saved | The video mode number from the game's mode list. An invalid mode is refused and the previous one is kept. |
+| `gl_mode` | `3` | no | The video mode number from the game's mode list. An invalid mode is refused and the previous one is kept. |
 | `vid_size` | (empty) | saved | A window size written as `WxH`, in place of the `gl_mode` size. Only an engine with the extended interface reads it; the retail `kingpin.exe` 1.21 ignores it. With `vid_nativefs 1` the renderer writes the window's size here when you resize the window. |
 | `vid_nativefs` | `0` | saved | With `vid_fullscreen 1`: `1` ("desktop") = fullscreen at the desktop's own resolution; the Windows display mode is never changed or touched. `0` ("same") = the `vid_size` / `gl_mode` size, with a display mode change; this is the only case where the Windows resolution changes, and it is restored when the game exits or loses focus. In a window: with `1` the window gets a normal frame and can be resized by dragging; the picture follows the window size (at least 320x240). |
 | `vid_xpos`, `vid_ypos` | `0`, `0` | no | The window's position on the desktop, in windowed mode. |
@@ -34,18 +36,18 @@ the renderer restart the video system by itself at the next frame.
 | `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |
 | `gl_drawbuffer` | `GL_BACK` | no | Draw into `GL_BACK` (normal) or `GL_FRONT`. |
 | `gl_allow_software` | `0` | no | 1 = accept a pixel format the driver does not accelerate. |
-| `gl_3dlabs_broken` | `1` | saved | On 3Dlabs cards: 1 = do not change the display mode. Has no effect on other cards. |
+| `gl_3dlabs_broken` | `1` | no | On 3Dlabs cards: 1 = do not change the display mode. Has no effect on other cards. |
 | `cl_stereo` | `0` | no | Stereo rendering, on drivers with a stereo pixel format. Turned off if the driver has none. |
 
 ## Textures
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `gl_texturemode` | `GL_LINEAR_MIPMAP_NEAREST` | saved | Texture filtering. One of `GL_NEAREST`, `GL_LINEAR`, `GL_NEAREST_MIPMAP_NEAREST`, `GL_LINEAR_MIPMAP_NEAREST`, `GL_NEAREST_MIPMAP_LINEAR`, `GL_LINEAR_MIPMAP_LINEAR`. Applies at once. |
+| `gl_texturemode` | `GL_LINEAR_MIPMAP_NEAREST` | no | Texture filtering. One of `GL_NEAREST`, `GL_LINEAR`, `GL_NEAREST_MIPMAP_NEAREST`, `GL_LINEAR_MIPMAP_NEAREST`, `GL_NEAREST_MIPMAP_LINEAR`, `GL_LINEAR_MIPMAP_LINEAR`. Applies at once. |
 | `gl_anisotropy` | `16` | saved | Anisotropic filtering level for world and model textures. 1 = off; higher values (a value above what the driver allows is lowered to that maximum) keep textures sharp at grazing angles. Applies at once. |
 | `r_hires` | `1` | saved | 1 = use images from the `hires/` folder when they exist; 0 = skip it. **vid_restart** |
 | `gl_pow2` | `0` | saved | 0 = upload images at their own size, as the 1.2 community patch does (the game's own 2D pictures are still rescaled to a power of two, as in the original). 1 = rescale every image to a power of two, as the original renderer did. **vid_restart** |
-| `gl_maxtexsize` | `256` | saved | Largest side, in pixels, of a mipmapped texture loaded from an original TGA or PCX file. The aspect ratio is kept. 256 is what the original game used. Larger values (512 up to 4096) let large original textures load at more of their own size. PNG/JPEG replacements and `hires/` images are not limited by it. **vid_restart** |
+| `gl_maxtexsize` | `256` | no | Largest side, in pixels, of a mipmapped texture loaded from an original TGA or PCX file. The aspect ratio is kept. 256 is what the original game used. Larger values (512 up to 4096) let large original textures load at more of their own size. PNG/JPEG replacements and `hires/` images are not limited by it. **vid_restart** |
 | `gl_picmip` | `0` | no | Halve texture sizes this many times (saves memory, looks blurrier). |
 | `gl_round_down` | `0` | no | When an image must be rescaled to a power of two, round its size down (1) or up (0). The original game used 1; this default matches the 1.2 community patch. |
 | `intensity` | `2` | no | Multiplies texture colours as they load. The minimum is 1. Higher is brighter. **vid_restart** |
@@ -53,7 +55,7 @@ the renderer restart the video system by itself at the next frame.
 | `gl_tex_clarity_radius` | `2` | saved | Clarity blur radius, in 1/32 of the texture size (0.5 to 8). **vid_restart** |
 | `gl_tex_sharpen` | `0.5` | saved | Strength of the light sharpen that comes with clarity (0 to 4). **vid_restart** |
 | `gl_tex_clarity_limit` | `0.06` | saved | Local contrast above which the clarity boost is reduced (0.01 to 1). **vid_restart** |
-| `gl_ext_palettedtexture` | `0` | saved | Use 8-bit paletted textures, on old drivers that have `GL_EXT_shared_texture_palette`. |
+| `gl_ext_palettedtexture` | `0` | no | Use 8-bit paletted textures, on old drivers that have `GL_EXT_shared_texture_palette`. |
 
 The four clarity settings refuse values outside their range: the console prints a line and keeps the last good value.
 
@@ -68,7 +70,7 @@ keeps the original's logical size, so texture alignment and HUD layout do not ch
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `gl_modulate` | `1` | saved | Scales lightmap brightness on the world and on models. |
+| `gl_modulate` | `1` | no | Scales lightmap brightness on the world and on models. |
 | `gl_dynamic` | `1` | no | 1 = dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_flashblend` | `0` | no | 1 = draw dynamic lights as glowing balls instead of lighting surfaces. |
 | `r_worldshader` | `0` | saved | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `gl_monolightmap 0`. |
@@ -95,7 +97,7 @@ When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelight
 | `gl_fog` | `1` | saved | Map fog. A map overlay can also turn fog off for its map. |
 | `gl_reflections` | `1` | no | Surfaces flagged as reflective get their extra reflection pass. |
 | `gl_polyblend` | `1` | no | Full-screen colour tints (damage flash, underwater). |
-| `gl_ext_pointparameters` | `1` | saved | Size particles by distance using `GL_EXT_point_parameters`. |
+| `gl_ext_pointparameters` | `1` | no | Size particles by distance using `GL_EXT_point_parameters`. |
 | `gl_particle_min_size` | `2` | no | Smallest particle size, in pixels, with point parameters. |
 | `gl_particle_max_size` | `40` | no | Largest particle size, in pixels, with point parameters. |
 | `gl_particle_att_a`, `gl_particle_att_b`, `gl_particle_att_c` | `0.01`, `0.0`, `0.01` | no | Particle distance attenuation (constant, linear, quadratic terms). |
@@ -170,7 +172,7 @@ These are for finding problems and comparing builds. They can change the picture
 | `gl_showtris` | `0` | no | 1 = draw polygon outlines. |
 | `gl_clear` | `0` | no | 1 = clear the screen every frame. |
 | `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off. |
-| `gl_finish` | `0` | saved | Wait for the card to finish each frame. Only acts with a 3dfx driver. The original game used 1; this default matches the 1.2 community patch. |
+| `gl_finish` | `0` | no | Wait for the card to finish each frame. Only acts with a 3dfx driver. The original game used 1; this default matches the 1.2 community patch. |
 | `gl_nobind` | `0` | no | 1 = do not bind textures (performance test). |
 | `gl_log` | `0` | no | 1 = log every OpenGL call to `gl.log` in the game directory. Very slow. |
 | `r_showbbox` | `0` | no | 1 = draw model bounding boxes. |
@@ -197,7 +199,7 @@ These are for finding problems and comparing builds. They can change the picture
 These are registered so that existing configs load cleanly, but this renderer does not use them: `gl_vertex_arrays`,
 `gl_ext_swapinterval`, `gl_ext_compiled_vertex_array`, `gl_nosubimage`, `gl_playermip`, `gl_skymip`,
 `gl_particle_size`, `r_detail_scale`, `r_detail_dist`. `r_detail_alpha` (default `0.2`) only gates the `r_speeds`
-output. `gl_ext_multitexture` (default `1`, saved) should stay at 1: at 0, map overlays, per-pixel world lighting,
+output. `gl_ext_multitexture` (default `1`) should stay at 1: at 0, map overlays, per-pixel world lighting,
 bloom and some replacement-model images are not available (see [Requirements](/players/requirements/#what-is-optional)).
 
 ## Console commands
