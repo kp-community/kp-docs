@@ -87,8 +87,9 @@ In an `effect N:` block, `ramp` outside particles 50 to 52 and `lifetime` on par
 In 1999 the blend function of a sprite depends on its type. Types 9, 16, 128, 110 and 111 are additive, and so are sprites that
 carry the light-flare or additive flag. Type 8 is additive only on 3dfx cards. The others use alpha. Particles, weather
 triangles and beams have no blend function of their own: they use whatever function was last set. For the beams that are not
-opaque, such as the beams of lasers, that is the function that adds: they are drawn after the glass and the water and before
-the particles, so glass or water in front of a beam hides it. The original drew them blended, with the other translucent
+opaque, such as the beams of lasers, that is the function that adds: they are drawn after the glass, the water and the
+sprite effects and before the particles, so glass or water in front of a beam hides it, and a beam adds over smoke or an
+explosion behind it. The original drew them blended, with the other translucent
 entities, before the glass, and glass in front of a beam tinted it.
 Sprites that carry a colour modulation draw with alpha. `blend = auto` keeps all of that. An explicit value is the
 effect's own function, whatever state was carried over.

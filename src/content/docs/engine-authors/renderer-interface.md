@@ -186,7 +186,7 @@ the engine declares them in `refimport_t`.
   `RF_TRANSLUCENT`. `skinnum` is the colour as `0x00BBGGRR` (not a palette index), `alpha` the alpha and `scale` a size in
   units: half the width of the strip's wide pass (its narrow pass is 1.25 units), or half the side of the flare. With
   `RF2_TRAIL_BEAM`, `origin` and `oldorigin` are the ends; with `RF2_TRAIL_FLARE`, `oldorigin` is the unit normal of the
-  surface the flare lies on. Both are drawn after the alpha surfaces, adding to what is behind them, as every beam that is
+  surface the flare lies on. Both are drawn after the alpha surfaces and the sprite effects, adding to what is behind them, as every beam that is
   not opaque is.
 
 ### Other structures

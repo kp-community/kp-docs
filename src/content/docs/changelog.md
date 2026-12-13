@@ -34,7 +34,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   unless the server sends another colour, and the flare and the light take it. The railgun's muzzle flash has the same colour,
   where it was bluish. There is no setting for the old look. For the server's side, see
   [Online play: the railgun's colour](/modding/online/#rail-colour) (as in MonkeyHarris's community patch).
-- Beams that are not opaque, such as the beams of lasers, are drawn after the glass and the water, and add to what is behind them.
+- Beams that are not opaque, such as the beams of lasers, are drawn after the glass, the water and the sprite effects, and add to what is behind them.
   A beam that is behind glass or water is hidden by it, as the sprite effects and the particles are, where it was seen through
   it. See [Effects: blend under `blend = auto`](/modding/effects/#blend-under-blend-auto)
   (as in MonkeyHarris's community patch).
