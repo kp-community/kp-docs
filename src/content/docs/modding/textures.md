@@ -86,11 +86,12 @@ Which images get which table (the `texture scale = auto` rule, which is the orig
 | MD2 model skins | intensity, then gamma |
 | MDX model skins | gamma only |
 | Sprites | gamma only |
-| Pictures (not mipmapped) | gamma only |
+| Pictures (not mipmapped) | gamma only, at any size |
 | `pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga` | none: uploaded as they are (console fonts and background) |
 | Sky images (not mipmapped), and the explosion and smoke sheets and fire screen overlay that load the same way | gamma only, with the exponent raised by 0.4 (darker than the world at the same `vid_gamma`), at any size |
 
-A picture that is already a power of two and within the size cap is uploaded unchanged, without either table.
+Every upload takes its tables, also an image uploaded at its own size (as in MonkeyHarris's community patch; the original
+game left a picture or sky image that was already a power of two unchanged).
 
 ### Why a texture from Blender can look brighter
 
@@ -190,7 +191,7 @@ texture clarity = 0
 
 Writing `texture clarity radius` or `texture sharpen` without `texture clarity` turns the filter on with the `gl_tex_clarity` value, or 1.4
 when that is 0. The cvars apply to every image that is not set by its own `.props`; a `.props` key overrides the cvar for that image only.
-A picture that is already a power of two and within the size cap is uploaded unchanged, so it is not filtered.
+A picture or sky image is filtered only when its own `.props` asks for it.
 
 **Transparent textures.** An image with any alpha below 255 is filtered with the blur weighted by alpha, so the see-through texels add nothing
 and a cut-out edge (a fence, a grate) gets no halo. The alpha channel is never changed, and fully transparent texels keep their colour.
