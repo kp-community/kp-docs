@@ -34,13 +34,14 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
 | `r_lightflares` | 1 | yes | The maps' light flares (coronas). Menu entry "flares" (Video), as in the community patch. |
 | `crosshaircolor` | 0 | yes | Crosshair colour, as in the community patch's "crosshair color". 0 is the original (untinted), 1 white, 2 green, 3 blue, 4 yellow, 5 magenta, 6 cyan. The colour multiplies the picture's own colour. Crosshair 1 is white, while 2 and 3 are red, so on those only white, yellow and magenta show. It needs a renderer with `DrawPicColor` (the one shipped with this engine). With any other renderer, or with `crosshairsize` below 1, the crosshair is drawn untinted. |
-| `showfps` | 0 | yes | 1 shows frames per second and the longest frame of the last second. |
+| `showfps` | 0 | yes | 1 shows frames per second and the longest frame of the last second. A demo that does not play at normal speed shows its speed, time and position instead (also with 0). |
 | `cl_adjustfov` | 1 | yes | Wide screens widen the horizontal angle (Hor+). `fov` is the angle at 4:3. Menu label "fov scaling". `retail.cfg` sets 0. |
 | `fov` | 90 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 90 gives 106 x 74 degrees. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
 | `cl_gunanyfov` | 1 | yes | The view weapon keeps its own projection (`cl_gunfov`) at any `fov`. 0 draws it with the world's projection, as in 1999, which hides it above `fov` 90. |
 | `cl_gunfov` | 90 | yes | The view weapon's own field of view (4:3 basis, like `fov`). The weapon looks the same at any `fov`. Range 1 to 179; any other value is refused with a console line. |
 | `cl_demofov` | 0 | yes | Demo playback. 0 plays the fov the demo was recorded with. 1 to 179 plays demos at this fov; a zoom in the demo keeps its ratio. Live play is not affected. Any other value is refused with a console line. |
 | `cl_demofov_base` | 90 | no | The recording player's own `fov`, which `cl_demofov` replaces (1 to 179). |
+| `cl_demowait` | 0 | yes | Demo playback. 1 keeps a demo that reaches its end on its last frame, where it can be wound back, instead of ending it (a `timedemo` still ends). 0 ends it, as in the original. The mouse wheel controls the speed of a playing demo: see [Watching demos](/players/demos/). |
 | `r_gunnear` | 4 | yes | The view weapon's near clipping distance in units, 0.1 to 4. Arms and parts of a first-person model nearer than this to the eye are cut. 4 is the 1999 value. The world always uses 4. Lower values such as 1 keep a weapon that comes close to the eye from being cut open. Any other value is refused with a console line. |
 
 ## Textures and files
@@ -182,7 +183,7 @@ These are for people debugging the engine or checking a mod. They are not archiv
 | Name | Meaning |
 |---|---|
 | `developer` | 1 prints the replacement and rank messages. |
-| `timescale` | Game speed (default 1): 0.05 plays a demo or the game at a twentieth of real time, 2 at double speed. It is exact at any frame rate. The game clock counts whole milliseconds, so the frame rate is at most 1000 x `timescale`: a frame that would advance the game by less than a millisecond is not drawn. Connecting and loading are slowed too. It is a cheat on a multiplayer server (reset to 1). |
+| `timescale` | Game speed (default 1): 0.05 plays a demo or the game at a twentieth of real time, 2 at double speed. It is exact at any frame rate. The game clock counts whole milliseconds, so the frame rate is at most 1000 x `timescale`: a frame that would advance the game by less than a millisecond is not drawn. Connecting and loading are slowed too. It is a cheat on a multiplayer server (reset to 1). A demo's playback speed (the mouse wheel, [Watching demos](/players/demos/)) multiplies it. |
 | `r_sfx_gametime` | 1 takes the age of sprite effects from game time instead of the wall clock (deterministic timedemo shots). Default 0. |
 | `r_profile`, `r_profreport` | Timings of each step of the renderer's frame: the cvar switches it on, the command prints the report. |
 | `r_framecap N`, `r_framecap_pics`, `r_framecap_gap`, `r_framecap_from` | The next N frames (at most 32) as shown, copied on the GPU without slowing the game, then written to `framecap/RUN/` with a log of frame times, view and changed pixels. `r_framecap_pics` (default 1): -1 logs up to 20000 frames without pictures. `r_framecap_from T` starts at the game time T in seconds. |

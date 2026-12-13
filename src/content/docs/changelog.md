@@ -20,6 +20,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
+  MonkeyHarris's community patch). `cl_demowait 1` keeps a demo on its last frame instead of ending it. The speed and the
+  time into the demo show on the screen. See [Watching demos](/players/demos/).
 
 #### Changed
 
@@ -27,6 +30,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Fixed
 
+- A demo recorded at more than 10 updates a second plays at the speed it was recorded at, not slower (as in MonkeyHarris's
+  community patch).
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
