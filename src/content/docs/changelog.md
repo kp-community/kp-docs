@@ -47,8 +47,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   patch). `burn_pickcolor` also picks the map's colour, without earlier burn marks.
 - Dynamic lights on a model under directional lighting (`r_directional_lighting 1` or `2`) fall off as (intensity - distance) / 255,
   so they reach farther, and are taken 30 units higher for the weapon model. Each light shades the model from its own direction, not
-  from that of the last static light, and a light exactly at the model's origin (the muzzle flash, which `r_gunflashlight` adds on its
-  own) is not counted twice (as in MonkeyHarris's community patch).
+  from that of the last static light, with its own colour and strength (several lights no longer brighten each other), and a light
+  exactly at the model's origin (the muzzle flash, which `r_gunflashlight` adds on its own) is not counted twice (as in MonkeyHarris's
+  community patch).
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 
