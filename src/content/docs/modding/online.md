@@ -121,8 +121,10 @@ play.example.com:31500
   ping and the name, which has the rest of the row. Servers are ordered by the players, most first (as in
   MonkeyHarris's community patch): empty servers come last, servers with the same count are ordered by name, ignoring case, then by
   arrival order, and one that does not report its players comes after the empty ones. A server that answers again can move to
-  another row; the cursor stays on the server it was on. With a server selected, the status line shows its address. Servers that
-  do not answer are not listed. The ping is the time from sending the query to the first
+  another row; the cursor stays on the server it was on. With a server selected, the status line shows its address. When the
+  list is full, a new server with players takes the place of the last one if it comes before it; a new empty server, or one that
+  does not report its players, is not listed (the console says so once: `server list full (128 servers); servers with fewer
+  players are not shown`). Servers that do not answer are not listed. The ping is the time from sending the query to the first
   reply datagram of that address. Up, down, Page Up, Page Down and the mouse wheel scroll; Enter connects.
 - The address book menu is unchanged.
 

@@ -24,7 +24,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The join-server list is ordered by the players, most first, then by name, instead of by ping, and the status line shows the
-  address of the selected server (as in MonkeyHarris's community patch). See
+  address of the selected server. When the list is full (128 servers), a new server with players pushes out the last one; a new
+  empty one is not listed (both as in MonkeyHarris's community patch). See
   [Hosting: the server list](/modding/online/#servers-txt).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
