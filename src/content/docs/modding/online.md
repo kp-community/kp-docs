@@ -223,6 +223,21 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
 
 With `g_features` 0, `imageindex` is unchanged.
 
+## The railgun's colour { #rail-colour }
+
+The railgun's shot is drawn in a colour that a game can choose for each shot. The colour is three decimal digits, red, green
+and blue, each 0 to 9: `922` is red (the default), `292` green, `229` blue, `990` yellow, `999` white. To set it, a game
+sends `svc_muzzleflash3` (3) in the same frame as the shot, before the shot's muzzle flash and `TE_RAILTRAIL`, with the entity
+number set to the colour plus 1, and the flash number 2:
+
+```
+svc_muzzleflash3, short (colour + 1), byte 2
+```
+
+The colour applies to that frame only, so a game sends it with every shot that is not red. It colours the beam, the flare, the
+light and the railgun's muzzle flash (`MZ_RAILGUN`) of that frame. The 1999 client ignores the message, and a server that does
+not send it gives red shots. The protocol is unchanged (32). Community Kingpin reads it as the 1.2 community patch does.
+
 ## PAK files and `redownload` { #pak-files }
 
 **Which PAK files.** At the start of the precache the client looks at every configstring of the server. Each name ending in
