@@ -227,7 +227,22 @@ The console line and the chat line (`messagemode`, `messagemode2`) are edited wi
 | Backspace, Ctrl+H | Remove the character before the cursor. |
 | Delete | Remove the character at the cursor. |
 | Ctrl+V, Shift+Insert | Paste the first line of the clipboard at the cursor. |
-| Any other key | Is typed at the cursor. |
+| Characters typed (from your keyboard layout) | Inserted at the cursor; see below. |
+
+The console line and the chat line type the characters your keyboard layout makes. A QWERTZ or AZERTY keyboard types its
+own letters, and AltGr combinations such as `@` and `{` on a German layout work.
+
+- The console takes typing when it is open, and also when it is shown because no game is running. In chat, a typed `"` is
+  stored as `~`, so it cannot end the quoted text of the `say` command.
+- Only printable ASCII characters are typed. Characters outside ASCII, such as accented letters, are not typed.
+- The console key (left of 1) opens and closes the console and types nothing, whatever your layout puts on it; backquote
+  and `~` are not typed in the console or chat.
+- Ctrl or Alt with a letter types nothing (Ctrl+V pastes, Ctrl+L clears the console).
+- The keypad's number keys and its dot type their digit only with NumLock on. With NumLock off they act as the cursor
+  keys (Home, End, Left, Right, Up, Down, PgUp, PgDn, Insert, Delete). The keypad's `/`, `*`, `-` and `+` always type.
+- Typed characters repeat while a key is held.
+- Key binds still use the key itself, not the character, so a bind on a key works whatever the layout types for it.
+  Menu text fields (player name, server name, address book) are not changed.
 
 A chat line can be 130 characters long. In the console, PgUp and PgDn scroll three lines, and so does the mouse wheel
 (while the console is open, and also while it is shown because no game is running). Enter does not add a line to the

@@ -23,6 +23,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console and chat lines have a cursor (as in MonkeyHarris's community patch): Left, Right, Ctrl+Left, Ctrl+Right, Home,
   End, Delete, and typing and pasting at the cursor. See [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
 - The mouse wheel scrolls the console (as in MonkeyHarris's community patch).
+- The console and chat lines type the characters your keyboard layout makes (as in MonkeyHarris's community patch), so
+  non-US layouts and AltGr work. Ctrl or Alt with a letter types nothing, and the keypad's number keys type only with
+  NumLock on; with it off they move the cursor and scroll like the cursor keys. The console key types nothing on any
+  layout. Typed characters repeat while a key is held. See
+  [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
 
 #### Changed
 
