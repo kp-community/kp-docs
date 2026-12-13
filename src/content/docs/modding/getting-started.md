@@ -37,10 +37,15 @@ The game reads files from game directories. The stock one is `main`. A mod has i
 `+set game <mod>`. A mod directory has higher priority than `main`.
 
 You can also change the game while the game runs, with `game <mod>` (it takes effect when the next map or server starts;
-`game main` or an empty name goes back to `main`). The settings are saved first, and the video and the sound are not
-restarted (as in MonkeyHarris's community patch). Sounds, models and textures of the map are loaded again with the next map.
-Pictures that were already loaded (the console font, menu and HUD pictures, the colour palette) keep their look until you
-type `vid_restart`, so run it after switching to a mod that replaces them.
+`game main` or an empty name goes back to `main`). The settings are saved first, to the `config.cfg` of the directory
+being left, and the video and the sound are not restarted (as in MonkeyHarris's community patch). Models are loaded again
+with the next map, but anything already loaded that the new game uses under the same name keeps its old look or sound:
+pictures (the console font, menu and HUD pictures, the colour palette) and textures until you type `vid_restart`, sounds
+until `snd_restart`. Run them after switching to a mod that replaces such files.
+
+Settings changed after a game change are saved in that game's `config.cfg`, so they do not apply the next time Kingpin
+starts without the mod. Once the game has changed, the Options, Customize Controls, Video and Player Setup menus say so
+at the bottom left, above the version (as in MonkeyHarris's community patch).
 
 ```text
 Kingpin/
