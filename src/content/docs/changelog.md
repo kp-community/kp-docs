@@ -20,7 +20,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
-- `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder (as in MonkeyHarris's community patch).
+- `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder on a local drive (as in MonkeyHarris's community patch).
   See [Playing a demo](/players/online/#demos).
 
 #### Changed

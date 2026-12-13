@@ -30,7 +30,7 @@ For downloads, see [Faster downloads](/modding/online/#fast-downloads).
 ## Playing a demo { #demos }
 
 `demomap name.dm2` plays a demo from the `demos` folder. Give the full path, such as `demomap "D:\Videos\run one.dm2"`,
-to play a demo from anywhere (as in MonkeyHarris's community patch). The name or path can end in `.dm2` in any case, and the
+to play a demo from any folder on a local drive (as in MonkeyHarris's community patch). The name or path can end in `.dm2` in any case, and the
 same goes for the `.cin`, `.pcx` and `.tga` files that `map` and `demomap` can show.
 
 Playing a demo, a cinematic or a picture does not start the game library, so these start faster, and the console command `sv`
