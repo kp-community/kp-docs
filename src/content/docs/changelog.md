@@ -28,9 +28,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `.dm2`, `.cin`, `.pcx` and `.tga` are recognised in any case, so `DEMO1.DM2` plays (as in MonkeyHarris's community patch).
 - Cinematics, demos and pictures run without the game library, and the server restarts when going between them and a map (as
   in MonkeyHarris's community patch). `gamemap` writes its autosave only when a game is running.
-- While a demo plays, the server ignores a late `begin` from the previous map and queries from the network (as in
-  MonkeyHarris's community patch).
-
+- While a demo plays, the server ignores a late `begin` from the previous map, and connection requests, queries and `rcon`
+  from the network (as in MonkeyHarris's community patch).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed

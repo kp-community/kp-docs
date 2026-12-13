@@ -35,8 +35,8 @@ same goes for the `.cin`, `.pcx` and `.tga` files that `map` and `demomap` can s
 
 Playing a demo, a cinematic or a picture does not start the game library, so these start faster, and the console command `sv`
 answers `No game loaded.` Going from one to a map, or the other way, restarts the server as `map` does. A `begin` that arrives
-late from the previous map no longer restarts a demo, and while a demo plays the server does not answer queries from the
-network. Going from a map to a cinematic, demo or picture no longer writes an autosave of it.
+late from the previous map no longer restarts a demo, and while a demo plays the server ignores connection requests, queries
+and `rcon` from the network. Going from a map to a cinematic, demo or picture no longer writes an autosave of it.
 
 A path in a command line, such as `kingpin.exe +demomap "C:\Demos\run.dm2"`, must not contain spaces, `+` or `-`: the
 command line is split at those.
