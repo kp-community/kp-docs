@@ -24,12 +24,17 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   again (as in MonkeyHarris's community patch). Its bars are in steps of 15 ms. See [Cvars](/modding/cvars/#network-and-frame-rate).
 - The graph keeps 4096 samples, is as wide as the screen, and has a translucent background set by the new `graphalpha`; a bar
   taller than `graphheight` is cut off instead of wrapping around (as in MonkeyHarris's community patch).
+- `cl_stats 1` also counts the weather particles and shows the entities in the server frame (`fent`); `r_speeds` shows the
+  live effect sprites (`sprt`). `host_speeds` prints no frames-per-second figure and only for a frame that took time (as in
+  MonkeyHarris's community patch).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - `showfps` reads "FPS: n | m" (frames in the last second and the longest frame in milliseconds), in larger characters that
-  grow with the screen height (as in MonkeyHarris's community patch).
+  grow with the screen height (as in MonkeyHarris's community patch). The speed line of a demo is drawn the same way.
+- `fixedtime` no longer fixes the length of a frame in normal play (as in MonkeyHarris's community patch). A console script
+  run (`in_script 1` on the command line) still uses it.
 
 #### Fixed
 
