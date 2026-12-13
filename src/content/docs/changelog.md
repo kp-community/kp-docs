@@ -25,6 +25,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - Text and pictures are drawn with smooth edges, as in MonkeyHarris's community patch: the console, notes and scoreboard characters are blended instead of cut at the alpha test, which is now off in 2D drawing. There is no cvar for the old look of the characters; `r_picblend 0` still gives pictures their hard edges.
+- The console, the notes at the top of the screen and the HUD's text are drawn with the scoreboard font, as in MonkeyHarris's community patch: capital letters, a glyph of about 13 pixels on an 8 pixel advance, and no alternate font. The text is tinted, and the console colours a line by its level: errors red, warnings yellow, debug and trace messages grey. The 1999 font cannot be restored (see [The original look](/players/original-look/)). The console size (`con_scale`) scales the font too.
 
 #### Fixed
 

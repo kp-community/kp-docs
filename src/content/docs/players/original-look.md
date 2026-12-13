@@ -32,8 +32,15 @@ files they do nothing. These settings that change the picture are on by default;
 | `r_alphalightmaps` | `1` | `0` | Masked and translucent brush entities get the lightmap pass. |
 | `r_picblend` | `1` | `0` | Pictures (HUD, menus) have smooth see-through edges. |
 | (none) | blended | alpha-tested | Characters of the console, notes and the scoreboard have smooth edges. No cvar turns this off. |
+| (none) | scoreboard font | original font | The console, the notes and the HUD's names and numbers are drawn with the scoreboard font (see below). No cvar turns this off. |
 
-The block at the end of this section sets all of them, and the rest, back to the original look.
+The block at the end of this section sets all of them, and the rest, back to the original look, with one exception: the font.
+
+**The 1.21 font of the console and the HUD text cannot be restored.** As in MonkeyHarris's community patch, the console, the
+notes at the top of the screen and the HUD's text (`DrawString`) are drawn with the scoreboard font: capital letters only
+(lowercase letters are shown as capitals), no alternate font behind the high bit, and tinted. No cvar or `retail.cfg` brings
+the 1999 characters back; `con_scale 1` gives the original size. Console lines are coloured by their log level: errors red,
+warnings yellow, debug messages grey and everything else the default tint.
 
 To use a modern feature, set its cvar, for example in the console or in `autoexec.cfg` in the game's `main` folder:
 
