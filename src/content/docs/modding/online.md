@@ -121,15 +121,16 @@ play.example.com:31500
   players, the game type (GameSpy replies only) and the ping. Servers are ordered by ping; one without a measured ping comes
   last, in arrival order. Servers that do not answer are not listed. The ping is the time from sending the query to the first
   reply datagram of that address. Up, down, Page Up, Page Down and the mouse wheel scroll; Enter connects.
-- While the menu is open the pings are measured again: one second after a search, and once more a second later, the game sends
-  the queries of that search again (to the first 50 addresses queried) and the list shows the new ping. After that nothing more is
-  sent until the next search.
+- While the menu is open, servers that have not answered are asked again, so one lost packet does not leave a server out: one
+  second after a search, and once more a second later, the game sends the query again to those of the first 50 addresses queried
+  that have not answered yet. A server that answered keeps the ping it was listed with. After that nothing more is sent until the
+  next search.
 - A new search clears the list and asks the master server. Within 60 seconds of the last one, opening the menu again or pressing
   "refresh server list" keeps the servers listed and only sends the queries again, so the pings are measured again.
 - The search queries the address book cvars `adr0` to `adr126` (the original game used `adr0` to `adr15`); an address set in
-  more than one of them is queried once (the first 50 distinct addresses are checked for repeats). The address book menu still
-  shows and edits its nine entries; set the others in the console (`set adr20 203.0.113.7:31510 a`) or in your config. The
-  console command `pingservers` follows the same 60-second limit as the menu.
+  more than one of them is queried once. The address book menu still shows and edits its nine entries; set the others in the
+  console (`set adr20 203.0.113.7:31510`), and put that line in `main\autoexec.cfg` to keep it. The console command
+  `pingservers` follows the same 60-second limit as the menu.
 
 ## Faster downloads { #fast-downloads }
 
