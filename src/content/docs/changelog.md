@@ -35,6 +35,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break, closing its console window, logging off and system
+  shutdown, as with the quit command: connected players are told the server has gone and the log is closed. Before,
+  the process ended at once and players waited for a timeout.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
