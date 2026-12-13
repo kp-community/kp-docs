@@ -226,6 +226,9 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 Notes:
 
+- Translucent surfaces (`trans33`, `trans66`) have a lightmap. The light the map baked on them is ignored: they start at the
+  texture's own brightness, and dynamic lights and light paint add to it. Water (`warp`) has no lightmap. A surface with the
+  `alpha` flag is lit by the map's baked light like any wall.
 - The world has no light direction, so a specular highlight comes from **dynamic lights only**. `specular = 1` on its own
   adds nothing, because the original game never drew a highlight there either. A surface takes the new shader only when its
   `.props` changes a shader value (`lighting rgb`, `specular`/`roughness`, `env`/`env strength`, or `alpha = mask` on an

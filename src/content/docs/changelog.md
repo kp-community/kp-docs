@@ -24,6 +24,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- Glass and other translucent surfaces (`trans33`, `trans66`) are lit: dynamic lights and light paint reach them, as in MonkeyHarris's community patch.
+  They start at the brightness they always had, so a map looks the same until a light is near. Water stays unlit.
+  Wire fences (`alpha`) keep the baked light of the map instead of being drawn at full brightness.
 
 #### Fixed
 
