@@ -20,13 +20,24 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
+  (as in MonkeyHarris's community patch). `s_reverb 1`, the default, is the original's echo; `s_reverb 0` is no reverb. See
+  [Audio: room reverb](/modding/audio/#reverb).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The pitch variation the game asks for now plays on 8-bit sounds too (also with `s_loadas8bit 1`), as in MonkeyHarris's community patch.
+- A sound a little to one side of you is no longer made louder in that ear: the left and right levels follow the direction smoothly, as in
+  MonkeyHarris's community patch.
+- `vid_restart` no longer stops the sounds that are playing, as in MonkeyHarris's community patch.
+- With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
+  MonkeyHarris's community patch.
 
 #### Fixed
 
+- The original's room echo (`s_reverb_test`) is on the sounds of your own player, not on those of entity 1 whoever that is, in multiplayer and
+  demos (as in MonkeyHarris's community patch). It is for 16-bit sounds only.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.

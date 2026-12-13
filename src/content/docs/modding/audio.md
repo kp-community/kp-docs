@@ -120,9 +120,24 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 |---|---|---|---|
 | `s_khz` | 22 | yes | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
 | `s_volume` | 0.7 | yes | (original) sound effect volume |
-| `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit |
+| `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit. The pitch variation the game asks for plays on 8-bit sounds too, as in the community patch. |
+| `s_reverb` | 1 | yes | 0: no reverb. 1: the original's room echo (see above). 2 or more: the [room reverb](#reverb). |
 
 The impact sounds of [casings](/modding/casings/) are ordinary sound names (and may have sound sets): `sound`, `sound wood` and so on in an `X.eject`.
+
+### Room reverb { #reverb }
+
+`s_reverb 2` (or more) replaces the original's echo with a reverb that follows the room you are in, as in the community patch. Once you have moved a
+few steps, the game measures how far the nearest wall is above, below and to each side of you. A small, closed room gets a stronger and longer reverb; a
+wide-open place, or one under the sky, gets almost none. A soft floor (fabric or gravel) takes a little off, and a fence does not count as a wall. Under
+water the whole sound is dulled. Inside a solid brush there is no reverb.
+
+The reverb is added to everything you hear in a game, sound sets and music included, after the sounds are mixed. It is on the sound you hear only: a sound
+capture (`s_capture`) records the mix without it. `s_reverb 1` (the default, as the original) keeps the original's echo and `s_reverb 0` turns both off. The
+change takes effect at once, with no restart.
+
+The community patch does this with a Windows DirectSound effect; Community Kingpin mixes its own reverb, so it sounds alike but not the same, and it works at
+every mixer rate. The original's echo needs `s_khz 22` and the player's own 16-bit mono sounds; the room reverb has no such limit.
 
 ### Player sounds { #player-sounds }
 
@@ -244,8 +259,8 @@ loaded with the map, not at the first shot.
 - Entity loop sounds (machines, fires: the server's looping sounds) play their plain file; the console says once that a set on one is not used.
 - At most 32 set voices play at once (all sets together), and at most 128 layer starts wait to begin; a start beyond that is dropped.
 - A set can never make a sound audible further away than in the original (see [Online](/modding/online/#fairness)).
-- Kingpin's room echo (`s_khz 22`, the player's own sounds under a ceiling) does not apply to set voices; give the set an `environment = indoor` tail
-  instead.
+- Kingpin's room echo (`s_reverb 1`, `s_khz 22`, the player's own sounds under a ceiling) does not apply to set voices; give the set an `environment = indoor` tail
+  instead. The [room reverb](/modding/audio/#reverb) (`s_reverb 2`) applies to every sound, set voices too.
 - `pitch` is applied at mix time with a 4-point (Catmull-Rom) interpolation: fine for small jitter; bright material pitched far up or down shows
   aliasing images.
 - 8-bit PCM files play in a set exactly as the same file plays without one.
