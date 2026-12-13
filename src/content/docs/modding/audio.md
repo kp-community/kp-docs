@@ -134,7 +134,7 @@ delay from then on, as in the community patch. The sounds a map lists are still 
 load when they are first used, and so do all sounds while `s_capture` is on. A sound is never loaded when the game registers it: with
 `s_async 0` it loads in the game frame when it is first played (the first use can stall the game), as in the community patch.
 `s_async` is not saved to `config.cfg`; set it in the console or on the command line (`+set s_async 0`). Up to 32 sounds can
-wait; a further one is dropped with the console line `AsyncSound dropped: <name>`. `stopsound`, `snd_restart`, a map change and
+wait; a further one is dropped (with `developer 1` and `verbose 1` the console says `AsyncSound dropped: <name>`). `stopsound`, `snd_restart`, a map change and
 quitting wait for the loading in progress and drop the queue. A file that cannot be loaded is reported once in the console, as
 before.
 
