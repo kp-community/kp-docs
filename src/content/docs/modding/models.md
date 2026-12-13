@@ -215,7 +215,7 @@ like the 1999 model where the 1999 look is clear:
 - **Dynamic lights** (muzzle flashes, explosions): per pixel, up to 8, from their real positions, with the falloff `dlight response` names
   (default: the model's 1999 formula, `(intensity - distance) / 256`; `origin linear N`: that divisor; `world`: the world's formula). They
   are not added to the light point as in 1999, so a flash lights the side of the model that faces it. The light value the server is told
-  (`r_lightlevel`) stays the 1999 one.
+  (`r_lightlevel`) is the map's light at the view, without dynamic lights.
 - **The ambient highlight**: the ambient light is reflected too, so a metal is not black between its highlights. Its level is the
   ambient at the table light's terminator (`0.5 peak`; under directional lighting `lighting ambient`; flat: the light point), its strength
   per angle and roughness is the split-sum of the BRDF (a fit to glTF's own BRDF), and its shape is the environment of `env`: `engine` (the

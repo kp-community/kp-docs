@@ -36,11 +36,19 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Dynamic lights (muzzle flashes, explosions) on a door, lift or train that has moved or turned now land on its surfaces; they were
   drawn offset or missed (as in MonkeyHarris's community patch). On textures that are scaled, a dynamic light and a burn mark now
   have their true radius instead of a size that depended on the scale.
-- The light that lights a model, and the view's light level, are the map's own light: burn marks painted into the walls no longer
-  change them, except for models under `models/props/`, which are lit by the marked walls as before (as in MonkeyHarris's community
+- A dynamic light no longer shines through a thin wall onto its far side, on the world and on doors, lifts and trains: a surface
+  takes a light only from the side it faces, and only when the light reaches the surface's own area. Translucent surfaces take it from
+  both sides (as in MonkeyHarris's community patch).
+- Burn marks (light paint) darken a wall to no less than a quarter of its own light, instead of to black, and a wall is rebuilt only
+  when a mark changed it (as in MonkeyHarris's community patch).
+- The light that lights a model, and the view's light level (`r_lightlevel`), are the map's own light: burn marks painted into the
+  walls no longer change them, except for models under `models/props/`, which are lit by the marked walls as before. The view's
+  light level also leaves out dynamic lights, which it counted from whichever model was drawn last (as in MonkeyHarris's community
   patch). `burn_pickcolor` also picks the map's colour, without earlier burn marks.
 - Dynamic lights on a model under directional lighting (`r_directional_lighting 1` or `2`) fall off as (intensity - distance) / 255,
-  so they reach farther, and are taken 30 units higher for the weapon model (as in MonkeyHarris's community patch).
+  so they reach farther, and are taken 30 units higher for the weapon model. Each light shades the model from its own direction, not
+  from that of the last static light, and a light exactly at the model's origin (the muzzle flash, which `r_gunflashlight` adds on its
+  own) is not counted twice (as in MonkeyHarris's community patch).
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 
