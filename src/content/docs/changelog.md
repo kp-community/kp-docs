@@ -33,6 +33,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Chat lines wrap at a number of characters that follows the shape of the screen (62 at 16:9), not one that grew with the
   resolution, with the rows after the first indented, and are drawn brighter and in the community patch's colours (as in
   MonkeyHarris's community patch). `hudsize -1` keeps the 1999 game's chat.
+- `con_notifylines` and `cl_chatlines` are limited to 4 to 32, as in MonkeyHarris's community patch: `con_notifylines` no
+  longer allows 0 to 3, and `cl_chatlines` no longer allows 1 to 3. A smaller or larger value is set to the limit.
 
 #### Fixed
 

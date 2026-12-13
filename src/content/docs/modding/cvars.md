@@ -28,8 +28,8 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `con_brightness` | 1 | yes | Console background brightness, 0 to 1, as in the community patch. 1 is the original. |
 | `con_alpha` | 1 | yes | Console background opacity in a running game, 0 to 1, as in the community patch. 1 is the original. |
 | `con_maxwidth` | 126 | yes | Console line width in characters (38 or more), as in the community patch, which also defaults to 126. 0 is the full width, as in the original (`retail.cfg` sets it). A config saved by an earlier version holds `0` and keeps it. |
-| `con_notifylines` | 4 | yes | Console lines shown at the top of the screen in game, 0 to 32, as in the community patch. 4 is the original. |
-| `cl_chatlines` | 8 | yes | Chat lines shown at once (wrapped lines counted), as in the community patch. 8 is the original. Chat is wrapped at a number of characters that follows the shape of the screen (62 at 16:9, 46 at 4:3), whatever its size, with the rows after the first indented one character. |
+| `con_notifylines` | 4 | yes | Console lines shown at the top of the screen in game, 4 to 32, as in the community patch (a value outside the range is set to the nearest limit). 4 is the original. |
+| `cl_chatlines` | 8 | yes | Chat lines shown at once (wrapped lines counted), 4 to 32, as in the community patch (a value outside the range is set to the nearest limit). 8 is the original. Chat is wrapped at a number of characters that follows the shape of the screen (62 at 16:9, 46 at 4:3), whatever its size, with the rows after the first indented one character. |
 | `crosshairsize` | 1 | yes | Size of the crosshair picture as a multiple of its own size, 0.5 to 8, as in the community patch's "crosshair size". 1 is the original. |
 | `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
 | `r_lightflares` | 1 | yes | The maps' light flares (coronas). Menu entry "flares" (Video), as in the community patch. |
