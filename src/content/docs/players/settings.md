@@ -192,6 +192,17 @@ These are for finding problems and comparing builds. They can change the picture
 | `r_testdl`, `r_testdl2`, `r_testlp` | (empty) | no | Place test lights in front of the view. |
 | `r_lightlevel` | `0` | no | Not a setting: the renderer writes the light level at the view here for the game. |
 
+## Console history, chat and `condump`
+
+- Chat lines stay on screen when a map finishes loading and when you open or close the console, and fade out on their
+  own (as in MonkeyHarris's community patch). The other console lines in the notify area are cleared as before.
+- The notify area (recent console lines and chat) is also drawn while the console is open, so chat stays visible below a
+  partly open console and behind the menus. A full-screen console covers it.
+- `con_history 1` keeps the lines you typed in `conhist.txt`, next to `kingpin.exe`, and loads them when the game starts.
+  See [Console variables](/modding/cvars/).
+- `condump <name>` writes plain ASCII: chat and coloured text no longer come out as accented or box-drawing characters.
+- Centre prints (such as mission messages) are shown on screen only; they are no longer also written to the console.
+
 ## Kept for old configs
 
 These are registered so that existing configs load cleanly, but this renderer does not use them: `gl_vertex_arrays`,

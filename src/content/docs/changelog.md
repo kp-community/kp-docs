@@ -20,9 +20,15 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- `con_history 1` keeps the lines typed at the console in `conhist.txt` between sessions (as in MonkeyHarris's community patch).
+  See [Console variables](/modding/cvars/).
 
 #### Changed
 
+- Chat lines are no longer cleared when a map finishes loading or when you open the console, and the notify area (chat
+  included) is drawn under a partly open console too (as in MonkeyHarris's community patch).
+- `condump` writes plain ASCII: chat and coloured text lose their high bit (as in MonkeyHarris's community patch).
+- Centre prints are no longer echoed to the console (as in MonkeyHarris's community patch).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
 #### Fixed
