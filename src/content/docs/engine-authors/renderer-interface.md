@@ -110,7 +110,7 @@ the macros `REF_EXPORTS_RETAIL` and `REF_IMPORTS_RETAIL`.
 | `sizeof (refexport_t)` | 160 bytes | the export table of this version |
 | `sizeof (refimport_t)` | 104 bytes | the import table of this version |
 | `REFEX_HOST_ENTITY_ANIM` | `0x00000001` | `refimport_t.caps`: `entity_t.anim` is valid (see below) |
-| `REFEX_HOST_SDL` | `0x00000002` | `refimport_t.caps`: the engine offers an SDL3 window (see [SDL3 window](#sdl3-window)) |
+| `REFEX_HOST_SDL` | `0x00000004` | `refimport_t.caps`: the engine offers an SDL3 window (see [SDL3 window](#sdl3-window)) |
 | `REFEX_REF_SDL` | `0x00000001` | `refexport_t.caps`: the renderer accepted `REFEX_HOST_SDL` |
 
 ### How sizes are exchanged
