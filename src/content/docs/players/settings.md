@@ -209,7 +209,7 @@ bloom and some replacement-model images are not available (see [Requirements](/p
 | `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
 | `imagelist` | List the loaded textures: a type letter, `H` for an image that comes from the `hires/` folder, the size and the name. |
-| `modellist` | List the loaded models: `H` for a model that comes from the `hires/` folder, the size in memory and the name. |
+| `modellist` | List the loaded models: `H` for a model whose file has HD frames (sub-unit vertex positions), `D` for one whose positions `r_dewobble` smoothed, the size in memory and the name. |
 | `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`. |
 | `gl_selftest` | Run a quick check of the OpenGL buffer and shader layer and print PASS / FAIL per step. |
 | `r_profreport` | Print the `r_profile` report. |
