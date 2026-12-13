@@ -20,6 +20,7 @@ How PNG and JPEG are read:
 
 - Pixels are taken **as stored**. PNG gamma chunks and colour profiles are ignored, as they are for TGA.
 - An image without alpha is treated as fully opaque, the same as a 24-bit TGA.
+- In an image with alpha that is smaller than 256 x 256, a fully transparent texel takes the colour of the opaque texel above it (else below, left or right), so a cut-out edge has no dark fringe when the texture is filtered. The alpha channel is not changed.
 - TGA and PCX files are read by the original loader. They are never routed through the PNG and JPEG decoder.
 - Decoding is from memory, so replacements inside a pak file work.
 - A file that does not decode is reported (`GL_FindImage: can't decode ...: REASON`) and skipped. The next candidate is
@@ -74,8 +75,8 @@ Texture size does not change anything on the network.
 
 The engine does not show the pixels of a file as they are. It runs two tables over most images as they are uploaded:
 
-- the **intensity** table multiplies each channel by the `intensity` cvar (default `2`) and clamps at 255;
-- the **gamma** table applies `vid_gamma`.
+- the **intensity** table multiplies each channel by the `intensity` cvar (default `2`, kept between 1 and 2) and clamps at 255;
+- the **gamma** table applies `vid_gamma` (0.5 or more).
 
 Which images get which table (the `texture scale = auto` rule, which is the original rule):
 

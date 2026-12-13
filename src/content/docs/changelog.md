@@ -20,10 +20,15 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- `imagelist` and `modellist` mark the images and models that come from the `hires/` folder with an `H` (as in MonkeyHarris's community patch). See
+  [Settings](/players/settings/).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- `intensity` is kept between 1 and 2, and `vid_gamma` is at least 0.5, when textures load (as in MonkeyHarris's community patch).
+- The muzzle flash of the view weapon is drawn in the front part of the depth range, as the weapon is, so a wall does not hide it (as in MonkeyHarris's community patch).
+- Lightmaps are uploaded in the layout graphics drivers keep textures in. The picture does not change (as in MonkeyHarris's community patch).
 
 #### Fixed
 
@@ -32,6 +37,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
 - Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
+- The `no such frame` messages of the renderer name the model (as in MonkeyHarris's community patch).
+- A character whose damage skin (`p1`, `p2`) is missing gets its plain skin, not none (as in MonkeyHarris's community patch).
+- Dark fringes at the edge of cut-out textures smaller than 256 x 256: a fully transparent texel takes the colour of a neighbour (as in MonkeyHarris's community patch). See
+  [Textures](/modding/textures/).
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
