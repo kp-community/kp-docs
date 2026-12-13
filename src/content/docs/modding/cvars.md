@@ -162,6 +162,7 @@ For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#ga
 | `screenshot_format` | `png` | yes | The lossless format: `png` or `tga`. |
 | `screenshot_name` | 0 | yes | 1 uses the map's name instead of `kingpin` in file names. |
 | `win_f12quit` | 0 | yes | 1: F12 quits the game, whatever it is bound to. Menu entry "allow f12 to quit", as in the community patch. |
+| `cl_sendarrows` | 0 | no | 1: the arrow keys send `cmd leftarrow`, `cmd rightarrow`, `cmd uparrow` and `cmd downarrow` to the game, for game DLLs that read them. With 0 they are sent only while a server runs in the same process (a local game, a listen server, a demo). As in the community patch. |
 | `m_interpolate` | 1 | no | Averages float mouse deltas. Every raw mouse count is kept. |
 
 The keys `MOUSE4`, `MOUSE5`, `MWHEEL_L` and `MWHEEL_R` can be bound.
