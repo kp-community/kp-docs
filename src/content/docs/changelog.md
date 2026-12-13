@@ -28,6 +28,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Fixed
 
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- Closing the game window from outside the game (Task Manager's End task, `taskkill`) quits normally instead of ending
+  in a "SwapBuffers() failed" error.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
