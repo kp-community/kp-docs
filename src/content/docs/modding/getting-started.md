@@ -36,6 +36,12 @@ in the [Changelog](/changelog/).
 The game reads files from game directories. The stock one is `main`. A mod has its own directory, started with
 `+set game <mod>`. A mod directory has higher priority than `main`.
 
+You can also change the game while the game runs, with `game <mod>` (it takes effect when the next map or server starts;
+`game main` or an empty name goes back to `main`). The settings are saved first, and the video and the sound are not
+restarted (as in MonkeyHarris's community patch). Sounds, models and textures of the map are loaded again with the next map.
+Pictures that were already loaded (the console font, menu and HUD pictures, the colour palette) keep their look until you
+type `vid_restart`, so run it after switching to a mod that replaces them.
+
 ```text
 Kingpin/
   main/                      the stock game (pak files and loose files)
@@ -87,6 +93,7 @@ Most files are read when something loads, not every frame.
 | A texture, skin or hi-res image | when the image loads: a new map, or `vid_restart` |
 | A model (`.glb`, `.frames`, `.props`) | when the model loads: a new map, or `vid_restart` |
 | `sprites/effects.props` | at every registration, which means every map load |
+| Menu, HUD and console pictures, `pics/colormap.pcx` | when the video starts: `vid_restart` (also after a `game` change) |
 | `r_gltf`, `r_md3`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
 
 When in doubt, type `vid_restart`. It reloads every image and model. If a map still looks unchanged, check the console

@@ -24,9 +24,18 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- Changing the game (`game`, for example `game mymod`) no longer restarts the video and the sound, so the window stays as it
+  is (as in MonkeyHarris's community patch). Your settings are saved first. Pictures that were already loaded keep their
+  look until `vid_restart`; see [Game directories](/modding/getting-started/#game-directories).
+- The game's `.pak` files are opened so that other programs can read them while the game runs (as in MonkeyHarris's
+  community patch).
+- The `path` command no longer prints the empty "Links:" list at the end (as in MonkeyHarris's community patch).
 
 #### Fixed
 
+- On Windows, a file search (for example the lists of maps, demos and saved games, or a search for a folder) could stop at the
+  first entry that did not fit instead of going on to the next one (as in MonkeyHarris's community patch).
+- Setting `game` to an empty name uses the `main` folder.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
