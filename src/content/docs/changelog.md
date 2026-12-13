@@ -26,9 +26,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The team scores on the HUD are 19 pixels further from the right edge, so they no longer overlap their pictures
-  (as in MonkeyHarris's community patch).
+  (as in MonkeyHarris's community patch). `hudsize -1` (classic) keeps the 1999 place.
 - The weapon icon on the HUD is drawn at its own size, centred, and the cash pickup number is drawn next to it, at the same
-  fade (as in MonkeyHarris's community patch).
+  fade (as in MonkeyHarris's community patch). `hudsize -1` (classic) keeps the 1999 icon and number.
 - The model of the money bag on the HUD is half see-through. The leader model on the scoreboard is sized to the screen and drawn
   at a vertical field of view of 45 (as in MonkeyHarris's community patch). Both keep their place and size when the HUD is scaled.
 - The 3D view fills the exact share of the screen that `viewsize` asks for, with no rounding to a multiple of 8 pixels wide and
