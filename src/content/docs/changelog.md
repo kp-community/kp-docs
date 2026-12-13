@@ -24,13 +24,20 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
-- Glass and other translucent surfaces (`trans33`, `trans66`) are lit: dynamic lights and light paint reach them, as in MonkeyHarris's community patch.
-  They start at the brightness they always had, so a map looks the same until a light is near. Water stays unlit.
-  Wire fences (`alpha`) keep the baked light of the map instead of being drawn at full brightness.
-  A surface a `.props` file makes translucent (`alpha = blend`) keeps its lightmap too.
+- Glass and other translucent surfaces (`trans33`, `trans66`) that are part of the map's structure (a window with a solid or window brush
+  behind it) are lit: dynamic lights and light paint reach them, as in MonkeyHarris's community patch. They start at the brightness
+  they always had, so a map looks the same until a light is near. Light rays, chains, water and translucent faces without light data
+  stay flat and unlit. A translucent face with the surface flag `0x10000` keeps the light the map baked on it. A surface a `.props`
+  file makes translucent (`alpha = blend`) keeps its lightmap too. See [World surface keys](/modding/textures/#world).
+- Wire fences (`alpha`) are drawn as in MonkeyHarris's community patch: lit by the map's baked light, most of them with the opaque
+  surfaces and alpha-tested above 0.6 (above 0.03, with the translucent surfaces, for a texture whose edges are transparent all round),
+  and clamped to the texture's edge when the face is no taller than one tile, so the wire of the opposite edge no longer shows along
+  its border. A `.props` `alpha = mask` cutoff still replaces the test.
 
 #### Fixed
 
+- Light paint skipped the rest of a node's surfaces after the first water, sky or flat translucent one it met, so some surfaces missed
+  their paint.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
