@@ -121,6 +121,11 @@ play.example.com:31500
   players, the game type (GameSpy replies only) and the ping. Servers are ordered by ping; one without a measured ping comes
   last, in arrival order. Servers that do not answer are not listed. The ping is the time from sending the query to the first
   reply datagram of that address. Up, down, Page Up, Page Down and the mouse wheel scroll; Enter connects.
+- While the menu is open the pings are measured again: one second after a search, and once more a second later, the game sends
+  the queries of that search again (to the first 50 addresses queried) and the list shows the new ping. After that nothing more is
+  sent until the next search.
+- A new search clears the list and asks the master server. Within 60 seconds of the last one, opening the menu again or pressing
+  "refresh server list" keeps the servers listed and only sends the queries again, so the pings are measured again.
 - The address book menu is unchanged.
 
 ## Faster downloads { #fast-downloads }
@@ -269,8 +274,8 @@ What the game does when you press "refresh server list", and when the Join Serve
 
 1. The servers of `servers.txt` are queried **at once**, so the menu fills while the master is asked.
 2. The master is asked in a background thread, so the game does not wait. The limits are 6 s to connect, 6 s for the greeting and
-   12 s in all. When the list arrives, the servers not queried yet are queried. A refresh that comes less than 5 seconds after
-   the last one does not ask the master again.
+   12 s in all. When the list arrives, the servers not queried yet are queried. A refresh that comes less than 60 seconds after
+   the last time the master was asked does not ask it again.
 3. A complete list (one that ended with `\final\`) is saved to the file named by `cl_serverlist`: it is written to
    `servers.txt.tmp`, the old file is moved to **`servers.txt.bak`** (the one before it is dropped), and the new one is renamed in
    place. An unchanged list is not written again. A cut-off list is used for this refresh but **not saved**, so a bad answer never
