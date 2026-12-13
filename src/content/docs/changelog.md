@@ -33,6 +33,14 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Connecting to a kpded2 server no longer waits up to a second between steps.
 - Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
+- Dynamic lights (muzzle flashes, explosions) on a door, lift or train that has moved or turned now land on its surfaces; they were
+  drawn offset or missed (as in MonkeyHarris's community patch). On textures that are scaled, a dynamic light and a burn mark now
+  have their true radius instead of a size that depended on the scale.
+- The light that lights a model, and the view's light level, are the map's own light: burn marks painted into the walls no longer
+  change them, except for models under `models/props/`, which are lit by the marked walls as before (as in MonkeyHarris's community
+  patch). `burn_pickcolor` also picks the map's colour, without earlier burn marks.
+- Dynamic lights on a model under directional lighting (`r_directional_lighting 1` or `2`) fall off as (intensity - distance) / 255,
+  so they reach farther, and are taken 30 units higher for the weapon model (as in MonkeyHarris's community patch).
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
 

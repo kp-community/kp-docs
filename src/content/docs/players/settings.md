@@ -210,7 +210,7 @@ bloom and some replacement-model images are not available (see [Requirements](/p
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
 | `imagelist` | List the loaded textures. |
 | `modellist` | List the loaded models. |
-| `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`. |
+| `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`: the map's own colour, without earlier burn marks. |
 | `gl_selftest` | Run a quick check of the OpenGL buffer and shader layer and print PASS / FAIL per step. |
 | `r_profreport` | Print the `r_profile` report. |
 | `r_lagdump` | Write the `r_frametrace` recording now. |
