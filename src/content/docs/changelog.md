@@ -24,8 +24,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
-- The autosave after a level change is written whenever a game has started, also on a dedicated server, and not for a demo or a
-  cinematic (as in MonkeyHarris's community patch).
 
 #### Fixed
 
