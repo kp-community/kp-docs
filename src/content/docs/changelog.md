@@ -24,6 +24,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- Large maps are no longer cut off in the distance: the view reaches 57344 units instead of 4096, and the sky box is drawn
+  33100 units away instead of 2300, so far geometry and the sky are no longer clipped (as in MonkeyHarris's community patch).
 
 #### Fixed
 
