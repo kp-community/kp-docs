@@ -20,6 +20,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- The view's kick angles (weapon recoil, pain) and field of view (zoom) ease from one server update to the next, instead
+  of stepping at each update, as in MonkeyHarris's community patch. This removes the jitter at high frame rates. It
+  applies in live play with `cl_async 1` and `cl_async_smooth 1` (the defaults); demos and `cl_async 0` are as before. See
+  [Online play](/modding/online/#async).
 
 #### Changed
 

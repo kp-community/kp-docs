@@ -127,6 +127,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | Cvar | Default | Archived | Meaning |
 |---|---|---|---|
 | `cl_async` | 1 | yes | Render and network rates run apart. 0 is the 1999 loop: one command per frame. |
+| `cl_async_smooth` | 1 | no | With `cl_async 1`, the view follows the server updates smoothly: the clock, the movement, the kick angles and the field of view. 0 is the old stepping, for comparison. Not saved. Demos are never eased. See [Async render and network](/modding/online/#async). |
 | `r_maxfps` | 120 | yes | Frame rate limit with `cl_async 1` (menu "fps limit"). 0 is no limit (vertical sync still applies). 120 is the community patch's value; `retail.cfg` sets 0. With `cl_async 0` the frame rate is `cl_maxfps`. |
 | `cl_maxfps` | 90 | no | Command rate. With `cl_async 0` it is also the frame rate. |
 | `rate` | 25000 | yes | Network rate. The original default was 4000. |
