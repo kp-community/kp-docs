@@ -26,3 +26,17 @@ A demo recorded at more than 10 updates a second plays correctly in Community Ki
 kpded2 does not send `hires/` files to Community Kingpin. The ones you already have still work.
 
 For downloads, see [Faster downloads](/modding/online/#fast-downloads).
+
+## Playing a demo { #demos }
+
+`demomap name.dm2` plays a demo from the `demos` folder. Give the full path, such as `demomap "D:\Videos\run one.dm2"`,
+to play a demo from anywhere (as in MonkeyHarris's community patch). The name or path can end in `.dm2` in any case, and the
+same goes for the `.cin`, `.pcx` and `.tga` files that `map` and `demomap` can show.
+
+Playing a demo, a cinematic or a picture does not start the game library, so these start faster, and the console command `sv`
+answers `No game loaded.` Going from one to a map, or the other way, restarts the server as `map` does. A `begin` that arrives
+late from the previous map no longer restarts a demo, and while a demo plays the server does not answer queries from the
+network. Going from a map to a cinematic, demo or picture no longer writes an autosave of it.
+
+A path in a command line, such as `kingpin.exe +demomap "C:\Demos\run.dm2"`, must not contain spaces, `+` or `-`: the
+command line is split at those.

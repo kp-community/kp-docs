@@ -20,8 +20,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder (as in MonkeyHarris's community patch).
+  See [Playing a demo](/players/online/#demos).
 
 #### Changed
+
+- `.dm2`, `.cin`, `.pcx` and `.tga` are recognised in any case, so `DEMO1.DM2` plays (as in MonkeyHarris's community patch).
+- Cinematics, demos and pictures run without the game library, and the server restarts when going between them and a map (as
+  in MonkeyHarris's community patch). `gamemap` writes its autosave only when a game is running.
+- While a demo plays, the server ignores a late `begin` from the previous map and queries from the network (as in
+  MonkeyHarris's community patch).
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 
