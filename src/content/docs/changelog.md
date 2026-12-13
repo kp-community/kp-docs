@@ -24,6 +24,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The autosave after a level change is written whenever a game has started, also on a dedicated server, and not for a demo or a
+  cinematic (as in MonkeyHarris's community patch).
 
 #### Fixed
 
@@ -35,6 +37,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).
+- On a crowded scene, a frame that was too big for one packet was thrown away whole, so the player got no update. The server
+  now sends it with fewer entities (the ones with the highest numbers are left out) and drops the sounds and effects of that
+  frame first if they still do not fit, as in MonkeyHarris's community patch. See [Online play](/modding/online/#frame-overflow).
+- A client that is connecting gets the server's answer at once, not with the next server update, so joining a server is
+  quicker (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
