@@ -198,7 +198,8 @@ These are for finding problems and comparing builds. They can change the picture
   own (as in MonkeyHarris's community patch). The other console lines in the notify area are cleared as before.
 - The notify area (recent console lines and chat) is also drawn while the console is open, so chat stays visible below a
   partly open console and behind the menus. A full-screen console covers it.
-- `con_history 1` keeps the lines you typed in `conhist.txt`, next to `kingpin.exe`, and loads them when the game starts.
+- `con_history 1` keeps the last 31 lines you typed in `conhist.txt`, in the folder the game is started from (normally
+  the Kingpin folder), and loads them when the game starts.
   See [Console variables](/modding/cvars/).
 - `condump <name>` writes plain ASCII: chat and coloured text no longer come out as accented or box-drawing characters.
 - Centre prints (such as mission messages) are shown on screen only; they are no longer also written to the console.
