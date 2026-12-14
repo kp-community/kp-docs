@@ -88,6 +88,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Windows sound: when no sound device can be opened, the console says `*** No sound device initialized ***`. After many
   hours of sound (about 13 at 22 kHz, 6 at 48 kHz), the sound clock reset no longer unlocks the sound buffer while it is
   being mixed into, which could stop sound or crash the game.
+- `autoexec.cfg` is run when the game is installed in a folder with a long path (more than about 50 characters).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
