@@ -273,6 +273,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Sounds from doors, lifts and other moving brush models, looping sounds included, are heard from the nearest point of the model and move with it, and the looping sound of your own entity is heard from where you are (as in MonkeyHarris's community patch).
 - Closing the game window from outside the game (Task Manager's End task, `taskkill`) quits normally instead of ending
   in a "SwapBuffers() failed" error.
+- The first start without a `config.cfg` no longer prints `The parameter is incorrect.` and `could not load ""` in the
+  console, and no longer loads the renderer twice.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
