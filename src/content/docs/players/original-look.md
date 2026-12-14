@@ -3,7 +3,7 @@ title: "The original look"
 description: "Switch the modern features off and get the look of the 1999 game back."
 ---
 
-With **Community Kingpin**, type this in the console to restore the original 1.21 settings and look: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off.
+With **Community Kingpin**, type this in the console to restore the original 1.21 settings and look: the original brightness, texture size, view angle, HUD, menu and console size, the console line width, and every extra off.
 
 ```
 exec retail.cfg

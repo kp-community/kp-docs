@@ -200,6 +200,20 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Sky images take the `vid_gamma` curve with its exponent raised by 0.4, at any size (as in MonkeyHarris's community patch). The explosion and smoke sheets and the fire screen overlay, which load the same way, take it too. Before, a sky image at a power-of-two size was not changed by `vid_gamma` at all: now it is a little brighter at the default `vid_gamma` 0.5, the same at 0.6 (`retail.cfg`) and darker above. See [Textures](/modding/textures/#colour).
 - Menu and HUD pictures follow `vid_gamma` at any size: before, a picture that was already a power of two was not changed by it. At the default `vid_gamma` 0.5 they are brighter than before (as in MonkeyHarris's community patch). The console fonts and the console background (`pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga`) are not changed by `vid_gamma` or `intensity`. See [Textures](/modding/textures/#colour).
 - Lightmaps are uploaded in the layout graphics drivers keep textures in. The picture does not change (as in MonkeyHarris's community patch).
+- The console's text size and line width match the community patch (as in MonkeyHarris's community patch). With
+  `con_scale 0` each character is screen height / 111 pixels wide, so 9 instead of 18 pixels at 1080, and `con_maxwidth`
+  is 126 characters by default (0 is the full width). A config saved by an earlier version keeps `con_maxwidth 0`.
+  `exec retail.cfg` sets it back to the original. See [Cvars](/modding/cvars/).
+- An explicit `con_scale` is no longer held to a 640x480 virtual screen, so `con_scale 2` or `3` is bigger at 1280x720 (as in
+  MonkeyHarris's community patch). The menus keep that limit.
+- Chat lines wrap at a number of characters that follows the shape of the screen (62 at 16:9), not one that grew with the
+  resolution, with the rows after the first indented, and are drawn brighter and in the community patch's colours (as in
+  MonkeyHarris's community patch). `hudsize -1` keeps the 1999 game's chat.
+- The options menu's console font size offers 100% to 200% in eighths (113%, 125%, 138% and so on), and the `say:`
+  prompt is drawn at the console's size, its characters the console's width + 2 pixels apart (as in MonkeyHarris's
+  community patch).
+- `con_notifylines` and `cl_chatlines` are limited to 4 to 32, as in MonkeyHarris's community patch: `con_notifylines` no
+  longer allows 0 to 3, and `cl_chatlines` no longer allows 1 to 3. A smaller or larger value is set to the limit.
 
 #### Fixed
 
