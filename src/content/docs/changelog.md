@@ -468,8 +468,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
   folder, for example). The intro then plays at each start.
 - Windows sound: when no sound device can be opened, the console says `*** No sound device initialized ***`. After many
   hours of sound (about 13 at 22 kHz, 6 at 48 kHz), the sound clock reset no longer unlocks the sound buffer while it is
-  being mixed into, which could stop sound or crash the game.
-- `autoexec.cfg` is run when the game is installed in a folder with a long path (more than about 50 characters).
+  being mixed into, which could stop sound or crash the game. When writing to the wave output fails, or the sound buffer
+  cannot be made again when the window becomes active, sound stops cleanly (`snd_restart` brings it back) instead of
+  mixing into a freed buffer every frame.
+- `autoexec.cfg` is run, and `config.cfg` and `qconsole.log` are written under their full names, when the game is installed
+  in a folder with a long path (more than about 50 characters). Before, `qconsole.log` in such a folder could crash the game.
 - The flamethrower's flame is put out by water, slime and lava: where it first meets a liquid it nearly stops and burns
   out smaller (as in MonkeyHarris's community patch, which does this for the player's flamethrower; this project does it
   for the flame shooters in maps too).
@@ -526,6 +529,54 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - Rotating items and lights no longer stop turning after many hours on one map.
 - For engine authors: a refdef with more than 32 dynamic lights no longer lights the wrong surfaces; the renderer uses the
   first 32 (`MAX_DLIGHTS`). See [The renderer interface](/engine-authors/renderer-interface/#refdef_t).
+- A brush side that the map compiler left without a texture counts as having no surface, as in the original game. Player
+  movement that touched one read a surface from outside the map's list.
+- A point inside a wall or outside the map is outside every visibility set. The server read a byte before the visibility
+  data for it, so a sound or effect there could be sent to players by chance.
+- Beams, such as lasers, are sent to the players who can see them. A beam in no visibility cluster could be sent to the
+  wrong players, or not sent to the right ones.
+- A fatal error very early at start-up (for example more than 50 command line arguments) shows its message instead of
+  crashing.
+- The renderer forgets the graphics driver's name and version strings when it shuts down, so a renderer kept loaded
+  across `vid_restart` (as some frame-capture tools do) no longer reads freed memory.
+- Each `vid_restart` no longer leaks about 640 KB of the renderer's memory.
+- A damaged glTF model whose animation is extremely long or endless is refused instead of getting a frame count out of
+  range.
+- At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
+- A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
+- The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.
+- In a frame where no model is drawn after the world, the light level sent to the game and the direction of weather
+  particles no longer come from leftover memory.
+- A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
+  the page.
+- Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
+  by sprite, instead of by whichever sprite was drawn first.
+- The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
+- After a map change, surfaces lit through `.props` materials no longer take the old map's lights for a frame.
+- In a demo, your own flamethrower flame and the hovercar and bike wobble follow the recording, and the bike leans as it
+  turns.
+- Servers no longer send the model parts or the model lighting of an entity, or the parts of the view weapon, when
+  nothing that is sent for them changed. This saves a little of each update.
+- A map without fog no longer gets a random fog and background colour (seen with `gl_clear 1`).
+- Quitting shuts the client down once on every path, and the console no longer shows a recursive shutdown line.
+- When the renderer stops with a fatal error (a bad palette or colour), it no longer carries on and reads missing data
+  first.
+- A map that uses all 128 light flare slots draws its flares; it drew none, as in Kingpin 1.21.
+- Fences, grates and other alpha walls are uploaded once at their own size: they were resampled and lit again for mip
+  levels that were never smaller and never used.
+- An `rcon quit`, or an `rcon` command that ends in an error, sends its output instead of losing it with the reply.
+- A network packet too short to hold a header is dropped; it could be read with bytes left from an earlier packet.
+- A model file shorter than four bytes is refused as an unknown format (`Mod_NumForName: unknown fileid`) instead of being
+  read past its end.
+- The Player Setup and Start Server menus no longer keep file lists and files open each time they are used.
+- The separator lines of `path`, `dumpuser` and `imagelist` show in the console and in `qconsole.log` again.
+- `soundlist` also lists the sounds loaded before the first map, such as the menu sounds.
+- A model that is not in the game folders is looked up once, not at every frame: a demo with such models in view made
+  thousands of failed file searches a second, and their log lines pushed older lines out of the log.
+- A packet far ahead of the others no longer stalls the client while the network graph counts the packets in between.
+- A light flare or model light configstring with fewer values than it should have leaves the missing values at 0
+  instead of those of an earlier one.
+- A fatal error is recorded in the log file before the log closes.
 
 ## Renderer (`ref_gl.dll`) { #renderer }
 
