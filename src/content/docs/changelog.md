@@ -346,6 +346,47 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
   MonkeyHarris's community patch.
 
+- Text a server sends to your console can no longer change your key bindings (`bind`, `unbind`, `unbindall`), start a
+  local game or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the
+  game writes (`log_file` and the other log and test file cvars and commands, `patch_create`, `patch_snapshot`), or use
+  `link` or `nextserver`. The console says `<name> can only be used locally`. An alias the server defines counts as the
+  server's text when it runs. Your console, config files and command line use all of them as before. See
+  [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- `exec`, `record`, `serverrecord`, `condump`, `dir`, `play` and `s_setplay` refuse a name with `..`, a `:` or a leading
+  slash, so they read and write only inside the game folders. `savegame` and `loadgame` stop at `Bad savedir.` instead
+  of carrying on.
+- The client downloads only the types of file the game uses, each in its own folders: maps (`.bsp`) in `maps/`; models
+  (`.md2`, `.mdx`, `.sp2`) in `models/`, `players/` and `sprites/`; pictures (`.tga`, `.pcx`, `.png`, `.jpg`) in
+  `textures/`, `env/`, `pics/`, `models/`, `players/` and `sprites/`; sounds (`.wav`, `.ogg`) in `sound/`; `.pak` files in
+  the game folder itself; and `skinfolder.txt` and `extras.txt` in `players/`. Any other file is refused with a console
+  line, and a server answers that it does not have it. A downloaded `.pak` only provides files of those types; a `.pak`
+  you put in the folder yourself is used whole. See [What the client downloads](/modding/online/#what-the-client-downloads).
+- A server whose game directory cannot be a folder name (too long, a path, a leading dot, a trailing dot or space, or a
+  Windows device name such as `CON`) is refused with `The server's game directory is not usable: ...`, instead of
+  ending the game. Setting `game` to such a name prints `Not a usable game directory: ...` and keeps the current one.
+- A model, sound, picture, sky, player model or skin name a server sends that leads out of the game folders is ignored,
+  with `WARNING: configstring N ignored`.
+- While connecting, the client takes the connection replies only from the server it is connecting to.
+- A server no longer replaces `$name` in a client's commands with the value of its own cvars. Players' own clients
+  already replace `$name` before they send, so nothing changes for them.
+- A quoted word longer than 127 characters is cut to 127, and a quote that is never closed ends the text.
+- A console or config line of 1024 characters or more is discarded with `Line exceeded 1024 chars, discarded.`, and
+  `setenv` refuses a value of 1000 characters or more.
+- A long text printed by the engine, the server or the game library is cut at the end of its buffer.
+- For mod authors: a configstring the game library sets that is longer than its slot is cut, with
+  `WARNING: configstring N cut to 63 characters` (the status bar may still run on through the following slots). A model,
+  sound or picture name of 64 characters or more gets no index, with `WARNING: name too long, no index: ...`.
+- `rcon` refuses a command too long for the server's buffer, with `Rcon command too long.`
+- An empty sound name, or one of 64 characters or more, is ignored with a warning instead of ending the game. A long
+  sound that the server asks to play at a very low pitch plays at its own pitch instead of taking hundreds of MB.
+- A damaged map, picture (TGA, PCX, WAL, PNG), sprite, `.mdx`, MD3 or glTF model, or `.frames` file is refused with a
+  message, as other damaged files are, instead of crashing the game. A damaged `.pak` is reported on the console and
+  skipped, instead of stopping the game at every start. A model that was refused is loaded again the next time it is
+  asked for, instead of being taken as loaded. See [Console messages](/modding/troubleshooting/#damaged-files).
+- A damaged or cut-short cinematic (`.cin`) or demo ends with an error message instead of a fatal error.
+- A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
+  areas.
+
 #### Fixed
 
 - A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
@@ -577,6 +618,13 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - A light flare or model light configstring with fewer values than it should have leaves the missing values at 0
   instead of those of an earlier one.
 - A fatal error is recorded in the log file before the log closes.
+- `allow_download_maps 0` refuses map downloads on a server; it had no effect.
+- A HUD picture a server names (`/pics/...`) that you lack is looked for in your paks and downloaded under its own name.
+- On a listen server, another player's `+activate` no longer presses the host's activate button, and a player's
+  `+activate` no longer crashes a dedicated server.
+- In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
+  deathmatch.
+- A server that sends an empty game directory no longer undoes a game change the host made for the next map.
 
 ## Renderer (`ref_gl.dll`) { #renderer }
 
