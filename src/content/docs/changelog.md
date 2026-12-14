@@ -271,6 +271,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - An entity keeps moving smoothly when server updates were dropped (as in MonkeyHarris's community patch).
 - A sound that has no name is not played (as in MonkeyHarris's community patch).
 - Sounds from doors, lifts and other moving brush models, looping sounds included, are heard from the nearest point of the model and move with it, and the looping sound of your own entity is heard from where you are (as in MonkeyHarris's community patch).
+- Closing the game window from outside the game (Task Manager's End task, `taskkill`) quits normally instead of ending
+  in a "SwapBuffers() failed" error.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
