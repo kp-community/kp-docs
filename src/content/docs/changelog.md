@@ -403,6 +403,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), built from the source for now,
   with dedicated servers. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is
   `gamex86_64.so`. See [Linux](/players/linux/).
+- On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break and closing its console window, as with the
+  quit command: connected players are told the server has gone and the log is closed. Before, the process ended at once
+  and players waited for a timeout. Logging off or shutting Windows down still ends the server at once.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
