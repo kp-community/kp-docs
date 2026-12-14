@@ -293,6 +293,7 @@ slots 1 to 32 follow the three header fields (`size`, `abi`, `caps`), and slots 
 | 36 | `DrawCharColor` | `void (int x, int y, int num, const float *rgb)` | extended | See below. |
 | 37 | `LogFields` | `int (int what, char *buf, int size)` | extended | See below. |
 | 38 | `DrawPicColor` | `void (int x, int y, char *name, const float *rgba)` | extended | See below. |
+| 39 | `FreeImages` | `void (void)` | extended | See below. |
 
 `refexport_t.caps` holds renderer behaviours that are not a slot: `REFEX_REF_SDL` (see [SDL3 window](#sdl3-window)), or 0.
 
@@ -337,6 +338,16 @@ channel (`max(r, g, b)`), and `rgba[3]` (0 to 1) multiplies the texel's alpha. A
 green both draw green at full strength, each keeping its own shading and edges, so a HUD can draw the stock red
 crosshairs in any colour. The renderer keeps a greyscale copy of the picture, made on the first call and freed with the
 picture.
+
+### FreeImages (export 39)
+
+`void FreeImages (void)`. Frees every image (pictures, textures, skins) except the four console and HUD fonts
+(`pics/conchars*.tga`) and the renderer's own built-in textures. Each image loads again, from the game directories as
+they are then, when it is next drawn or registered. Models keep pointers to their textures, so call it only when a new
+registration (`BeginRegistration` ... `EndRegistration`) follows before the next `RenderFrame` that draws the world, as
+at a map change; a pointer `RegisterPic` or `RegisterSkin` returned before the call must not be used after it. The
+engine calls it when the game directory changes, so a mod's images replace the ones already loaded without a
+`vid_restart`.
 
 ### LogFields (export 37)
 

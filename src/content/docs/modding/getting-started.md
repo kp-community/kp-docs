@@ -36,16 +36,25 @@ in the [Changelog](/changelog/).
 The game reads files from game directories. The stock one is `main`. A mod has its own directory, started with
 `+set game <mod>`. A mod directory has higher priority than `main`.
 
-You can also change the game while the game runs, with `game <mod>` (it takes effect when the next map or server starts;
-`game main` or an empty name goes back to `main`). The settings are saved first, to the `config.cfg` of the directory
-being left, and the video and the sound are not restarted (as in MonkeyHarris's community patch). Models are loaded again
-with the next map, but anything already loaded that the new game uses under the same name keeps its old look or sound:
-pictures (the console font, menu and HUD pictures, the colour palette) and textures until you type `vid_restart`, sounds
-until `snd_restart`. Run them after switching to a mod that replaces such files.
+### Changing the game while it runs
 
-Settings changed after a game change are saved in that game's `config.cfg`, so they do not apply the next time Kingpin
-starts without the mod. Once the game has changed, the Options, Customize Controls, Video and Player Setup menus say so
-at the bottom left, above the version (as in MonkeyHarris's community patch).
+`game <mod>` in the console changes the game directory at once, or, while you host a game, when the next map starts.
+`game main` or an empty name goes back to `main`. Joining a server that runs a mod changes it too. As in MonkeyHarris's
+community patch, the window and the sound device are not restarted, and:
+
+- the binds go back to those saved in `main`'s `config.cfg` (the console prints `Reloaded binds`), so the binds of one
+  mod do not carry over to another. They are applied after the commands already waiting, and the new directory's
+  `autoexec.cfg` runs after them, so a mod can still bind its keys there;
+- the sounds that play stop. Every sound, picture and texture loads again from the new directory when it is next used
+  or the next map loads, so a mod's console background shows at once and its textures and sounds replace the stock ones.
+  The four fonts (`pics/conchars*.tga`) stay until `vid_restart`. Models load again with the next map;
+- the settings are saved first, to the `config.cfg` the game started with, and after that they are not saved at all, not
+  even when you quit. The Options, Customize Controls, Video and Player Setup menus say so at the bottom left, above the
+  version. A mod's `config.cfg` is read and saved only when the game starts with `+set game <mod>` and the file already
+  exists.
+
+With the original `ref_gl.dll` (or another renderer without the `FreeImages` export) pictures and textures keep their
+old look until `vid_restart`.
 
 ```text
 Kingpin/
@@ -98,7 +107,7 @@ Most files are read when something loads, not every frame.
 | A texture, skin or hi-res image | when the image loads: a new map, or `vid_restart` |
 | A model (`.glb`, `.frames`, `.props`) | when the model loads: a new map, or `vid_restart` |
 | `sprites/effects.props` | at every registration, which means every map load |
-| Menu, HUD and console pictures, `pics/colormap.pcx` | when the video starts: `vid_restart` (also after a `game` change) |
+| Menu, HUD and console pictures | when next drawn after a [game change](#changing-the-game-while-it-runs), or `vid_restart`; the fonts and `pics/colormap.pcx` at `vid_restart` |
 | `r_gltf`, `r_md3`, `r_dewobble`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
 | `s_reverb` | at once |
 
