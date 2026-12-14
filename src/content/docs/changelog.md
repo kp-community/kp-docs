@@ -24,6 +24,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Online play](/modding/online/#servers-txt).
 - A search also queries the address book cvars `adr16` to `adr126` (the original game stopped at `adr15`), and asks an address
   set twice only once, as in MonkeyHarris's community patch.
+- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light blue, every
+  line of a print that starts with the byte 1 or 2 is grey, and a kpded2 mod's coloured text is drawn in its colour. Other
+  lines keep the colour of their level (errors red, warnings yellow). See [Console line
+  colours](/modding/cvars/#console-colours).
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
   are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
@@ -304,6 +308,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A character whose damage skin (`p1`, `p2`) is missing gets its plain skin, not none (as in MonkeyHarris's community patch).
 - Dark fringes at the edge of cut-out textures: a fully transparent texel takes the colour of a neighbour. The community patch does this only below 256 x 256; here every size is treated, so large `hires/` textures lose their fringes too. See
   [Textures](/modding/textures/).
+- Coloured chat from a kpded2 mod plays the chat sound.
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - Dynamic lights (muzzle flashes, explosions) on a door, lift or train that has moved or turned now land on its surfaces; they were
   drawn offset or missed (as in MonkeyHarris's community patch). On textures that are scaled, a dynamic light and a burn mark now
