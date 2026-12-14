@@ -5,6 +5,8 @@ description: "Install Community Kingpin, or just its renderer in the original ki
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include game data. Choose one of the two setups; [Which setup do I need?](/#which-setup-do-i-need) compares them.
 
+These steps are for Windows. On x86-64 Linux, see [Linux](/players/linux/).
+
 ## Community Kingpin
 
 This is the full set of features: the engine and the renderer.

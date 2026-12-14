@@ -16,7 +16,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 |---|---|---|---|
 | `vid_size` | empty | yes | `"WxH"`: a custom resolution. When valid it overrides `gl_mode`. Changing `gl_mode` clears it. The video menu writes the chosen size here, so the size is kept (`gl_mode` is not saved). In a resizable window the engine writes the window size into it. |
 | `vid_nativefs` | 1 | yes | 1: fullscreen runs at the desktop resolution and the display mode is never changed (the community patch's "fullscreen resolution: desktop"). In a window it makes the window resizable. 0: fullscreen uses the size from `vid_size` or `gl_mode`, with a display mode change. |
-| `win_allowalttab` | 1 | yes | 1: Alt+Tab and Alt+Enter work, as in the community patch. 0: the game swallows them while it has the focus, as the original did. The console command `minimize` minimises the game. |
+| `win_allowalttab` | 1 | yes | 1: Alt+Tab and Alt+Enter work, as in the community patch. 0: the game swallows them while it has the focus, as the original did. The console command `minimize` minimises the game. On [Linux](/players/linux/) it does nothing. |
 | `gl_swapinterval` | 0 | yes | Vertical sync: 0 off, 1 on. The value is passed to the driver's swap control extension, so -1 asks for adaptive sync; where the driver lacks `WGL_EXT_swap_control_tear` the renderer uses 1 instead and says so in the console. Applies at once. `retail.cfg` sets 1. |
 | `gl_anisotropy` | 16 | yes | Anisotropic filtering level. 0 or 1 is off. Values above the driver's maximum are lowered to it. Not applied to textures with a nearest filter: the `GL_NEAREST`, `GL_NEAREST_MIPMAP_NEAREST` and `GL_NEAREST_MIPMAP_LINEAR` modes of `gl_texturemode`, see-through (alpha-tested) world textures, and glTF textures whose sampler asks for a `NEAREST` filter. Applies at once. `retail.cfg` sets 0. |
 | `gl_multisample` | 0 | yes | 0 off, 2 or more: that many MSAA samples, if the driver offers them. Needs `vid_restart`. |
@@ -159,6 +159,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
 | `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
 | `ver` | 122 | no | The client's version, as servers and game DLLs see it. Set by the engine. See [Hosting](/modding/online/#game-features). |
+| `nostdout` | 0 | no | Linux only: 1 stops the console's text from going to standard output (a dedicated server's terminal or log). See [Linux](/players/linux/#dedicated-servers). |
 
 ## Server
 

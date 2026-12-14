@@ -32,6 +32,7 @@ export default defineConfig({
           items: [
             { label: 'Install', slug: 'players/install' },
             { label: 'Requirements', slug: 'players/requirements' },
+            { label: 'Linux', slug: 'players/linux' },
             { label: 'Settings', slug: 'players/settings' },
             { label: 'Playing online', slug: 'players/online' },
             { label: 'Watching demos', slug: 'players/demos' },
