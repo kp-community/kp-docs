@@ -420,6 +420,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   shutting Windows down or restarting, as with the `quit` command: connected players are told the server has gone, the
   game library shuts down and the log files are closed. Before, the process ended at once and players waited for a
   timeout. The game itself also quits properly when Windows logs off or shuts down.
+- The deathmatch flags menu shows each box's own setting when it opens. "Force respawn" used to show the model teams flag and
+  "teamplay by model & skin" always showed "no", so `dmflags 128` opened as "force respawn: yes" and "teamplay: no". The
+  `dmflags` value itself was always right.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
