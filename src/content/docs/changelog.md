@@ -64,6 +64,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   NumLock on; with it off they move the cursor and scroll like the cursor keys. The console key types nothing on any
   layout. Typed characters repeat while a key is held. See
   [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
+- `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
+  (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. See
+  [Audio: room reverb](/modding/audio/#reverb).
 
 #### Changed
 
@@ -215,6 +218,17 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
 - A demo recorded at more than 10 updates a second plays at the speed it was recorded at, not slower (as in MonkeyHarris's
   community patch).
+- The pitch variation the game asks for now plays on 8-bit sounds too (also with `s_loadas8bit 1`), as in MonkeyHarris's community patch.
+- A sound a little to one side of you is no longer made louder in that ear: the left and right levels follow the direction smoothly, as in
+  MonkeyHarris's community patch.
+- `vid_restart` no longer stops the sounds that are playing, as in MonkeyHarris's community patch.
+- With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
+  MonkeyHarris's community patch.
+
+#### Fixed
+
+- The original's room echo (`s_reverb_test`) is on the sounds of your own player, not on those of entity 1 whoever that is, in multiplayer and
+  demos (as in MonkeyHarris's community patch). It is for 16-bit sounds only.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).

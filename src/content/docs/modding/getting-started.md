@@ -100,8 +100,9 @@ Most files are read when something loads, not every frame.
 | `sprites/effects.props` | at every registration, which means every map load |
 | Menu, HUD and console pictures, `pics/colormap.pcx` | when the video starts: `vid_restart` (also after a `game` change) |
 | `r_gltf`, `r_md3`, `r_dewobble`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
+| `s_reverb` | at once |
 
-When in doubt, type `vid_restart`. It reloads every image and model. If a map still looks unchanged, check the console
+When in doubt, type `vid_restart`. It reloads every image and model; the sounds that are playing go on. If a map still looks unchanged, check the console
 (next section).
 
 ## Command line and scripts

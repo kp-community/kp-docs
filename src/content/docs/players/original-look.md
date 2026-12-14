@@ -79,6 +79,7 @@ set r_alphalightmaps 0
 set r_picblend 0
 set r_dewobble 0
 set gl_multisample 0
+set s_reverb 1
 vid_restart
 ```
 
