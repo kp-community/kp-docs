@@ -149,6 +149,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - On Windows, a file search (for example the lists of maps, demos and saved games, or a search for a folder) could stop at the
   first entry that did not fit instead of going on to the next one (as in MonkeyHarris's community patch).
 - Setting `game` to an empty name uses the `main` folder.
+- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch). With the original `kingpin.exe` 1.21 the window keeps that version's plain title bar, also with `vid_nativefs 1`: 1.21 does not quit when its window is closed.
+
+#### Fixed
+
+- Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).
