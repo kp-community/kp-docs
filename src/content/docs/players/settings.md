@@ -212,3 +212,20 @@ bloom and some replacement-model images are not available (see [Requirements](/p
 | `r_profreport` | Print the `r_profile` report. |
 | `r_lagdump` | Write the `r_frametrace` recording now. |
 | `r_fxtest`, `r_modeltest`, `r_pbrtest`, `r_modeldigest` | Development tests that draw or hash effects and models and write files for comparing builds. |
+
+## Typing in the console and in chat
+
+The console line and the chat line (`messagemode`, `messagemode2`) are edited with a cursor, as in MonkeyHarris's community patch.
+
+| Key | What it does |
+|---|---|
+| Left, Right | Move the cursor one character. With Ctrl, move it to the start of the previous or next word. |
+| Home, End | Move the cursor to the start or the end of the line. In the console, with Ctrl held or an empty line, they scroll to the oldest or the newest text instead. |
+| Backspace, Ctrl+H | Remove the character before the cursor. |
+| Delete | Remove the character at the cursor. |
+| Ctrl+V, Shift+Insert | Paste the first line of the clipboard at the cursor. |
+| Any other key | Is typed at the cursor. |
+
+A chat line can be 130 characters long. In the console, PgUp and PgDn scroll three lines, and so does the mouse wheel
+(while the console is open, and also while it is shown because no game is running). Enter does not add a line to the
+history (Up and Down) when the history already holds it: the older copy is dropped, so each line appears once.

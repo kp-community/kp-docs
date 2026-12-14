@@ -36,6 +36,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   and the view returns to the recording. See [Watching demos](/players/online/#demos).
 - The third person camera keeps its look-up angle in range. Sound panning and the name under the crosshair follow the
   camera's direction instead of the player's aim, as in MonkeyHarris's community patch.
+- The console and chat lines have a cursor (as in MonkeyHarris's community patch): Left, Right, Ctrl+Left, Ctrl+Right, Home,
+  End, Delete, and typing and pasting at the cursor. See [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
+- The mouse wheel scrolls the console (as in MonkeyHarris's community patch).
 
 #### Changed
 
@@ -64,6 +67,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
     see-through brushes (fences, grates).
   - A burn mark is left on the wall only while the flame is on.
   - A flame whose player was out of view for half a second is not drawn again, stale, when the player comes back.
+- PgUp and PgDn scroll the console three lines, not two (as in MonkeyHarris's community patch).
+- Pressing Enter on a line the console history already holds drops the older copy, so each line appears once in the
+  history (as in MonkeyHarris's community patch).
+- In the console, Home scrolls to the oldest line that has text, not to a blank part of the buffer.
+- A chat line is at most 130 characters (as in MonkeyHarris's community patch).
 
 #### Fixed
 
