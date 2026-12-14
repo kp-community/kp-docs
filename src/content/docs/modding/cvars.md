@@ -29,6 +29,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `con_alpha` | 1 | yes | Console background opacity in a running game, 0 to 1, as in the community patch. 1 is the original. |
 | `con_maxwidth` | 0 | yes | Console line width in characters (38 or more), as in the community patch. 0 is the full width, as in the original. |
 | `con_notifylines` | 4 | yes | Console lines shown at the top of the screen in game, 0 to 32, as in the community patch. 4 is the original. |
+| `con_history` | 0 | no | 1 keeps the last 31 lines typed at the console in `conhist.txt` (newest first, one per line) in the folder the game is started from (normally the Kingpin folder, beside `kingpin.exe`), and loads them at start-up (the Up and Down keys then reach lines from earlier sessions), as in the community patch. It is written with the configuration. A `conhist.txt` found at start-up sets it to 1; setting it to 0 deletes the file the next time the configuration is written. 0 is the original. |
 | `cl_chatlines` | 8 | yes | Chat lines shown at once (wrapped lines counted), as in the community patch. 8 is the original. |
 | `crosshairsize` | 1 | yes | Size of the crosshair picture as a multiple of its own size, 0.5 to 8, as in the community patch's "crosshair size". 1 is the original. |
 | `crosshairnames` | 1 | yes | Where the name of the player under the crosshair shows in multiplayer. 0: above the crosshair. 1: below it. 2: at the bottom centre, as in the original (`retail.cfg`). The value order is the community patch's. |
