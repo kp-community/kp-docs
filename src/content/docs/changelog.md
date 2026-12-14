@@ -67,6 +67,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Adaptive vertical sync (`gl_swapinterval -1`, "adaptive" in the video menu) did nothing on drivers without the
   `WGL_EXT_swap_control_tear` extension. Ordinary vertical sync (1) is used there, and the console says so. See
   [Settings](/players/settings/).
+- The light level the client sends to the game (`r_lightlevel`) no longer wraps around above 255: a brightly lit
+  player (for example with a raised `gl_modulate`, or next to a muzzle flash) is reported as 255, not as nearly dark.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
