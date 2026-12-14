@@ -1,16 +1,18 @@
 ---
 title: "Linux"
-description: "Build and run the engine on x86-64 Linux: what it needs, where your files go, and dedicated servers."
+description: "Install and run the engine on x86-64 Linux: what it needs, where your files go, and dedicated servers."
 ---
 
-The engine and the renderer also run on x86-64 Linux, through SDL3. There is no ready-made Linux package yet: build
-them from the source, as the `README.md` of the [Kingpin repository](https://github.com/kp-community/Kingpin) describes
-(section "Linux"). The install step lays out what goes into the game folder.
+The engine and the renderer also run on x86-64 Linux, through SDL3. Each release has a Linux package beside the Windows
+zip, `kingpin-<version>-linux-x86_64.tar.gz`. You can also build them from the source, as the `README.md` of the
+[Kingpin repository](https://github.com/kp-community/Kingpin) describes (section "Linux"); the install step lays out the
+same programs in the game folder.
 
 ## What you need
 
-- **x86-64 Linux** with SDL3 3.2.12 or later and an OpenGL 2.1 driver (Mesa or the graphics card maker's), as on
-  Windows (see [Requirements](/players/requirements/)).
+- **x86-64 Linux** with an OpenGL 2.1 driver (Mesa or the graphics card maker's), as on Windows (see
+  [Requirements](/players/requirements/)). The package runs on distributions with glibc 2.31 or later, which is most of
+  them since 2020, and brings its own SDL3. A build from the source needs SDL3 3.2.12 or later.
 - **The game's data**: a copy of your Kingpin 1.21 folder (`main/` with its pak files, maps and so on). File and folder
   names are matched without regard to case, so the Windows names work as they are.
 - **A 64-bit Linux game library**, `main/gamex86_64.so` (or `<mod>/gamex86_64.so` for a mod). The original game's
@@ -18,7 +20,17 @@ them from the source, as the `README.md` of the [Kingpin repository](https://git
 
 ## Install and start
 
-The game folder holds `kingpin`, `ref_gl.so` and `libSDL3.so.0` side by side, `main/retail.cfg`, and the game's data.
+Extract the package into the game folder:
+
+```sh
+tar -xzf kingpin-<version>-linux-x86_64.tar.gz -C <game folder>
+```
+
+The game folder then holds `kingpin`, `ref_gl.so` and `libSDL3.so.0` side by side, `main/retail.cfg`, and the game's
+data. The package also has the symbols of both programs (`kingpin.debug`, `ref_gl.so.debug`), the licence and credits
+(`LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SDL3-LICENSE.txt`), the `README.md`, and `SOURCE.txt`, which says where
+the release's source code is.
+
 Start `./kingpin` from that folder. The engine does not run as root, a dedicated server included.
 
 ## Where your files go

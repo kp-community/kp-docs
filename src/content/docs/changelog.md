@@ -410,6 +410,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   and players waited for a timeout. Logging off or shutting Windows down still ends the server at once.
 - Typing a character with AltGr in the console, in chat or in a menu text field no longer also runs a Ctrl shortcut. On the
   Hungarian layout, for example, AltGr+V types `@` and no longer pastes the clipboard as well.
+- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), with dedicated servers, in a
+  package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
+  source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
+  See [Linux](/players/linux/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
