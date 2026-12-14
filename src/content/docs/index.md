@@ -20,7 +20,7 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 ## Versions
 
 :::note[Versions]
-These pages describe **Community Kingpin 1.22.0-rc.1**, with renderer **1.2.0**. The [changelog](/changelog/) lists what changed since the original 1.21 engine.
+These pages describe **Community Kingpin 1.22.0-rc.3**, with renderer **1.3.0**. The [changelog](/changelog/) lists what changed since the original 1.21 engine.
 :::
 
 ## Which setup do I need?

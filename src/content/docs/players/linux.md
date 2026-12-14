@@ -3,8 +3,9 @@ title: "Linux"
 description: "Install and run the engine on x86-64 Linux: what it needs, where your files go, and dedicated servers."
 ---
 
-The engine and the renderer also run on x86-64 Linux, through SDL3. Each release has a Linux package beside the Windows
-zip, `kingpin-<version>-linux-x86_64.tar.gz`. You can also build them from the source, as the `README.md` of the
+The engine and the renderer also run on x86-64 Linux, through SDL3. Each release has a Linux package,
+`kingpin-<version>-linux-x86_64.tar.gz`, beside the two Windows packages (see
+[Install](/players/install/#which-package)). You can also build them from the source, as the `README.md` of the
 [Kingpin repository](https://github.com/kp-community/Kingpin) describes (section "Linux"); the install step lays out the
 same programs in the game folder.
 

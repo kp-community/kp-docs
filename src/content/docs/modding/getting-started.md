@@ -10,6 +10,8 @@ that tell you whether a file was accepted.
 ## Install
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include any game data.
+These steps use the Windows x86 package, which plays the original game's `gamex86.dll`; the Windows x64 and Linux x86-64
+packages need a 64-bit game library (see [Which package](/players/install/#which-package)).
 
 1. Make a backup copy of the original `kingpin.exe` and `ref_gl.dll` in your Kingpin folder: the release zip replaces both.
 2. Extract the release zip into the Kingpin folder. It contains:

@@ -5,7 +5,19 @@ description: "Install Community Kingpin, or just its renderer in the original ki
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include game data. Choose one of the two setups; [Which setup do I need?](/#which-setup-do-i-need) compares them.
 
-These steps are for Windows. On x86-64 Linux, see [Linux](/players/linux/).
+## Which package
+
+Each Community Kingpin release comes in three packages. All three play the game's own data; they differ in the game
+library they load, the game code in `main` (the original game's is `gamex86.dll`).
+
+| Package | Runs on | Game library |
+|---|---|---|
+| Windows x86 | 32-bit and 64-bit Windows | the original game's `gamex86.dll`, or a mod's |
+| Windows x64 | 64-bit Windows | a 64-bit game library, `gamex86_64.dll`, such as kp-mod's. It is not part of the release, and the original `gamex86.dll` does not load in this package. |
+| Linux x86-64 | 64-bit Linux | a 64-bit game library, `gamex86_64.so`, such as kp-mod's, likewise not part of the release. See [Linux](/players/linux/). |
+
+To play the original game, or a mod that comes with a `gamex86.dll`, take the Windows x86 package. The steps below are
+for the Windows packages; on Linux, see [Linux](/players/linux/).
 
 ## Community Kingpin
 
@@ -31,7 +43,8 @@ To go back, put your backup `kingpin.exe` and the original `ref_gl.dll` back.
 
 1. Find your Kingpin folder: the one that holds `kingpin.exe`.
 2. Back up the game's own renderer: rename `ref_gl.dll` to `ref_gl.dll.orig`.
-3. Copy `ref_gl.dll` and `ref_gl.pdb` from the Community Kingpin release zip into that folder, next to `kingpin.exe`. The `.pdb` file is optional, but
+3. Copy `ref_gl.dll` and `ref_gl.pdb` from the Community Kingpin Windows x86 release zip into that folder (the original
+   `kingpin.exe` is a 32-bit program, so the renderer from the x64 package does not load in it), next to `kingpin.exe`. The `.pdb` file is optional, but
    with it a problem report names the renderer's functions (see [Problem reports](/players/problem-reports/)).
 4. Start the game as usual. The renderer is chosen by `vid_ref`, whose default is `gl`, so nothing else needs to change.
 

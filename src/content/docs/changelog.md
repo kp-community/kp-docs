@@ -6,7 +6,29 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 ## Community Kingpin
 
-### Next release
+### 1.22.0-rc.3 (2026-12-14)
+
+The third release candidate. Changes are listed against 1.22.0-rc.2. It ships in three packages: Windows x86, for the
+original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`,
+`gamex86_64.so`) that is not part of the release. See [Install](/players/install/).
+
+#### Security
+
+Thirteen security advisories are fixed in this release; each link has the details.
+
+- [GHSA-whw7-wr7f-gr4g](https://github.com/kp-community/Kingpin/security/advisories/GHSA-whw7-wr7f-gr4g): Client exits with a fatal error on an empty sound name or a short cinematic file from a server.
+- [GHSA-3xwx-vx22-rqqp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3xwx-vx22-rqqp): Client downloads program libraries from a server, which the engine later loads as game code.
+- [GHSA-8p82-w4f4-583p](https://github.com/kp-community/Kingpin/security/advisories/GHSA-8p82-w4f4-583p): Dedicated server: a client's +activate command reads client settings that a dedicated server never creates.
+- [GHSA-4g42-f9rf-x25c](https://github.com/kp-community/Kingpin/security/advisories/GHSA-4g42-f9rf-x25c): Engine: connectionless packets overflow a static buffer on servers and clients; client commands read server memory.
+- [GHSA-6mgq-9grq-m62q](https://github.com/kp-community/Kingpin/security/advisories/GHSA-6mgq-9grq-m62q): Demo, cinematic, .frames and patch commands copy file data into fixed buffers, and a server can place those files.
+- [GHSA-2292-x5cm-q86c](https://github.com/kp-community/Kingpin/security/advisories/GHSA-2292-x5cm-q86c): Downloaded game files: image, map, sprite and pak readers trust sizes and indices from the file.
+- [GHSA-3cm9-w9m7-xq3x](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3cm9-w9m7-xq3x): Client exits with a fatal error when a server sends an overlong game directory.
+- [GHSA-2r2g-939r-9v9r](https://github.com/kp-community/Kingpin/security/advisories/GHSA-2r2g-939r-9v9r): MDX loader: effect entry count sizes an allocation unchecked (32-bit heap overflow).
+- [GHSA-379q-6v8j-v36p](https://github.com/kp-community/Kingpin/security/advisories/GHSA-379q-6v8j-v36p): COM_Parse writes one byte past com_token for a quoted token of 128 characters.
+- [GHSA-h5gv-rhp5-3w7v](https://github.com/kp-community/Kingpin/security/advisories/GHSA-h5gv-rhp5-3w7v): Server expands cvars in client commands, which can reveal rcon_password.
+- [GHSA-444m-73fc-vw3r](https://github.com/kp-community/Kingpin/security/advisories/GHSA-444m-73fc-vw3r): Client: unchecked values from the server and from files.
+- [GHSA-5mr3-j447-533q](https://github.com/kp-community/Kingpin/security/advisories/GHSA-5mr3-j447-533q): CL_Setenv_f copies its arguments without a length check.
+- [GHSA-7xv4-cm5r-92qv](https://github.com/kp-community/Kingpin/security/advisories/GHSA-7xv4-cm5r-92qv): Unbounded formatting into fixed buffers in print and error functions.
 
 #### Added
 
@@ -19,6 +41,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
+- `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - The Join Server menu asks the servers that have not answered again while it is open, and a new search (clearing the list and asking the master
   server) happens at most once every 60 seconds, as in MonkeyHarris's community patch. See
   [Online play](/modding/online/#servers-txt).
@@ -28,7 +51,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   line of a print that starts with the byte 1 or 2 is grey, and a kpded2 mod's coloured text is drawn in its colour. Other
   lines keep the colour of their level (errors red, warnings yellow). See [Console line
   colours](/modding/cvars/#console-colours).
-- `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
   are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
   [Console variables](/modding/cvars/).
@@ -82,6 +104,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   run before as `last-run.prev.log`. Send it with a problem report. Private details are taken out (`log_private`); a
   mod change during the game is logged and does not move the file. `+set log_file ""` turns it off. See
   [The game's log](/players/problem-reports/#last-run-log).
+- For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
+  `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
+  [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
+- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), with dedicated servers, in a
+  package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
+  source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
+  See [Linux](/players/linux/).
 
 #### Changed
 
@@ -91,9 +120,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Centre prints are no longer echoed to the console (as in MonkeyHarris's community patch).
 - `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder on a local drive (as in MonkeyHarris's community patch).
   See [Playing a demo](/players/online/#demos).
-
-#### Changed
-
 - `.dm2`, `.cin`, `.pcx` and `.tga` are recognised in any case, so `DEMO1.DM2` plays (as in MonkeyHarris's community patch).
 - Cinematics, demos and pictures run without the game library, and the server restarts when going between them and a map (as
   in MonkeyHarris's community patch). `gamemap` writes its autosave only when a game is running.
@@ -101,9 +127,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   from the network (as in MonkeyHarris's community patch).
 - Layout strings can use the tokens `dt` (a line of text with a player's name), `yi` (line spacing), `pica` (picture alpha) and
   `pic` (a picture from a stat), as in MonkeyHarris's community patch. See [Layout strings](/modding/online/#layout-tokens).
-
-#### Changed
-
 - The team scores on the HUD are 19 pixels further from the right edge, so they no longer overlap their pictures
   (as in MonkeyHarris's community patch). `hudsize -1` (classic) keeps the 1999 place.
 - The weapon icon on the HUD is drawn at its own size, centred, and the cash pickup number is drawn next to it, at the same
@@ -126,9 +149,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   numbers 0 to 6 work as before. The new `crosshairalpha` sets the crosshair's opacity. The options menu's colour list has the
   community patch's entries, including two health blends, and "custom" for any other value, and shows the crosshair beside the
   list. See [Console variables](/modding/cvars/).
-
-#### Changed
-
 - In the keys menu, binding a command to a new key removes its old key or keys (as in MonkeyHarris's community patch).
   Before, the new key was added, and the old one only went when the command had two. Pressing Esc keeps the keys.
 - Closing a menu in a way other than Esc (the console key, joining or starting a game, loading or saving, disconnecting)
@@ -155,7 +175,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - With Windows' own OpenGL ("GDI Generic") the game stops with the message that names the OpenGL 2.1 requirement. See
   [Requirements](/players/requirements/).
 - `imagelist` no longer prints a PAL / RGB column.
-
 - The player's flamethrower flame is reworked as in MonkeyHarris's community patch:
   - The flame starts at the player's eye line. In your own view the ring of fire at the muzzle shows even right at a
     wall, and the flame keeps coming with the muzzle at the surface of water.
@@ -226,6 +245,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   takes a file name ending in `.log`, without a folder, and the file is beside `kingpin.exe` (in `~/.kingpin` on Linux),
   not in the game directory.
 - Crash reports (in the `crash` folder beside the log) leave out the same private details as the log.
+- The pitch variation the game asks for now plays on 8-bit sounds too (also with `s_loadas8bit 1`), as in MonkeyHarris's community patch.
+- A sound a little to one side of you is no longer made louder in that ear: the left and right levels follow the direction smoothly, as in
+  MonkeyHarris's community patch.
+- `vid_restart` no longer stops the sounds that are playing, as in MonkeyHarris's community patch.
+- With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
+  MonkeyHarris's community patch.
 
 #### Fixed
 
@@ -238,15 +263,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   MonkeyHarris's community patch).
 - Picture names that a server sends as configstrings are used only when they start with `/` (a full path); any other name is
   dropped (as in MonkeyHarris's community patch).
-
-#### Fixed
-
 - A download answer with any negative size (not only -1) ends the download, like "File not found" (as in MonkeyHarris's
   community patch).
-- Changing the game (`game`, for example `game mymod`) no longer restarts the video and the sound, so the window stays as it
-  is (as in MonkeyHarris's community patch). Your settings are saved first. Pictures, textures and sounds that were already
-  loaded keep their look or sound until `vid_restart` or `snd_restart`; see
-  [Game directories](/modding/getting-started/#game-directories).
 - Changing the game while it runs (`game mymod`, or joining a server that runs a mod) works as in MonkeyHarris's community
   patch: the window and the sound device are not restarted; the binds go back to those of `main` (`Reloaded binds`); the
   playing sounds stop, and sounds, pictures and textures load again from the new directory, so a mod's console background
@@ -257,28 +275,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The game's `.pak` files are opened so that other programs can read them while the game runs (as in MonkeyHarris's
   community patch).
 - The `path` command no longer prints the empty "Links:" list at the end (as in MonkeyHarris's community patch).
-
-#### Fixed
-
 - On Windows, a file search (for example the lists of maps, demos and saved games, or a search for a folder) could stop at the
   first entry that did not fit instead of going on to the next one (as in MonkeyHarris's community patch).
 - Setting `game` to an empty name uses the `main` folder.
 - With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch). With the original `kingpin.exe` 1.21 the window keeps that version's plain title bar, also with `vid_nativefs 1`: 1.21 does not quit when its window is closed.
-
-#### Fixed
-
 - Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
 - A demo recorded at more than 10 updates a second plays at the speed it was recorded at, not slower (as in MonkeyHarris's
   community patch).
-- The pitch variation the game asks for now plays on 8-bit sounds too (also with `s_loadas8bit 1`), as in MonkeyHarris's community patch.
-- A sound a little to one side of you is no longer made louder in that ear: the left and right levels follow the direction smoothly, as in
-  MonkeyHarris's community patch.
-- `vid_restart` no longer stops the sounds that are playing, as in MonkeyHarris's community patch.
-- With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
-  MonkeyHarris's community patch.
-
-#### Fixed
-
 - The original's room echo (`s_reverb_test`) is on the sounds of your own player, not on those of entity 1 whoever that is, in multiplayer and
   demos (as in MonkeyHarris's community patch). It is for 16-bit sounds only.
 - Glass and other translucent surfaces (`trans33`, `trans66`) are lit: dynamic lights and light paint reach them, as in MonkeyHarris's
@@ -289,9 +292,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   surfaces and alpha-tested above 0.6 (above 0.03, with the translucent surfaces, for a texture whose edges are transparent all round),
   and clamped to the texture's edge when the face is no taller than one tile, so the wire of the opposite edge no longer shows along
   its border. An `alpha` key in the texture's `.props` still replaces the test.
-
-#### Fixed
-
 - Light paint skipped the rest of a node's surfaces after the first water, sky or translucent one it met, so some surfaces missed their
   paint.
 - Textures with transparency (sprites, fences, some skins) are drawn the same whatever `gl_driver` names, including a
@@ -311,7 +311,6 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
-- Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
 - The `no such frame` messages of the renderer name the model (as in MonkeyHarris's community patch).
 - A character whose damage skin (`p1`, `p2`) is missing gets its plain skin, not none (as in MonkeyHarris's community patch).
 - Dark fringes at the edge of cut-out textures: a fully transparent texel takes the colour of a neighbour. The community patch does this only below 256 x 256; here every size is treated, so large `hires/` textures lose their fringes too. See
@@ -421,33 +420,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`, see [Console messages](/modding/troubleshooting/#maps))
   instead of crashing the renderer; the leaf face
   numbers of a map with more than 32767 leaf faces are read correctly (the community patch refuses such a map).
-
-### Next release
-
-#### Added
-
-- For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
-  `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
-  [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
 - Changing `gl_texturemode` to a mode with mipmaps no longer makes textures with transparency (sprites, some skins and wall
   textures) draw without their texture until the next map or `vid_restart`.
-
-### Next release
-
-#### Added
-
-- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), built from the source for now,
-  with dedicated servers. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is
-  `gamex86_64.so`. See [Linux](/players/linux/).
-- On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break and closing its console window, as with the
-  quit command: connected players are told the server has gone and the log is closed. Before, the process ended at once
-  and players waited for a timeout. Logging off or shutting Windows down still ends the server at once.
 - Typing a character with AltGr in the console, in chat or in a menu text field no longer also runs a Ctrl shortcut. On the
   Hungarian layout, for example, AltGr+V types `@` and no longer pastes the clipboard as well.
-- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), with dedicated servers, in a
-  package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
-  source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
-  See [Linux](/players/linux/).
 - On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break, closing its console window, logging off and
   shutting Windows down or restarting, as with the `quit` command: connected players are told the server has gone, the
   game library shuts down and the log files are closed. Before, the process ended at once and players waited for a
@@ -458,6 +434,18 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Rotating items and lights no longer stop turning after many hours on one map.
 - For engine authors: a refdef with more than 32 dynamic lights no longer lights the wrong surfaces; the renderer uses the
   first 32 (`MAX_DLIGHTS`). See [The renderer interface](/engine-authors/renderer-interface/#refdef_t).
+
+### 1.22.0-rc.2 (2026-12-08)
+
+The second release candidate, with the renderer 1.2.1.
+
+- With `cl_async 1` the view moves every rendered frame, the client clock counts below a millisecond and the mouse is read
+  once a frame, so motion no longer stutters on 120 to 165 Hz screens. `cl_async_smooth 0` gives the old view, for
+  comparison.
+- Frames shorter than 1 ms are no longer counted as 1 ms: above 1000 frames a second the game, the clock and the commands
+  could run up to three times too fast.
+- Alt+Tab works in fullscreen. Windows' compatibility entry for the original game kept it from working; the engine now
+  ends that compatibility thread, as the community patch does. Focus problems are recorded in the log.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
@@ -559,7 +547,10 @@ the output of the `version` command and in the start-up log.
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 
-### Next release
+### 1.3.0 (2026-12-14)
+
+Ships with Community Kingpin 1.22.0-rc.3. Its other changes, also in the renderer, are listed under
+[1.22.0-rc.3](#1220-rc3-2026-12-14).
 
 - HD `.md2` and `.mdx` models: frames that carry the fraction of each step (frame size `40 + 7 × num_xyz`) are drawn at
   that precision. Such files still load in the original renderer, at byte precision. See
@@ -570,6 +561,11 @@ Releases of the renderer, newest first. Earlier releases are not listed.
   sequence smoothing. See [Settings](/players/settings/#models).
 - `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
   records made before it existed.
+
+### 1.2.1
+
+- Light flares above 1000 frames a second: the effect clock reads the performance counter, so flares that last one frame
+  expire instead of piling up on top of each other.
 
 ### 1.2.0
 
