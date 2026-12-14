@@ -21,7 +21,7 @@ packages need a 64-bit game library (see [Which package](/players/install/#which
     | `kingpin.exe`, `kingpin.pdb` | the engine and its symbols. Crash reports name functions and lines when the `.pdb` sits beside the exe. |
     | `ref_gl.dll`, `ref_gl.pdb` | the renderer and its symbols. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
     | `main\retail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look. |
-    | `README.md`, `LICENSE`, `CREDITS.md`, `kp-refgl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
+    | `README.md`, `LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
 
 3. Start `kingpin.exe`. The release number is at the bottom left of the menus, and in the output of the `version`
    command.
