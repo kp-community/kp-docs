@@ -244,6 +244,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   frame first if they still do not fit, as in MonkeyHarris's community patch. See [Online play](/modding/online/#frame-overflow).
 - A client that is connecting gets the server's answer at once, not with the next server update, so joining a server is
   quicker (as in MonkeyHarris's community patch).
+- `gl_texturemode GL_NEAREST` (and the other `GL_NEAREST` modes) gives sharp texels on every graphics driver again, as in
+  Kingpin 1.21: anisotropic filtering (`gl_anisotropy`) is no longer applied to textures with a nearest filter, which some
+  drivers then drew smoothed. This also covers see-through world textures (fences, grates) and glTF textures that ask for
+  `NEAREST`. See [Settings](/players/settings/#textures).
 
 ### 1.22.0-rc.1 (2026-12-07)
 

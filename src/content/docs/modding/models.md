@@ -142,7 +142,7 @@ Up to **64 materials** are read. A file with more is **rejected**.
 | `KHR_materials_emissive_strength` | multiplies the emission (0 or more, else rejected). The result is clamped like any colour: a strength of 3 on a factor of 1 is as bright as the screen can show. |
 | `doubleSided` | no back-face culling for the material's triangles; back faces are lit with the normal reversed (glTF 2.0, section 3.9.5). Not applied to the model's shadow. |
 | sampler `wrapS`, `wrapT` | REPEAT (default), CLAMP_TO_EDGE, MIRRORED_REPEAT, per texture. |
-| sampler `magFilter`, `minFilter` | NEAREST, NEAREST_MIPMAP_NEAREST and NEAREST_MIPMAP_LINEAR are applied (pixel-art textures stay sharp). The LINEAR family uses the player's `gl_texturemode`, as every other texture of the game. |
+| sampler `magFilter`, `minFilter` | NEAREST, NEAREST_MIPMAP_NEAREST and NEAREST_MIPMAP_LINEAR are applied, without anisotropic filtering (pixel-art textures stay sharp on every graphics driver, whatever `gl_anisotropy` is). The LINEAR family uses the player's `gl_texturemode`, as every other texture of the game. |
 | `texCoord` (and `TEXCOORD_1`) | each material reads one set, `TEXCOORD_0` or `TEXCOORD_1`, for all its textures. Textures of one material on different sets, a set above 1, or a set the primitive does not have: rejected. |
 | `KHR_texture_transform` | `offset`, `rotation`, `scale` and the `texCoord` override, on the base colour, metallic-roughness and emissive textures (and the normal and occlusion textures of a [pbr material](#pbr)). Can be listed in `extensionsRequired`. |
 | `normalTexture`, `occlusionTexture`, `TANGENT` | read with [`shading = pbr`](#pbr) only; without it a normal or occlusion texture rejects the file. |
