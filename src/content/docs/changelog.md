@@ -49,6 +49,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   each server update at once. See [Online play](/modding/online/).
 - `gl_swapinterval` works with drivers that list `WGL_EXT_swap_control` only among their Windows (WGL) extensions, such
   as Mesa's OpenGL for Windows. Vertical sync used to stay at the driver's own setting there.
+- When a map uses more different skins of one model than fit in its skin list, the extra ones get the model's first
+  skin, with a warning, and an empty skin name is ignored. See
+  [Troubleshooting](/modding/troubleshooting/#models).
+- A server checks a model's hit boxes against the `.mdx` file and uses simple collision, with a console line, for a damaged
+  file or a file name that is too long. The line for a damaged or missing file is printed once per level. See
+  [Troubleshooting](/modding/troubleshooting/#models).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
