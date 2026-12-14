@@ -63,6 +63,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A `.frames` free state with a very short period can no longer stall the client while it steps through events.
 - Saving the server list after a write error no longer closes the file twice, and the message names the real cause.
   See [Public server list](/modding/online/#servers-txt).
+- A soft effect (the `soft` key) now fades out over the distance it is given. It faded over half of it, so `soft 32` faded over 16 units; effects tuned by eye may now look softer. See [Soft effects](/modding/effects/#soft-effects).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
