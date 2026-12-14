@@ -83,6 +83,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Soft effects](/modding/effects/#soft-effects).
 - A flamethrower flame (another player's, or a flame-shooting entity's) no longer freezes and vanishes when it stops firing: it keeps moving and burns
   out, as the local player's flame already did.
+- A crash at start-up when `kpintro.exe` is present and `kingpin.ini` cannot be created in the game folder (a read-only
+  folder, for example). The intro then plays at each start.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
