@@ -41,6 +41,12 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The mouse wheel scrolls the console (as in MonkeyHarris's community patch).
 - `con_history 1` keeps the lines typed at the console in `conhist.txt` between sessions (as in MonkeyHarris's community patch).
   See [Console variables](/modding/cvars/).
+- A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
+  MonkeyHarris's community patch). `cl_demowait 1` keeps a demo on its last frame instead of ending it. The speed and the
+  time into the demo show on the screen. See [Watching demos](/players/demos/).
+- A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
+  MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is
+  16 times, however few frames a second the screen draws.
 
 #### Changed
 
@@ -157,6 +163,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Fixed
 
 - Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
+- A demo recorded at more than 10 updates a second plays at the speed it was recorded at, not slower (as in MonkeyHarris's
+  community patch).
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).

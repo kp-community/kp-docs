@@ -34,6 +34,7 @@ export default defineConfig({
             { label: 'Requirements', slug: 'players/requirements' },
             { label: 'Settings', slug: 'players/settings' },
             { label: 'Playing online', slug: 'players/online' },
+            { label: 'Watching demos', slug: 'players/demos' },
             { label: 'The original look', slug: 'players/original-look' },
             { label: 'Problem reports', slug: 'players/problem-reports' },
             { label: 'Troubleshooting', slug: 'players/troubleshooting' },
