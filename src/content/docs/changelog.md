@@ -117,6 +117,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   it. See [Effects: blend under `blend = auto`](/modding/effects/#blend-under-blend-auto)
   (as in MonkeyHarris's community patch).
 - `cvarlist` and the `config.cfg` the game saves list the cvars alphabetically, newest no longer first (as in MonkeyHarris's community patch). Typing the start of a cvar name and pressing Tab completes to the first match in that order.
+- Large maps are no longer cut off in the distance: the view reaches 57344 units instead of 4096, and the sky box is drawn
+  33100 units away instead of 2300, so far geometry and the sky are no longer clipped, and walls more than 2300 units away
+  no longer show sky in their place (as in MonkeyHarris's community patch).
 
 #### Fixed
 
