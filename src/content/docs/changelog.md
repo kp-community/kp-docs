@@ -67,6 +67,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
   (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. See
   [Audio: room reverb](/modding/audio/#reverb).
+- Sounds load on a separate thread (`s_async`, on by default, as in MonkeyHarris's community patch): a sound that has not
+  been used yet no longer stalls the game the first time it plays. `s_async 0` loads each sound in the game
+  frame when it first plays. The setting is not saved to `config.cfg`. See [Audio](/modding/audio/#s-async).
 
 #### Changed
 
