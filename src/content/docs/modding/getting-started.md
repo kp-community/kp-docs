@@ -139,16 +139,21 @@ A server can put commands in your console (the game uses this to set up a level,
 which lines came from the server, also through `exec` and through the aliases a server defines. These lines cannot use
 what only the player may use. The console says what was refused, with the command as the server sent it (control
 characters left out, at most 256 characters of its arguments), for example
-`bind can only be used locally: bind f "drop flag"`, and the log has a `cmd.refused` line with the command and its
-arguments (`cmd=bind args="f \"drop flag\""`). These lines are refused:
+`unbindall can only be used locally: unbindall`, and the log has a `cmd.refused` line with the command and its
+arguments (`cmd=unbindall args=""`). These lines are refused:
 
-- key bindings: `bind`, `unbind`, `unbindall`;
+- removing key bindings: `unbind`, `unbindall`;
 - a local game or demo: `map`, `gamemap`, `demomap`;
 - the libraries the engine loads: `gl_driver`, `vid_ref`;
 - files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
   `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest`, `r_pbrtest`, `patch_snapshot`,
   `patch_snapshotfile` and `patch_create`;
 - `link` and `nextserver`.
+
+A server may bind keys (`bind`). The binding is marked as the server's: when the player presses the key, its command
+runs as the server's text, so it can only do what a server is allowed to, and it is not saved to the player's
+`config.cfg`. The console prints `Server bound <key> to "<command>"`, and `bindlist` shows `(server)` after it. The
+player binding the key replaces it.
 
 Your console, your config files and the command line use them as before. So do the commands the game makes from your own
 files when the server changes the game directory: the binds of `main`'s `config.cfg` and the new directory's

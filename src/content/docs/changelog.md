@@ -355,12 +355,17 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
   MonkeyHarris's community patch.
 
-- Text a server sends to your console can no longer change your key bindings (`bind`, `unbind`, `unbindall`), start a
+- Text a server sends to your console can no longer remove your key bindings (`unbind`, `unbindall`), start a
   local game or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the
   game writes (`log_file` and the other log and test file cvars and commands, `patch_create`, `patch_snapshot`), or use
-  `link` or `nextserver`. The console says what was refused, such as `bind can only be used locally: bind f "drop flag"`,
+  `link` or `nextserver`. The console says what was refused, such as `unbindall can only be used locally: unbindall`,
   and the log has a `cmd.refused` line. An alias the server defines counts as the
   server's text when it runs. Your console, config files and command line use all of them as before. See
+  [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- A server can still bind keys, as mods do for their own commands (a CTF mod binds `9` to `use harpoon`). The console
+  says `Server bound 9 to "use harpoon"`. When you press the key, the command runs as the server's text, so it can only
+  do what a server is allowed to. A server's bindings are not saved to `config.cfg`, and `bindlist` marks them
+  `(server)`. Bind the key yourself to replace one. See
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - `exec`, `record`, `serverrecord`, `condump`, `dir`, `play` and `s_setplay` refuse a name with `..`, a `:` or a leading
   slash, so they read and write only inside the game folders. `savegame` and `loadgame` stop at `Bad savedir.` instead
