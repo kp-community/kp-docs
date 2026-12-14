@@ -85,6 +85,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   out, as the local player's flame already did.
 - A crash at start-up when `kpintro.exe` is present and `kingpin.ini` cannot be created in the game folder (a read-only
   folder, for example). The intro then plays at each start.
+- Windows sound: when no sound device can be opened, the console says `*** No sound device initialized ***`. After many
+  hours of sound (about 13 at 22 kHz, 6 at 48 kHz), the sound clock reset no longer unlocks the sound buffer while it is
+  being mixed into, which could stop sound or crash the game.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
