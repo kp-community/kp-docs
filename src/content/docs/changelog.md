@@ -70,6 +70,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Sounds load on a separate thread (`s_async`, on by default, as in MonkeyHarris's community patch): a sound that has not
   been used yet no longer stalls the game the first time it plays. `s_async 0` loads each sound in the game
   frame when it first plays. The setting is not saved to `config.cfg`. See [Audio](/modding/audio/#s-async).
+- `cl_gunalpha` (default 1) sets the opacity of the weapon in your hands, and of its muzzle flash; 0 hides the weapon (as in MonkeyHarris's community patch). See [Console variables](/modding/cvars/).
+- `imagelist` marks the images that come from the `hires/` folder with an `H`; `modellist` marks HD models with `H` and models
+  smoothed by `r_dewobble` with `D` (as in MonkeyHarris's community patch). See
+  [Settings](/players/settings/).
 
 #### Changed
 
@@ -191,6 +195,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   chosen there is kept; a size from an old config's `gl_mode` lasts one start. `msg` now defaults to 0. The `soundlistout` command is removed. See
   [Console variables](/modding/cvars/).
 - Model shadows (`gl_shadowstyle 1`, the new default) are see-through (at most half dark) and fade out as the model rises from the floor, translucent models cast a shadow, and each shadow leans away from the strongest light near the model, as in MonkeyHarris's community patch. Where shadows overlap, the floor is darkened once. `gl_shadowstyle 0` gives the original game's opaque shadow, and `retail.cfg` sets it. The game window now asks for a 24-bit depth buffer and an 8-bit stencil buffer; a driver that gives no stencil buffer still works, and overlapping shadows are then darker. See [Settings](/players/settings/) and [Cvars](/modding/cvars/).
+- `intensity` is kept between 1 and 2, and `vid_gamma` is at least 0.5, when textures load (as in MonkeyHarris's community patch).
+- The muzzle flash of the view weapon is drawn in the front part of the depth range, as the weapon is, so a wall does not hide it (as in MonkeyHarris's community patch).
+- Sky images take the `vid_gamma` curve with its exponent raised by 0.4, at any size (as in MonkeyHarris's community patch). The explosion and smoke sheets and the fire screen overlay, which load the same way, take it too. Before, a sky image at a power-of-two size was not changed by `vid_gamma` at all: now it is a little brighter at the default `vid_gamma` 0.5, the same at 0.6 (`retail.cfg`) and darker above. See [Textures](/modding/textures/#colour).
+- Menu and HUD pictures follow `vid_gamma` at any size: before, a picture that was already a power of two was not changed by it. At the default `vid_gamma` 0.5 they are brighter than before (as in MonkeyHarris's community patch). The console fonts and the console background (`pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga`) are not changed by `vid_gamma` or `intensity`. See [Textures](/modding/textures/#colour).
+- Lightmaps are uploaded in the layout graphics drivers keep textures in. The picture does not change (as in MonkeyHarris's community patch).
 
 #### Fixed
 
@@ -266,6 +275,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
 - Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
+- The `no such frame` messages of the renderer name the model (as in MonkeyHarris's community patch).
+- A character whose damage skin (`p1`, `p2`) is missing gets its plain skin, not none (as in MonkeyHarris's community patch).
+- Dark fringes at the edge of cut-out textures: a fully transparent texel takes the colour of a neighbour. The community patch does this only below 256 x 256; here every size is treated, so large `hires/` textures lose their fringes too. See
+  [Textures](/modding/textures/).
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - Dynamic lights (muzzle flashes, explosions) on a door, lift or train that has moved or turned now land on its surfaces; they were
   drawn offset or missed (as in MonkeyHarris's community patch). On textures that are scaled, a dynamic light and a burn mark now

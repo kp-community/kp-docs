@@ -24,7 +24,7 @@ That is `vid_nativefs 1`, the default of Community Kingpin. For a display mode c
 
 ## Too dark or too bright
 
-`vid_gamma` (lower is brighter) and `intensity` (higher is brighter, at least 1) change the
+`vid_gamma` (lower is brighter) and `intensity` (higher is brighter, 1 to 2) change the
 textures as they load, so type `vid_restart` after changing them. `gl_modulate` changes the brightness of lighting.
 
 ## Black or wrong picture after changing settings

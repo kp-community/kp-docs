@@ -20,7 +20,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `gl_swapinterval` | 0 | yes | Vertical sync: 0 off, 1 on. The value is passed to the driver's swap control extension, so -1 asks for adaptive sync; where the driver lacks `WGL_EXT_swap_control_tear` the renderer uses 1 instead and says so in the console. Applies at once. `retail.cfg` sets 1. |
 | `gl_anisotropy` | 16 | yes | Anisotropic filtering level. 0 or 1 is off. Values above the driver's maximum are lowered to it. Not applied to textures with a nearest filter: the `GL_NEAREST`, `GL_NEAREST_MIPMAP_NEAREST` and `GL_NEAREST_MIPMAP_LINEAR` modes of `gl_texturemode`, see-through (alpha-tested) world textures, and glTF textures whose sampler asks for a `NEAREST` filter. Applies at once. `retail.cfg` sets 0. |
 | `gl_multisample` | 0 | yes | 0 off, 2 or more: that many MSAA samples, if the driver offers them. Needs `vid_restart`. |
-| `vid_gamma` | 0.5 | yes | Brightness of the textures. Lower is brighter. Applied when textures load, so it needs `vid_restart`. The engine's default is -1, which picks 0.5 on the first start. 0.5 is the community patch's value; the original game used 0.6 (`retail.cfg`). |
+| `vid_gamma` | 0.5 | yes | Brightness of the textures. Lower is brighter; values below 0.5 are set to 0.5. Applied when textures load, so it needs `vid_restart`. Sky images use the curve with the exponent raised by 0.4. The console fonts and the console background (`pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga`) are not changed by it, or by `intensity`. The engine's default is -1, which picks 0.5 on the first start. 0.5 is the community patch's value; the original game used 0.6 (`retail.cfg`). |
 | `hudsize` | 5 | yes | HUD size, with the same values and default as the community patch. 0 is the original size and 10 is the largest (screen height / 600 times the original). Values in between grow in equal steps of the HUD's virtual screen height. Values above 10 act as 10. It has an effect only above 600 pixels of screen height. Items keep their distance from the screen edges. -1 is classic: laid out as in the 1999 game, with positions stretched with the screen and pictures at their own size. |
 | `menusize` | 0 | yes | Menu scale. 0 is automatic, as in the community patch: screen height / 600, never below 1. 1 or more is that factor (console only). `retail.cfg` sets 1, the original size. |
 | `con_start` | 0 | yes | 1 starts the game in the console instead of at the logo. |
@@ -42,6 +42,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `fov` | 90 | yes | The horizontal angle of a 4:3 screen. With `cl_adjustfov 1` at 16:9, 90 gives 106 x 74 degrees. The game library clamps the value. The game still forces 90 with the deathmatch flag "fixed FOV", at the intermission and after a single player cut scene, until `fov` is set again. |
 | `cl_gunanyfov` | 1 | yes | The view weapon keeps its own projection (`cl_gunfov`) at any `fov`. 0 draws it with the world's projection, as in 1999, which hides it above `fov` 90. |
 | `cl_gunfov` | 90 | yes | The view weapon's own field of view (4:3 basis, like `fov`). The weapon looks the same at any `fov`. Range 1 to 179; any other value is refused with a console line. |
+| `cl_gunalpha` | 1 | no | Opacity of the view weapon, as in the community patch. 1 or more draws it as before. Between 0 and 1 the weapon and its muzzle flash are see-through by that amount. 0 or less does not draw the weapon (casings and other effects carry on). |
 | `cl_demofov` | 0 | yes | Demo playback. 0 plays the fov the demo was recorded with. 1 to 179 plays demos at this fov; a zoom in the demo keeps its ratio. Live play is not affected. Any other value is refused with a console line. |
 | `cl_demofov_base` | 90 | no | The recording player's own `fov`, which `cl_demofov` replaces (1 to 179). |
 | `cl_demowait` | 1 | no | Demo playback. 1 keeps a demo that reaches its end on its last frame, where it can be wound back, instead of ending it (a `timedemo` still ends). 0 ends it, as in the original game. Not saved, as in MonkeyHarris's community patch. The mouse wheel controls the speed of a playing demo: see [Watching demos](/players/demos/). |
@@ -63,7 +64,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `gl_tex_sharpen` | 0.5 | yes | 0 to 4: the light sharpen that goes with clarity. Needs `vid_restart`. |
 | `gl_tex_clarity_limit` | 0.06 | yes | 0.01 to 1: the local contrast above which the clarity boost fades. Needs `vid_restart`. |
 | `cfg_version` | 0 | yes | Records the one-time check of a `gl_maxtexsize` of 128 or 256 (the old defaults) in an old `config.cfg`, which is ignored once with a console message. The engine sets it to 1. Do not change it. |
-| `intensity` | 2 | no | The factor of the intensity table (a 1999 cvar). See [colour handling](/modding/textures/#colour). |
+| `intensity` | 2 | no | The factor of the intensity table (a 1999 cvar), kept between 1 and 2 when textures load. See [colour handling](/modding/textures/#colour). |
 | `gl_picmip` | 0 | no | 1999 cvar: halves texture sizes this many times. |
 | `gl_round_down` | 0 | no | 1999 cvar: when an image must be rescaled to a power of two, 1 rounds the size down and 0 rounds it up. 0 is the community patch's value; the original used 1 (`retail.cfg`). |
 
@@ -95,7 +96,7 @@ Bloom is off by default. It needs the post-processing frame, which `r_post` swit
 | `gl_test_specular` | 0 | no | 1999 test cvar for the shiny-surface handling. |
 | `gl_reflections` | 1 | no | Surfaces flagged as reflective get their extra reflection pass. |
 | `gl_fog` | 1 | yes | Map fog. A map overlay can also turn fog off for its map. |
-| `r_painskins` | 1 | yes | Damage skins on characters: 0 never, 1 only the heavier one, 2 both. |
+| `r_painskins` | 1 | yes | Damage skins on characters: 0 never, 1 only the heavier one, 2 both. A damage skin file (`..p1.tga`, `..p2.tga`) that is missing is replaced by the plain skin (`.tga` without the `p1` or `p2`). |
 | `gl_dynamic` | 1 | no | 1: dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. |
 | `gl_shadows` | 2 | yes | Model shadows on the ground. 0 off, 1 always, 2 only while the frame rate allows (on above 40 fps, off at 20 fps or below). See `gl_shadowstyle` for how the shadow looks. |

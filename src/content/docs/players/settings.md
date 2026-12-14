@@ -31,10 +31,11 @@ the renderer restart the video system by itself at the next frame.
 | `gl_bitdepth` | `0` | no | Colour depth for a fullscreen mode change; 0 = the desktop's. |
 | `gl_multisample` | `0` | saved | Multisample anti-aliasing: 0 = off, 2 or more = that many samples (at most 16), if the driver offers them. |
 | `gl_swapinterval` | `0` | saved | Vertical sync: 1 = wait for the display's refresh, 0 = do not, -1 = adaptive (the video menu's "adaptive"; needs `WGL_EXT_swap_control_tear`, otherwise 1 is used and the console says so). Applies at once. |
-| `vid_gamma` | `1.0` | saved | Brightness curve applied to textures as they load. Lower values are brighter. **vid_restart** |
+| `vid_gamma` | `1.0` | saved | Brightness curve applied to textures, menu and HUD pictures as they load. Lower values are brighter, down to 0.5 (a lower value is set to 0.5). The console fonts and background are not affected. The sky takes the curve with its exponent plus 0.4, so it is darker than the world (as in the community patch). **vid_restart** |
 | `vid_ref` | `gl` | saved | Which renderer the game loads. Leave it at `gl`. |
 | `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |
 | `gl_drawbuffer` | `GL_BACK` | no | Draw into `GL_BACK` (normal) or `GL_FRONT`. |
+| `cl_gunalpha` | `1` | no | Opacity of the weapon in your hands: 1 = solid, between 0 and 1 = see-through (the muzzle flash too), 0 = not drawn. |
 | `cl_stereo` | `0` | no | Stereo rendering, on drivers with a stereo pixel format. Turned off if the driver has none. |
 
 ## Textures
@@ -48,7 +49,7 @@ the renderer restart the video system by itself at the next frame.
 | `gl_maxtexsize` | `256` | no | Largest side, in pixels, of a mipmapped texture loaded from an original TGA or PCX file. The aspect ratio is kept. 256 is what the original game used. Larger values (512 up to 4096) let large original textures load at more of their own size. PNG/JPEG replacements and `hires/` images are not limited by it. **vid_restart** |
 | `gl_picmip` | `0` | no | Halve texture sizes this many times (saves memory, looks blurrier). |
 | `gl_round_down` | `0` | no | When an image must be rescaled to a power of two, round its size down (1) or up (0). The original game used 1; this default matches the 1.2 community patch. |
-| `intensity` | `2` | no | Multiplies texture colours as they load. The minimum is 1. Higher is brighter. **vid_restart** |
+| `intensity` | `2` | no | Multiplies texture colours as they load. Kept between 1 and 2 (a value outside is set to the nearest). Higher is brighter. **vid_restart** |
 | `gl_tex_clarity` | `0` | saved | Texture clarity: stronger local contrast (stains, mortar, grime) and a light sharpen on the original world textures, applied once when they load. 0 = off, up to 4. A texture's own `.props` file can also ask for it. **vid_restart** |
 | `gl_tex_clarity_radius` | `2` | saved | Clarity blur radius, in 1/32 of the texture size (0.5 to 8). **vid_restart** |
 | `gl_tex_sharpen` | `0.5` | saved | Strength of the light sharpen that comes with clarity (0 to 4). **vid_restart** |
@@ -115,7 +116,7 @@ map. If one is broken it is refused as a whole with one console line, and the ma
 | `r_gltf` | `1` | no | 1 = when the game loads `X.mdx` or `X.md2`, use `X.glb` (or `X.gltf`) instead if it exists. **next map** |
 | `r_md3` | `1` | no | 1 = when the game loads `X.mdx` or `X.md2`, use `X.md3` (a Quake III model) instead if it exists. **next map** |
 | `r_pbr` | `1` | saved | 1 = PBR materials on replacement models, when the driver can do them. 0 = draw them with the classic shading. **next map** |
-| `r_painskins` | `1` | saved | Damage skins on characters: 0 = never, 1 = only the heavier one, 2 = both. |
+| `r_painskins` | `1` | saved | Damage skins on characters: 0 = never, 1 = only the heavier one, 2 = both. A damage skin that is missing is replaced by the character's plain skin. |
 | `r_lerpmodels` | `1` | no | 1 = smooth animation between model frames. |
 | `r_dewobble` | `1` | saved | 1 = take the step-by-step jitter out of slowly moving model parts, and the shading seams out of player models. 0 = the models exactly as stored. **vid_restart** |
 | `hand` | `0` | saved | Weapon hand: 0 = right, 1 = left, 2 = hide the view weapon. Also sent to the server. |
@@ -220,8 +221,8 @@ bloom and some replacement-model images are not available (see [Requirements](/p
 | `r_bugreport` | Write a problem report folder now, with an optional note (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
 | `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
-| `imagelist` | List the loaded textures. |
-| `modellist` | List the loaded models. |
+| `imagelist` | List the loaded textures: a type letter, `H` for an image that comes from the `hires/` folder, the size and the name. |
+| `modellist` | List the loaded models: `H` for a model whose file has HD frames (sub-unit vertex positions), `D` for one whose positions `r_dewobble` smoothed, the size in memory and the name. |
 | `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`: the map's own colour, without earlier burn marks. |
 | `gl_selftest` | Run a quick check of the OpenGL buffer and shader layer and print PASS / FAIL per step. |
 | `r_profreport` | Print the `r_profile` report. |
