@@ -33,7 +33,7 @@ the renderer restart the video system by itself at the next frame.
 | `gl_swapinterval` | `0` | saved | Vertical sync: 1 = wait for the display's refresh, 0 = do not, -1 = adaptive (the video menu's "adaptive"; needs `WGL_EXT_swap_control_tear`, otherwise 1 is used and the console says so). Applies at once. |
 | `vid_gamma` | `1.0` | saved | Brightness curve applied to textures, menu and HUD pictures as they load. Lower values are brighter, down to 0.5 (a lower value is set to 0.5). The console fonts and background are not affected. The sky takes the curve with its exponent plus 0.4, so it is darker than the world (as in the community patch). **vid_restart** |
 | `vid_ref` | `gl` | saved | Which renderer the game loads. Leave it at `gl`. |
-| `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |
+| `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. Only you can set it: a server cannot. |
 | `gl_drawbuffer` | `GL_BACK` | no | Draw into `GL_BACK` (normal) or `GL_FRONT`. |
 | `cl_gunalpha` | `1` | no | Opacity of the weapon in your hands: 1 = solid, between 0 and 1 = see-through (the muzzle flash too), 0 = not drawn. |
 | `cl_stereo` | `0` | no | Stereo rendering, on drivers with a stereo pixel format. Turned off if the driver has none. |

@@ -56,8 +56,42 @@ Also:
   keeps the 1999 grammar and drops groups above 4.
 - With `allow_download_players` set to 0, the client does not download `players/` files or `.tga` files under `actors/`.
 
-A client **never requests** `.png`, `.jpg`, `.glb`, `.props`, `.frames` or `.ogg` files, nor anything under `music/`. Servers
-do not distribute replacements.
+**Which files.** The client downloads only the types of file the game uses, each in the folders the game keeps it in, and
+a server offers and sends only these:
+
+| Type | Folders |
+|---|---|
+| maps (`.bsp`) | `maps/` |
+| models (`.md2`, `.mdx`, `.sp2`) | `models/`, `players/`, `sprites/` |
+| pictures (`.tga`, `.pcx`, `.png`, `.jpg`) | `textures/`, `env/`, `pics/`, `models/`, `players/`, `sprites/` |
+| sounds (`.wav`, `.ogg`) | `sound/` |
+| `skinfolder.txt`, `extras.txt` | `players/` |
+| `.pak` | the game folder itself (a name without a folder) |
+
+A name with `..`, `:`, a backslash or a leading slash is never downloaded. For any other file the console says
+`Refusing to download <file>: the game does not download a file of that name or type`, and a server answers that it does
+not have the file. The `download` command follows the same rules.
+
+**Downloaded PAK files.** When a `.pak` download completes, the client writes `<name>.pak.dl` beside it. A `.pak` with that
+file provides only files of the types above; the console says how many it ignored (`<pak>: N of M files ignored (not a
+type the game downloads)`). If the `.dl` file cannot be written, the downloaded `.pak` is not kept. A `.pak` that came with
+the game, or that you put in the folder yourself, has no `.dl` file and is used whole.
+
+**Names from the server.** A model, sound, picture, sky, player model or skin name that a server sends and that leads out
+of the game folders is ignored, with `WARNING: configstring N ignored`. A server whose game directory cannot be a folder
+name (too long, a path, a leading dot, a trailing dot or space, a Windows device name such as `CON`) is refused with
+`The server's game directory is not usable: ...`.
+
+**Commands from the server.** A server can put commands in your console, as in the original game, but not the ones only
+the player may use; see [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+
+**For server hosts.** The server no longer replaces `$name` in a client's commands with the value of its own cvars, so a
+client cannot read them (`rcon_password`, for example) through chat. Players' clients replace `$name` before they send, so
+this changes nothing for them. `allow_download_maps 0` now refuses map downloads; it had no effect before.
+
+A client **never asks by itself** for `.png`, `.jpg`, `.glb`, `.props`, `.frames` or `.ogg` files, nor anything under `music/`. Servers
+do not distribute replacements. (A game written for kpded2 can offer `.png`, `.jpg` and `.ogg` files in its
+[download list](#download-list).)
 
 ## Async render and network { #async }
 
@@ -252,8 +286,8 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
 
 - Only a name that starts with `/pics/` becomes an image configstring. For any other name the call returns 0.
 - Every name given while the level loads (leading slash removed) is offered for download, when `allow_download` is on. Not
-  offered: a file in a PAK, a name without a directory (the call returns 0 and nothing is printed), a name with `..`, and
-  `.dll`, `.so` or `.exe` files. The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
+  offered: a file in a PAK, a name without a directory, and a file the client does not download (see
+  [which files](#what-the-client-downloads)). The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - Every client downloads these files when it connects, the 1999 one too.
 - The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,

@@ -86,6 +86,39 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `Mod_LoadLeafs: bad firstleafface number N (M faces) in maps/NAME.bsp` / `Mod_LoadLeafs: bad cluster number N in maps/NAME.bsp` | the map file is damaged: a leaf's face list runs past the end of the map's list, or a leaf names a visibility cluster the map does not have. The map is not loaded and you are disconnected. Get or compile the map again. |
 | `Hunk_Alloc overflow` (the game quits) | the map needs more than 24 MB of the renderer's memory (48 MB in the 64-bit build). Split the map or reduce its faces and lighting. |
 
+## Damaged files { #damaged-files }
+
+A damaged file is refused with a message instead of crashing the game. A map that is refused disconnects you; the game
+goes on.
+
+| Message | Meaning and fix |
+|---|---|
+| `MOD_LoadBmodel: ... in maps/NAME.bsp` (for example `bad plane number`, `funny lump size`, `the nodes of ... are not a tree`), `Map ...` (for example `Map node N has a bad child`, `Map has a funny visibility lump`), `Bad surface extents of face N in ...`, `... is shorter than a map's header` | the map file is damaged or cut short: a part of it lies outside the file, or a number in it points past what the map holds. Get or compile the map again. |
+| `Corrupt tga file NAME`, `LoadTGA: bad image size WxH in NAME` | the TGA picture is damaged, or larger than 8192 pixels on a side. A damaged player skin part is removed so that it is downloaded again. |
+| `PCX file NAME was malformed` | the PCX picture is damaged or cut short. It is not shown. |
+| `NAME is shorter than a sprite's header`, `NAME is shorter than its N frames`, `NAME has no frames` | the `.sp2` sprite is damaged. A sprite has 1 to 32 frames. A frame whose picture is missing is not drawn. |
+| `WARNING: PAK has a directory outside the file` (also `is not a packfile`, `has too many files`, `has a file outside it`, `has a directory that is not a whole number of entries`, `has a directory that cannot be read`), each ending `and is not used` | the `.pak` file is damaged or is not a pak. The game starts without it. Replace or remove the file. |
+| `Bad cinematic size WxH`, `Bad cinematic sound: ...`, `Bad cinematic frame...`, `Cinematic file is cut short` | the `.cin` file is damaged or cut short. The cinematic stops. |
+| `WARNING: sound name too long, ignored: NAME`, `WARNING: empty sound name ignored` | a sound name of 64 characters or more, or an empty one, from the server, a demo or the game library. No sound is played for it. |
+
+## Online
+
+| Message | Meaning and fix |
+|---|---|
+| `Refusing to download FILE: the game does not download a file of that name or type` | the server named a file the client does not download (see [which files](/modding/online/#what-the-client-downloads)). |
+| `PAK: N of M files ignored (not a type the game downloads)` | a downloaded `.pak` holds other types of file; only the downloadable types in it are used. |
+| `could not write FILE.dl: the downloaded pak is not kept` | the game folder could not be written to. Check the folder's permissions and disk space. |
+| `The server's game directory is not usable: REASON` | the server runs a mod whose folder name cannot be used (see [Online play](/modding/online/#what-the-client-downloads)). You are disconnected. |
+| `Not a usable game directory: REASON` | `game` was set to a name that cannot be a folder. The current game directory is kept. |
+| `NAME can only be used locally` | the server sent a command or cvar only the player may use. It is not run. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
+| `WARNING: configstring N ignored` | the server named a file outside the game folders, or sent a value the client cannot use. That value is left empty. |
+| `WARNING: configstring N cut to 63 characters` (server) | the game library set a configstring longer than its slot. It is cut. |
+| `WARNING: name too long, no index: NAME...` (server) | the game library asked for a model, sound or picture name of 64 characters or more. It gets index 0. |
+| `WARNING: FILE will not be offered for download` (server) | see [The download list](/modding/online/#download-list). |
+| `Rcon command too long.` (server) | the `rcon` command does not fit the server's buffer. It is not run. |
+| `Line exceeded 1024 chars, discarded.` | a console or config line is too long. It is not run. |
+| `setenv: value too long (N characters, at most 999)` | `setenv`'s value does not fit. The variable is left as it was. |
+
 ## Start-up
 
 | Message | Meaning and fix |

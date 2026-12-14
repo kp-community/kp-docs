@@ -128,6 +128,29 @@ word.
 `exec` runs the last line of a `.cfg` file even when the file does not end with a line break. It used to run it together
 with the next command.
 
+A line of 1024 characters or more is discarded with `Line exceeded 1024 chars, discarded.` A quoted word is at most 127
+characters, and a quote that is never closed ends the line.
+
+`exec`, `record`, `serverrecord`, `condump`, `dir`, `play` and `s_setplay` take names inside the game folders only: a
+name with `..`, a `:` or a leading slash is refused with `<name>: a name with "..", ":" or a leading slash is not allowed`.
+`demomap` (and `map` or `gamemap` with a `.dm2`) still plays a demo from a full path.
+
+### Commands a server sends { #commands-a-server-sends }
+
+A server can put commands in your console (the game uses this to set up a level, for example). The engine keeps track of
+which lines came from the server, also through `exec` and through the aliases a server defines. These lines cannot use
+what only the player may use, and the console says `<name> can only be used locally`:
+
+- key bindings: `bind`, `unbind`, `unbindall`;
+- a local game or demo: `map`, `gamemap`, `demomap`;
+- the libraries the engine loads: `gl_driver`, `vid_ref`;
+- files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
+  `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest`, `r_pbrtest`, `patch_snapshot`,
+  `patch_snapshotfile` and `patch_create`;
+- `link` and `nextserver`.
+
+Your console, your config files and the command line use them as before.
+
 ## Console messages to watch
 
 Open the console with the key you have bound to it (the tilde key by default).
