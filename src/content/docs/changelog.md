@@ -81,6 +81,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   looping 8-bit sound no longer stutters where it loops.
 - With `gl_ztrick 1`, soft effects (the `soft` key) are drawn hard instead of almost or wholly vanishing. See
   [Soft effects](/modding/effects/#soft-effects).
+- A flamethrower flame (another player's, or a flame-shooting entity's) no longer freezes and vanishes when it stops firing: it keeps moving and burns
+  out, as the local player's flame already did.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
