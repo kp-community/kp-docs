@@ -18,7 +18,7 @@ fallback driver. Install your graphics card maker's driver. If you cannot, put t
 
 ## The game says `ref_gl.dll` is unrecognised and closes
 
-This happens with the new renderer in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
+This happens with Community Kingpin's `ref_gl.dll` in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use Community Kingpin's `ref_gl.dll` (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept it is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
 
 ## The game starts in a window
 

@@ -1,6 +1,6 @@
 ---
 title: "Install"
-description: "Install Community Kingpin, or just its renderer in the original kingpin.exe 1.21."
+description: "Install Community Kingpin, or just its ref_gl.dll in the original kingpin.exe 1.21."
 ---
 
 You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include game data. Choose one of the two setups; [Which setup do I need?](/#which-setup-do-i-need) compares them.
@@ -39,12 +39,12 @@ The engine plays the original game's files, its `gamex86.dll`, savegames, demos 
 
 To go back, put your backup `kingpin.exe` and the original `ref_gl.dll` back.
 
-## Just the renderer, in the original kingpin.exe
+## Just ref_gl.dll, in the original kingpin.exe
 
 1. Find your Kingpin folder: the one that holds `kingpin.exe`.
 2. Back up the game's own renderer: rename `ref_gl.dll` to `ref_gl.dll.orig`.
 3. Copy `ref_gl.dll` and `ref_gl.pdb` from the Community Kingpin Windows x86 release zip into that folder (the original
-   `kingpin.exe` is a 32-bit program, so the renderer from the x64 package does not load in it), next to `kingpin.exe`. The `.pdb` file is optional, but
+   `kingpin.exe` is a 32-bit program, so the `ref_gl.dll` from the x64 package does not load in it), next to `kingpin.exe`. The `.pdb` file is optional, but
    with it a problem report names the renderer's functions (see [Problem reports](/players/problem-reports/)).
 4. Start the game as usual. The renderer is chosen by `vid_ref`, whose default is `gl`, so nothing else needs to change.
 

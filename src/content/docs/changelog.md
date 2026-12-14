@@ -2,19 +2,17 @@
 title: "Changelog"
 ---
 
-Changes for players and modders. [Community Kingpin](#community-kingpin) lists the changes to the whole game, the renderer's
-included; [Renderer (`ref_gl.dll`)](#renderer) is the version history of the renderer, which also works inside the original
-`kingpin.exe` 1.21. Each item links to the page with the details where there is one.
+Changes for players and modders, newest first. Each item links to the page with the details where there is one.
 
 ## Community Kingpin
 
 ### 1.22 (upcoming)
 
-Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads `1.21`, because servers and
-server browsers depend on it. The release number appears at the bottom left of the menus, in the output of the `version`
-command and in the start-up log. It ships in three packages: Windows x86, for the original game's `gamex86.dll`; Windows
-x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`, `gamex86_64.so`) that is not part of the
-release. See [Install](/players/install/).
+Changes are listed against the original Kingpin 1.21 engine. The `version` cvar reads `1.22`; the network protocol is
+still 32, so the original game, its servers and its demos keep working. The release number appears at the bottom left of
+the menus, in the output of the `version` command and in the start-up log. It ships in three packages: Windows x86, for
+the original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`,
+`gamex86_64.so`) that is not part of the release. See [Install](/players/install/).
 
 #### Security
 
@@ -48,6 +46,13 @@ Thirteen security advisories are fixed in this release; each link has the detail
   [Models](/modding/models/#md3), [MD3 frames](/modding/models/#md3-range) and [Tags as emitter points](/modding/models/#md3-tags).
 - Properties files (`.props`): one property model for models, textures and world surfaces, each file named after what it
   describes (`X.mdx.props`, `X.tga.props`). See [Properties](/modding/props/).
+- HD `.md2` and `.mdx` models: frames that carry the fraction of each step (frame size `40 + 7 × num_xyz`) are drawn at
+  that precision. Such files still load in the original game, at byte precision. See
+  [HD frames and smoothing](/modding/models/#hd-frames).
+- `r_dewobble` (default 1): when a standard `.md2` or `.mdx` model loads, the positions of its vertices are smoothed in
+  time. This takes out the step-by-step wobble of slowly moving parts, and the normals at the seams of player models are
+  averaged. `r_dewobble 0` gives the models exactly as stored. Based on hypov8's de-wobble of the player models, with MH's
+  sequence smoothing. See [Settings](/players/settings/#models).
 
 **View weapons and animation**
 
@@ -142,7 +147,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 **Console and interface**
 
-- Menus organised like the community patch's, including crosshair colour (needs the new renderer), flares, per-model sounds and
+- Menus organised like the community patch's, including crosshair colour, flares, per-model sounds and
   a three-way directional lighting setting.
 - Mouse buttons 4 and 5 and the horizontal wheel.
 - Demos can be played at another field of view (`cl_demofov`).
@@ -256,7 +261,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
   address of the selected server. When the list is full (128 servers), a new server with players pushes out the last one; a new
   empty one is not listed (both as in MonkeyHarris's community patch). See
   [Hosting: the server list](/modding/online/#servers-txt).
-- The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- The version that servers see (`ver`) is 122, not 121.
+- The `version` cvar, the server list's game version and the server's wrong-protocol reply say 1.22 (they said 1.21). The
+  network protocol is still 32.
+- `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
+  records made before it existed.
 - A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
   console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
 - The special cases for 1990s graphics cards and drivers are gone: 3dfx's MiniGL (`3dfxgl`) and Voodoo cards, 3Dlabs,
@@ -603,6 +612,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - When the renderer stops with a fatal error (a bad palette or colour), it no longer carries on and reads missing data
   first.
 - A map that uses all 128 light flare slots draws its flares; it drew none, as in Kingpin 1.21.
+- Above 1000 frames a second, light flares that last one frame expire instead of piling up on top of each other: the
+  effect clock reads the performance counter.
 - Fences, grates and other alpha walls are uploaded once at their own size: they were resampled and lit again for mip
   levels that were never smaller and never used.
 - An `rcon quit`, or an `rcon` command that ends in an error, sends its output instead of losing it with the reply.
@@ -626,25 +637,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
 
-## Renderer (`ref_gl.dll`) { #renderer }
+## Earlier renderer releases { #renderer }
 
-The renderer's versions, newest first. Earlier versions are not listed.
-
-### 1.3.0 (with 1.22, upcoming)
-
-Ships with Community Kingpin 1.22. Its other changes are listed under [1.22](#122-upcoming).
-
-- HD `.md2` and `.mdx` models: frames that carry the fraction of each step (frame size `40 + 7 × num_xyz`) are drawn at
-  that precision. Such files still load in the original renderer, at byte precision. See
-  [HD frames and smoothing](/modding/models/#hd-frames).
-- `r_dewobble` (default 1): when a standard `.md2` or `.mdx` model loads, the positions of its vertices are smoothed in
-  time. This takes out the step-by-step wobble of slowly moving parts, and the normals at the seams of player models are
-  averaged. `r_dewobble 0` gives the models exactly as stored. Based on hypov8's de-wobble of the player models, with MH's
-  sequence smoothing. See [Settings](/players/settings/#models).
-- `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
-  records made before it existed.
-- Light flares above 1000 frames a second: the effect clock reads the performance counter, so flares that last one frame
-  expire instead of piling up on top of each other.
+These versions of `ref_gl.dll` were published on their own before 1.22, newest first. Earlier versions are not listed.
 
 ### 1.2.0
 

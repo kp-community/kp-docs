@@ -2,7 +2,7 @@
 title: "Getting started"
 ---
 
-**Works with:** these install steps are for Community Kingpin. With the original `kingpin.exe` 1.21 you install only the renderer (see [Install](/players/install/)); the other pages say what that setup supports.
+**Works with:** these install steps are for Community Kingpin. With the original `kingpin.exe` 1.21 you install only Community Kingpin's `ref_gl.dll` (see [Install](/players/install/)); the other pages say what that setup supports.
 
 This page covers installing the engine, where your files go, when the game reads them again, and the console messages
 that tell you whether a file was accepted.

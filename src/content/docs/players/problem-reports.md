@@ -55,7 +55,7 @@ When the game starts after a crash or an unexpected exit, the console says so an
 your graphics card and driver version, any other mods or patches you use, and whether it still happens with the modern
 features off (see [The original look](/players/original-look/)).
 
-**What is in a report.** `report.txt` is plain text: open it and read it before you send it. It holds the renderer
+**What is in a report.** `report.txt` is plain text: open it and read it before you send it. It holds the build's
 version, the Windows version, the graphics card and driver names, what the renderer was doing (map, the model or image
 being loaded, console command), the renderer's recent console lines and, for a crash, the processor registers and the code
 addresses on the stack. `symbols.txt` (added when the game starts again) names those addresses. `crash.dmp` is a
@@ -67,7 +67,7 @@ renderer; the folder stays on your computer until you delete it.
 `r_crashtest null|driver|stack|exit|kill|error` ends the game on purpose in each of the ways above, to check that
 reports work on your computer.
 
-The renderer's version line at startup (`ref_gl: kp-refgl 1.3.0 (abcdef123456, ...)`) names the exact build; the
+The `ref_gl.dll` line at startup (`ref_gl: kp-refgl <version> (abcdef123456, ...)`) names the exact build; the
 `ref_gl.pdb` file beside `ref_gl.dll` is what lets the report name functions. Keep it with the DLL.
 
 ## Logs

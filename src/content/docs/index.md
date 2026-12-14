@@ -12,21 +12,21 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 
 ## Where to start
 
-- **Players:** [install](/players/install/) Community Kingpin, or only its renderer in the original game, check the [requirements](/players/requirements/), learn the [settings](/players/settings/), get [the original look](/players/original-look/) back, and read how to send a [problem report](/players/problem-reports/) or fix a [common problem](/players/troubleshooting/).
+- **Players:** [install](/players/install/) Community Kingpin, or only its `ref_gl.dll` in the original game, check the [requirements](/players/requirements/), learn the [settings](/players/settings/), get [the original look](/players/original-look/) back, and read how to send a [problem report](/players/problem-reports/) or fix a [common problem](/players/troubleshooting/).
 - **Modders:** begin with [Getting started](/modding/getting-started/), then [How files are found](/modding/lookup/), then the page for what you make: [textures](/modding/textures/), [models](/modding/models/), [animation](/modding/animation/), [properties](/modding/props/), [effects](/modding/effects/), [casings](/modding/casings/), [audio](/modding/audio/) or [map overlays](/modding/environment/). Use the [tools](/modding/tools/) and [the validator](/modding/validate/) to make and check your files.
 - **Engine authors:** [building the engine and renderer](https://github.com/kp-community/Kingpin#build) from source, and [the renderer interface](/engine-authors/renderer-interface/), which explains how an engine loads `ref_gl.dll`.
 
 ## Versions
 
 :::note[Versions]
-These pages describe **Community Kingpin 1.22**, with renderer **1.3.0**. The [changelog](/changelog/) lists what changed since the original 1.21 engine.
+These pages describe **Community Kingpin 1.22**. The [changelog](/changelog/) lists what changed since the original 1.21 engine. The `version` cvar reads `1.22`; the network protocol is still 32, so the original game's servers, demos and `gamex86.dll` keep working.
 :::
 
 ## Which setup do I need?
 
-There are two ways to use the modern features. Community Kingpin is the full set. Its renderer on its own means the original `kingpin.exe` 1.21 with the new `ref_gl.dll` in place of its own: it gives you the renderer's features and nothing that belongs to the engine.
+There are two ways to use the modern features. Community Kingpin is the full set. The other is the original `kingpin.exe` 1.21 with Community Kingpin's `ref_gl.dll` in place of its own: it gives you what `ref_gl.dll` draws and nothing that belongs to the engine.
 
-| What you get | Original `kingpin.exe` 1.21 with the new renderer | Community Kingpin |
+| What you get | Original `kingpin.exe` 1.21 with Community Kingpin's `ref_gl.dll` | Community Kingpin |
 |---|---|---|
 | glTF and MD3 models, including models with no original | yes | yes |
 | Hi-res models and PNG / JPEG / hi-res textures | yes | yes |

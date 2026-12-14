@@ -254,7 +254,7 @@ bit is set. The engine's `game.h` does not list them, because the original game 
 
 **Detecting support.** In `Init`, read `sv_features` (`gi.cvar ("sv_features", "0", 0)`). Non-zero means a server with these
 extensions; then set `g_features` with `gi.cvar_forceset` to the bits you use AND-ed with it. The same test works on kpded2, so
-one code path serves both. Do not test the `version` cvar for this: this server's `version` stays `1.21`. Monkey Mod 2.0 as
+one code path serves both. Do not test the `version` cvar for this: this server's `version` reads `1.22`. Monkey Mod 2.0 as
 released looks for a `version` that starts with `kpded`, so on this server it keeps the extensions off and runs as on the 1.21
 server.
 
@@ -358,7 +358,7 @@ public GameSpy list protocol:
 
 1. The client connects by TCP to **port 28900**.
 2. The master speaks first: `\basic\\secure\XXXXXX` (6 letters, a new challenge each time).
-3. The client answers `\gamename\kingpin\gamever\1.21\location\0\validate\<8 characters>\final\` and
+3. The client answers `\gamename\kingpin\gamever\1.22\location\0\validate\<8 characters>\final\` and
    `\list\\gamename\kingpin\final\`.
 4. **The validate string is required.** With a wrong one, or none, the master closes the connection without a word. It is the
    GameSpy "secure" answer: the challenge encrypted with the game's key, using the public algorithm (the "gsmsalg" / `gsseckey`

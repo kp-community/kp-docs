@@ -11,7 +11,7 @@ exec retail.cfg
 
 Put the line in `main\autoexec.cfg` to keep it. Some values it sets are not saved, so they need the line at every start.
 
-With **just the renderer, in the original `kingpin.exe`**, `retail.cfg` does not exist. Use the block of settings at the end of the next section instead.
+With **just `ref_gl.dll`, in the original `kingpin.exe`**, `retail.cfg` does not exist. Use the block of settings at the end of the next section instead.
 
 ## The classic look and the modern features
 
@@ -56,9 +56,9 @@ To use a modern feature, set its cvar, for example in the console or in `autoexe
 | Bloom on every map | `r_bloom 2` |
 
 **A config saved by an older version keeps its values.** Kingpin saves most of these settings in `main/config.cfg`. If
-an older version of this renderer saved, for example, `r_gunnear 1` there (older versions
+an older version saved, for example, `r_gunnear 1` there (older versions
 used those as defaults), those values stay in force. In the same
-way a config saved by a version before 1.2.0 holds `gl_pow2 1` (the default then); `set gl_pow2 0` and `vid_restart`
+way a config saved by an older version may hold `gl_pow2 1` (the default then); `set gl_pow2 0` and `vid_restart`
 give images at their own size. To get the original look, whatever the config holds, paste this into the console:
 
 ```

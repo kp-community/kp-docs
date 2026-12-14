@@ -365,7 +365,7 @@ the map as 1999 (the fallback paths of [Fail early](#fail-early)), the map's own
 
 `asset.extras.kingpin.bloom` asks for the glow round bright lights on this map. It is used while `r_bloom` is 1. `r_bloom 2` puts bloom on every map with the
 player's own values. `r_bloom 0` turns it off. See [Console variables](/modding/cvars/#bloom). Bloom needs `r_post` to be 1 or 2 as well, because `r_post 0` never
-uses the post-processing frame. In this renderer version `r_bloom` and `r_post` both default to 0, so a player has to turn bloom on.
+uses the post-processing frame. In this release `r_bloom` and `r_post` both default to 0, so a player has to turn bloom on.
 
 | Member | Range | Default (the cvar's) | Meaning |
 |---|---|---|---|
