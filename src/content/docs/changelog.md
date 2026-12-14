@@ -186,6 +186,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
   are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
   [Console variables](/modding/cvars/).
+- `sv_seed` fixes the seed of the server's own random numbers (such as the spawn count), so test runs repeat. See
+  [Console variables](/modding/cvars/#server).
 
 **Platforms**
 
