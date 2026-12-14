@@ -23,6 +23,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
   are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
   [Console variables](/modding/cvars/).
+- A server's per-gender player sounds (the `*` sounds, such as `*death1.wav`) are downloaded from its `sound/actors/player/male/`
+  and `female/` folders when you lack them (as in MonkeyHarris's community patch).
+- The client also asks the server for a fixed list of 77 files that every game uses, such as the armour and health pictures and
+  the grenade launcher, heavy machine gun, rocket launcher and Tommy gun sounds and parts, when you lack them (as in
+  MonkeyHarris's community patch). See [What the client downloads](/modding/online/#what-the-client-downloads).
 
 #### Changed
 
@@ -46,6 +51,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   and angles (as in MonkeyHarris's community patch).
 - `record` also writes the baseline of an entity that has no model yet, so a demo starts such an entity (one that gets its
   model later, or has only a sound or effect) from the right state (as in MonkeyHarris's community patch).
+- Downloads go to `main` by folder: `players/` and `models/actors/` always, and with `download_main 1` (the default) also
+  `maps/`, `textures/`, `env/` and `sound/`. A `hires/` prefix on a file name is ignored when the folder is chosen (as in
+  MonkeyHarris's community patch).
+- Picture names that a server sends as configstrings are used only when they start with `/` (a full path); any other name is
+  dropped (as in MonkeyHarris's community patch).
+
+#### Fixed
+
+- A download answer with any negative size (not only -1) ends the download, like "File not found" (as in MonkeyHarris's
+  community patch).
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.

@@ -131,7 +131,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `r_maxfps` | 120 | yes | Frame rate limit with `cl_async 1` (menu "fps limit"). 0 is no limit (vertical sync still applies). 120 is the community patch's value; `retail.cfg` sets 0. With `cl_async 0` the frame rate is `cl_maxfps`. |
 | `cl_maxfps` | 90 | no | Command rate. With `cl_async 0` it is also the frame rate. |
 | `rate` | 25000 | yes | Network rate. The original default was 4000. |
-| `download_main` | 1 | yes | `maps/` downloads go to `main`, not to the mod directory. |
+| `download_main` | 1 | yes | `maps/`, `textures/`, `env/` and `sound/` downloads go to `main`, not to the mod directory (`players/` and `models/actors/` always do). |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
