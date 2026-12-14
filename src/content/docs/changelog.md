@@ -59,6 +59,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `cl_stats 1` also counts the weather particles and shows the entities in the server frame (`fent`); `r_speeds` shows the
   live effect sprites (`sprt`). `host_speeds` prints no frames-per-second figure and only for a frame that took time (as in
   MonkeyHarris's community patch).
+- The console and chat lines type the characters your keyboard layout makes (as in MonkeyHarris's community patch), so
+  non-US layouts and AltGr work. Ctrl or Alt with a letter types nothing, and the keypad's number keys type only with
+  NumLock on; with it off they move the cursor and scroll like the cursor keys. The console key types nothing on any
+  layout. Typed characters repeat while a key is held. See
+  [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
 
 #### Changed
 
