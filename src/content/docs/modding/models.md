@@ -2,8 +2,6 @@
 title: "Models (glTF and MD3)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. Animation states, blends, layers and events need Community Kingpin (see [Animation](/modding/animation/)).
-
 The engine loads glTF 2.0 files, binary (`.glb`) or JSON (`.gltf` with its `.bin` and image files), as **replacements** for `.mdx`
 and `.md2` models. A replacement `models/x/y.glb` sits next to `models/x/y.mdx` (or `y.md2`). If it is rejected, the console says why and
 the original is used. Set `r_gltf 0` to ignore all `.glb` and `.gltf` files (the cvar is read when a model loads).
@@ -142,7 +140,7 @@ Up to **64 materials** are read. A file with more is **rejected**.
 | `KHR_materials_emissive_strength` | multiplies the emission (0 or more, else rejected). The result is clamped like any colour: a strength of 3 on a factor of 1 is as bright as the screen can show. |
 | `doubleSided` | no back-face culling for the material's triangles; back faces are lit with the normal reversed (glTF 2.0, section 3.9.5). Not applied to the model's shadow. |
 | sampler `wrapS`, `wrapT` | REPEAT (default), CLAMP_TO_EDGE, MIRRORED_REPEAT, per texture. |
-| sampler `magFilter`, `minFilter` | NEAREST, NEAREST_MIPMAP_NEAREST and NEAREST_MIPMAP_LINEAR are applied (pixel-art textures stay sharp). The LINEAR family uses the player's `gl_texturemode`, as every other texture of the game. |
+| sampler `magFilter`, `minFilter` | NEAREST, NEAREST_MIPMAP_NEAREST and NEAREST_MIPMAP_LINEAR are applied, without anisotropic filtering (pixel-art textures stay sharp on every graphics driver, whatever `gl_anisotropy` is). The LINEAR family uses the player's `gl_texturemode`, as every other texture of the game. |
 | `texCoord` (and `TEXCOORD_1`) | each material reads one set, `TEXCOORD_0` or `TEXCOORD_1`, for all its textures. Textures of one material on different sets, a set above 1, or a set the primitive does not have: rejected. |
 | `KHR_texture_transform` | `offset`, `rotation`, `scale` and the `texCoord` override, on the base colour, metallic-roughness and emissive textures (and the normal and occlusion textures of a [pbr material](#pbr)). Can be listed in `extensionsRequired`. |
 | `normalTexture`, `occlusionTexture`, `TANGENT` | read with [`shading = pbr`](#pbr) only; without it a normal or occlusion texture rejects the file. |
@@ -215,7 +213,7 @@ like the 1999 model where the 1999 look is clear:
 - **Dynamic lights** (muzzle flashes, explosions): per pixel, up to 8, from their real positions, with the falloff `dlight response` names
   (default: the model's 1999 formula, `(intensity - distance) / 256`; `origin linear N`: that divisor; `world`: the world's formula). They
   are not added to the light point as in 1999, so a flash lights the side of the model that faces it. The light value the server is told
-  (`r_lightlevel`) stays the 1999 one.
+  (`r_lightlevel`) is the map's light at the view, without dynamic lights.
 - **The ambient highlight**: the ambient light is reflected too, so a metal is not black between its highlights. Its level is the
   ambient at the table light's terminator (`0.5 peak`; under directional lighting `lighting ambient`; flat: the light point), its strength
   per angle and roughness is the split-sum of the BRDF (a fit to glTF's own BRDF), and its shape is the environment of `env`: `engine` (the
@@ -458,7 +456,7 @@ emitter node, when the original has no entry *n*, or when another node marks ent
 | Skins (images) of an original model | 64 |
 | Image size | up to 8192 pixels a side to decode; uploaded at most 4096 (or the driver's limit) a side |
 
-The renderer also has a global limit of 1024 loaded images. Embedded glTF images count against it.
+The renderer has no limit on the number of models loaded at once (it dropped you with `mod_numknown == MAX_MOD_KNOWN` at 513 models before). It has a global limit of 1024 loaded images. Embedded glTF images count against it.
 
 **When replacements load.** A model loads with the map that lists it. A view weapon's other parts (the hands `lhand.mdx` and `rhand.mdx`
 beside the gun in `models/weapons/v_NAME/`) are named by the game only when the weapon is first picked up. When that folder holds `.glb`
@@ -501,6 +499,36 @@ The option names below are those of Blender's glTF 2.0 exporter (Blender 5.3). O
 Blender to see the exact conventions the engine expects. See [Tools](/modding/tools/). Its output is derived from game data
 and must not be redistributed.
 :::
+## MD2 and MDX: HD frames and smoothing { #hd-frames }
+
+An `.md2` or `.mdx` frame stores each vertex as three bytes: a position on a 256-step grid of that frame's box. A part
+that moves slowly jumps from step to step, and that shows as a wobble. The renderer has two answers.
+
+**HD frames.** A file can carry the fraction of a step as well. Its frame size (the header's `framesize`) is
+`40 + 7 × num_xyz` instead of `40 + 4 × num_xyz`. Each frame holds the usual `num_xyz × 4` bytes (x, y, z and the normal
+index), then `num_xyz × 3` signed bytes, one per axis. The position on an axis is `byte + signed byte / 256` steps, kept
+between 0 and 255. Nothing else in the file changes, except that every offset after the frames moves by the extra bytes.
+
+- The renderer reads the fractions whenever the frame size says so.
+- The original renderer steps from frame to frame by `framesize`, so it loads an HD file too, at byte precision.
+- Keep the file under 2 MB. That is the original game's model memory block, and the renderer enforces the same limit.
+
+**Smoothing standard files (`r_dewobble`).** For a standard file with more than 20 frames, `r_dewobble 1` (the default)
+smooths each vertex over the five frames around it, inside its animation sequence:
+
+- Where the vertex is nearly still, it takes a weighted mean, which removes the most jitter.
+- Where it moves, it takes a fit that keeps peaks and turns.
+- Either way it stays within half a step of the stored byte, so it is never further from the true position than the
+  byte was.
+- A sequence is a run of frames whose names differ only in their trailing digits (`run01`, `run02`). Name frames that
+  way, or the smoothing runs across the boundary between two animations.
+- A sequence whose last frame comes back near its first is treated as a loop. Any other sequence keeps its end frames.
+- On models with more than 380 frames (the player models), the normals of the vertices a seam duplicates are averaged
+  too, where the two sides face roughly the same way in that frame.
+
+HD files, glTF and MD3 replacements are drawn as they are. `r_dewobble 0` draws every model exactly as its file has it.
+The setting is read when a model loads, so use `vid_restart` after changing it.
+
 ## MD3 models (Quake III) { #md3 }
 
 The engine also reads Quake III `.md3` files as **replacements**: `models/x/y.md3` next to `models/x/y.mdx` (or `y.md2`) is drawn in its

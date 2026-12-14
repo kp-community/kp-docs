@@ -2,8 +2,6 @@
 title: "How files are found"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. Exceptions: the game-directory rank rule needs Community Kingpin (with the original `kingpin.exe` every file has the same rank), and the sound and music search needs Community Kingpin.
-
 When the game wants an image, a model or a sound, several files could answer. This page gives the order.
 
 ## Images

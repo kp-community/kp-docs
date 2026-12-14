@@ -5,14 +5,16 @@ description: "Common problems with Community Kingpin and how to fix them."
 
 Problems with your own mod files print a console line that says what is wrong: see [Console messages](/modding/troubleshooting/). For a crash or a picture that looks wrong, send a [problem report](/players/problem-reports/).
 
+## The game crashed, stopped with an error or misbehaved
+
+Send `last-run.log` with your report: the game writes it on every run, beside `kingpin.exe` (in `~/.kingpin` on Linux).
+If you have started the game again since, send `last-run.prev.log` too. See
+[The game's log](/players/problem-reports/#last-run-log).
+
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
 The driver is too old or is the Windows
-fallback driver. Install your graphics card maker's driver. If you cannot, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)).
-
-## The game says `ref_gl.dll` is unrecognised and closes
-
-This happens with the new renderer in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
+fallback driver. Install your graphics card maker's driver. If you cannot, go back to the original game files (see [Install](/players/install/#uninstall)).
 
 ## The game starts in a window
 
@@ -24,7 +26,7 @@ That is `vid_nativefs 1`, the default of Community Kingpin. For a display mode c
 
 ## Too dark or too bright
 
-`vid_gamma` (lower is brighter) and `intensity` (higher is brighter, at least 1) change the
+`vid_gamma` (lower is brighter) and `intensity` (higher is brighter, 1 to 2) change the
 textures as they load, so type `vid_restart` after changing them. `gl_modulate` changes the brightness of lighting.
 
 ## Black or wrong picture after changing settings
@@ -48,7 +50,7 @@ reason.
 ## "fullscreen unavailable in this mode" or "invalid mode"
 
 The renderer fell back to a window or to the previous
-mode. Pick another `gl_mode`, or use `vid_nativefs 1`.
+mode. Pick another size in the video menu (or set `vid_size`), or use `vid_nativefs 1`.
 
 ## Alt-Tab minimises the game, or another window cannot go on top
 

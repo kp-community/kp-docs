@@ -2,13 +2,11 @@
 title: "Tools"
 ---
 
-**Works with:** any setup. The tools run on their own and write files for either one.
-
 The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools) repository, under the paths named below. The scripts on this page use only the Python standard library (3.10 or newer). The validator is a small C program: see [The validator](/modding/validate/). kp-tools also holds the Blender add-ons, the map exporter and other tools; its README lists them all.
 
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` take the path of **your own installed copy** of the game as an argument. `gltf2mdx.py` reads only your own model.
 
-`mdx2gltf.py` and `gltf2mdx.py` read the engine's table of 162 vertex normals, `anorms.h`. They look for it in a `kp-refgl` or `kp-engine` checkout next to the `kp-tools` folder. Set the environment variable `KP_ANORMS_H` to its path if yours is elsewhere. `mdx2md3.py` imports `mdx2gltf.py`, so it needs the same file.
+`mdx2gltf.py` and `gltf2mdx.py` read the engine's table of 162 vertex normals, `anorms.h`. Set the environment variable `KP_ANORMS_H` to its path in a checkout of the [Kingpin repository](https://github.com/kp-community/Kingpin) (`client/anorms.h`). Without it they look next to the `kp-tools` folder, in a folder named `kp-engine` (`kp-engine/client/anorms.h`) or `kp-refgl` (`kp-refgl/src/ref_gl/anorms.h`), the names they still use. `mdx2md3.py` imports `mdx2gltf.py`, so it needs the same file.
 
 :::caution[Converted game data]
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` read the game's own files and write converted copies. Those copies are the game's data in another format. Use them to test, to look at conventions, or as a starting point for your own work. **Do not redistribute them.**
@@ -169,3 +167,33 @@ kpvalidate --report --game INSTALL OUTDIR
 ```
 
 Copy OUTDIR into the install as a mod folder and start with `+set game NAME`. Replace the tones with your recordings, keeping the names or editing the `.props`.
+
+## `refvideo` { #refvideo }
+
+`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: Community Kingpin's `ref_gl.dll`, or the original one. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
+so on), its own model files (a folder or a `.pak` searched first) or its own skins. Every frame is posed with the game's
+interpolation at a fixed time step, so a recording comes out the same on every run.
+
+It is a C program. Build it with `tools\build.cmd ... refvideo` (see the kp-tools README). It reads the game folder
+without changing it, and needs a desktop, because the renderer opens its window while it records.
+
+```
+refvideo.exe REF_GL.DLL GAMEDIR OUT.mp4 --seq tgun_rdy_ --slow 3 --focus 30 --dist 55
+    --variant "Stored|r_dewobble=0" --variant "Smoothed|r_dewobble=1"
+```
+
+| Option | Meaning |
+|---|---|
+| `--variant "LABEL\|CVARS\|FILES\|SKINS"` | one panel: a label, `cvar=value` pairs separated by commas, an optional folder or `.pak`, and optional skins (one per part) |
+| `--model DIR`, `--parts LIST` | the model folder and its parts (default `players/female_chick`, parts `legs,body,head`) |
+| `--seq NAME`, `--frames A-B` | the animation: a sequence by name, or a frame range. `--list` prints the sequences |
+| `--slow X`, `--loops N`, `--fps N` | slow motion factor, how many times the animation plays, video frame rate |
+| `--yaw`, `--pitch`, `--dist`, `--focus`, `--target X,Y,Z` | the camera around the model, or aimed at a point of it. `--mark` rings that point |
+| `--add PATH`, `--skins LIST` | a folder or `.pak` searched first for every variant (a test skin, say), and the skins of every part |
+| `--tga DIR` | also write every frame as a TGA file |
+
+The source file's header lists every option.
+
+:::caution[Converted game data]
+A video of the game's models shows the game's data. Use it to check your work, and **do not redistribute it**.
+:::

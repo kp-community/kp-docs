@@ -2,7 +2,7 @@
 title: "Audio"
 ---
 
-**Works with:** Community Kingpin only. The original `kingpin.exe` plays WAV files and CD music as it did in 1999.
+**Works with:** Community Kingpin only. The original game plays WAV files and CD music as it did in 1999.
 
 Community Kingpin plays music from Ogg Vorbis files instead of the CD. It plays sound effects in stereo, at any sample rate, from 24-bit, float and Ogg Vorbis
 files. Sound sets add variations and layers to a single original sound. Everything on this page is client-only: nothing changes on the network, so
@@ -90,7 +90,7 @@ The game asks for a sound by its original name, for example `sound/weapons/tommy
 | Channels | mono or stereo |
 | Sample rate | 1 kHz to 192 kHz |
 | Loop | the WAV `cue` chunk's first point (as in the original); a `LIST` "mark" length ends the sound there (Cool Edit's layout, as in the original) |
-| Length | up to 67,108,864 sample frames |
+| Length | up to 67,108,864 sample frames, in the file and after resampling to the [mixer rate](#mixer-rate) (about 50 minutes at 22050 Hz, 23 minutes at 48 kHz) |
 
 **How each file is played**
 
@@ -118,11 +118,40 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 
 | Name | Default | Archived | Meaning |
 |---|---|---|---|
-| `s_khz` | 22 | yes | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
+| `s_khz` | 22 | no | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
 | `s_volume` | 0.7 | yes | (original) sound effect volume |
-| `s_loadas8bit` | 0 | yes | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit |
+| `s_loadas8bit` | 0 | no | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit. The pitch variation the game asks for plays on 8-bit sounds too, as in the community patch. |
+| `s_reverb` | 2 | yes | 0: no reverb. 1: the original's room echo (see above). 2 or more: the [room reverb](#reverb), as in the community patch. |
+| `s_async` | 1 | no | loads sounds on a thread, see [Loading sounds](#s-async) |
 
 The impact sounds of [casings](/modding/casings/) are ordinary sound names (and may have sound sets): `sound`, `sound wood` and so on in an `X.eject`.
+
+### Room reverb { #reverb }
+
+`s_reverb 2` (or more) replaces the original's echo with a reverb that follows the room you are in, as in the community patch. Once you have moved a
+few steps, the game measures how far the nearest wall is above, below and to each side of you. A small, closed room gets a stronger and longer reverb; a
+wide-open place, or one under the sky, gets almost none. A soft floor (fabric or gravel) takes a little off, and a fence does not count as a wall. Under
+water the whole sound is dulled. Inside a solid brush there is no reverb.
+
+The reverb is added to everything you hear in a game, sound sets and music included, after the sounds are mixed. It is on the sound you hear only: a sound
+capture (`s_capture`) records the mix without it. `s_reverb 2` is the default. `s_reverb 1` keeps the original's echo (`exec retail.cfg` sets it) and `s_reverb 0` turns both off. The
+change takes effect at once, with no restart.
+
+The community patch does this with a Windows DirectSound effect; Community Kingpin mixes its own reverb, so it sounds alike but not the same, and it works at
+every mixer rate. The original's echo needs `s_khz 22` and the player's own 16-bit mono sounds; the room reverb has no such limit.
+
+### Loading sounds { #s-async }
+
+With `s_async 1` (the default, as in MonkeyHarris's community patch) a sound that is not loaded yet is loaded by a second thread
+instead of in the game frame, so the first shot of a new weapon in a big map does not stall the game. The sound starts as soon
+as it is loaded, with the volume, position and delay it was asked for; one that was asked for with a delay plays after what is
+left of its delay (at once when it is past), as in the community patch. The sounds a map lists are still loaded while the map loads. The menu sounds, the sounds of sound sets and entity loops
+load when they are first used, and so do all sounds while `s_capture` is on. A sound is never loaded when the game registers it: with
+`s_async 0` it loads in the game frame when it is first played (the first use can stall the game), as in the community patch.
+`s_async` is not saved to `config.cfg`; set it in the console or on the command line (`+set s_async 0`). Up to 32 sounds can
+wait; a further one is dropped (with `developer 1` and `verbose 1` the console says `AsyncSound dropped: <name>`). `stopsound`, `snd_restart`, a map change and
+quitting wait for the loading in progress and drop the queue. A file that cannot be loaded is reported once in the console, as
+before.
 
 ### Player sounds { #player-sounds }
 
@@ -244,8 +273,8 @@ loaded with the map, not at the first shot.
 - Entity loop sounds (machines, fires: the server's looping sounds) play their plain file; the console says once that a set on one is not used.
 - At most 32 set voices play at once (all sets together), and at most 128 layer starts wait to begin; a start beyond that is dropped.
 - A set can never make a sound audible further away than in the original (see [Online](/modding/online/#fairness)).
-- Kingpin's room echo (`s_khz 22`, the player's own sounds under a ceiling) does not apply to set voices; give the set an `environment = indoor` tail
-  instead.
+- Kingpin's room echo (`s_reverb 1`, `s_khz 22`, the player's own sounds under a ceiling) does not apply to set voices; give the set an `environment = indoor` tail
+  instead. The [room reverb](/modding/audio/#reverb) (`s_reverb 2`) applies to every sound, set voices too.
 - `pitch` is applied at mix time with a 4-point (Catmull-Rom) interpolation: fine for small jitter; bright material pitched far up or down shows
   aliasing images.
 - 8-bit PCM files play in a set exactly as the same file plays without one.

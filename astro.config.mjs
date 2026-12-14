@@ -32,8 +32,10 @@ export default defineConfig({
           items: [
             { label: 'Install', slug: 'players/install' },
             { label: 'Requirements', slug: 'players/requirements' },
+            { label: 'Linux', slug: 'players/linux' },
             { label: 'Settings', slug: 'players/settings' },
             { label: 'Playing online', slug: 'players/online' },
+            { label: 'Watching demos', slug: 'players/demos' },
             { label: 'The original look', slug: 'players/original-look' },
             { label: 'Problem reports', slug: 'players/problem-reports' },
             { label: 'Troubleshooting', slug: 'players/troubleshooting' },
@@ -53,6 +55,7 @@ export default defineConfig({
             { label: 'Casings (.eject)', slug: 'modding/casings' },
             { label: 'Map overlays (draft)', slug: 'modding/environment' },
             { label: 'Online play', slug: 'modding/online' },
+            { label: 'Writing a game DLL', slug: 'modding/game-dll' },
             { label: 'Screenshots', slug: 'modding/screenshots' },
             { label: 'Console variables', slug: 'modding/cvars' },
             { label: 'The validator', slug: 'modding/validate' },

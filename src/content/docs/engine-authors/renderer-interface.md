@@ -3,16 +3,20 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-renderer 1.2.0. Community Kingpin uses the extended interface described here; the original `kingpin.exe` 1.21 uses the retail one.
+Community Kingpin uses the extended interface described here. The renderer still exposes the original `GetRefAPI`, and loads in the original `kingpin.exe` 1.21, which uses it.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
 `GetRefAPIEx` is the extended interface: an engine that knows it gets extra features (scaled 2D, an animation layer,
-coloured console text, structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
+structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
 `ref_gl/ref_gl.def`, `ref_gl/gl_rmain.c` and `qcommon/kplog.h` in the [Kingpin repository](https://github.com/kp-community/Kingpin). Include `ref.h` (it includes
 `ref_ex.h`) to get every type named below.
 
 The DLL is 32-bit x86. All functions use the default C calling convention (`__cdecl`). All sizes below are for x86.
+
+Call the renderer with the floating-point exceptions masked, in both the x87 control word and the SSE `MXCSR` (the
+Windows default, which the engine keeps; it only sets the x87 precision). The renderer's arithmetic relies on infinite
+and NaN results, which it tests and clamps; with an exception unmasked it faults.
 
 ## Contents
 
@@ -79,7 +83,7 @@ typedef struct refexport_s
 {
     int       size;   // set by the engine before the call; the renderer writes no byte past it
     int       abi;    // REFEX_ABI, set by the renderer
-    unsigned  caps;   // renderer behaviours that are not a slot (none yet: 0)
+    unsigned  caps;   // REFEX_REF_* flags: renderer behaviours that are not a slot
     /* the 32 retail export slots, then the extensions */
 } refexport_t;
 
@@ -104,12 +108,17 @@ the macros `REF_EXPORTS_RETAIL` and `REF_IMPORTS_RETAIL`.
 |---|---|---|
 | `REF_API_VERSION_RETAIL` | 3 | `api_version` of the retail table |
 | `REFEX_ABI` | 1 | the extended interface's ABI number |
-| `REFDEF_SIZE_RETAIL` | `0x80` | size of the retail `refdef_t` (it ends after `lightpaints`, at `0x7C`) |
+| `REFDEF_SIZE_RETAIL` | `offsetof (refdef_t, gun_fov_y)` = `0x80` | size of the retail `refdef_t` fields: the offset of the first extension field (the retail fields end with `lightpaints`, at `0x7C`) |
 | `REFEXPORT_SIZE_RETAIL` | `REFEX_END (refexport_t, AddFogBrush)` = 140 bytes | an extended export table with only the retail slots |
 | `REFIMPORT_SIZE_RETAIL` | `REFEX_END (refimport_t, Com_ServerState)` = 84 bytes | an extended import table with only the retail slots |
 | `sizeof (refexport_t)` | 160 bytes | the export table of this version |
 | `sizeof (refimport_t)` | 104 bytes | the import table of this version |
 | `REFEX_HOST_ENTITY_ANIM` | `0x00000001` | `refimport_t.caps`: `entity_t.anim` is valid (see below) |
+| `REFEX_HOST_TRAIL_FX` | `0x00000002` | `refimport_t.caps`: `entity_t.renderfx2` may hold `RF2_TRAIL_BEAM` or `RF2_TRAIL_FLARE` (see below) |
+| `REFEX_HOST_SDL` | `0x00000004` | `refimport_t.caps`: the engine offers an SDL3 window (see [SDL3 window](#sdl3-window)) |
+| `RF2_TRAIL_BEAM` | `1 << 16` | `entity_t.renderfx2`: a textured strip from `origin` to `oldorigin` (the railgun's beam) |
+| `RF2_TRAIL_FLARE` | `1 << 17` | `entity_t.renderfx2`: a textured square at `origin`, in the plane whose normal is in `oldorigin` |
+| `REFEX_REF_SDL` | `0x00000001` | `refexport_t.caps`: the renderer accepted `REFEX_HOST_SDL` |
 
 ### How sizes are exchanged
 
@@ -166,8 +175,12 @@ the engine declares them in `refimport_t`.
   `REFDEF_SIZE_RETAIL`. If the engine's `refdef_t` is bigger than the renderer's, the renderer reads only the fields it
   knows.
 - A host loaded through `GetRefAPI` always has `refdef_size = REFDEF_SIZE_RETAIL`, so `gun_fov_y` reads as 0.
+- `lightstyles` may be NULL: the renderer then draws every light style at full (as a style with `rgb` 1, 1, 1). The
+  engine always passes its table of `MAX_LIGHTSTYLES` entries.
 - `gun_fov_y`: when it is greater than 0 and differs from `fov_y`, the view weapon is drawn with that vertical field of
   view. When it is 0 (or equal to `fov_y`), the weapon uses `fov_y`.
+- `num_dlights`: the renderer draws at most `MAX_DLIGHTS` (32) dynamic lights a frame. When `num_dlights` is larger, it
+  uses the first 32 entries of `dlights` and ignores the rest. The engine never sends more than 32.
 
 ### entity_t
 
@@ -177,6 +190,14 @@ the engine declares them in `refimport_t`.
 - The renderer reads `anim` only when `refimport_t.caps` has `REFEX_HOST_ENTITY_ANIM`, and only when the value is not
   larger than the number of requests passed to `SetEntityAnims` for this frame. Otherwise it ignores the field.
 - A retail host never sets the flag, so whatever bytes the retail engine leaves there are never used.
+- `RF2_TRAIL_BEAM` and `RF2_TRAIL_FLARE` are values of `renderfx2` for the railgun's trail. The renderer reads them only
+  when `refimport_t.caps` has `REFEX_HOST_TRAIL_FX`; without it they are ignored and the entity is drawn as a plain beam. An
+  engine sets them on entities made for the trail only, never in an `entity_state_t`, together with `RF_BEAM` and
+  `RF_TRANSLUCENT`. `skinnum` is the colour as `0x00BBGGRR` (not a palette index), `alpha` the alpha and `scale` a size in
+  units: half the width of the strip's wide pass (its narrow pass is 1.25 units), or half the side of the flare. With
+  `RF2_TRAIL_BEAM`, `origin` and `oldorigin` are the ends; with `RF2_TRAIL_FLARE`, `oldorigin` is the unit normal of the
+  surface the flare lies on. Both are drawn after the alpha surfaces and the sprite effects, adding to what is behind them, as every beam that is
+  not opaque is.
 
 ### Other structures
 
@@ -243,7 +264,7 @@ slots 1 to 32 follow the three header fields (`size`, `abi`, `caps`), and slots 
 | 5 | `RegisterSkin` | `struct image_s *(char *name)` | retail | Loads or finds a skin image. |
 | 6 | `RegisterPic` | `struct image_s *(char *name)` | retail | Loads or finds a 2D picture. A name without a leading `/` or `\` means `pics/<name>.pcx`. |
 | 7 | `SetSky` | `void (char *name)` | retail | Sets the sky by name. |
-| 8 | `SetEnvironmentMap` | `void (float density, vec3_t fogval, float density2, vec3_t fogval2)` | retail | The map's two fog colours and densities. |
+| 8 | `SetEnvironmentMap` | `void (float density, vec3_t fogval, float density2, vec3_t fogval2)` | retail | The map's fog colour and density. The second pair is ignored. |
 | 9 | `RegisterModelSkin` | `void (struct model_s *model, char *name)` | retail | Adds a skin to a model. |
 | 10 | `EndRegistration` | `void (void)` | retail | Ends a level load and frees what was not registered. |
 | 11 | `RenderFrame` | `void (refdef_t *fd)` | retail | Draws the 3D view. |
@@ -274,8 +295,9 @@ slots 1 to 32 follow the three header fields (`size`, `abi`, `caps`), and slots 
 | 36 | `DrawCharColor` | `void (int x, int y, int num, const float *rgb)` | extended | See below. |
 | 37 | `LogFields` | `int (int what, char *buf, int size)` | extended | See below. |
 | 38 | `DrawPicColor` | `void (int x, int y, char *name, const float *rgba)` | extended | See below. |
+| 39 | `FreeImages` | `void (void)` | extended | See below. |
 
-`refexport_t.caps` holds renderer behaviours that are not a slot. None are defined yet; the renderer sets it to 0.
+`refexport_t.caps` holds renderer behaviours that are not a slot: `REFEX_REF_SDL` (see [SDL3 window](#sdl3-window)), or 0.
 
 ## What an extended engine enables
 
@@ -306,7 +328,9 @@ The animation layer. Its types are in `ref_gl/ranim.h`, which has no engine type
 ### DrawCharColor (export 36)
 
 `void DrawCharColor (int x, int y, int num, const float *rgb)`. Like `DrawChar`, tinted by `rgb` (three floats, 0 to
-1). For example, a console can draw warnings and errors in colour.
+1). Community Kingpin's console does not call it: the console and `DrawString` draw with the scoreboard font through
+`DrawCharScoreboard` (slot 21), which takes a colour in the retail interface already. The slot stays for engines that want
+tinted console-font characters.
 
 ### DrawPicColor (export 38)
 
@@ -316,6 +340,16 @@ channel (`max(r, g, b)`), and `rgba[3]` (0 to 1) multiplies the texel's alpha. A
 green both draw green at full strength, each keeping its own shading and edges, so a HUD can draw the stock red
 crosshairs in any colour. The renderer keeps a greyscale copy of the picture, made on the first call and freed with the
 picture.
+
+### FreeImages (export 39)
+
+`void FreeImages (void)`. Frees every image (pictures, textures, skins) except the four console and HUD fonts
+(`pics/conchars*.tga`) and the renderer's own built-in textures. Each image loads again, from the game directories as
+they are then, when it is next drawn or registered. Models keep pointers to their textures, so call it only when a new
+registration (`BeginRegistration` ... `EndRegistration`) follows before the next `RenderFrame` that draws the world, as
+at a map change; a pointer `RegisterPic` or `RegisterSkin` returned before the call must not be used after it. The
+engine calls it when the game directory changes, so a mod's images replace the ones already loaded without a
+`vid_restart`.
 
 ### LogFields (export 37)
 
@@ -335,10 +369,27 @@ Call it when writing the one event of a startup, a video restart or a map load.
 - `refdef_size` in the import header: lets the renderer read `refdef_t` fields past `REFDEF_SIZE_RETAIL`
   (`gun_fov_y`).
 - `caps` with `REFEX_HOST_ENTITY_ANIM`: lets the renderer read `entity_t.anim`.
+- `caps` with `REFEX_HOST_TRAIL_FX`: lets the renderer draw `RF2_TRAIL_BEAM` and `RF2_TRAIL_FLARE` entities.
 - `FS_FileGamedir` (import 17): lets the renderer prefer replacement files by game directory.
 - `Log_Event`, `Log_Printf`, `log_max` (imports 18 to 20): the renderer's messages go into the engine's log, by area and
   level, and cost nothing when no sink wants them.
 - `Con_PrintfArea` (import 21): the renderer's console prints carry a log area.
+
+## SDL3 window
+
+An engine whose window, input and sound come from SDL3 sets `REFEX_HOST_SDL` in `refimport_t.caps`. It promises that
+SDL3 is loaded in the process, that its video is started before `Init`, and that the engine pumps SDL's events.
+
+- The renderer accepts by setting `REFEX_REF_SDL` in `refexport_t.caps`. It then makes the window and the GL context with
+  SDL3, and ignores the two arguments of `Init` (the engine passes NULL). The engine finds the window when the renderer
+  calls `Vid_NewWindow`, from the current GL context.
+- On Windows the renderer accepts only when the engine's `SDL3.dll` is already in the process and is at least the minor
+  release the renderer was built with. `ref_gl.dll` delay-loads `SDL3.dll`, so it still loads where there is none (the
+  original `kingpin.exe`), and it calls SDL3 only after accepting.
+- Without the bit, or through `GetRefAPI`, a Windows renderer makes its own Win32 window from `Init`'s arguments, as the
+  original renderer does.
+- An engine that needs an SDL3 window refuses a renderer that has no `GetRefAPIEx`, declines it, or leaves
+  `REFEX_REF_SDL` clear. Renderers 1.0 to 1.2 never set it.
 
 ## Detecting the renderer
 
@@ -348,7 +399,7 @@ Call it when writing the one event of a startup, a video restart or a map load.
    extended slots you have). Set `re.size = sizeof (re)`.
 4. Call `GetRefAPIEx (&ri, &re)`. Accept the renderer when it returns `REFEX_ABI`, `re.abi == REFEX_ABI` and
    `re.size >= REFEXPORT_SIZE_RETAIL`. Then call `RefEx_Clip (&re, re.size)`.
-5. Test `re.caps` for renderer behaviours (none are defined yet) and test each extended slot for NULL. Done.
+5. Test `re.caps` for renderer behaviours (`REFEX_REF_SDL`) and test each extended slot for NULL. Done.
 6. Fallback: `GetProcAddress (dll, "GetRefAPI")`, call it with the 17 retail imports, check
    `api_version == REF_API_VERSION_RETAIL`, and use no extension. If the DLL had no `GetRefAPIEx`, treat slot 32
    (`AddFogBrush`) as absent.
@@ -368,7 +419,7 @@ There are three ways to read the version, and none of them needs the renderer to
 
 - **`GetRefVersion` export.** `int GetRefVersion (const char **text);` (declared in `ref_ex.h` as `GetRefVersion_t`).
   It returns `(major << 16) | (minor << 8) | patch`, and when `text` is not NULL it sets `*text` to a static string
-  such as `"kp-refgl 1.2.0"`. The retail `ref_gl.dll` has no such export, so `GetProcAddress (dll, "GetRefVersion")`
+  such as `"kp-refgl <version>"`. The retail `ref_gl.dll` has no such export, so `GetProcAddress (dll, "GetRefVersion")`
   returning NULL means "not this renderer". It needs no import table and can be called before `GetRefAPI` or
   `GetRefAPIEx`, which makes it the simplest test for a loader such as a community patch.
 - **Version resource.** The DLL carries a standard Windows version resource: product name `kp-refgl`, file and
@@ -415,7 +466,7 @@ int LoadRenderer (const char *path)
 	{
 		ri.size = sizeof(ri);
 		ri.abi = REFEX_ABI;
-		ri.caps = REFEX_HOST_ENTITY_ANIM;		// only if the engine fills entity_t.anim
+		ri.caps = REFEX_HOST_ENTITY_ANIM | REFEX_HOST_TRAIL_FX;		// only what the engine fills: entity_t.anim, the trail entities
 		ri.refdef_size = sizeof(refdef_t);
 		ri.FS_FileGamedir = Engine_FS_FileGamedir;	// optional
 		ri.Log_Event = Engine_Log_Event;			// optional, all three or none
@@ -490,10 +541,11 @@ The same features seen from the interface. The retail host is the original `king
 | Game-directory priority (a mod's own file beats `main`'s replacement) | no: every file has the same rank | yes (`FS_FileGamedir`) |
 | `vid_size` (a window size in place of the `gl_mode` size) | no: the retail engine ignores it | yes |
 | A separate field of view for the view weapon | no: the weapon uses the view's field of view | yes, when the engine passes one (`refdef_t.gun_fov_y`) |
+| The railgun's trail (textured beam and flare entities) | no | yes, when the engine declares `REFEX_HOST_TRAIL_FX` |
 | Animation layer: `state`, `blend`, `layer` lines (`ModelAnimDef`, `SetEntityAnims`, `entity_t.anim`) | no: parsed, no effect | yes, when the engine declares `REFEX_HOST_ENTITY_ANIM` |
 | Animation events, `mute sound`, eject events | no | yes (played by the engine from `ModelAnimDef`; the engine reads `X.eject`) |
 | Scaled 2D drawing (`Set2DScale`) | no | yes |
-| Coloured console text (`DrawCharColor`) | no | yes |
+| Tinted console-font characters (`DrawCharColor`) | no | yes |
 | Structured logging (`Log_Event`, `LogFields`) | no: plain console lines | yes |
 | Ogg Vorbis music, extended sound formats, sound sets | no | yes |
 | Shell casings (`.eject`) | no | yes |

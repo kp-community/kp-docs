@@ -2,8 +2,6 @@
 title: "Effects (`sprites/effects.props`)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
-
 Effects are the game's sprites: fire, smoke, explosions, light flares, bullet impacts, rain, beams and the muzzle flash.
 They follow the same property model as models. Every key defaults to the 1999 look.
 
@@ -31,7 +29,7 @@ Blocks:
 | `effect particle:` | all particles (0, 50, 51, 52) |
 | `effect particle N:` | one of 0, 50, 51, 52 |
 | `effect weather:` | the weather (rain) triangles |
-| `effect beam:` | beams |
+| `effect beam:` | beams (not the railgun's trail, which is drawn by the renderer with a texture of its own) |
 | `effect *:` | everything |
 
 A key written outside a block applies to every effect.
@@ -85,8 +83,12 @@ In an `effect N:` block, `ramp` outside particles 50 to 52 and `lifetime` on par
 ### Blend under `blend = auto`
 
 In 1999 the blend function of a sprite depends on its type. Types 9, 16, 128, 110 and 111 are additive, and so are sprites that
-carry the light-flare or additive flag. Type 8 is additive only on 3dfx cards. The others use alpha. Particles, weather
-triangles and beams have no blend function of their own: they use whatever function was last set.
+carry the light-flare or additive flag. The others use alpha. Particles, weather
+triangles and beams have no blend function of their own: they use whatever function was last set. For the beams that are not
+opaque, such as the beams of lasers, that is the function that adds: they are drawn after the glass, the water and the
+sprite effects and before the particles, so glass or water in front of a beam hides it, and a beam adds over smoke or an
+explosion behind it. The original drew them blended, with the other translucent
+entities, before the glass, and glass in front of a beam tinted it.
 Sprites that carry a colour modulation draw with alpha. `blend = auto` keeps all of that. An explicit value is the
 effect's own function, whatever state was carried over.
 
@@ -113,7 +115,9 @@ neither key, and no `soft`, never builds it.
 `soft = D` copies the scene depth once per frame and fades an effect out within `D` units of the wall or floor behind it, so
 smoke does not cut into geometry. It needs OpenGL 3.0 or `GL_ARB_framebuffer_object`. If the driver cannot do it, the effect
 draws hard, and the console says why once, for example `soft effects: no framebuffer objects (GL 3.0 /
-ARB_framebuffer_object): drawn hard`. Sprites drawn with the depth hack, such as light flares, also draw hard.
+ARB_framebuffer_object): drawn hard`. Sprites drawn with the depth hack, such as light flares, also draw hard. So do all
+soft effects while `gl_ztrick` is set (it halves the depth range, and reverses it on every other frame); the console says
+`soft effects: drawn hard while gl_ztrick is set` once.
 
 ## Sprite models
 

@@ -2,8 +2,6 @@
 title: "Map overlays (draft format)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
-
 :::caution[Draft format]
 The overlay format is a draft and can still change. The engine reads it today. `kpvalidate` does not check overlays yet; use
 `kp_overlay_check` from [kp-tools](https://github.com/kp-community/kp-tools/tree/main/tools/blender) instead (see [Fail early](#fail-early)).
@@ -365,7 +363,7 @@ the map as 1999 (the fallback paths of [Fail early](#fail-early)), the map's own
 
 `asset.extras.kingpin.bloom` asks for the glow round bright lights on this map. It is used while `r_bloom` is 1. `r_bloom 2` puts bloom on every map with the
 player's own values. `r_bloom 0` turns it off. See [Console variables](/modding/cvars/#bloom). Bloom needs `r_post` to be 1 or 2 as well, because `r_post 0` never
-uses the post-processing frame. In this renderer version `r_bloom` and `r_post` both default to 0, so a player has to turn bloom on.
+uses the post-processing frame. In this release `r_bloom` and `r_post` both default to 0, so a player has to turn bloom on.
 
 | Member | Range | Default (the cvar's) | Meaning |
 |---|---|---|---|
@@ -519,7 +517,8 @@ starting the game. `kpvalidate` does not check overlays yet.
 
 - **Scorch marks.** Burn marks from explosions are painted into the BSP faces' lightmaps. They show on an overlay surface that lies on a face it hides (a
   copy of the face, or a piece on its plane), and not on other overlay geometry. Blood and bullet marks, which are sprites on the plane, do show. Keep
-  heavily fought-over floors and walls close to the BSP, so the mark of the face shows through where it is not hidden.
+  heavily fought-over floors and walls close to the BSP, so the mark of the face shows through where it is not hidden. Burn marks never darken a
+  face below a quarter of its own light.
 - **Sky and translucent surfaces** (glass, grates with alpha) stay 1999 passes. Sky cannot be hidden; water and translucent faces only by a
   [water](#water) piece, and `BLEND` is accepted only on water materials.
 - **Collision, entities and game logic are the BSP's.** Make a wall look different, never be somewhere else.

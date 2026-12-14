@@ -3,8 +3,6 @@ title: "Console messages"
 description: "Console messages from the engine and the renderer about your mod files, what they mean and how to fix them."
 ---
 
-**Works with:** messages from the renderer (both setups) and from the engine (Community Kingpin).
-
 This page lists the console messages that your mod files, a start-up or the graphics driver can cause, what they mean and how to fix them. For a game that does not start or looks wrong without a mod, see [Troubleshooting](/players/troubleshooting/). Messages marked **(developer)** print only with `developer 1`. The others always print.
 
 ## Images
@@ -52,6 +50,9 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `Mod_ForName: X: env PATH: no such image (the engine's reflection map is used)` / `reflection PATH: ...` | the named image is missing on a material with retail shading. The engine's map is used. |
 | `NAME: env PATH: no such file` / `skin N PATH: ...` / `mr texture PATH: ...` | the named image is missing on a pbr material. The whole replacement is rejected (the original is drawn), or, for a glTF-only model, loading stops with an error. |
 | `RMG_Upload: model too large for the GPU path (N MB), not drawn` | a model with more than 256 MB of vertex data is not drawn. |
+| `MDX_GetObjectBounds: MDX file "X" is damaged` (server) | the `.mdx` is shorter than its header, or its hit boxes (`num_frames`, `ofs_bboxframes`) lie outside the file. The server uses simple collision for the model, as when the file is missing (`Unable to find MDX file`); either line is printed once per file and level. Re-export the model. |
+| `MDX_GetObjectBounds: MDX file name "X" is too long` (server) | the game asked for the hit boxes of a model whose path is 64 characters or longer. The server uses simple collision for the model. Use a shorter folder or file name. |
+| `WARNING: no room for skin S of MODEL` (server) | a model's skin names (`art_skins` of the actors that use it) share one 63-character list, and the map uses more different skins of that model than fit. The actor gets the model's first skin. The line is printed once per model and level, for the first skin that does not fit; later ones get the first skin too. Use fewer different skins of that model on the map. |
 
 ## Properties and effects
 
@@ -66,15 +67,63 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `FILE line N: lifetime applies to SFX sprite types only (line ignored here)` | `lifetime` only works for effect types 0 to 255. |
 | `FILE line N: ramp applies to particle 50, 51 and 52 only (line ignored here)` | use `ramp` on those three particle types only. |
 | `soft effects: ...: drawn hard` | the driver has no framebuffer objects, the depth framebuffer is incomplete, or the depth copy failed (a multisampled window can cause that). Soft effects are drawn without depth fading. |
+| `soft effects: drawn hard while gl_ztrick is set` | `gl_ztrick` is 1. Set it to 0 to get soft effects. |
 | `world lighting: CPU lightmap path (REASON)` | printed when `r_worldshader 1` is set or a map overlay is loaded: the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
 | `world lighting: the PROPS program did not build: texture .props are not drawn` | the shader for texture `.props` did not build. |
+
+## Sound
+
+| Message | Meaning and fix |
+|---|---|
+| `SND_RsInit: out of memory (N bytes)` (also `SND_RsPush`, `SND_RsFlush`, `S_ScaleSfxStereo`) | the game stops with this error: resampling a sound needed more memory than the game had left. Usually a very long sound file is the cause. Shorten it, or save it at the game's sound rate (`s_khz`). |
+
+## Maps
+
+| Message | Meaning and fix |
+|---|---|
+| `Mod_LoadLeafs: bad firstleafface number N (M faces) in maps/NAME.bsp` / `Mod_LoadLeafs: bad cluster number N in maps/NAME.bsp` | the map file is damaged: a leaf's face list runs past the end of the map's list, or a leaf names a visibility cluster the map does not have. The map is not loaded and you are disconnected. Get or compile the map again. |
+| `Hunk_Alloc overflow` (the game quits) | the map needs more than 24 MB of the renderer's memory (48 MB in the 64-bit build). Split the map or reduce its faces and lighting. |
+
+## Damaged files { #damaged-files }
+
+A damaged file is refused with a message instead of crashing the game. A map that is refused disconnects you; the game
+goes on.
+
+| Message | Meaning and fix |
+|---|---|
+| `MOD_LoadBmodel: ... in maps/NAME.bsp` (for example `bad plane number`, `funny lump size`, `the nodes of ... are not a tree`), `Map ...` (for example `Map node N has a bad child`, `Map has a funny visibility lump`), `Bad surface extents of face N in ...`, `... is shorter than a map's header` | the map file is damaged or cut short: a part of it lies outside the file, or a number in it points past what the map holds. Get or compile the map again. |
+| `Corrupt tga file NAME`, `LoadTGA: bad image size WxH in NAME` | the TGA picture is damaged, or larger than 8192 pixels on a side. A damaged player skin part is removed so that it is downloaded again. |
+| `PCX file NAME was malformed` | the PCX picture is damaged or cut short. It is not shown. |
+| `NAME is shorter than a sprite's header`, `NAME is shorter than its N frames`, `NAME has no frames` | the `.sp2` sprite is damaged. A sprite has 1 to 32 frames. A frame whose picture is missing is not drawn. |
+| `WARNING: PAK has a directory outside the file` (also `is not a packfile`, `has too many files`, `has a file outside it`, `has a directory that is not a whole number of entries`, `has a directory that cannot be read`), each ending `and is not used` | the `.pak` file is damaged or is not a pak. The game starts without it. Replace or remove the file. |
+| `Bad cinematic size WxH`, `Bad cinematic sound: ...`, `Bad cinematic frame...`, `Cinematic file is cut short` | the `.cin` file is damaged or cut short. The cinematic stops. |
+| `WARNING: sound name too long, ignored: NAME`, `WARNING: empty sound name ignored` | a sound name of 64 characters or more, or an empty one, from the server, a demo or the game library. No sound is played for it. |
+
+## Online
+
+| Message | Meaning and fix |
+|---|---|
+| `Refusing to download FILE: the game does not download a file of that name or type` | the server named a file the client does not download (see [which files](/modding/online/#what-the-client-downloads)). |
+| `PAK: N of M files ignored (not a type the game downloads)` | a downloaded `.pak` holds other types of file; only the downloadable types in it are used. |
+| `could not write FILE.dl: the downloaded pak is not kept` | the game folder could not be written to. Check the folder's permissions and disk space. |
+| `The server's game directory is not usable: REASON` | the server runs a mod whose folder name cannot be used (see [Online play](/modding/online/#what-the-client-downloads)). You are disconnected. |
+| `Not a usable game directory: REASON` | `game` was set to a name that cannot be a folder. The current game directory is kept. |
+| `NAME can only be used locally: COMMAND` | the server sent a command or cvar only the player may use; COMMAND is what it sent. It is not run. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
+| `Server bound KEY to "COMMAND"` | a server bound a key for its mod. When pressed it can only do what a server is allowed to, and it is not saved. Bind the key yourself to replace it. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
+| `WARNING: configstring N ignored` | the server named a file outside the game folders, or sent a value the client cannot use. That value is left empty. |
+| `WARNING: configstring N cut to 63 characters` (server) | the game library set a configstring longer than its slot. It is cut. |
+| `WARNING: name too long, no index: NAME...` (server) | the game library asked for a model, sound or picture name of 64 characters or more. It gets index 0. |
+| `WARNING: FILE will not be offered for download` (server) | see [The download list](/modding/game-dll/#download-list). |
+| `Rcon command too long.` (server) | the `rcon` command does not fit the server's buffer. It is not run. |
+| `Line exceeded 1024 chars, discarded.` | a console or config line is too long. It is not run. |
+| `setenv: value too long (N characters, at most 999)` | `setenv`'s value does not fit. The variable is left as it was. |
 
 ## Start-up
 
 | Message | Meaning and fix |
 |---|---|
 | `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | the game quits. Install your graphics card maker's driver (see [Troubleshooting](/players/troubleshooting/#the-game-quits-at-startup-with-opengl-21-with-glsl-120-is-required)). |
-| `NAME has incompatible api_version` | the DLL that `vid_ref` names does not speak the Kingpin renderer interface (for example a renderer from another Quake II based game). Put the `ref_gl.dll` from the Community Kingpin download, or the original one, in the game folder. |
+| `NAME has incompatible api_version` | the DLL that `vid_ref` names does not speak the Kingpin renderer interface (for example a renderer from another Quake II based game). The `ref_gl.dll` in the game folder is not the one from the Community Kingpin download. Reinstall `kingpin.exe` and `ref_gl.dll` from the same download. |
 | `basedir is too long: "..." has N characters, the limit is M` (also `cddir`, `game directory path`) | the engine keeps a game directory path in a 128-character buffer, and adds `/main` and `/pak0.pak`. Move the game to a shorter folder. |
 | `command line argument N is too long (... the limit is 127)` | a single command line word (a `+set basedir` path, for example) must be shorter than 128 characters. |
 | `basedir is too long for the game DLL: "..." has N characters ...` (when a map starts; also `cddir`) | the game DLL (stock or a mod's) builds names such as `BASEDIR/main/navdata/MAP.nav` and `BASEDIR/main/teammaps.lst` in 64-character buffers. The message gives the number of characters left for `basedir`. Start the server from the game folder without `+set basedir`, or use a shorter folder. |

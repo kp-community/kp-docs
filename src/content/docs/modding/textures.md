@@ -2,8 +2,6 @@
 title: "Textures"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. The rank rule needs Community Kingpin. `gl_maxtexsize` starts at 4096 with Community Kingpin and at 256 with the original `kingpin.exe`.
-
 This page covers every image the game draws: world textures, model skins, sprites, sky boxes, HUD and menu pictures.
 They all go through one loader, so everything here applies to all of them unless it says otherwise.
 
@@ -20,6 +18,7 @@ How PNG and JPEG are read:
 
 - Pixels are taken **as stored**. PNG gamma chunks and colour profiles are ignored, as they are for TGA.
 - An image without alpha is treated as fully opaque, the same as a 24-bit TGA.
+- In an image with alpha, of any size, a fully transparent texel takes the colour of the opaque texel above it (else below, left or right), so a cut-out edge has no dark fringe when the texture is filtered. The alpha channel is not changed.
 - TGA and PCX files are read by the original loader. They are never routed through the PNG and JPEG decoder.
 - Decoding is from memory, so replacements inside a pak file work.
 - A file that does not decode is reported (`GL_FindImage: can't decode ...: REASON`) and skipped. The next candidate is
@@ -46,10 +45,10 @@ Two cvars control sizes:
 
 | Cvar | Default | Meaning |
 |---|---|---|
-| `gl_maxtexsize` | `4096` | Upper limit for **original-format** mipmapped images (TGA, PCX), keeping the aspect ratio. PNG, JPEG and `hires/` images are limited by the 4096 cap and the driver only. On a machine with less than 128 MB of memory the engine sets it to `128`. Saved in `config.cfg`. |
+| `gl_maxtexsize` | `4096` | Upper limit for **original-format** mipmapped images (TGA, PCX), keeping the aspect ratio. PNG, JPEG and `hires/` images are limited by the 4096 cap and the driver only. On a machine with less than 128 MB of memory the engine sets it to `128`. Not saved in `config.cfg`: set it in `autoexec.cfg` to keep a value. |
 | `gl_pow2` | `0` | `0` uploads images at their own size, as the community patch does; the game's own 2D pictures are still rescaled. `1` rescales every upload to a power of two, as the original game did. Saved in `config.cfg` (a config saved before this default keeps `1`). Needs `vid_restart`. |
 
-An old `config.cfg` that saved `gl_maxtexsize 128` or `256` (the original defaults) is overridden once, with the console
+An old `config.cfg` that holds `gl_maxtexsize 128` or `256` (the original defaults) is overridden once, with the console
 line `gl_maxtexsize 256 from config.cfg ignored once: the default is now 4096. Set it again to keep a limit.` The
 `cfg_version` cvar remembers that this happened, so a value you set afterwards is kept.
 
@@ -70,12 +69,23 @@ stock textures, as the community patch does not either.
 :::note[Online compatibility]
 Texture size does not change anything on the network.
 :::
+
+## Crosshair pictures { #crosshairs }
+
+The `crosshair` cvar picks the picture `pics/ch<n>.pcx`, where `<n>` is its value. The original game ships 1 to 3. A mod
+adds more by putting `ch4.pcx`, `ch5.pcx` and so on in its `pics` folder, as the community patch does; a Targa picture
+`pics/ch<n>.tga` works too, and is used when there is no `.pcx` of that number. The pictures are counted from 1 up to the first
+number that has neither file, and at most 30. The options menu lists them as "none", 1, 2, 3 and so on. A `crosshair` value
+that has no picture draws no crosshair. The picture is centred on the view and drawn at its own size, times
+[`crosshairsize`](/modding/cvars/), tinted by `crosshaircolor` and made see-through by `crosshairalpha`. A `hires/` or PNG version of a picture (see
+[Formats](#formats)) works as for any other.
+
 ## Colour handling { #colour }
 
 The engine does not show the pixels of a file as they are. It runs two tables over most images as they are uploaded:
 
-- the **intensity** table multiplies each channel by the `intensity` cvar (default `2`) and clamps at 255;
-- the **gamma** table applies `vid_gamma`.
+- the **intensity** table multiplies each channel by the `intensity` cvar (default `2`, kept between 1 and 2) and clamps at 255;
+- the **gamma** table applies `vid_gamma` (0.5 or more). Sky images use a second gamma table whose exponent is `vid_gamma` + 0.4 (as in MonkeyHarris's community patch).
 
 Which images get which table (the `texture scale = auto` rule, which is the original rule):
 
@@ -85,10 +95,12 @@ Which images get which table (the `texture scale = auto` rule, which is the orig
 | MD2 model skins | intensity, then gamma |
 | MDX model skins | gamma only |
 | Sprites | gamma only |
-| Pictures and sky images (not mipmapped) | gamma only |
+| Pictures (not mipmapped) | gamma only, at any size |
+| `pics/conchars.tga`, `conchars3.tga`, `conchars_high_11x11.tga`, `conback.tga` | none: uploaded as they are (console fonts and background) |
+| Sky images (not mipmapped), and the explosion and smoke sheets and fire screen overlay that load the same way | gamma only, with the exponent raised by 0.4 (darker than the world at the same `vid_gamma`), at any size |
 
-A picture or sky image that is already a power of two and within the size cap is uploaded unchanged, without either
-table.
+Every upload takes its tables, also an image uploaded at its own size (as in MonkeyHarris's community patch; the original
+game left a picture or sky image that was already a power of two unchanged).
 
 ### Why a texture from Blender can look brighter
 
@@ -188,7 +200,7 @@ texture clarity = 0
 
 Writing `texture clarity radius` or `texture sharpen` without `texture clarity` turns the filter on with the `gl_tex_clarity` value, or 1.4
 when that is 0. The cvars apply to every image that is not set by its own `.props`; a `.props` key overrides the cvar for that image only.
-A picture that is already a power of two and within the size cap is uploaded unchanged, so it is not filtered.
+A picture or sky image is filtered only when its own `.props` asks for it.
 
 **Transparent textures.** An image with any alpha below 255 is filtered with the blur weighted by alpha, so the see-through texels add nothing
 and a cut-out edge (a fence, a grate) gets no halo. The alpha channel is never changed, and fully transparent texels keep their colour.
@@ -214,7 +226,7 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 | Key | Values | Default | Effect |
 |---|---|---|---|
-| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.666); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass. |
+| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.6, or above 0.03 for a texture with a transparent border: see [Notes](#world)); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass and keeps its lightmap. |
 | `reflection strength` | 0 to 4 | 0.1 for one reflective flag, 0.3 for the other, else 0 | how strongly the surface reflects. Applies to the original reflection pass. |
 | `flow speed` | 0 to 4096 (units per second) | 32 for flowing surfaces, else 0 | speed of a surface that scrolls. A non-flowing water surface can be made to flow. |
 | `dlight` | `auto`, `on`, `off` | `auto`: none on a specular surface while `gl_specular` is on | whether dynamic lights (muzzle flashes, explosions) light the surface |
@@ -226,6 +238,20 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 Notes:
 
+- Translucent surfaces (`trans33`, `trans66`) are lit, in the world and on doors and other brush models alike. A face
+  starts at the texture's own brightness (the light the map baked on it is ignored), and dynamic lights and light paint add
+  to it. A translucent face the map has no light data for is drawn flat: no lightmap, no dynamic light, no light paint.
+  Water (`warp`) is never lit.
+- The surface flag `0x10000` (bit 16) on a translucent face keeps the light the map baked on it, as the `alpha` flag does:
+  the face is lit from that light instead of the texture's own brightness. No map of the original game uses it; the original
+  tools give the bit no name.
+- Fences (the `alpha` flag) are lit by the map's baked light like any wall, in one of two ways that follow their texture. A
+  texture whose edges are transparent all round (a picture that does not tile; at each pair of opposite edge texels at least
+  one has an alpha under 32, except for one pair in 16 along the two sizes together) is drawn with the translucent surfaces,
+  alpha-tested above 0.03. Any other texture with alpha is drawn with the opaque surfaces, alpha-tested above 0.6. An `alpha`
+  key in the texture's `.props` replaces the test (with `alpha = mask CUTOFF`, pixels at or above CUTOFF stay). A fence whose face is no taller than one tile of
+  its texture (to within half a texel) is drawn with the texture clamped to its edge, so the wire along the opposite edge
+  does not show along the face's border. Without multitexture every fence is drawn with the translucent surfaces and not lit.
 - The world has no light direction, so a specular highlight comes from **dynamic lights only**. `specular = 1` on its own
   adds nothing, because the original game never drew a highlight there either. A surface takes the new shader only when its
   `.props` changes a shader value (`lighting rgb`, `specular`/`roughness`, `env`/`env strength`, or `alpha = mask` on an

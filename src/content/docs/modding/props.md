@@ -2,8 +2,6 @@
 title: "Properties (`.props`)"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin. Sound-set `.props` files (see [Audio](/modding/audio/#sound-sets)) need Community Kingpin.
-
 A `.props` file changes how the renderer draws one model, one image or one effect. Every setting is a **property** with a
 default. For original models, the defaults reproduce the 1999 look, so a model without a `.props` file looks as it did in 1999.
 A `.props` file sets other values. No setting needs a mode switch.
@@ -94,7 +92,7 @@ Set these once for the whole model. They go in the model's `.props` file, outsid
 | `lighting ambient` | 0 to 1 | 0.05 | Ambient light under directional lighting. |
 | `lighting min` | 0 to 1 | 0.1 | The lowest light level of an entity that has the minimum-light flag. |
 | `lighting point scale` | 0 to 4 | 0.4 | Scale of the light-point sample under directional lighting. |
-| `lighting lights` | N [, S]: N 0 to 12, S 0 to 3 | 12, 3 | How many lights, and how many of them are static. Whole numbers. S is at most N. |
+| `lighting lights` | N [, S]: N 0 to 12, S 0 to 3 | 12, 3 | How many lights, and how many of them are static. Whole numbers. S is at most N. A dynamic light among them counts as (intensity minus distance) divided by 255, from its own direction, with the light 30 units higher for the weapon model; a light exactly at the model's origin is left out (`r_gunflashlight` adds it). |
 | `lighting fullbright` | 0 to 4 | 1 | Brightness of entities with the full-bright flag. |
 | `lighting dim` | 0 to 4 | 0.8 | Brightness of entities with the dim-light flag. |
 | `glow` | amplitude, speed, floor, each 0 to 100 | 0.02, 7, 0.2 | The pulse of glowing entities. The light changes by amplitude times the sine of (time times speed). It never falls below floor times its normal value. |
