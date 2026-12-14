@@ -501,6 +501,36 @@ The option names below are those of Blender's glTF 2.0 exporter (Blender 5.3). O
 Blender to see the exact conventions the engine expects. See [Tools](/modding/tools/). Its output is derived from game data
 and must not be redistributed.
 :::
+## MD2 and MDX: HD frames and smoothing { #hd-frames }
+
+An `.md2` or `.mdx` frame stores each vertex as three bytes: a position on a 256-step grid of that frame's box. A part
+that moves slowly jumps from step to step, and that shows as a wobble. kp-refgl has two answers.
+
+**HD frames.** A file can carry the fraction of a step as well. Its frame size (the header's `framesize`) is
+`40 + 7 × num_xyz` instead of `40 + 4 × num_xyz`. Each frame holds the usual `num_xyz × 4` bytes (x, y, z and the normal
+index), then `num_xyz × 3` signed bytes, one per axis. The position on an axis is `byte + signed byte / 256` steps, kept
+between 0 and 255. Nothing else in the file changes, except that every offset after the frames moves by the extra bytes.
+
+- kp-refgl reads the fractions whenever the frame size says so.
+- The original renderer steps from frame to frame by `framesize`, so it loads an HD file too, at byte precision.
+- Keep the file under 2 MB. That is the original game's model memory block, and kp-refgl enforces the same limit.
+
+**Smoothing standard files (`r_dewobble`).** For a standard file with more than 20 frames, `r_dewobble 1` (the default)
+smooths each vertex over the five frames around it, inside its animation sequence:
+
+- Where the vertex is nearly still, it takes a weighted mean, which removes the most jitter.
+- Where it moves, it takes a fit that keeps peaks and turns.
+- Either way it stays within half a step of the stored byte, so it is never further from the true position than the
+  byte was.
+- A sequence is a run of frames whose names differ only in their trailing digits (`run01`, `run02`). Name frames that
+  way, or the smoothing runs across the boundary between two animations.
+- A sequence whose last frame comes back near its first is treated as a loop. Any other sequence keeps its end frames.
+- On models with more than 380 frames (the player models), the normals of the vertices a seam duplicates are averaged
+  too, where the two sides face roughly the same way in that frame.
+
+HD files, glTF and MD3 replacements are drawn as they are. `r_dewobble 0` draws every model exactly as its file has it.
+The setting is read when a model loads, so use `vid_restart` after changing it.
+
 ## MD3 models (Quake III) { #md3 }
 
 The engine also reads Quake III `.md3` files as **replacements**: `models/x/y.md3` next to `models/x/y.mdx` (or `y.md2`) is drawn in its

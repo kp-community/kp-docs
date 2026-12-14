@@ -68,6 +68,7 @@ set r_lightkeephue 0
 set r_glowpulse 0
 set r_alphalightmaps 0
 set r_picblend 0
+set r_dewobble 0
 set gl_multisample 0
 vid_restart
 ```
@@ -76,4 +77,5 @@ vid_restart
 
 To check your work against the stock look, these cvars switch the replacement features off: `r_gltf 0` (no glTF models;
 glTF-only models then fail to load), `r_md3 0` (no MD3 models), `r_hires 0` (no hires/ textures or models), `r_pbr 0` (PBR materials drawn with the
-retail shading) and `gl_tex_clarity 0` (no clarity). Use `vid_restart` after changing `r_hires` and the clarity cvars.
+retail shading), `r_dewobble 0` (model vertices exactly as stored) and `gl_tex_clarity 0` (no clarity). Use `vid_restart` after changing `r_hires`,
+`r_dewobble` and the clarity cvars.
