@@ -263,6 +263,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - Light paint skipped the rest of a node's surfaces after the first water, sky or translucent one it met, so some surfaces missed their
   paint.
+- Textures with transparency (sprites, fences, some skins) are drawn the same whatever `gl_driver` names, including a
+  library given by its path, and in the SDL build.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).
