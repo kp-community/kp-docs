@@ -70,6 +70,17 @@ stock textures, as the community patch does not either.
 :::note[Online compatibility]
 Texture size does not change anything on the network.
 :::
+
+## Crosshair pictures { #crosshairs }
+
+The `crosshair` cvar picks the picture `pics/ch<n>.pcx`, where `<n>` is its value. The original game ships 1 to 3. A mod
+adds more by putting `ch4.pcx`, `ch5.pcx` and so on in its `pics` folder, as the community patch does; a Targa picture
+`pics/ch<n>.tga` works too, and is used when there is no `.pcx` of that number. The pictures are counted from 1 up to the first
+number that has neither file, and at most 30. The options menu lists them as "none", 1, 2, 3 and so on. A `crosshair` value
+that has no picture draws no crosshair. The picture is centred on the view and drawn at its own size, times
+[`crosshairsize`](/modding/cvars/), tinted by `crosshaircolor` and made see-through by `crosshairalpha`. A `hires/` or PNG version of a picture (see
+[Formats](#formats)) works as for any other.
+
 ## Colour handling { #colour }
 
 The engine does not show the pixels of a file as they are. It runs two tables over most images as they are uploaded:

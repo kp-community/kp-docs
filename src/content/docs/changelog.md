@@ -83,6 +83,26 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Esc opens the menu while the scoreboard is shown; it only puts away the inventory or the help computer (as in MonkeyHarris's community patch).
 - The arrow keys send their commands (`cmd leftarrow` and so on) to the game only when the new cvar `cl_sendarrows` is 1 or a server runs in the same process, as in MonkeyHarris's community patch. The default is 0.
 - A key without a binding prints "is unbound, hit F4 to set" on the first press only, not on every repeat (as in MonkeyHarris's community patch).
+- More crosshairs (as in MonkeyHarris's community patch): `crosshair` is no longer limited to 1 to 3. The options menu lists
+  every picture `pics/ch1`, `ch2` and so on, up to 30, as `.pcx` or `.tga`. See
+  [Crosshair pictures](/modding/textures/#crosshairs).
+- `crosshaircolor` also takes a colour written as three digits, such as `090` (red, green, blue, 0 to 9 each), or two colours
+  joined by a dash, such as `090-900`, that blend with the player's health (as in MonkeyHarris's community patch). The whole
+  numbers 0 to 6 work as before. The new `crosshairalpha` sets the crosshair's opacity. The options menu's colour list has the
+  community patch's entries, including two health blends, and "custom" for any other value, and shows the crosshair beside the
+  list. See [Console variables](/modding/cvars/).
+
+#### Changed
+
+- In the keys menu, binding a command to a new key removes its old key or keys (as in MonkeyHarris's community patch).
+  Before, the new key was added, and the old one only went when the command had two. Pressing Esc keeps the keys.
+- Closing a menu in a way other than Esc (the console key, joining or starting a game, loading or saving, disconnecting)
+  now applies the open menu as Esc does, so the player setup, options, address book and server menus keep what was
+  entered, and the menu sounds play (as in MonkeyHarris's community patch).
+- Text fields in menus start with the cursor at the end of their text, and a list takes a value inside its names (as in
+  MonkeyHarris's community patch).
+- The Multiplayer menu no longer has "play on heat.net", as in MonkeyHarris's community patch; the service is gone.
+- The options menu names the crosshairs by number ("none", 1, 2, 3, ...) instead of "cross", "dot" and "angle".
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
   console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
