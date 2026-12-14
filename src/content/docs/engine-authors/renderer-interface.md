@@ -243,7 +243,7 @@ slots 1 to 32 follow the three header fields (`size`, `abi`, `caps`), and slots 
 | 5 | `RegisterSkin` | `struct image_s *(char *name)` | retail | Loads or finds a skin image. |
 | 6 | `RegisterPic` | `struct image_s *(char *name)` | retail | Loads or finds a 2D picture. A name without a leading `/` or `\` means `pics/<name>.pcx`. |
 | 7 | `SetSky` | `void (char *name)` | retail | Sets the sky by name. |
-| 8 | `SetEnvironmentMap` | `void (float density, vec3_t fogval, float density2, vec3_t fogval2)` | retail | The map's two fog colours and densities. |
+| 8 | `SetEnvironmentMap` | `void (float density, vec3_t fogval, float density2, vec3_t fogval2)` | retail | The map's fog colour and density. The second pair is ignored. |
 | 9 | `RegisterModelSkin` | `void (struct model_s *model, char *name)` | retail | Adds a skin to a model. |
 | 10 | `EndRegistration` | `void (void)` | retail | Ends a level load and frees what was not registered. |
 | 11 | `RenderFrame` | `void (refdef_t *fd)` | retail | Draws the 3D view. |
