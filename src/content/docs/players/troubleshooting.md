@@ -8,7 +8,19 @@ Problems with your own mod files print a console line that says what is wrong: s
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
 The driver is too old or is the Windows
-fallback driver. Install your graphics card maker's driver. If you cannot, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)).
+fallback driver. Install your graphics card maker's driver. If you cannot, and you use the renderer alone in the original `kingpin.exe`, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Community Kingpin's engine does not run with the original `ref_gl.dll`.
+
+## Windows says `SDL3.dll` was not found
+
+Community Kingpin's `kingpin.exe` needs `SDL3.dll` in the same folder. Extract the whole release zip into the Kingpin folder (see [Install](/players/install/)).
+
+## The game stops with "This engine needs the renderer it was shipped with"
+
+The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release: the original 1.21 renderer, or another one, cannot draw in the engine's SDL3 window. Put the release's `ref_gl.dll` back.
+
+## No sound
+
+The console says why at startup, in a line that begins with `SDL audio:`. Check that Windows has a working playback device and that no other program holds it exclusively, then type `snd_restart`. SDL3 uses the Windows audio system (WASAPI); to make it use DirectSound instead, set the Windows environment variable `SDL_AUDIO_DRIVER` to `directsound` before starting the game. This replaces the old `s_wavonly` setting.
 
 ## The game says `ref_gl.dll` is unrecognised and closes
 

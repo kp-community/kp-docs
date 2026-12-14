@@ -6,6 +6,9 @@ description: "What the renderer needs from Windows and the graphics driver, and 
 - **Windows.** The renderer is a 32-bit Windows DLL.
 - **Kingpin: Life of Crime 1.21.** It plugs into the retail `kingpin.exe` 1.21. You need your own copy of the game.
 - **An OpenGL 2.1 driver with GLSL 1.20.** This is the one hard requirement.
+- **`SDL3.dll` beside Community Kingpin's `kingpin.exe`.** The release zip has it. The engine's window, keyboard, mouse
+  and sound come from SDL3; a dedicated server needs the file too, though it opens no window. The renderer alone, in
+  the original `kingpin.exe`, does not need it.
 
 ## What is required
 
@@ -41,6 +44,9 @@ what was found at startup (lines beginning with `...`).
 The renderer also checks for `GL_ARB_vertex_array_object`, `GL_ARB_draw_elements_base_vertex` and
 `GL_ARB_instanced_arrays` (or the OpenGL version that includes them) and reports them, but the picture does not depend
 on them.
+
+In Community Kingpin's engine the window and its OpenGL context come from SDL3, which asks the driver for multisampling
+and vertical sync itself; the `WGL_` extensions in the table apply to the renderer in the original `kingpin.exe`.
 
 Images are uploaded at their own size (not rescaled to a power of two), which OpenGL 2.x supports; `gl_pow2 1`
 rescales them as the original renderer did. Replacement images are uploaded up to the driver's maximum texture size,

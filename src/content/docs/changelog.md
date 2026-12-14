@@ -23,7 +23,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 #### Changed
 
+- On Windows the game window, the keyboard, the mouse and the sound come from SDL3, as on Linux. `SDL3.dll` and its
+  licence are in the release zip and go beside `kingpin.exe`. The original 1.21 `ref_gl.dll` no longer runs in
+  Community Kingpin's engine: use the `ref_gl.dll` of the same release. The renderer still runs in the original
+  `kingpin.exe`. See [Install](/players/install/) and [Troubleshooting](/players/troubleshooting/#no-sound).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+
+#### Removed
+
+- `s_wavonly` and `s_primary`, the settings of the old Windows sound code. SDL3 chooses the sound system; the
+  environment variable `SDL_AUDIO_DRIVER` (for example `directsound`) picks another.
 
 #### Fixed
 
