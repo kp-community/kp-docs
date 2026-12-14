@@ -227,6 +227,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   that start with `-` are now part of that command. See [Command line and scripts](/modding/getting-started/#command-line-and-scripts).
 - `exec` runs the last line of a `.cfg` file that does not end with a line break, instead of running it together with the
   next command (as in MonkeyHarris's community patch).
+- Translucent models and sprites are drawn far to near and between the translucent windows and water by depth: a model in
+  front of a window is no longer painted over by the glass behind it, and overlapping translucent models blend in the right
+  order (as in MonkeyHarris's community patch).
+- The translucent faces of moving brush models, such as a glass door, are drawn where the model is and not at its starting position
+  (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
