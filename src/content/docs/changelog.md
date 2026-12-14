@@ -55,6 +55,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A server checks a model's hit boxes against the `.mdx` file and uses simple collision, with a console line, for a damaged
   file or a file name that is too long. The line for a damaged or missing file is printed once per level. See
   [Troubleshooting](/modding/troubleshooting/#models).
+- For engine authors: in a 64-bit build, `REFDEF_SIZE_RETAIL` was the 32-bit size (`0x80`), so a host at retail level had
+  its `refdef_t` cut short and a frame with particles could crash the renderer. It is now the offset of `gun_fov_y`
+  (`0x80` on 32-bit). See [The renderer interface](/engine-authors/renderer-interface/#constants).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
