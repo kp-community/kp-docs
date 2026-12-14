@@ -47,10 +47,10 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 
 A console line keeps the colour it was printed with, in the console and in the lines at the top of the screen, as in the
 community patch (MonkeyHarris): a colour that the server sent with the print (a kpded2 mod's coloured text: red, green,
-yellow, blue, magenta, cyan or grey); chat lines (`>` first: yellow; `:name: text`: grey; any other chat: light blue); a
-line that starts with the byte 1 or 2: grey. Any other line has the colour of its level, which the community patch does not
-do: errors are red, warnings yellow, detail grey, and the rest the usual beige text. The colour stays when the console is laid
-out again, after a change of `con_maxwidth` or `con_loglevel`.
+yellow, blue, magenta, cyan or grey); chat, by the first character of the message, for all its lines (`>`: yellow;
+`:name: text`: grey; any other chat: light blue); a line that starts with the byte 1 or 2: grey. Any other line has the colour of
+its level, which the community patch does not do: errors are red, warnings yellow, detail grey, and the rest the usual beige
+text. The colour stays when the console is laid out again, after a change of `con_maxwidth` or `con_loglevel`.
 
 ## Textures and files
 
