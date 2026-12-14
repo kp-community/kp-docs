@@ -404,6 +404,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - On servers that send a new PAK file and reconnect you (kpded2), the binds were not reloaded (`unbindall can only be used
   locally`), and after that the commands you typed, such as `bind`, were refused as if the server had sent them. See
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
