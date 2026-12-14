@@ -153,6 +153,7 @@ For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#ga
 | `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
 | `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
 | `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
+| `sv_seed` | 0 | no | Seed of the server's own random numbers, such as the spawn count. A fixed seed makes test runs repeat. Set it on the command line (`+set sv_seed N`); it is read once at start. 0 or unset takes the seed from the system's random source. |
 
 ## Screenshots and input
 

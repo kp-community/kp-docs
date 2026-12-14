@@ -20,6 +20,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- `sv_seed` fixes the seed of the server's own random numbers (such as the spawn count), so test runs repeat. See
+  [Console variables](/modding/cvars/#server).
 
 #### Changed
 
