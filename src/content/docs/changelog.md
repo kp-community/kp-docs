@@ -116,6 +116,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   A beam that is behind glass or water is hidden by it, as the sprite effects and the particles are, where it was seen through
   it. See [Effects: blend under `blend = auto`](/modding/effects/#blend-under-blend-auto)
   (as in MonkeyHarris's community patch).
+- `cvarlist` and the `config.cfg` the game saves list the cvars alphabetically, newest no longer first (as in MonkeyHarris's community patch). Typing the start of a cvar name and pressing Tab completes to the first match in that order.
 
 #### Fixed
 
