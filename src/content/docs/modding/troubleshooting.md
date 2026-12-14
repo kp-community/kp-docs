@@ -72,6 +72,12 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | `world lighting: CPU lightmap path (REASON)` | printed when `r_worldshader 1` is set or a map overlay is loaded: the driver lacks what the world shader needs (the reason names it), or the shader did not build. The world is lit by the CPU lightmap path, and `.props` shader values do not show for world surfaces. |
 | `world lighting: the PROPS program did not build: texture .props are not drawn` | the shader for texture `.props` did not build. |
 
+## Sound
+
+| Message | Meaning and fix |
+|---|---|
+| `SND_RsInit: out of memory (N bytes)` (also `SND_RsPush`, `SND_RsFlush`, `S_ScaleSfxStereo`) | the game stops with this error: resampling a sound needed more memory than the game had left. Usually a very long sound file is the cause. Shorten it, or save it at the game's sound rate (`s_khz`). |
+
 ## Start-up
 
 | Message | Meaning and fix |

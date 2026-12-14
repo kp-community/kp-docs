@@ -58,6 +58,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - For engine authors: in a 64-bit build, `REFDEF_SIZE_RETAIL` was the 32-bit size (`0x80`), so a host at retail level had
   its `refdef_t` cut short and a frame with particles could crash the renderer. It is now the offset of `gun_fov_y`
   (`0x80` on 32-bit). See [The renderer interface](/engine-authors/renderer-interface/#constants).
+- Running out of memory while resampling a sound stops the game with a message naming the size, instead of crashing.
+  See [Console messages](/modding/troubleshooting/#sound).
+- A `.frames` free state with a very short period can no longer stall the client while it steps through events.
+- Saving the server list after a write error no longer closes the file twice, and the message names the real cause.
+  See [Public server list](/modding/online/#servers-txt).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
