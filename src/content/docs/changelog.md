@@ -391,6 +391,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
   `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
   [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
+- Changing `gl_texturemode` to a mode with mipmaps no longer makes textures with transparency (sprites, some skins and wall
+  textures) draw without their texture until the next map or `vid_restart`.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
