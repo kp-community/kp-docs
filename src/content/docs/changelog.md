@@ -78,6 +78,20 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   history (as in MonkeyHarris's community patch).
 - In the console, Home scrolls to the oldest line that has text, not to a blank part of the buffer.
 - A chat line is at most 130 characters (as in MonkeyHarris's community patch).
+- The muzzle flash light is 12 units above and 4 to the right of the player and 18 units ahead, and stops at a wall in front
+  of the player (it was 18 ahead and 16 to the right, and could be behind a wall). It also lasts 11 ms longer, so it is not
+  lost between two frames. As in MonkeyHarris's community patch.
+- Rocket trails under water, in lava and in slime are thin, not as dense as in the air (as in MonkeyHarris's community patch).
+- The particles of the login, logout and respawn flashes spread 72 units high, not 56 (as in MonkeyHarris's community patch).
+- The railgun's shot is a beam that fades out in a third of a second, with a flare where it hit a surface, that lasts a little
+  under a second, and a light there for a quarter of a second. It replaces the eight sprites and the sparks. The beam is red
+  unless the server sends another colour, and the flare and the light take it. The railgun's muzzle flash has the same colour,
+  where it was bluish. There is no setting for the old look. For the server's side, see
+  [Online play: the railgun's colour](/modding/online/#rail-colour) (as in MonkeyHarris's community patch).
+- Beams that are not opaque, such as the beams of lasers, are drawn after the glass, the water and the sprite effects, and add to what is behind them.
+  A beam that is behind glass or water is hidden by it, as the sprite effects and the particles are, where it was seen through
+  it. See [Effects: blend under `blend = auto`](/modding/effects/#blend-under-blend-auto)
+  (as in MonkeyHarris's community patch).
 
 #### Fixed
 

@@ -114,6 +114,9 @@ the macros `REF_EXPORTS_RETAIL` and `REF_IMPORTS_RETAIL`.
 | `sizeof (refexport_t)` | 160 bytes | the export table of this version |
 | `sizeof (refimport_t)` | 104 bytes | the import table of this version |
 | `REFEX_HOST_ENTITY_ANIM` | `0x00000001` | `refimport_t.caps`: `entity_t.anim` is valid (see below) |
+| `REFEX_HOST_TRAIL_FX` | `0x00000002` | `refimport_t.caps`: `entity_t.renderfx2` may hold `RF2_TRAIL_BEAM` or `RF2_TRAIL_FLARE` (see below) |
+| `RF2_TRAIL_BEAM` | `1 << 16` | `entity_t.renderfx2`: a textured strip from `origin` to `oldorigin` (the railgun's beam) |
+| `RF2_TRAIL_FLARE` | `1 << 17` | `entity_t.renderfx2`: a textured square at `origin`, in the plane whose normal is in `oldorigin` |
 
 ### How sizes are exchanged
 
@@ -183,6 +186,14 @@ the engine declares them in `refimport_t`.
 - The renderer reads `anim` only when `refimport_t.caps` has `REFEX_HOST_ENTITY_ANIM`, and only when the value is not
   larger than the number of requests passed to `SetEntityAnims` for this frame. Otherwise it ignores the field.
 - A retail host never sets the flag, so whatever bytes the retail engine leaves there are never used.
+- `RF2_TRAIL_BEAM` and `RF2_TRAIL_FLARE` are values of `renderfx2` for the railgun's trail. The renderer reads them only
+  when `refimport_t.caps` has `REFEX_HOST_TRAIL_FX`; without it they are ignored and the entity is drawn as a plain beam. An
+  engine sets them on entities made for the trail only, never in an `entity_state_t`, together with `RF_BEAM` and
+  `RF_TRANSLUCENT`. `skinnum` is the colour as `0x00BBGGRR` (not a palette index), `alpha` the alpha and `scale` a size in
+  units: half the width of the strip's wide pass (its narrow pass is 1.25 units), or half the side of the flare. With
+  `RF2_TRAIL_BEAM`, `origin` and `oldorigin` are the ends; with `RF2_TRAIL_FLARE`, `oldorigin` is the unit normal of the
+  surface the flare lies on. Both are drawn after the alpha surfaces and the sprite effects, adding to what is behind them, as every beam that is
+  not opaque is.
 
 ### Other structures
 
@@ -341,6 +352,7 @@ Call it when writing the one event of a startup, a video restart or a map load.
 - `refdef_size` in the import header: lets the renderer read `refdef_t` fields past `REFDEF_SIZE_RETAIL`
   (`gun_fov_y`).
 - `caps` with `REFEX_HOST_ENTITY_ANIM`: lets the renderer read `entity_t.anim`.
+- `caps` with `REFEX_HOST_TRAIL_FX`: lets the renderer draw `RF2_TRAIL_BEAM` and `RF2_TRAIL_FLARE` entities.
 - `FS_FileGamedir` (import 17): lets the renderer prefer replacement files by game directory.
 - `Log_Event`, `Log_Printf`, `log_max` (imports 18 to 20): the renderer's messages go into the engine's log, by area and
   level, and cost nothing when no sink wants them.
@@ -421,7 +433,7 @@ int LoadRenderer (const char *path)
 	{
 		ri.size = sizeof(ri);
 		ri.abi = REFEX_ABI;
-		ri.caps = REFEX_HOST_ENTITY_ANIM;		// only if the engine fills entity_t.anim
+		ri.caps = REFEX_HOST_ENTITY_ANIM | REFEX_HOST_TRAIL_FX;		// only what the engine fills: entity_t.anim, the trail entities
 		ri.refdef_size = sizeof(refdef_t);
 		ri.FS_FileGamedir = Engine_FS_FileGamedir;	// optional
 		ri.Log_Event = Engine_Log_Event;			// optional, all three or none
@@ -496,6 +508,7 @@ The same features seen from the interface. The retail host is the original `king
 | Game-directory priority (a mod's own file beats `main`'s replacement) | no: every file has the same rank | yes (`FS_FileGamedir`) |
 | `vid_size` (a window size in place of the `gl_mode` size) | no: the retail engine ignores it | yes |
 | A separate field of view for the view weapon | no: the weapon uses the view's field of view | yes, when the engine passes one (`refdef_t.gun_fov_y`) |
+| The railgun's trail (textured beam and flare entities) | no | yes, when the engine declares `REFEX_HOST_TRAIL_FX` |
 | Animation layer: `state`, `blend`, `layer` lines (`ModelAnimDef`, `SetEntityAnims`, `entity_t.anim`) | no: parsed, no effect | yes, when the engine declares `REFEX_HOST_ENTITY_ANIM` |
 | Animation events, `mute sound`, eject events | no | yes (played by the engine from `ModelAnimDef`; the engine reads `X.eject`) |
 | Scaled 2D drawing (`Set2DScale`) | no | yes |
