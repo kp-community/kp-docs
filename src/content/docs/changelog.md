@@ -2,15 +2,19 @@
 title: "Changelog"
 ---
 
-Changes for players and modders, in two parts: [Community Kingpin](#community-kingpin) and [its renderer](#renderer). Each item links to the page with the details where there is one.
+Changes for players and modders. [Community Kingpin](#community-kingpin) lists the changes to the whole game, the renderer's
+included; [Renderer (`ref_gl.dll`)](#renderer) is the version history of the renderer, which also works inside the original
+`kingpin.exe` 1.21. Each item links to the page with the details where there is one.
 
 ## Community Kingpin
 
-### 1.22.0-rc.3 (2026-12-14)
+### 1.22 (upcoming)
 
-The third release candidate. Changes are listed against 1.22.0-rc.2. It ships in three packages: Windows x86, for the
-original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`,
-`gamex86_64.so`) that is not part of the release. See [Install](/players/install/).
+Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads `1.21`, because servers and
+server browsers depend on it. The release number appears at the bottom left of the menus, in the output of the `version`
+command and in the start-up log. It ships in three packages: Windows x86, for the original game's `gamex86.dll`; Windows
+x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`, `gamex86_64.so`) that is not part of the
+release. See [Install](/players/install/).
 
 #### Security
 
@@ -32,6 +36,73 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Added
 
+**Models**
+
+- glTF 2.0 models (`.glb`, `.gltf`) beside the original `.mdx` and `.md2` models. Supported: material factors, double-sided
+  materials, samplers, emissive materials, texture transforms, shape-key animation and every mesh node. Models can also
+  be glTF-only. See [Models](/modding/models/) and [New models](/modding/models/#new-models).
+- PBR materials: normal maps and metallic-roughness, enabled per material with `shading = pbr`. See
+  [Models](/modding/models/#pbr).
+- Quake III MD3 models, used in place of an original model or on their own. Frames can be remapped to game frames
+  (`range` lines in `.frames`) and tags serve as emitter points, such as the muzzle flash. `r_md3 0` turns them off. See
+  [Models](/modding/models/#md3), [MD3 frames](/modding/models/#md3-range) and [Tags as emitter points](/modding/models/#md3-tags).
+- Properties files (`.props`): one property model for models, textures and world surfaces, each file named after what it
+  describes (`X.mdx.props`, `X.tga.props`). See [Properties](/modding/props/).
+
+**View weapons and animation**
+
+- An animation layer for view weapons: states, loops, cross-fades and a `.frames` sidecar file with sound and eject
+  events. See [Animation](/modding/animation/).
+- Shell casings thrown from the view weapon (`.eject` files), with bounces and impact sounds by surface. A casing leaves
+  the gun at the gun's scale and blends into the world (`cl_casinghandoff`). See [Casings](/modding/casings/).
+- A separate near clipping plane for the view weapon (`r_gunnear`), so arms and gun close to the eye are not cut open,
+  and a separate field of view for it (`cl_gunfov`). See [Console variables](/modding/cvars/).
+
+**Textures and effects**
+
+- PNG and JPEG textures beside the originals, uploaded at their own size, up to 4096 pixels a side (`gl_maxtexsize`),
+  as the community patch does (`gl_pow2 1` rescales to a power of two as the original); and the `hires/` folder. Very large maps can run out of memory in the 32-bit engine; 4096 or smaller is recommended. See
+  [Textures](/modding/textures/) and [Texture sizes](/modding/textures/#sizes).
+- Texture clarity (`gl_tex_clarity`, off by default): local contrast and light sharpening of the stock world textures,
+  applied once when they load. See [Textures](/modding/textures/#clarity).
+- A world lighting shader with per-pixel dynamic lights, off by default (`r_worldshader 1`).
+- Bloom around bright lamps, water glints and bright metal, off by default (`r_bloom` with `r_post`). Dark areas and the
+  HUD are left unchanged. See [Console variables](/modding/cvars/#bloom).
+- A single renderer path for sprites, particles, beams and the muzzle flash, configured in `effects.props`. See
+  [Effects](/modding/effects/).
+- `cl_gunalpha` (default 1) sets the opacity of the weapon in your hands, and of its muzzle flash; 0 hides the weapon (as in MonkeyHarris's community patch). See [Console variables](/modding/cvars/).
+
+**Map overlays (draft format)**
+
+- glTF overlays that redraw a map's look while the BSP keeps collision and gameplay, with relief from normal maps, detail
+  maps, drip emitters and bloom. The format is a draft and may still change. See [Map overlays](/modding/environment/).
+
+**Audio**
+
+- CD music from `music/NN.ogg` or `music/TrackNN.ogg`; Ogg Vorbis sounds beside `.wav`; stereo, 24-bit, float and 48 kHz
+  WAV. See [Audio](/modding/audio/).
+- Sound sets: variations, layers, pitch and volume ranges and distance fades. See [Audio](/modding/audio/#sound-sets).
+- Per-model player sounds (`s_models`, on by default): a model's own sounds in `sound/actors/player/<model>/` are played
+  for that model, and any it lacks come from `male/` or `female/`. See [Console variables](/modding/cvars/).
+- `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
+  (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. See
+  [Audio: room reverb](/modding/audio/#reverb).
+- Sounds load on a separate thread (`s_async`, on by default, as in MonkeyHarris's community patch): a sound that has not
+  been used yet no longer stalls the game the first time it plays. `s_async 0` loads each sound in the game
+  frame when it first plays. The setting is not saved to `config.cfg`. See [Audio](/modding/audio/#s-async).
+
+**Online**
+
+- The Join Server menu lists public servers from `servers.txt` and from the master server (`cl_master`). See
+  [Online play](/modding/online/#master).
+- Faster downloads: not limited by `rate`, `cl_maxfps` or vertical sync (`max_download_rate` sets a limit), PAK files
+  first, and missing files can be downloaded again. From kpded2 community servers, larger and compressed download packets
+  (`net_compress`), paced to follow packet loss. See [Online play](/modding/online/#fast-downloads).
+- Downloads of sounds, sky, skins and player extras over the original protocol, larger client limits, and asynchronous
+  rendering and networking (`cl_async`, `r_maxfps`). See [Online play](/modding/online/).
+- With `cl_async 1` the view moves every rendered frame, the client clock counts below a millisecond and the mouse is read
+  once a frame, so motion does not stutter on 120 to 165 Hz screens. `cl_async_smooth 0` moves the view only with the
+  network frames, for comparison.
 - Smoother play on kpded2 servers that send more than 10 updates a second. It is automatic; `cl_updaterate` sets a lower
   rate. See [Playing online](/players/online/#kpded2).
 - Movement prediction matches kpded2's way of rounding positions.
@@ -39,21 +110,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - For mod authors: the server supports several of kpded2's extensions for game DLLs, such as hiding the viewed player from a
   chase camera, giving a reason for a refused connection, and offering extra files for download. See
   [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
-- The console opens anywhere, also in the menus and in single player, without `developer 1`.
-- `con_start 1` starts the game in the console instead of at the logo.
-- `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 - The Join Server menu asks the servers that have not answered again while it is open, and a new search (clearing the list and asking the master
   server) happens at most once every 60 seconds, as in MonkeyHarris's community patch. See
   [Online play](/modding/online/#servers-txt).
 - A search also queries the address book cvars `adr16` to `adr126` (the original game stopped at `adr15`), and asks an address
   set twice only once, as in MonkeyHarris's community patch.
-- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light blue, every
-  line of a print that starts with the byte 1 or 2 is grey, and a kpded2 mod's coloured text is drawn in its colour. Other
-  lines keep the colour of their level (errors red, warnings yellow). See [Console line
-  colours](/modding/cvars/#console-colours).
-- `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
-  are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
-  [Console variables](/modding/cvars/).
 - A server's per-gender player sounds (the `*` sounds, such as `*death1.wav`) are downloaded from its `sound/actors/player/male/`
   and `female/` folders when you lack them (as in MonkeyHarris's community patch).
 - The client also asks the server for a fixed list of 77 files that every game uses, such as the armour and health pictures and
@@ -63,8 +124,35 @@ Thirteen security advisories are fixed in this release; each link has the detail
   of stepping at each update, as in MonkeyHarris's community patch. This removes the jitter at high frame rates. It
   applies in live play with `cl_async 1` and `cl_async_smooth 1` (the defaults); demos and `cl_async 0` are as before. See
   [Online play](/modding/online/#async).
+- The network graph (`netgraph 1`) no longer counts idle packets as lag with `cl_async 1`; the new `net_noidle` plots them
+  again (as in MonkeyHarris's community patch). Its bars are in steps of 15 ms. See [Cvars](/modding/cvars/#network-and-frame-rate).
+- The graph keeps 4096 samples, is as wide as the screen, and has a translucent background set by the new `graphalpha`; a bar
+  taller than `graphheight` is cut off instead of wrapping around (as in MonkeyHarris's community patch).
+
+**Demos**
+
 - While a demo plays, holding the left mouse button turns the view by hand, as in MonkeyHarris's community patch. Let go
   and the view returns to the recording. See [Watching demos](/players/online/#demos).
+- A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
+  MonkeyHarris's community patch). A demo stays on its last frame when it ends (`cl_demowait`, 1 by default; 0 ends it as before), where it can be wound back. `cl_demowait` and `cl_async` are not saved to `config.cfg`, as in MonkeyHarris's community patch: a value left in an old `config.cfg` is used for that session, and the setting is 1 again after the next save and restart. The speed and the
+  time into the demo show on the screen. See [Watching demos](/players/demos/).
+- A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
+  MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is
+  16 times, however few frames a second the screen draws.
+
+**Console and interface**
+
+- Menus organised like the community patch's, including crosshair colour (needs the new renderer), flares, per-model sounds and
+  a three-way directional lighting setting.
+- Mouse buttons 4 and 5 and the horizontal wheel.
+- Demos can be played at another field of view (`cl_demofov`).
+- The console opens anywhere, also in the menus and in single player, without `developer 1`.
+- `con_start 1` starts the game in the console instead of at the logo.
+- `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light blue, every
+  line of a print that starts with the byte 1 or 2 is grey, and a kpded2 mod's coloured text is drawn in its colour. Other
+  lines keep the colour of their level (errors red, warnings yellow). See [Console line
+  colours](/modding/cvars/#console-colours).
 - The third person camera keeps its look-up angle in range. Sound panning and the name under the crosshair follow the
   camera's direction instead of the player's aim, as in MonkeyHarris's community patch.
 - The console and chat lines have a cursor (as in MonkeyHarris's community patch): Left, Right, Ctrl+Left, Ctrl+Right, Home,
@@ -72,48 +160,54 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - The mouse wheel scrolls the console (as in MonkeyHarris's community patch).
 - `con_history 1` keeps the lines typed at the console in `conhist.txt` between sessions (as in MonkeyHarris's community patch).
   See [Console variables](/modding/cvars/).
-- A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
-  MonkeyHarris's community patch). A demo stays on its last frame when it ends (`cl_demowait`, 1 by default; 0 ends it as before), where it can be wound back. `cl_demowait` and `cl_async` are not saved to `config.cfg`, as in MonkeyHarris's community patch: a value left in an old `config.cfg` is used for that session, and the setting is 1 again after the next save and restart. The speed and the
-  time into the demo show on the screen. See [Watching demos](/players/demos/).
-- A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
-  MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is
-  16 times, however few frames a second the screen draws.
-- The network graph (`netgraph 1`) no longer counts idle packets as lag with `cl_async 1`; the new `net_noidle` plots them
-  again (as in MonkeyHarris's community patch). Its bars are in steps of 15 ms. See [Cvars](/modding/cvars/#network-and-frame-rate).
-- The graph keeps 4096 samples, is as wide as the screen, and has a translucent background set by the new `graphalpha`; a bar
-  taller than `graphheight` is cut off instead of wrapping around (as in MonkeyHarris's community patch).
-- `cl_stats 1` also counts the weather particles and shows the entities in the server frame (`fent`); `r_speeds` shows the
-  live effect sprites (`sprt`). `host_speeds` prints no frames-per-second figure and only for a frame that took time (as in
-  MonkeyHarris's community patch).
 - The console and chat lines type the characters your keyboard layout makes (as in MonkeyHarris's community patch), so
   non-US layouts and AltGr work. Ctrl or Alt with a letter types nothing, and the keypad's number keys type only with
   NumLock on; with it off they move the cursor and scroll like the cursor keys. The console key types nothing on any
   layout. Typed characters repeat while a key is held. See
   [Typing in the console and in chat](/players/settings/#typing-in-the-console-and-in-chat).
-- `s_reverb 2` (or more) is a room reverb that follows the room you are in: stronger and longer in a small closed room, almost none in the open
-  (as in MonkeyHarris's community patch), and it is on by default (`s_reverb 2`). `s_reverb 1` is the original's echo, which `exec retail.cfg` sets; `s_reverb 0` is no reverb. See
-  [Audio: room reverb](/modding/audio/#reverb).
-- Sounds load on a separate thread (`s_async`, on by default, as in MonkeyHarris's community patch): a sound that has not
-  been used yet no longer stalls the game the first time it plays. `s_async 0` loads each sound in the game
-  frame when it first plays. The setting is not saved to `config.cfg`. See [Audio](/modding/audio/#s-async).
-- `cl_gunalpha` (default 1) sets the opacity of the weapon in your hands, and of its muzzle flash; 0 hides the weapon (as in MonkeyHarris's community patch). See [Console variables](/modding/cvars/).
+- `cl_stats 1` also counts the weather particles and shows the entities in the server frame (`fent`); `r_speeds` shows the
+  live effect sprites (`sprt`). `host_speeds` prints no frames-per-second figure and only for a frame that took time (as in
+  MonkeyHarris's community patch).
 - `imagelist` marks the images that come from the `hires/` folder with an `H`; `modellist` marks HD models with `H` and models
   smoothed by `r_dewobble` with `D` (as in MonkeyHarris's community patch). See
   [Settings](/players/settings/).
+
+**Logs and testing**
+
 - The game writes a log of every run to `last-run.log`, beside `kingpin.exe` (in `~/.kingpin` on Linux), and keeps the
   run before as `last-run.prev.log`. Send it with a problem report. Private details are taken out (`log_private`); a
   mod change during the game is logged and does not move the file. `+set log_file ""` turns it off. See
   [The game's log](/players/problem-reports/#last-run-log).
-- For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
-  `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
-  [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
+- `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
+  are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
+  [Console variables](/modding/cvars/).
+
+**Platforms**
+
 - The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), with dedicated servers, in a
   package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
   source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
   See [Linux](/players/linux/).
 
+**For engine authors**
+
+- For engine authors: the renderer makes its window with SDL3 when the engine offers it (`REFEX_HOST_SDL`, answered with
+  `REFEX_REF_SDL`). Through `GetRefAPI`, as in the original `kingpin.exe`, nothing changes. See
+  [Renderer interface: SDL3 window](/engine-authors/renderer-interface/#sdl3-window).
+
+**Tools**
+
+- `kpvalidate`, a validator for the formats above. See [The validator](/modding/validate/).
+- Model conversion and other modding tools in [kp-tools](https://github.com/kp-community/kp-tools). See
+  [Tools](/modding/tools/).
+
 #### Changed
 
+- Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
+  anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
+  crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
+- `exec retail.cfg` restores the original 1.21 settings and look.
+- `timescale` is exact at any frame rate. Previously, values below about 0.12 played too fast at 120 fps.
 - Chat lines are no longer cleared when a map finishes loading or when you open the console, and the notify area (chat
   included) is drawn under a partly open console too (as in MonkeyHarris's community patch).
 - `condump` writes plain ASCII: chat and coloured text lose their high bit (as in MonkeyHarris's community patch).
@@ -254,6 +348,14 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
+- A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
+  overflow the query reply.
+- Parsing an unterminated quoted string at the end of a text could read past its end.
+- Frames shorter than 1 ms are no longer counted as 1 ms: above 1000 frames a second the game, the clock and the commands
+  could run up to three times too fast.
+- Alt+Tab works in fullscreen. Windows' compatibility entry for the original game kept it from working; the engine now
+  ends that compatibility thread, as the community patch does. Focus problems are recorded in the log.
 - Demo playback no longer runs movement prediction over the recorded player: the view follows the recorded positions
   and angles (as in MonkeyHarris's community patch).
 - `record` also writes the baseline of an entity that has no model yet, so a demo starts such an entity (one that gets its
@@ -334,8 +436,6 @@ Thirteen security advisories are fixed in this release; each link has the detail
   from that of the last static light, with its own colour and strength (several lights no longer brighten each other), and a light
   exactly at the model's origin (the muzzle flash, which `r_gunflashlight` adds on its own) is not counted twice (as in MonkeyHarris's
   community patch).
-- With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
-  each server update at once. See [Online play](/modding/online/).
 - `gl_swapinterval` works with drivers that list `WGL_EXT_swap_control` only among their Windows (WGL) extensions, such
   as Mesa's OpenGL for Windows. Vertical sync used to stay at the driver's own setting there.
 - When a map uses more different skins of one model than fit in its skin list, the extra ones get the model's first
@@ -344,14 +444,6 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - A server checks a model's hit boxes against the `.mdx` file and uses simple collision, with a console line, for a damaged
   file or a file name that is too long. The line for a damaged or missing file is printed once per level. See
   [Troubleshooting](/modding/troubleshooting/#models).
-- For engine authors: in a 64-bit build, `REFDEF_SIZE_RETAIL` was the 32-bit size (`0x80`), so a host at retail level had
-  its `refdef_t` cut short and a frame with particles could crash the renderer. It is now the offset of `gun_fov_y`
-  (`0x80` on 32-bit). See [The renderer interface](/engine-authors/renderer-interface/#constants).
-- Running out of memory while resampling a sound stops the game with a message naming the size, instead of crashing.
-  See [Console messages](/modding/troubleshooting/#sound).
-- A `.frames` free state with a very short period can no longer stall the client while it steps through events.
-- Saving the server list after a write error no longer closes the file twice, and the message names the real cause.
-  See [Public server list](/modding/online/#servers-txt).
 - A soft effect (the `soft` key) now fades out over the distance it is given. It faded over half of it, so `soft 32` faded over 16 units; effects tuned by eye may now look softer. See [Soft effects](/modding/effects/#soft-effects).
 - Adaptive vertical sync (`gl_swapinterval -1`, "adaptive" in the video menu) did nothing on drivers without the
   `WGL_EXT_swap_control_tear` extension. Ordinary vertical sync (1) is used there, and the console says so. See
@@ -435,122 +527,13 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - For engine authors: a refdef with more than 32 dynamic lights no longer lights the wrong surfaces; the renderer uses the
   first 32 (`MAX_DLIGHTS`). See [The renderer interface](/engine-authors/renderer-interface/#refdef_t).
 
-### 1.22.0-rc.2 (2026-12-08)
+## Renderer (`ref_gl.dll`) { #renderer }
 
-The second release candidate, with the renderer 1.2.1.
+The renderer's versions, newest first. Earlier versions are not listed.
 
-- With `cl_async 1` the view moves every rendered frame, the client clock counts below a millisecond and the mouse is read
-  once a frame, so motion no longer stutters on 120 to 165 Hz screens. `cl_async_smooth 0` gives the old view, for
-  comparison.
-- Frames shorter than 1 ms are no longer counted as 1 ms: above 1000 frames a second the game, the clock and the commands
-  could run up to three times too fast.
-- Alt+Tab works in fullscreen. Windows' compatibility entry for the original game kept it from working; the engine now
-  ends that compatibility thread, as the community patch does. Focus problems are recorded in the log.
+### 1.3.0 (with 1.22, upcoming)
 
-### 1.22.0-rc.1 (2026-12-07)
-
-The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads
-`1.21`, because servers and server browsers depend on it. The release number appears at the bottom left of the menus, in
-the output of the `version` command and in the start-up log.
-
-#### Added
-
-**Models**
-
-- glTF 2.0 models (`.glb`, `.gltf`) beside the original `.mdx` and `.md2` models. Supported: material factors, double-sided
-  materials, samplers, emissive materials, texture transforms, shape-key animation and every mesh node. Models can also
-  be glTF-only. See [Models](/modding/models/) and [New models](/modding/models/#new-models).
-- PBR materials: normal maps and metallic-roughness, enabled per material with `shading = pbr`. See
-  [Models](/modding/models/#pbr).
-- Quake III MD3 models, used in place of an original model or on their own. Frames can be remapped to game frames
-  (`range` lines in `.frames`) and tags serve as emitter points, such as the muzzle flash. `r_md3 0` turns them off. See
-  [Models](/modding/models/#md3), [MD3 frames](/modding/models/#md3-range) and [Tags as emitter points](/modding/models/#md3-tags).
-- Properties files (`.props`): one property model for models, textures and world surfaces, each file named after what it
-  describes (`X.mdx.props`, `X.tga.props`). See [Properties](/modding/props/).
-
-**View weapons and animation**
-
-- An animation layer for view weapons: states, loops, cross-fades and a `.frames` sidecar file with sound and eject
-  events. See [Animation](/modding/animation/).
-- Shell casings thrown from the view weapon (`.eject` files), with bounces and impact sounds by surface. A casing leaves
-  the gun at the gun's scale and blends into the world (`cl_casinghandoff`). See [Casings](/modding/casings/).
-- A separate near clipping plane for the view weapon (`r_gunnear`), so arms and gun close to the eye are not cut open,
-  and a separate field of view for it (`cl_gunfov`). See [Console variables](/modding/cvars/).
-
-**Textures and effects**
-
-- PNG and JPEG textures beside the originals, uploaded at their own size, up to 4096 pixels a side (`gl_maxtexsize`),
-  as the community patch does (`gl_pow2 1` rescales to a power of two as the original); and the `hires/` folder. Very large maps can run out of memory in the 32-bit engine; 4096 or smaller is recommended. See
-  [Textures](/modding/textures/) and [Texture sizes](/modding/textures/#sizes).
-- Texture clarity (`gl_tex_clarity`, off by default): local contrast and light sharpening of the stock world textures,
-  applied once when they load. See [Textures](/modding/textures/#clarity).
-- A world lighting shader with per-pixel dynamic lights, off by default (`r_worldshader 1`).
-- Bloom around bright lamps, water glints and bright metal, off by default (`r_bloom` with `r_post`). Dark areas and the
-  HUD are left unchanged. See [Console variables](/modding/cvars/#bloom).
-- A single renderer path for sprites, particles, beams and the muzzle flash, configured in `effects.props`. See
-  [Effects](/modding/effects/).
-
-**Map overlays (draft format)**
-
-- glTF overlays that redraw a map's look while the BSP keeps collision and gameplay, with relief from normal maps, detail
-  maps, drip emitters and bloom. The format is a draft and may still change. See [Map overlays](/modding/environment/).
-
-**Audio**
-
-- CD music from `music/NN.ogg` or `music/TrackNN.ogg`; Ogg Vorbis sounds beside `.wav`; stereo, 24-bit, float and 48 kHz
-  WAV. See [Audio](/modding/audio/).
-- Sound sets: variations, layers, pitch and volume ranges and distance fades. See [Audio](/modding/audio/#sound-sets).
-- Per-model player sounds (`s_models`, on by default): a model's own sounds in `sound/actors/player/<model>/` are played
-  for that model, and any it lacks come from `male/` or `female/`. See [Console variables](/modding/cvars/).
-
-**Online**
-
-- The Join Server menu lists public servers from `servers.txt` and from the master server (`cl_master`). See
-  [Online play](/modding/online/#master).
-- Faster downloads: not limited by `rate`, `cl_maxfps` or vertical sync (`max_download_rate` sets a limit), PAK files
-  first, and missing files can be downloaded again. From kpded2 community servers, larger and compressed download packets
-  (`net_compress`), paced to follow packet loss. See [Online play](/modding/online/#fast-downloads).
-- Downloads of sounds, sky, skins and player extras over the original protocol, larger client limits, and asynchronous
-  rendering and networking (`cl_async`, `r_maxfps`). See [Online play](/modding/online/).
-
-**Interface**
-
-- Menus organised like the community patch's, including crosshair colour (needs the new renderer), flares, per-model sounds and
-  a three-way directional lighting setting.
-- Mouse buttons 4 and 5 and the horizontal wheel.
-- Demos can be played at another field of view (`cl_demofov`).
-
-**Tools**
-
-- `kpvalidate`, a validator for the formats above. See [The validator](/modding/validate/).
-- Model conversion and other modding tools in [kp-tools](https://github.com/kp-community/kp-tools). See
-  [Tools](/modding/tools/).
-
-#### Changed
-
-- Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
-  anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
-  crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
-- The default field of view is 75 (it was 90). With Hor+ scaling, this gives 91 x 60 degrees at 16:9. An existing
-  `config.cfg` keeps its own `fov`.
-- `exec retail.cfg` restores the original 1.21 settings and look.
-- `timescale` is exact at any frame rate. Previously, values below about 0.12 played too fast at 120 fps.
-
-#### Fixed
-
-- A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
-- A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
-  overflow the query reply.
-- Parsing an unterminated quoted string at the end of a text could read past its end.
-
-## Renderer
-
-Releases of the renderer, newest first. Earlier releases are not listed.
-
-### 1.3.0 (2026-12-14)
-
-Ships with Community Kingpin 1.22.0-rc.3. Its other changes, also in the renderer, are listed under
-[1.22.0-rc.3](#1220-rc3-2026-12-14).
+Ships with Community Kingpin 1.22. Its other changes are listed under [1.22](#122-upcoming).
 
 - HD `.md2` and `.mdx` models: frames that carry the fraction of each step (frame size `40 + 7 × num_xyz`) are drawn at
   that precision. Such files still load in the original renderer, at byte precision. See
@@ -561,9 +544,6 @@ Ships with Community Kingpin 1.22.0-rc.3. Its other changes, also in the rendere
   sequence smoothing. See [Settings](/players/settings/#models).
 - `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
   records made before it existed.
-
-### 1.2.1
-
 - Light flares above 1000 frames a second: the effect clock reads the performance counter, so flares that last one frame
   expire instead of piling up on top of each other.
 
