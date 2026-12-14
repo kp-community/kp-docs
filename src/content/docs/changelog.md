@@ -20,10 +20,18 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
+- The game writes a log of every run to `last-run.log`, beside `kingpin.exe` (in `~/.kingpin` on Linux), and keeps the
+  run before as `last-run.prev.log`. Send it with a problem report. Private details are taken out (`log_private`); a
+  mod change during the game is logged and does not move the file. `+set log_file ""` turns it off. See
+  [The game's log](/players/problem-reports/#last-run-log).
 
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- `log_file` starts a new file each time it is opened instead of adding to it, and keeps the one before (`.prev`). It
+  takes a file name ending in `.log`, without a folder, and the file is beside `kingpin.exe` (in `~/.kingpin` on Linux),
+  not in the game directory.
+- Crash reports (in the `crash` folder beside the log) leave out the same private details as the log.
 
 #### Fixed
 

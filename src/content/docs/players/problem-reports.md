@@ -1,9 +1,38 @@
 ---
 title: "Problem reports"
-description: "How the renderer writes problem reports, where the logs are, and how to send a useful report."
+description: "The game's log of every run, how the renderer writes problem reports, where the logs are, and how to send a useful report."
 ---
 
-This page covers the renderer. Console messages about your own mod files are listed on [Console messages](/modding/troubleshooting/).
+## The game's log: last-run.log { #last-run-log }
+
+Community Kingpin writes a log of every run to `last-run.log`, with no setting needed. When the game crashed, stopped
+with an error, or did something odd, **send `last-run.log`** with your report.
+
+- **Where:** beside `kingpin.exe` on Windows (the Kingpin folder, not `main`). On Linux, in `~/.kingpin`. It stays
+  there when you change to a mod during the game (`game crash`, for example): one file for the whole run, whatever the
+  mod. Crash reports are in the `crash` folder next to it.
+- **Which run:** each start replaces it, and the run before is kept as `last-run.prev.log`. If you started the game
+  again after the problem, send both files. The first lines of the new log say how the run before ended (`log.prev
+  end=quit`, `crash` or `unknown`).
+- **What is in it:** the game's console messages, warnings and errors, the startup facts (Windows version, processor,
+  memory, the command line and the files loaded), map loads, mod changes (`fs.gamedir`) and a line of frame times every
+  10 seconds (`perf.window`). Each line starts with the time since the start, the frame number, the level and the area. It
+  is written as the game runs, so it is complete up to a crash or a hang. It grows to at most a few megabytes: after
+  1 MB only warnings and errors are kept, and a line repeated many times is written once with a count.
+- **Private details are taken out:** your home folder is written as `~`, your user name as `<user>`, passwords as
+  `***`, internet addresses lose their last number (`203.0.113.x`), typed `rcon`, `say` and `say_team` commands lose
+  their arguments, and chat is left out. Read the file before you send it if you like; it is plain text. `log_private 0` keeps everything (for
+  your own use).
+- **Turning it off:** start the game with `+set log_file ""` on its command line. `log_file NAME.log` writes to another
+  file in the same folder instead (a file name ending in `.log`, without a folder).
+
+When the folder of `kingpin.exe` cannot be written to, the console prints `WARNING: log_file: cannot open ...` and no
+log is written. A 32-bit game installed under `Program Files` writes its files, the log among them, to Windows'
+`VirtualStore` folder (`%LOCALAPPDATA%\VirtualStore\Program Files (x86)\Kingpin`). Two copies of the game started from
+the same folder cannot share the log: the second prints `WARNING: log_file: ... is in use by another program`; give it
+another name with `+set log_file second.log`.
+
+The rest of this page covers the renderer. Console messages about your own mod files are listed on [Console messages](/modding/troubleshooting/).
 
 ## Reporting a problem
 
@@ -52,8 +81,9 @@ The renderer's version line at startup (`ref_gl: kp-refgl 1.2.0 (abcdef123456, .
   frames.
 - **Structured log (newer engines only).** An engine that uses the extended interface collects the renderer's messages
   in log areas (`video`, `render`, `model`, `map`, `perf`) with levels (error, warn, info, debug, trace). That engine's
-  `log_file`, `log_level` and `con_loglevel` settings choose what goes to a file and to the console. The retail
-  `kingpin.exe` does not have this; there, everything goes to the console.
+  `log_file`, `log_level` and `con_loglevel` settings choose what goes to a file and to the console. Community Kingpin
+  writes this log to [`last-run.log`](#last-run-log) on every run. The retail `kingpin.exe` does not have this; there,
+  everything goes to the console.
 
 ### A log of a laggy or stuttering session
 
@@ -76,14 +106,15 @@ trace works with any engine.
 3. Play until the problem has shown itself, then type `cl_lagdump` and `r_lagdump`. Each recording also saves itself
    after 20000 frames, and at quit. To record again, type the two `set ... 20000` lines again.
 4. Quit and send:
-   - `full.log`, in the game folder you played in;
+   - `full.log`, beside `kingpin.exe` (in `~/.kingpin` on Linux);
    - `kplag_eng.csv`, `kplag_eng_events.csv` (the engine's frames) and `kplag_ref.csv`, `kplag_ref_events.csv`,
      `kplag_ref_types.csv` (the renderer's frames).
 
    They are in `main`, or in the mod's folder when you played a mod (for example `crash` for the Crash mod).
 
-Say roughly when the problem happened and what you were doing, and your monitor's refresh rate. The files grow with
-every run (`full.log` is appended to), so delete the old ones before the session you want to send. `log_flush 1` writes
+Say roughly when the problem happened and what you were doing, and your monitor's refresh rate. `full.log` starts
+again each time `log_file` is set (the one before is kept as `full.prev.log`); the frame trace files grow with every
+run, so delete the old ones before the session you want to send. `log_flush 1` writes
 each line at once, so the log is complete even if the game hangs; it costs a little speed, so leave it out of your normal
 settings.
 
