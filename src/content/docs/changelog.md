@@ -229,6 +229,19 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - The original's room echo (`s_reverb_test`) is on the sounds of your own player, not on those of entity 1 whoever that is, in multiplayer and
   demos (as in MonkeyHarris's community patch). It is for 16-bit sounds only.
+- Glass and other translucent surfaces (`trans33`, `trans66`) are lit: dynamic lights and light paint reach them, as in MonkeyHarris's
+  community patch. They start at the brightness they always had, so a map looks the same until a light is near. Water and translucent
+  faces without light data stay flat and unlit. A translucent face with the surface flag `0x10000` keeps the light the map baked on it. A surface a `.props`
+  file makes translucent (`alpha = blend`) keeps its lightmap too. See [World surface keys](/modding/textures/#world).
+- Wire fences (`alpha`) are drawn as in MonkeyHarris's community patch: lit by the map's baked light, most of them with the opaque
+  surfaces and alpha-tested above 0.6 (above 0.03, with the translucent surfaces, for a texture whose edges are transparent all round),
+  and clamped to the texture's edge when the face is no taller than one tile, so the wire of the opposite edge no longer shows along
+  its border. An `alpha` key in the texture's `.props` still replaces the test.
+
+#### Fixed
+
+- Light paint skipped the rest of a node's surfaces after the first water, sky or translucent one it met, so some surfaces missed their
+  paint.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).

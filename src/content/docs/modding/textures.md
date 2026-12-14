@@ -225,7 +225,7 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 | Key | Values | Default | Effect |
 |---|---|---|---|
-| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.666); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass. |
+| `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.6, or above 0.03 for a texture with a transparent border: see [Notes](#world)); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass and keeps its lightmap. |
 | `reflection strength` | 0 to 4 | 0.1 for one reflective flag, 0.3 for the other, else 0 | how strongly the surface reflects. Applies to the original reflection pass. |
 | `flow speed` | 0 to 4096 (units per second) | 32 for flowing surfaces, else 0 | speed of a surface that scrolls. A non-flowing water surface can be made to flow. |
 | `dlight` | `auto`, `on`, `off` | `auto`: none on a specular surface while `gl_specular` is on | whether dynamic lights (muzzle flashes, explosions) light the surface |
@@ -237,6 +237,20 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 
 Notes:
 
+- Translucent surfaces (`trans33`, `trans66`) are lit, in the world and on doors and other brush models alike. A face
+  starts at the texture's own brightness (the light the map baked on it is ignored), and dynamic lights and light paint add
+  to it. A translucent face the map has no light data for is drawn flat: no lightmap, no dynamic light, no light paint.
+  Water (`warp`) is never lit.
+- The surface flag `0x10000` (bit 16) on a translucent face keeps the light the map baked on it, as the `alpha` flag does:
+  the face is lit from that light instead of the texture's own brightness. No map of the original game uses it; the original
+  tools give the bit no name.
+- Fences (the `alpha` flag) are lit by the map's baked light like any wall, in one of two ways that follow their texture. A
+  texture whose edges are transparent all round (a picture that does not tile; at each pair of opposite edge texels at least
+  one has an alpha under 32, except for one pair in 16 along the two sizes together) is drawn with the translucent surfaces,
+  alpha-tested above 0.03. Any other texture with alpha is drawn with the opaque surfaces, alpha-tested above 0.6. An `alpha`
+  key in the texture's `.props` replaces the test (with `alpha = mask CUTOFF`, pixels at or above CUTOFF stay). A fence whose face is no taller than one tile of
+  its texture (to within half a texel) is drawn with the texture clamped to its edge, so the wire along the opposite edge
+  does not show along the face's border. Without multitexture every fence is drawn with the translucent surfaces and not lit.
 - The world has no light direction, so a specular highlight comes from **dynamic lights only**. `specular = 1` on its own
   adds nothing, because the original game never drew a highlight there either. A surface takes the new shader only when its
   `.props` changes a shader value (`lighting rgb`, `specular`/`roughness`, `env`/`env strength`, or `alpha = mask` on an
