@@ -24,6 +24,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 #### Changed
 
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+- A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
+  console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
 
 #### Fixed
 

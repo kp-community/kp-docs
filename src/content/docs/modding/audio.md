@@ -90,7 +90,7 @@ The game asks for a sound by its original name, for example `sound/weapons/tommy
 | Channels | mono or stereo |
 | Sample rate | 1 kHz to 192 kHz |
 | Loop | the WAV `cue` chunk's first point (as in the original); a `LIST` "mark" length ends the sound there (Cool Edit's layout, as in the original) |
-| Length | up to 67,108,864 sample frames |
+| Length | up to 67,108,864 sample frames, in the file and after resampling to the [mixer rate](#mixer-rate) (about 50 minutes at 22050 Hz, 23 minutes at 48 kHz) |
 
 **How each file is played**
 
