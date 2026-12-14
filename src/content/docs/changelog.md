@@ -45,6 +45,18 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Requirements](/players/requirements/).
 - `imagelist` no longer prints a PAL / RGB column.
 
+- The player's flamethrower flame is reworked as in MonkeyHarris's community patch:
+  - The flame starts at the player's eye line. In your own view the ring of fire at the muzzle shows even right at a
+    wall, and the flame keeps coming with the muzzle at the surface of water.
+  - In third person the flame's gun is lower for a player who ducks.
+  - The flame is half as wide where it starts, is stopped only by solid surfaces, windows and liquids, and no longer by
+    the player who fires it, other players, monsters or player clip. It passes through models and moving brush models
+    drawn see-through (alpha), and through narrower gaps, and it bounces a little off walls. Doors, lifts and other
+    moving brush models that are not see-through stop it. As in Kingpin 1.21, it still passes through the map's own
+    see-through brushes (fences, grates).
+  - A burn mark is left on the wall only while the flame is on.
+  - A flame whose player was out of view for half a second is not drawn again, stale, when the player comes back.
+
 #### Fixed
 
 - Demo playback no longer runs movement prediction over the recorded player: the view follows the recorded positions
@@ -118,6 +130,14 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   hours of sound (about 13 at 22 kHz, 6 at 48 kHz), the sound clock reset no longer unlocks the sound buffer while it is
   being mixed into, which could stop sound or crash the game.
 - `autoexec.cfg` is run when the game is installed in a folder with a long path (more than about 50 characters).
+- The flamethrower's flame is put out by water, slime and lava: where it first meets a liquid it nearly stops and burns
+  out smaller (as in MonkeyHarris's community patch, which does this for the player's flamethrower; this project does it
+  for the flame shooters in maps too).
+- The flamethrower's flame no longer freezes with `r_sfx_pause 1`: it keeps moving with its sprites (as in MonkeyHarris's
+  community patch, which does this for the player's flamethrower; this project does it for the flame shooters in maps
+  too). See [Settings](/players/settings/).
+- A player who dies while firing the flamethrower no longer has the flame cut off in their view: the burst already fired
+  burns out (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
