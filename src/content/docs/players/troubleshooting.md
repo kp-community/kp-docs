@@ -5,6 +5,12 @@ description: "Common problems with Community Kingpin and how to fix them."
 
 Problems with your own mod files print a console line that says what is wrong: see [Console messages](/modding/troubleshooting/). For a crash or a picture that looks wrong, send a [problem report](/players/problem-reports/).
 
+## The game crashed, stopped with an error or misbehaved
+
+Send `last-run.log` with your report: the game writes it on every run, beside `kingpin.exe` (in `~/.kingpin` on Linux).
+If you have started the game again since, send `last-run.prev.log` too. See
+[The game's log](/players/problem-reports/#last-run-log).
+
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
 The driver is too old or is the Windows

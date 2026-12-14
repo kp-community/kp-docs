@@ -78,6 +78,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - `imagelist` marks the images that come from the `hires/` folder with an `H`; `modellist` marks HD models with `H` and models
   smoothed by `r_dewobble` with `D` (as in MonkeyHarris's community patch). See
   [Settings](/players/settings/).
+- The game writes a log of every run to `last-run.log`, beside `kingpin.exe` (in `~/.kingpin` on Linux), and keeps the
+  run before as `last-run.prev.log`. Send it with a problem report. Private details are taken out (`log_private`); a
+  mod change during the game is logged and does not move the file. `+set log_file ""` turns it off. See
+  [The game's log](/players/problem-reports/#last-run-log).
 
 #### Changed
 
@@ -218,6 +222,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   community patch).
 - `con_notifylines` and `cl_chatlines` are limited to 4 to 32, as in MonkeyHarris's community patch: `con_notifylines` no
   longer allows 0 to 3, and `cl_chatlines` no longer allows 1 to 3. A smaller or larger value is set to the limit.
+- `log_file` starts a new file each time it is opened instead of adding to it, and keeps the one before (`.prev`). It
+  takes a file name ending in `.log`, without a folder, and the file is beside `kingpin.exe` (in `~/.kingpin` on Linux),
+  not in the game directory.
+- Crash reports (in the `crash` folder beside the log) leave out the same private details as the log.
 
 #### Fixed
 
