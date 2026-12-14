@@ -160,6 +160,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   no longer show sky in their place (as in MonkeyHarris's community patch).
 - `showfps` reads "FPS: n | m" (frames in the last second and the longest frame in milliseconds), in larger characters that
   grow with the screen height (as in MonkeyHarris's community patch). The speed line of a demo is drawn the same way.
+- Text and pictures are drawn with smooth edges, as in MonkeyHarris's community patch: the console, notes and scoreboard characters are blended instead of cut at the alpha test, which is now off in 2D drawing. There is no cvar for the old look of the characters; `r_picblend 0` still gives pictures their hard edges.
+- The console, the notes at the top of the screen and the HUD's text are drawn with the scoreboard font, as in MonkeyHarris's community patch, on an 8 pixel advance and with no alternate font. Console and notify lines have a glyph of 16 pixels on rows of 13 and keep lowercase letters; the HUD's text is in capitals, with a glyph of 13 pixels. The download progress in the console is a line of text (file, kilobytes and percent) instead of a bar. Messages in the middle of the screen use the same font in grey, 10 pixels a character on lines of 18, ending a third of the way down the screen. The layout strings `cstring` and `cstring2` keep the original font, as in the community patch. The text is tinted, and the console colours a line by its level: errors red, warnings yellow, debug and trace messages grey. The 1999 font cannot be restored (see [The original look](/players/original-look/)). The console size (`con_scale`) scales the font too.
 
 #### Fixed
 

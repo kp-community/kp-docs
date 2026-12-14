@@ -24,7 +24,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `hudsize` | 5 | yes | HUD size, with the same values and default as the community patch. 0 is the original size and 10 is the largest (screen height / 600 times the original). Values in between grow in equal steps of the HUD's virtual screen height. Values above 10 act as 10. It has an effect only above 600 pixels of screen height. Items keep their distance from the screen edges. -1 is classic: laid out as in the 1999 game, with positions stretched with the screen and pictures at their own size. |
 | `menusize` | 0 | yes | Menu scale. 0 is automatic, as in the community patch: screen height / 600, never below 1. 1 or more is that factor (console only). `retail.cfg` sets 1, the original size. |
 | `con_start` | 0 | yes | 1 starts the game in the console instead of at the logo. |
-| `con_scale` | 0 | yes | Console text scale. 0 is automatic (screen height / 480, in quarter steps), anything else is that factor. The options menu's "console font size" offers auto and 100% to 200% (1 to 2). |
+| `con_scale` | 0 | yes | Console text scale (the console is drawn with the scoreboard font). 0 is automatic (screen height / 480, in quarter steps), anything else is that factor. The options menu's "console font size" offers auto and 100% to 200% (1 to 2). |
 | `con_brightness` | 1 | yes | Console background brightness, 0 to 1, as in the community patch. 1 is the original. |
 | `con_alpha` | 1 | yes | Console background opacity in a running game, 0 to 1, as in the community patch. 1 is the original. |
 | `con_maxwidth` | 0 | yes | Console line width in characters (38 or more), as in the community patch. 0 is the full width, as in the original. |

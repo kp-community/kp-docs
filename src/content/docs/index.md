@@ -42,7 +42,7 @@ There are two ways to use the modern features. Community Kingpin is the full set
 | Sounds and casings tied to weapon animation | no | yes |
 | Per-model player sounds, Ogg music, extended sound formats, sound sets | no | yes |
 | Shell casings (`.eject`) | no | yes |
-| Scaled menus and HUD, coloured console text | no | yes |
+| Scaled menus and HUD | no | yes |
 | Log files by area and level | no: plain console lines | yes |
 
 Each page of the modding guide starts with a line that says which setup it needs.

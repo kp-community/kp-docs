@@ -8,7 +8,7 @@ renderer 1.2.0. Community Kingpin uses the extended interface described here; th
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
 `GetRefAPIEx` is the extended interface: an engine that knows it gets extra features (scaled 2D, an animation layer,
-coloured console text, structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
+structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
 `ref_gl/ref_gl.def`, `ref_gl/gl_rmain.c` and `qcommon/kplog.h` in the [Kingpin repository](https://github.com/kp-community/Kingpin). Include `ref.h` (it includes
 `ref_ex.h`) to get every type named below.
 
@@ -323,7 +323,9 @@ The animation layer. Its types are in `ref_gl/ranim.h`, which has no engine type
 ### DrawCharColor (export 36)
 
 `void DrawCharColor (int x, int y, int num, const float *rgb)`. Like `DrawChar`, tinted by `rgb` (three floats, 0 to
-1). For example, a console can draw warnings and errors in colour.
+1). Community Kingpin's console does not call it: the console and `DrawString` draw with the scoreboard font through
+`DrawCharScoreboard` (slot 21), which takes a colour in the retail interface already. The slot stays for engines that want
+tinted console-font characters.
 
 ### DrawPicColor (export 38)
 
@@ -512,7 +514,7 @@ The same features seen from the interface. The retail host is the original `king
 | Animation layer: `state`, `blend`, `layer` lines (`ModelAnimDef`, `SetEntityAnims`, `entity_t.anim`) | no: parsed, no effect | yes, when the engine declares `REFEX_HOST_ENTITY_ANIM` |
 | Animation events, `mute sound`, eject events | no | yes (played by the engine from `ModelAnimDef`; the engine reads `X.eject`) |
 | Scaled 2D drawing (`Set2DScale`) | no | yes |
-| Coloured console text (`DrawCharColor`) | no | yes |
+| Tinted console-font characters (`DrawCharColor`) | no | yes |
 | Structured logging (`Log_Event`, `LogFields`) | no: plain console lines | yes |
 | Ogg Vorbis music, extended sound formats, sound sets | no | yes |
 | Shell casings (`.eject`) | no | yes |
