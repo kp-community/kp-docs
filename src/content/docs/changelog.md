@@ -19,6 +19,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
+- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light
+  blue, lines that start with the byte 1 or 2 are grey, and a kpded2 mod's coloured text is drawn in its colour. Other lines
+  keep the colour of their level (errors red, warnings yellow). See
+  [Console line colours](/modding/cvars/#console-colours).
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 
 #### Changed
@@ -31,7 +35,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
-- Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
+- Coloured chat from a kpded2 mod plays the chat sound.
 - A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
 - With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
   each server update at once. See [Online play](/modding/online/).

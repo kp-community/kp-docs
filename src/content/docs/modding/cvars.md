@@ -43,6 +43,15 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `cl_demofov_base` | 90 | no | The recording player's own `fov`, which `cl_demofov` replaces (1 to 179). |
 | `r_gunnear` | 4 | yes | The view weapon's near clipping distance in units, 0.1 to 4. Arms and parts of a first-person model nearer than this to the eye are cut. 4 is the 1999 value. The world always uses 4. Lower values such as 1 keep a weapon that comes close to the eye from being cut open. Any other value is refused with a console line. |
 
+### Console line colours { #console-colours }
+
+A console line keeps the colour it was printed with, in the console and in the lines at the top of the screen, as in the
+community patch (MonkeyHarris): a colour that the server sent with the print (a kpded2 mod's coloured text: red, green,
+yellow, blue, magenta, cyan or grey); chat lines (`>` first: yellow; `:name: text`: grey; any other chat: light blue); a
+line that starts with the byte 1 or 2: grey. Any other line has the colour of its level, which the community patch does not
+do: errors are red, warnings yellow, detail grey, and the rest the usual beige text. The colour stays when the console is laid
+out again, after a change of `con_maxwidth` or `con_loglevel`.
+
 ## Textures and files
 
 | Cvar | Default | Archived | Meaning |

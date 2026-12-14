@@ -203,8 +203,9 @@ server.
 
 - **`ver`.** The userinfo key is 122 (the 1999 client sends 121, the community patch `121p12`). Test it for at least a value, not
   for an exact one.
-- **Coloured text.** On kpded2 a mod can add colour bits to the print level. The line prints normally and chat still plays its
-  sound, but the colour is not drawn.
+- **Coloured text.** On kpded2 a mod can add a colour code (1 to 7) above the print level in the byte of a print. Chat still
+  plays its sound, and the line is drawn in that colour in the console, in the lines at the top of the screen and in the chat
+  lines, as in the community patch. See [Console line colours](/modding/cvars/#console-colours).
 
 This server always runs at 10 frames a second.
 
