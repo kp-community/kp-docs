@@ -44,7 +44,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `cl_gunfov` | 90 | yes | The view weapon's own field of view (4:3 basis, like `fov`). The weapon looks the same at any `fov`. Range 1 to 179; any other value is refused with a console line. |
 | `cl_demofov` | 0 | yes | Demo playback. 0 plays the fov the demo was recorded with. 1 to 179 plays demos at this fov; a zoom in the demo keeps its ratio. Live play is not affected. Any other value is refused with a console line. |
 | `cl_demofov_base` | 90 | no | The recording player's own `fov`, which `cl_demofov` replaces (1 to 179). |
-| `cl_demowait` | 0 | yes | Demo playback. 1 keeps a demo that reaches its end on its last frame, where it can be wound back, instead of ending it (a `timedemo` still ends). 0 ends it, as in the original. The mouse wheel controls the speed of a playing demo: see [Watching demos](/players/demos/). |
+| `cl_demowait` | 1 | no | Demo playback. 1 keeps a demo that reaches its end on its last frame, where it can be wound back, instead of ending it (a `timedemo` still ends). 0 ends it, as in the original game. Not saved, as in MonkeyHarris's community patch. The mouse wheel controls the speed of a playing demo: see [Watching demos](/players/demos/). |
 | `r_gunnear` | 4 | yes | The view weapon's near clipping distance in units, 0.1 to 4. Arms and parts of a first-person model nearer than this to the eye are cut. 4 is the 1999 value. The world always uses 4. Lower values such as 1 keep a weapon that comes close to the eye from being cut open. Any other value is refused with a console line. |
 
 ## Textures and files
@@ -131,7 +131,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 
 | Cvar | Default | Archived | Meaning |
 |---|---|---|---|
-| `cl_async` | 1 | yes | Render and network rates run apart. 0 is the 1999 loop: one command per frame. |
+| `cl_async` | 1 | no | Render and network rates run apart. 0 is the 1999 loop: one command per frame. |
 | `cl_async_smooth` | 1 | no | With `cl_async 1`, the view follows the server updates smoothly: the clock, the movement, the kick angles and the field of view. 0 is the old stepping, for comparison. Not saved. Demos are never eased. See [Async render and network](/modding/online/#async). |
 | `r_maxfps` | 120 | yes | Frame rate limit with `cl_async 1` (menu "fps limit"). 0 is no limit (vertical sync still applies). 120 is the community patch's value; `retail.cfg` sets 0. With `cl_async 0` the frame rate is `cl_maxfps`. |
 | `cl_maxfps` | 90 | no | Command rate. With `cl_async 0` it is also the frame rate. |
