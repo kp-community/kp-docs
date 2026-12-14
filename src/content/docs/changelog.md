@@ -179,6 +179,14 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   grow with the screen height (as in MonkeyHarris's community patch). The speed line of a demo is drawn the same way.
 - Text and pictures are drawn with smooth edges, as in MonkeyHarris's community patch: the console, notes and scoreboard characters are blended instead of cut at the alpha test, which is now off in 2D drawing. There is no cvar for the old look of the characters; `r_picblend 0` still gives pictures their hard edges.
 - The console, the notes at the top of the screen and the HUD's text are drawn with the scoreboard font, as in MonkeyHarris's community patch, on an 8 pixel advance and with no alternate font. Console and notify lines have a glyph of 16 pixels on rows of 13 and keep lowercase letters; the HUD's text is in capitals, with a glyph of 13 pixels. The download progress in the console is a line of text (file, kilobytes and percent) instead of a bar. Messages in the middle of the screen use the same font in grey, 10 pixels a character on lines of 18, ending a third of the way down the screen. The layout strings `cstring` and `cstring2` keep the original font, as in the community patch. The text is tinted, and the console colours a line by its level: errors red, warnings yellow, debug and trace messages grey. The 1999 font cannot be restored (see [The original look](/players/original-look/)). The console size (`con_scale`) scales the font too.
+- Some cvars are no longer saved to `config.cfg` (as in MonkeyHarris's community patch): `cam_zofs`, `cam_speed`, `cam_dist`,
+  `rate`, `msg`, `cl_vwep`, `s_loadas8bit`, `s_khz`, `s_primary`, `gl_mode`, `gl_modulate`, `gl_finish`,
+  `gl_texturemode`, `gl_vertex_arrays`, `gl_maxtexsize` and the `gl_ext_swapinterval`, `gl_ext_palettedtexture`,
+  `gl_ext_multitexture`, `gl_ext_pointparameters`, `gl_ext_compiled_vertex_array` and `gl_3dlabs_broken` settings.
+  An old `config.cfg` that sets them still applies them once, and the game does not write them back; set one in
+  `autoexec.cfg` to keep it. The video menu writes every size it offers to `vid_size`, which is saved, so a size
+  chosen there is kept; a size from an old config's `gl_mode` lasts one start. `msg` now defaults to 0. The `soundlistout` command is removed. See
+  [Console variables](/modding/cvars/).
 
 #### Fixed
 

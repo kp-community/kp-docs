@@ -48,7 +48,7 @@ reason.
 ## "fullscreen unavailable in this mode" or "invalid mode"
 
 The renderer fell back to a window or to the previous
-mode. Pick another `gl_mode`, or use `vid_nativefs 1`.
+mode. Pick another size in the video menu (or set `vid_size`), or use `vid_nativefs 1`.
 
 ## Alt-Tab minimises the game, or another window cannot go on top
 

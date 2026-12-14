@@ -4,7 +4,7 @@ title: "Console variables"
 
 **Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are Community Kingpin's.
 
-This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default.
+This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default. Some cvars that the original game saved are no longer archived, as in the community patch: `cam_zofs`, `cam_speed`, `cam_dist`, `rate`, `msg` (default 0), `cl_vwep`, `s_loadas8bit`, `s_khz`, `s_primary`, `gl_mode`, `gl_modulate`, `gl_finish`, `gl_texturemode`, `gl_maxtexsize` and the `gl_ext_*`, `gl_vertex_arrays` and `gl_3dlabs_broken` settings. An old `config.cfg` that sets them still applies them, and the game does not write them back.
 
 Where the original 1.21 game and the community patch differ, the default here follows the patch. `exec retail.cfg` sets the original 1999 look back: the original brightness, texture size, view angle, HUD, menu and console size, and every extra off. Put that line in `main\autoexec.cfg` to keep it. Some values it sets are not archived, so they need the line at every start.
 
@@ -14,7 +14,7 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 
 | Cvar | Default | Archived | Meaning |
 |---|---|---|---|
-| `vid_size` | empty | yes | `"WxH"`: a custom resolution. When valid it overrides `gl_mode`. Changing `gl_mode` clears it. In a resizable window the engine writes the window size into it. |
+| `vid_size` | empty | yes | `"WxH"`: a custom resolution. When valid it overrides `gl_mode`. Changing `gl_mode` clears it. The video menu writes the chosen size here, so the size is kept (`gl_mode` is not saved). In a resizable window the engine writes the window size into it. |
 | `vid_nativefs` | 1 | yes | 1: fullscreen runs at the desktop resolution and the display mode is never changed (the community patch's "fullscreen resolution: desktop"). In a window it makes the window resizable. 0: fullscreen uses the size from `vid_size` or `gl_mode`, with a display mode change. |
 | `win_allowalttab` | 1 | yes | 1: Alt+Tab and Alt+Enter work, as in the community patch. 0: the game swallows them while it has the focus, as the original did. The console command `minimize` minimises the game. |
 | `gl_swapinterval` | 0 | yes | Vertical sync: 0 off, 1 on. The value is passed to the driver's swap control extension, so -1 asks for adaptive sync; where the driver lacks `WGL_EXT_swap_control_tear` the renderer uses 1 instead and says so in the console. Applies at once. `retail.cfg` sets 1. |
@@ -56,13 +56,13 @@ Cvars that the renderer creates (`gl_*`, `r_*`, `screenshot_*`) have their defau
 | `r_md3` | 1 | no | 0 ignores `.md3` replacement models ([MD3 models](/modding/models/#md3)). Read when a model loads. |
 | `r_dewobble` | 1 | yes | 1 smooths the vertex positions of standard `.md2` / `.mdx` models with more than 20 frames in time, never more than half a step from the stored position, and averages the normals at the seams of player models. HD files are drawn as stored. 0 draws every model exactly as its file has it. Read when a model loads ([HD frames and smoothing](/modding/models/#hd-frames)). |
 | `r_pbr` | 1 | yes | 0 draws [PBR materials](/modding/models/#pbr) with the 1999 shading, as if the files had no `shading = pbr`. Their normal and occlusion maps are not loaded. Read when a model loads. |
-| `gl_maxtexsize` | 4096 | yes | Size limit for original-format images (TGA, PCX). See [Textures](/modding/textures/#sizes). The original default was 256 (`retail.cfg`). On a machine with less than 128 MB of memory the game sets it to 128. |
+| `gl_maxtexsize` | 4096 | no | Size limit for original-format images (TGA, PCX). See [Textures](/modding/textures/#sizes). The original default was 256 (`retail.cfg`). On a machine with less than 128 MB of memory the game sets it to 128. |
 | `gl_pow2` | 0 | yes | 0 uploads images at their own size, as the community patch (the game's own 2D pictures are still rescaled). 1 rescales every image to a power of two, as in 1999 (`retail.cfg`). A `config.cfg` saved before this default keeps 1. Needs `vid_restart`. |
 | `gl_tex_clarity` | 0 | yes | 0 to 4: the [clarity filter](/modding/textures/#clarity) (local contrast at upload) for stock world textures. 0 is off; 1.4 is the preset. Needs `vid_restart`. |
 | `gl_tex_clarity_radius` | 2 | yes | 0.5 to 8: the clarity blur radius, in 1/32 of the texture's smaller side. Needs `vid_restart`. |
 | `gl_tex_sharpen` | 0.5 | yes | 0 to 4: the light sharpen that goes with clarity. Needs `vid_restart`. |
 | `gl_tex_clarity_limit` | 0.06 | yes | 0.01 to 1: the local contrast above which the clarity boost fades. Needs `vid_restart`. |
-| `cfg_version` | 0 | yes | Records the one-time check of an archived `gl_maxtexsize` of 128 or 256 (the old defaults), which is ignored once with a console message. The engine sets it to 1. Do not change it. |
+| `cfg_version` | 0 | yes | Records the one-time check of a `gl_maxtexsize` of 128 or 256 (the old defaults) in an old `config.cfg`, which is ignored once with a console message. The engine sets it to 1. Do not change it. |
 | `intensity` | 2 | no | The factor of the intensity table (a 1999 cvar). See [colour handling](/modding/textures/#colour). |
 | `gl_picmip` | 0 | no | 1999 cvar: halves texture sizes this many times. |
 | `gl_round_down` | 0 | no | 1999 cvar: when an image must be rescaled to a power of two, 1 rounds the size down and 0 rounds it up. 0 is the community patch's value; the original used 1 (`retail.cfg`). |
@@ -97,7 +97,7 @@ Bloom is off by default. It needs the post-processing frame, which `r_post` swit
 | `gl_fog` | 1 | yes | Map fog. A map overlay can also turn fog off for its map. |
 | `r_painskins` | 1 | yes | Damage skins on characters: 0 never, 1 only the heavier one, 2 both. |
 | `gl_dynamic` | 1 | no | 1: dynamic lights (muzzle flashes, explosions) light the world. |
-| `gl_modulate` | 1 | yes | Scales lightmap brightness on the world and on models. |
+| `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. |
 | `gl_shadows` | 2 | yes | Model shadows on the ground. 0 off, 1 always, 2 only while the frame rate allows (on above 40 fps, off at 20 fps or below). |
 
 Model lighting follows the community patch by default. `retail.cfg` sets the original back.
@@ -120,7 +120,7 @@ The audio cvars are described on the [Audio](/modding/audio/) page: [music](/mod
 | `ogg_enable` | 1 | yes | Play CD tracks from `music/TrackNN.ogg` or `music/NN.ogg`. 0 uses the CD only. |
 | `ogg_volume` | 0.7 | yes | Music volume, 0 to 1. Separate from `s_volume`. |
 | `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
-| `s_khz` | 22 | yes | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
+| `s_khz` | 22 | no | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
 | `s_focus` | 1 | yes | 1: silent while the window is not active, as in the original (muted, so sounds carry on; with `s_primary 1` the sound is stopped instead). 0: the sound keeps playing in the background (a DirectSound secondary buffer; not with `s_primary 1` or `s_wavonly 1`). Menu entry "mute when inactive", as in the community patch. |
 | `s_reverb` | 2 | yes | 0: no reverb. 1: the original's room echo (`s_khz 22` only). 2 or more (the default): the [room reverb](/modding/audio/#reverb), as in the community patch. Takes effect at once. |
 | `s_models` | 1 | yes | Custom model sounds. See [Player sounds](/modding/audio/#player-sounds). |
@@ -144,7 +144,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `graphalpha` | 0.5 | no | Opacity of the graph's black background, 0 to 1. 0 draws no background. The original game drew an opaque grey one. |
 | `cl_stats` | 0 | no | 1 prints a line each frame with the counts the client draws: `ent` entities, `lt` lights, `part` particles (the weather particles included, as in MonkeyHarris's community patch) and `fent`, the number of entities in the current server frame. The renderer's `r_speeds` line adds the live effect sprites (see [Settings](/players/settings/)). |
 | `host_speeds` | 0 | no | 1 prints the time of each frame in milliseconds, as `all sv gm cl rf` (the whole frame, the server, the game, the client and the renderer). It prints only for a frame that took time, and without a frames-per-second figure; use `showfps` for that (as in MonkeyHarris's community patch). |
-| `rate` | 25000 | yes | Network rate. The original default was 4000. |
+| `rate` | 25000 | no | Network rate. The original default was 4000. |
 | `download_main` | 1 | yes | `maps/`, `textures/`, `env/` and `sound/` downloads go to `main`, not to the mod directory (`players/` and `models/actors/` always do). |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
