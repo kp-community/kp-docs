@@ -82,6 +82,18 @@ at each update. Demos are not eased; they follow the recording. `cl_async_smooth
 
 More history means fewer "Delta parse_entities too old" errors on busy servers.
 
+## When a frame is too big { #frame-overflow }
+
+A server update has to fit in one packet. When the entities in view do not (a crowded scene), the server writes the update
+again with fewer entities: the ones with the highest numbers are left out, and at least 64 stay. The next update takes the
+missing entities up again as soon as they fit. If the sounds, prints and effects of that frame then no longer fit after the
+entities, they are dropped and the console of the server shows `WARNING: datagram overflowed for` the player's name. The
+entities come first: the player still gets the update. Only when even 64 entities do not fit is the whole update dropped,
+as in the original game.
+
+A client that is still connecting gets the server's answer to each of its messages at once, instead of with the next server
+update (up to a tenth of a second later).
+
 ## Fairness { #fairness }
 
 Replacement content is client-side, so a few properties can give a player a visual advantage.

@@ -239,6 +239,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - When DirectSound cannot report the device's capabilities, the start-up no longer reads an unset value that could make it
   give up on DirectSound. With `s_primary 1`, a failure to read the primary buffer's capabilities no longer keeps the
   device busy.
+- On a crowded scene, a frame that was too big for one packet was thrown away whole, so the player got no update. The server
+  now sends it with fewer entities (the ones with the highest numbers are left out) and drops the sounds and effects of that
+  frame first if they still do not fit, as in MonkeyHarris's community patch. See [Online play](/modding/online/#frame-overflow).
+- A client that is connecting gets the server's answer at once, not with the next server update, so joining a server is
+  quicker (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
