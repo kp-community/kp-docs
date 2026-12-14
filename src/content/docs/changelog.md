@@ -416,6 +416,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
   source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
   See [Linux](/players/linux/).
+- On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break, closing its console window, logging off and
+  shutting Windows down or restarting, as with the `quit` command: connected players are told the server has gone, the
+  game library shuts down and the log files are closed. Before, the process ended at once and players waited for a
+  timeout. The game itself also quits properly when Windows logs off or shuts down.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
