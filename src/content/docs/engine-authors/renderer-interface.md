@@ -14,6 +14,10 @@ coloured console text, structured logging). Everything here comes from `ref_gl/r
 
 The DLL is 32-bit x86. All functions use the default C calling convention (`__cdecl`). All sizes below are for x86.
 
+Call the renderer with the floating-point exceptions masked, in both the x87 control word and the SSE `MXCSR` (the
+Windows default, which the engine keeps; it only sets the x87 precision). The renderer's arithmetic relies on infinite
+and NaN results, which it tests and clamps; with an exception unmasked it faults.
+
 ## Contents
 
 - [The two entry points](#the-two-entry-points)
@@ -166,6 +170,8 @@ the engine declares them in `refimport_t`.
   `REFDEF_SIZE_RETAIL`. If the engine's `refdef_t` is bigger than the renderer's, the renderer reads only the fields it
   knows.
 - A host loaded through `GetRefAPI` always has `refdef_size = REFDEF_SIZE_RETAIL`, so `gun_fov_y` reads as 0.
+- `lightstyles` may be NULL: the renderer then draws every light style at full (as a style with `rgb` 1, 1, 1). The
+  engine always passes its table of `MAX_LIGHTSTYLES` entries.
 - `gun_fov_y`: when it is greater than 0 and differs from `fov_y`, the view weapon is drawn with that vertical field of
   view. When it is 0 (or equal to `fov_y`), the weapon uses `fov_y`.
 

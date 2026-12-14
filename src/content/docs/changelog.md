@@ -69,6 +69,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Settings](/players/settings/).
 - The light level the client sends to the game (`r_lightlevel`) no longer wraps around above 255: a brightly lit
   player (for example with a raised `gl_modulate`, or next to a muzzle flash) is reported as 255, not as nearly dark.
+- For engine authors: the renderer no longer crashes on a `refdef_t` whose `lightstyles` is NULL; it draws every light
+  style at full. See [refdef_t](/engine-authors/renderer-interface/#refdef_t). The
+  [renderer interface](/engine-authors/renderer-interface/) now also says that the renderer must be called with the
+  floating-point exceptions masked.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
