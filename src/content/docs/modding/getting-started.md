@@ -38,7 +38,8 @@ The game reads files from game directories. The stock one is `main`. A mod has i
 ### Changing the game while it runs
 
 `game <mod>` in the console changes the game directory at once, or, while you host a game, when the next map starts.
-`game main` or an empty name goes back to `main`. Joining a server that runs a mod changes it too. As in MonkeyHarris's
+`game main` or an empty name goes back to `main`. Joining a server that runs a mod changes it too, and so does a server
+that sends `game` (kpded2 does, to load a PAK file it has just sent). As in MonkeyHarris's
 community patch, the window and the sound device are not restarted, and:
 
 - the binds go back to those saved in `main`'s `config.cfg` (the console prints `Reloaded binds`), so the binds of one
@@ -136,7 +137,10 @@ name with `..`, a `:` or a leading slash is refused with `<name>: a name with ".
 
 A server can put commands in your console (the game uses this to set up a level, for example). The engine keeps track of
 which lines came from the server, also through `exec` and through the aliases a server defines. These lines cannot use
-what only the player may use, and the console says `<name> can only be used locally`:
+what only the player may use. The console says what was refused, with the command as the server sent it (control
+characters left out, at most 256 characters of its arguments), for example
+`bind can only be used locally: bind f "drop flag"`, and the log has a `cmd.refused` line with the command and its
+arguments (`cmd=bind args="f \"drop flag\""`). These lines are refused:
 
 - key bindings: `bind`, `unbind`, `unbindall`;
 - a local game or demo: `map`, `gamemap`, `demomap`;
@@ -146,7 +150,9 @@ what only the player may use, and the console says `<name> can only be used loca
   `patch_snapshotfile` and `patch_create`;
 - `link` and `nextserver`.
 
-Your console, your config files and the command line use them as before.
+Your console, your config files and the command line use them as before. So do the commands the game makes from your own
+files when the server changes the game directory: the binds of `main`'s `config.cfg` and the new directory's
+`autoexec.cfg` (see [Changing the game while it runs](#changing-the-game-while-it-runs)).
 
 ## Console messages to watch
 

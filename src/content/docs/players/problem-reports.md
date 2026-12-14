@@ -15,7 +15,8 @@ with an error, or did something odd, **send `last-run.log`** with your report.
   again after the problem, send both files. The first lines of the new log say how the run before ended (`log.prev
   end=quit`, `crash` or `unknown`).
 - **What is in it:** the game's console messages, warnings and errors, the startup facts (Windows version, processor,
-  memory, the command line and the files loaded), map loads, mod changes (`fs.gamedir`) and a line of frame times every
+  memory, the command line and the files loaded), map loads, mod changes (`fs.gamedir`), commands a server sent that
+  were refused (`cmd.refused`) and a line of frame times every
   10 seconds (`perf.window`). Each line starts with the time since the start, the frame number, the level and the area. It
   is written as the game runs, so it is complete up to a crash or a hang. It grows to at most a few megabytes: after
   1 MB only warnings and errors are kept, and a line repeated many times is written once with a count.

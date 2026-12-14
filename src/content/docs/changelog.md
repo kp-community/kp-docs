@@ -358,7 +358,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - Text a server sends to your console can no longer change your key bindings (`bind`, `unbind`, `unbindall`), start a
   local game or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the
   game writes (`log_file` and the other log and test file cvars and commands, `patch_create`, `patch_snapshot`), or use
-  `link` or `nextserver`. The console says `<name> can only be used locally`. An alias the server defines counts as the
+  `link` or `nextserver`. The console says what was refused, such as `bind can only be used locally: bind f "drop flag"`,
+  and the log has a `cmd.refused` line. An alias the server defines counts as the
   server's text when it runs. Your console, config files and command line use all of them as before. See
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - `exec`, `record`, `serverrecord`, `condump`, `dir`, `play` and `s_setplay` refuse a name with `..`, a `:` or a leading
@@ -398,6 +399,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- On servers that send a new PAK file and reconnect you (kpded2), the binds were not reloaded (`unbindall can only be used
+  locally`), and after that the commands you typed, such as `bind`, were refused as if the server had sent them. See
+  [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
 - A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
   overflow the query reply.
