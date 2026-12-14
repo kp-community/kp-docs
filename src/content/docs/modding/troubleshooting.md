@@ -79,6 +79,13 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 |---|---|
 | `SND_RsInit: out of memory (N bytes)` (also `SND_RsPush`, `SND_RsFlush`, `S_ScaleSfxStereo`) | the game stops with this error: resampling a sound needed more memory than the game had left. Usually a very long sound file is the cause. Shorten it, or save it at the game's sound rate (`s_khz`). |
 
+## Maps
+
+| Message | Meaning and fix |
+|---|---|
+| `Mod_LoadLeafs: bad firstleafface number N (M faces) in maps/NAME.bsp` / `Mod_LoadLeafs: bad cluster number N in maps/NAME.bsp` | the map file is damaged: a leaf's face list runs past the end of the map's list, or a leaf names a visibility cluster the map does not have. The map is not loaded and you are disconnected. Get or compile the map again. |
+| `Hunk_Alloc overflow` (the game quits) | the map needs more than 24 MB of the renderer's memory (48 MB in the 64-bit build). Split the map or reduce its faces and lighting. |
+
 ## Start-up
 
 | Message | Meaning and fix |

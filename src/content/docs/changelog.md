@@ -306,6 +306,14 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   Kingpin 1.21: anisotropic filtering (`gl_anisotropy`) is no longer applied to textures with a nearest filter, which some
   drivers then drew smoothed. This also covers see-through world textures (fences, grates) and glTF textures that ask for
   `NEAREST`. See [Settings](/players/settings/#textures).
+- Larger maps load: a map may take 24 MB of the renderer's memory (it was 16 MB), as in MonkeyHarris's community patch.
+- The renderer no longer stops with `mod_numknown == MAX_MOD_KNOWN` when more than 512 models are loaded at once: it has no
+  limit on the number of models. (The community patch frees every model when its table is full; here the limit is gone
+  instead.)
+- A damaged map whose leaf face or visibility numbers are out of range is refused with a message
+  (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`, see [Console messages](/modding/troubleshooting/#maps))
+  instead of crashing the renderer; the leaf face
+  numbers of a map with more than 32767 leaf faces are read correctly (the community patch refuses such a map).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
