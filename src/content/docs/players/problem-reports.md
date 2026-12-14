@@ -67,7 +67,7 @@ renderer; the folder stays on your computer until you delete it.
 `r_crashtest null|driver|stack|exit|kill|error` ends the game on purpose in each of the ways above, to check that
 reports work on your computer.
 
-The renderer's version line at startup (`ref_gl: kp-refgl 1.2.0 (abcdef123456, ...)`) names the exact build; the
+The renderer's version line at startup (`ref_gl: kp-refgl 1.3.0 (abcdef123456, ...)`) names the exact build; the
 `ref_gl.pdb` file beside `ref_gl.dll` is what lets the report name functions. Keep it with the DLL.
 
 ## Logs

@@ -12,9 +12,9 @@ library they load, the game code in `main` (the original game's is `gamex86.dll`
 
 | Package | Runs on | Game library |
 |---|---|---|
-| Windows x86 | 32-bit and 64-bit Windows | the original game's `gamex86.dll`, or a mod's |
-| Windows x64 | 64-bit Windows | a 64-bit game library, `gamex86_64.dll`, such as kp-mod's. It is not part of the release, and the original `gamex86.dll` does not load in this package. |
-| Linux x86-64 | 64-bit Linux | a 64-bit game library, `gamex86_64.so`, such as kp-mod's, likewise not part of the release. See [Linux](/players/linux/). |
+| Windows x86 (`kingpin-<version>-windows-x86.zip`) | 32-bit and 64-bit Windows | the original game's `gamex86.dll`, or a mod's |
+| Windows x64 (`kingpin-<version>-windows-x64.zip`) | 64-bit Windows | a 64-bit game library, `gamex86_64.dll`, such as kp-mod's. It is not part of the release, and the original `gamex86.dll` does not load in this package. |
+| Linux x86-64 (`kingpin-<version>-linux-x86_64.tar.gz`) | 64-bit Linux | a 64-bit game library, `gamex86_64.so`, such as kp-mod's, likewise not part of the release. See [Linux](/players/linux/). |
 
 To play the original game, or a mod that comes with a `gamex86.dll`, take the Windows x86 package. The steps below are
 for the Windows packages; on Linux, see [Linux](/players/linux/).
