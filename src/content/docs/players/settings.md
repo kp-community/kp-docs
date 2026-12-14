@@ -157,7 +157,7 @@ These are for finding problems and comparing builds. They can change the picture
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `r_speeds` | `0` | no | 1 = print polygon, texture, lightmap and fps counts every frame (only while `r_detail_alpha` is above 0). |
+| `r_speeds` | `0` | no | 1 = print polygon, texture, lightmap, effect sprite and fps counts every frame (only while `r_detail_alpha` is above 0). The effect sprite count (`sprt`) is shown by this renderer only. |
 | `r_norefresh` | `0` | no | 1 = do not draw the 3D view. |
 | `r_drawworld` | `1` | no | 0 = do not draw the world. |
 | `r_drawentities` | `1` | no | 0 = do not draw entities. |

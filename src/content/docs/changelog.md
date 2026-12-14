@@ -47,6 +47,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A stopped demo names the player under the crosshair, and its scorch marks no longer darken while it stands still (as in
   MonkeyHarris's community patch). A demo plays at the speed you pick at any frame rate, normal speed included: 16 times is
   16 times, however few frames a second the screen draws.
+- The network graph (`netgraph 1`) no longer counts idle packets as lag with `cl_async 1`; the new `net_noidle` plots them
+  again (as in MonkeyHarris's community patch). Its bars are in steps of 15 ms. See [Cvars](/modding/cvars/#network-and-frame-rate).
+- The graph keeps 4096 samples, is as wide as the screen, and has a translucent background set by the new `graphalpha`; a bar
+  taller than `graphheight` is cut off instead of wrapping around (as in MonkeyHarris's community patch).
+- `cl_stats 1` also counts the weather particles and shows the entities in the server frame (`fent`); `r_speeds` shows the
+  live effect sprites (`sprt`). `host_speeds` prints no frames-per-second figure and only for a frame that took time (as in
+  MonkeyHarris's community patch).
 
 #### Changed
 
@@ -151,6 +158,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Large maps are no longer cut off in the distance: the view reaches 57344 units instead of 4096, and the sky box is drawn
   33100 units away instead of 2300, so far geometry and the sky are no longer clipped, and walls more than 2300 units away
   no longer show sky in their place (as in MonkeyHarris's community patch).
+- `showfps` reads "FPS: n | m" (frames in the last second and the longest frame in milliseconds), in larger characters that
+  grow with the screen height (as in MonkeyHarris's community patch). The speed line of a demo is drawn the same way.
 
 #### Fixed
 
