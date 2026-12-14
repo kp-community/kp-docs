@@ -79,6 +79,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   the room echo was on (`s_khz 22`, under a ceiling). 8-bit sounds have no echo.
 - With `s_loadas8bit 1`, an 8-bit sound no longer starts a moment early with a short gap after its first part, and a
   looping 8-bit sound no longer stutters where it loops.
+- With `gl_ztrick 1`, soft effects (the `soft` key) are drawn hard instead of almost or wholly vanishing. See
+  [Soft effects](/modding/effects/#soft-effects).
 
 ### 1.22.0-rc.1 (2026-12-07)
 

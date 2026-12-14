@@ -167,7 +167,7 @@ These are for finding problems and comparing builds. They can change the picture
 | `gl_cull` | `1` | no | 0 = do not cull back faces. |
 | `gl_showtris` | `0` | no | 1 = draw polygon outlines. |
 | `gl_clear` | `0` | no | 1 = clear the screen every frame. |
-| `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off. |
+| `gl_ztrick` | `0` | no | Old depth-buffer trick that avoids clearing it. Turns post-processing off and draws soft effects hard. |
 | `gl_nobind` | `0` | no | 1 = do not bind textures (performance test). |
 | `gl_log` | `0` | no | 1 = log every OpenGL call to `gl.log` in the game directory. Very slow. |
 | `r_showbbox` | `0` | no | 1 = draw model bounding boxes. |
