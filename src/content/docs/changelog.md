@@ -408,6 +408,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - On Windows, a dedicated server shuts down properly on Ctrl+C, Ctrl+Break and closing its console window, as with the
   quit command: connected players are told the server has gone and the log is closed. Before, the process ended at once
   and players waited for a timeout. Logging off or shutting Windows down still ends the server at once.
+- Typing a character with AltGr in the console, in chat or in a menu text field no longer also runs a Ctrl shortcut. On the
+  Hungarian layout, for example, AltGr+V types `@` and no longer pastes the clipboard as well.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
