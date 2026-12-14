@@ -19,10 +19,10 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
 - The console opens anywhere, also in the menus and in single player, without `developer 1`.
 - `con_start 1` starts the game in the console instead of at the logo.
-- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light
-  blue, lines that start with the byte 1 or 2 are grey, and a kpded2 mod's coloured text is drawn in its colour. Other lines
-  keep the colour of their level (errors red, warnings yellow). See
-  [Console line colours](/modding/cvars/#console-colours).
+- Console lines have colours, as in the community patch (MonkeyHarris): chat is yellow (`>`), grey (`:name: text`) or light blue, every
+  line of a print that starts with the byte 1 or 2 is grey, and a kpded2 mod's coloured text is drawn in its colour. Other
+  lines keep the colour of their level (errors red, warnings yellow). See [Console line
+  colours](/modding/cvars/#console-colours).
 - `kingpin.exe` and the game window have an icon, with artwork by lordrius.
 
 #### Changed
