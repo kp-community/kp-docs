@@ -62,6 +62,13 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - A download answer with any negative size (not only -1) ends the download, like "File not found" (as in MonkeyHarris's
   community patch).
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
+- `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).
+- `skins` lists the players' skins; it no longer reloads them (as in MonkeyHarris's community patch).
+- A grenade that moves into solid is raised half a unit, so it is no longer drawn inside the floor (as in MonkeyHarris's community patch).
+- An entity keeps moving smoothly when server updates were dropped (as in MonkeyHarris's community patch).
+- A sound that has no name is not played (as in MonkeyHarris's community patch).
+- Sounds from doors, lifts and other moving brush models, looping sounds included, are heard from the nearest point of the model and move with it, and the looping sound of your own entity is heard from where you are (as in MonkeyHarris's community patch).
 - After a respawn or a teleport the view no longer faces the ceiling or the floor.
 - A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
 - Connecting to a kpded2 server no longer waits up to a second between steps.
