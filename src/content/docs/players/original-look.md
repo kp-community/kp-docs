@@ -31,6 +31,7 @@ files they do nothing. These settings that change the picture are on by default;
 | `r_glowpulse` | `1` | `0` | Glowing items pulse under directional lighting. |
 | `r_alphalightmaps` | `1` | `0` | Masked and translucent brush entities get the lightmap pass. |
 | `r_picblend` | `1` | `0` | Pictures (HUD, menus) have smooth see-through edges. |
+| `gl_shadowstyle` | `1` | `0` | Model shadows are see-through, fade with height, lean away from the strongest light and fall from translucent models too. |
 | (none) | blended | alpha-tested | Characters of the console, notes and the scoreboard have smooth edges. No cvar turns this off. |
 | (none) | scoreboard font | original font | The console, the notes and the HUD's names and numbers are drawn with the scoreboard font (see below). No cvar turns this off. |
 
@@ -78,6 +79,7 @@ set r_glowpulse 0
 set r_alphalightmaps 0
 set r_picblend 0
 set r_dewobble 0
+set gl_shadowstyle 0
 set gl_multisample 0
 set s_reverb 1
 vid_restart

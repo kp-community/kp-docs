@@ -190,6 +190,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   `autoexec.cfg` to keep it. The video menu writes every size it offers to `vid_size`, which is saved, so a size
   chosen there is kept; a size from an old config's `gl_mode` lasts one start. `msg` now defaults to 0. The `soundlistout` command is removed. See
   [Console variables](/modding/cvars/).
+- Model shadows (`gl_shadowstyle 1`, the new default) are see-through (at most half dark) and fade out as the model rises from the floor, translucent models cast a shadow, and each shadow leans away from the strongest light near the model, as in MonkeyHarris's community patch. Where shadows overlap, the floor is darkened once. `gl_shadowstyle 0` gives the original game's opaque shadow, and `retail.cfg` sets it. The game window now asks for a 24-bit depth buffer and an 8-bit stencil buffer; a driver that gives no stencil buffer still works, and overlapping shadows are then darker. See [Settings](/players/settings/) and [Cvars](/modding/cvars/).
 
 #### Fixed
 
