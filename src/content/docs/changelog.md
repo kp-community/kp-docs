@@ -75,6 +75,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   floating-point exceptions masked.
 - A player whose skin setting is shorter than the three skin numbers no longer makes other clients ask the server for
   files with garbled names; they ask for the default skins instead.
+- With `s_loadas8bit 1`, a crash or a burst of noise when one of your own sounds, such as the flamethrower, played while
+  the room echo was on (`s_khz 22`, under a ceiling). 8-bit sounds have no echo.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
