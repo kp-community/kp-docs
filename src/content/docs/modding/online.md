@@ -59,13 +59,18 @@ Also:
 A client **never requests** `.png`, `.jpg`, `.glb`, `.props`, `.frames` or `.ogg` files, nor anything under `music/`. Servers
 do not distribute replacements.
 
-## Async render and network
+## Async render and network { #async }
 
 With `cl_async 1` (the default) the frame rate is limited by `r_maxfps` (default 120, 0 = no limit), and the command rate is
 `cl_maxfps` (default 90). A command is also sent at once when you press fire. While nothing is pressed,
 moved or turned, about 20 commands a second are sent: one as soon as each server update arrives, so that the server measures
 your ping correctly, and one in between. The server sees the same movement as with `cl_async 0` at the same `cl_maxfps`. Timedemos, and every state
 before the game is running (including connecting), use the synchronous path: one command per frame, at `cl_maxfps`.
+
+With `cl_async 1`, the view also follows the server updates more smoothly (`cl_async_smooth 1`, the default): the client's clock
+is steered towards the updates without jumps, the movement is carried on a little past an update that arrives late, and
+the kick angles (recoil, pain) and the field of view (zoom) ease over 100 ms from one update's value to the next, instead of stepping
+at each update. Demos are not eased; they follow the recording. `cl_async_smooth 0` turns all of it off for comparison.
 
 ## Entity limits
 

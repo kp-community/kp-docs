@@ -26,3 +26,12 @@ A demo recorded at more than 10 updates a second plays correctly in Community Ki
 kpded2 does not send `hires/` files to Community Kingpin. The ones you already have still work.
 
 For downloads, see [Faster downloads](/modding/online/#fast-downloads).
+
+## Watching demos { #demos }
+
+While a demo plays, you can turn the view by hand, as in MonkeyHarris's community patch. Hold the left mouse button and
+move the mouse: the view looks where you turn it, starting from the view on screen, and the up-down look stops at 89
+degrees. Let go and the view goes back to the recorded one. While you hold the button the gun is not drawn, and neither
+is the flame of the flamethrower. In third person (the chase camera) the camera stays where it is and turns. It works
+in demos only, not in live play, and it does not need any setting. A demo recorded at another field of view can be
+played at yours with `cl_demofov` (see [Console variables](/modding/cvars/)).

@@ -28,6 +28,14 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The client also asks the server for a fixed list of 77 files that every game uses, such as the armour and health pictures and
   the grenade launcher, heavy machine gun, rocket launcher and Tommy gun sounds and parts, when you lack them (as in
   MonkeyHarris's community patch). See [What the client downloads](/modding/online/#what-the-client-downloads).
+- The view's kick angles (weapon recoil, pain) and field of view (zoom) ease from one server update to the next, instead
+  of stepping at each update, as in MonkeyHarris's community patch. This removes the jitter at high frame rates. It
+  applies in live play with `cl_async 1` and `cl_async_smooth 1` (the defaults); demos and `cl_async 0` are as before. See
+  [Online play](/modding/online/#async).
+- While a demo plays, holding the left mouse button turns the view by hand, as in MonkeyHarris's community patch. Let go
+  and the view returns to the recording. See [Watching demos](/players/online/#demos).
+- The third person camera keeps its look-up angle in range. Sound panning and the name under the crosshair follow the
+  camera's direction instead of the player's aim, as in MonkeyHarris's community patch.
 
 #### Changed
 
