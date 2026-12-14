@@ -92,6 +92,18 @@ Most files are read when something loads, not every frame.
 When in doubt, type `vid_restart`. It reloads every image and model. If a map still looks unchanged, check the console
 (next section).
 
+## Command line and scripts
+
+Each word that starts with `+` on the command line is a console command, and the words after it are its arguments, up to the
+next word that starts with `+`: `kingpin.exe +set game mymod +map base1`. A `-`, or a `+` inside a word, does not end a
+command, so `+connect my-server.example`, `+m_pitch -0.022` and `+name a+b` arrive whole (as in MonkeyHarris's community
+patch). Put a value with spaces in quotes: `+demomap "C:\My Demos\a-b.dm2"`. A word that starts with `-` is
+no longer dropped; after a `+` command it is one more argument of that command, so put any `-` option before the first `+`
+word.
+
+`exec` runs the last line of a `.cfg` file even when the file does not end with a line break. It used to run it together
+with the next command.
+
 ## Console messages to watch
 
 Open the console with the key you have bound to it (the tilde key by default).

@@ -198,6 +198,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   too). See [Settings](/players/settings/).
 - A player who dies while firing the flamethrower no longer has the flame cut off in their view: the burst already fired
   burns out (as in MonkeyHarris's community patch).
+- `+connect my-server.example`, `+m_pitch -0.022` or a demo path with a `-` on the command line arrive whole: a command on
+  the command line ends only at a `+` that starts a word (as in MonkeyHarris's community patch). Words after a `+` command
+  that start with `-` are now part of that command. See [Command line and scripts](/modding/getting-started/#command-line-and-scripts).
+- `exec` runs the last line of a `.cfg` file that does not end with a line break, instead of running it together with the
+  next command (as in MonkeyHarris's community patch).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
