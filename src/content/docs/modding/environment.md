@@ -519,7 +519,8 @@ starting the game. `kpvalidate` does not check overlays yet.
 
 - **Scorch marks.** Burn marks from explosions are painted into the BSP faces' lightmaps. They show on an overlay surface that lies on a face it hides (a
   copy of the face, or a piece on its plane), and not on other overlay geometry. Blood and bullet marks, which are sprites on the plane, do show. Keep
-  heavily fought-over floors and walls close to the BSP, so the mark of the face shows through where it is not hidden.
+  heavily fought-over floors and walls close to the BSP, so the mark of the face shows through where it is not hidden. Burn marks never darken a
+  face below a quarter of its own light.
 - **Sky and translucent surfaces** (glass, grates with alpha) stay 1999 passes. Sky cannot be hidden; water and translucent faces only by a
   [water](#water) piece, and `BLEND` is accepted only on water materials.
 - **Collision, entities and game logic are the BSP's.** Make a wall look different, never be somewhere else.

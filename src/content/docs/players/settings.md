@@ -189,7 +189,7 @@ These are for finding problems and comparing builds. They can change the picture
 | `r_pbrlightalt` | `0` | no | Alternative PBR light sum, for comparison. |
 | `r_lightlevel_log` | (empty) | no | A file name: append the view weapon's light level on each draw. |
 | `r_testdl`, `r_testdl2`, `r_testlp` | (empty) | no | Place test lights in front of the view. |
-| `r_lightlevel` | `0` | no | Not a setting: the renderer writes the light level at the view here; the client sends it to the game, limited to 0..255. |
+| `r_lightlevel` | `0` | no | Not a setting: the renderer writes the light level at the view here: the map's own light, without dynamic lights. The client sends it to the game, limited to 0..255. |
 
 ## Console history, chat and `condump`
 
@@ -221,7 +221,7 @@ bloom and some replacement-model images are not available (see [Requirements](/p
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
 | `imagelist` | List the loaded textures. |
 | `modellist` | List the loaded models. |
-| `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`. |
+| `burn_pickcolor` | Take the light colour of the surface you are looking at into `burn_r`, `burn_g`, `burn_b`: the map's own colour, without earlier burn marks. |
 | `gl_selftest` | Run a quick check of the OpenGL buffer and shader layer and print PASS / FAIL per step. |
 | `r_profreport` | Print the `r_profile` report. |
 | `r_lagdump` | Write the `r_frametrace` recording now. |
