@@ -8,7 +8,7 @@ The documentation site for the kp-community projects around *Kingpin: Life of Cr
 The site has four parts: **Players** (install, settings, the original look, problem reports, troubleshooting), **Modding**
 (textures, models, animation, properties, effects, audio, casings, map overlays, online play, console variables, the
 validator and the tools), **Engine authors** (the renderer interface) and the **Changelog**. It describes Community
-Kingpin 1.22.0-rc.3, with renderer 1.3.0.
+Kingpin 1.22, with renderer 1.3.0.
 
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The pages are Markdown files
 in `src/content/docs`. Search is Pagefind, built into Starlight.

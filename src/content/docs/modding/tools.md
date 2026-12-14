@@ -8,7 +8,7 @@ The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools
 
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` take the path of **your own installed copy** of the game as an argument. `gltf2mdx.py` reads only your own model.
 
-`mdx2gltf.py` and `gltf2mdx.py` read the engine's table of 162 vertex normals, `anorms.h`. They look for it in a `kp-refgl` or `kp-engine` checkout next to the `kp-tools` folder. Set the environment variable `KP_ANORMS_H` to its path if yours is elsewhere. `mdx2md3.py` imports `mdx2gltf.py`, so it needs the same file.
+`mdx2gltf.py` and `gltf2mdx.py` read the engine's table of 162 vertex normals, `anorms.h`. Set the environment variable `KP_ANORMS_H` to its path in a checkout of the [Kingpin repository](https://github.com/kp-community/Kingpin) (`client/anorms.h`). Without it they look next to the `kp-tools` folder, in a folder named `kp-engine` (`kp-engine/client/anorms.h`) or `kp-refgl` (`kp-refgl/src/ref_gl/anorms.h`), the names they still use. `mdx2md3.py` imports `mdx2gltf.py`, so it needs the same file.
 
 :::caution[Converted game data]
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` read the game's own files and write converted copies. Those copies are the game's data in another format. Use them to test, to look at conventions, or as a starting point for your own work. **Do not redistribute them.**
@@ -172,7 +172,7 @@ Copy OUTDIR into the install as a mod folder and start with `+set game NAME`. Re
 
 ## `refvideo` { #refvideo }
 
-`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: kp-refgl, or the original
+`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: the Community Kingpin `ref_gl.dll`, or the original
 `ref_gl.dll`. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
 so on), its own model files (a folder or a `.pak` searched first) or its own skins. Every frame is posed with the game's
 interpolation at a fixed time step, so a recording comes out the same on every run.
