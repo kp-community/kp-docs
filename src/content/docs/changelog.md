@@ -48,6 +48,16 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   included) is drawn under a partly open console too (as in MonkeyHarris's community patch).
 - `condump` writes plain ASCII: chat and coloured text lose their high bit (as in MonkeyHarris's community patch).
 - Centre prints are no longer echoed to the console (as in MonkeyHarris's community patch).
+- `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder on a local drive (as in MonkeyHarris's community patch).
+  See [Playing a demo](/players/online/#demos).
+
+#### Changed
+
+- `.dm2`, `.cin`, `.pcx` and `.tga` are recognised in any case, so `DEMO1.DM2` plays (as in MonkeyHarris's community patch).
+- Cinematics, demos and pictures run without the game library, and the server restarts when going between them and a map (as
+  in MonkeyHarris's community patch). `gamemap` writes its autosave only when a game is running.
+- While a demo plays, the server ignores a late `begin` from the previous map, and connection requests, queries and `rcon`
+  from the network (as in MonkeyHarris's community patch).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
   console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
