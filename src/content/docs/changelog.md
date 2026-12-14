@@ -73,6 +73,8 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   style at full. See [refdef_t](/engine-authors/renderer-interface/#refdef_t). The
   [renderer interface](/engine-authors/renderer-interface/) now also says that the renderer must be called with the
   floating-point exceptions masked.
+- A player whose skin setting is shorter than the three skin numbers no longer makes other clients ask the server for
+  files with garbled names; they ask for the default skins instead.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
