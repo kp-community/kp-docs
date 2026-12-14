@@ -36,6 +36,17 @@ in the [Changelog](/changelog/).
 The game reads files from game directories. The stock one is `main`. A mod has its own directory, started with
 `+set game <mod>`. A mod directory has higher priority than `main`.
 
+You can also change the game while the game runs, with `game <mod>` (it takes effect when the next map or server starts;
+`game main` or an empty name goes back to `main`). The settings are saved first, to the `config.cfg` of the directory
+being left, and the video and the sound are not restarted (as in MonkeyHarris's community patch). Models are loaded again
+with the next map, but anything already loaded that the new game uses under the same name keeps its old look or sound:
+pictures (the console font, menu and HUD pictures, the colour palette) and textures until you type `vid_restart`, sounds
+until `snd_restart`. Run them after switching to a mod that replaces such files.
+
+Settings changed after a game change are saved in that game's `config.cfg`, so they do not apply the next time Kingpin
+starts without the mod. Once the game has changed, the Options, Customize Controls, Video and Player Setup menus say so
+at the bottom left, above the version (as in MonkeyHarris's community patch).
+
 ```text
 Kingpin/
   main/                      the stock game (pak files and loose files)
@@ -87,6 +98,7 @@ Most files are read when something loads, not every frame.
 | A texture, skin or hi-res image | when the image loads: a new map, or `vid_restart` |
 | A model (`.glb`, `.frames`, `.props`) | when the model loads: a new map, or `vid_restart` |
 | `sprites/effects.props` | at every registration, which means every map load |
+| Menu, HUD and console pictures, `pics/colormap.pcx` | when the video starts: `vid_restart` (also after a `game` change) |
 | `r_gltf`, `r_md3`, `r_dewobble`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
 
 When in doubt, type `vid_restart`. It reloads every image and model. If a map still looks unchanged, check the console

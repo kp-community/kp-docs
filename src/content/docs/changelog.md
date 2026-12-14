@@ -134,6 +134,21 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 
 - A download answer with any negative size (not only -1) ends the download, like "File not found" (as in MonkeyHarris's
   community patch).
+- Changing the game (`game`, for example `game mymod`) no longer restarts the video and the sound, so the window stays as it
+  is (as in MonkeyHarris's community patch). Your settings are saved first. Pictures, textures and sounds that were already
+  loaded keep their look or sound until `vid_restart` or `snd_restart`; see
+  [Game directories](/modding/getting-started/#game-directories).
+- After a game change, the Options, Customize Controls, Video and Player Setup menus show a note that changes made now are
+  lost the next time Kingpin is run without the mod (as in MonkeyHarris's community patch).
+- The game's `.pak` files are opened so that other programs can read them while the game runs (as in MonkeyHarris's
+  community patch).
+- The `path` command no longer prints the empty "Links:" list at the end (as in MonkeyHarris's community patch).
+
+#### Fixed
+
+- On Windows, a file search (for example the lists of maps, demos and saved games, or a search for a folder) could stop at the
+  first entry that did not fit instead of going on to the next one (as in MonkeyHarris's community patch).
+- Setting `game` to an empty name uses the `main` folder.
 - A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
 - The view is no longer corrected for a prediction miss measured against a frame that was not predicted (as in MonkeyHarris's community patch).
 - `cl_showmiss 1` prints the x, y and z prediction misses separately instead of their sum (as in MonkeyHarris's community patch).
