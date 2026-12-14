@@ -249,6 +249,22 @@ The colour applies to that frame only, so a game sends it with every shot that i
 light and the railgun's muzzle flash (`MZ_RAILGUN`) of that frame. The 1999 client ignores the message, and a server that does
 not send it gives red shots. The protocol is unchanged (32). Community Kingpin reads it as the 1.2 community patch does.
 
+## Layout strings: new tokens { #layout-tokens }
+
+The status bar and the scoreboard are drawn from layout strings, which the game DLL sends. Community Kingpin reads four tokens that
+the 1999 client does not, as the community patch does (credit: MonkeyHarris). A game DLL written for the 1999 client does not
+send them, and a layout that does not use them is drawn as before. The 1999 client ignores them, and then reads their arguments
+as tokens it does not know.
+
+| Token | Arguments | What it does |
+|---|---|---|
+| `dt` | `rgb client text` | Draws a line of text at the current x and y, like `ds`: `rgb` is three digits, one each for red, green and blue (`0` to `9`, a tenth each). `client` is a client number: the line starts with that player's name, padded or cut to 13 characters, then `text`. A number outside 0 to 255, or a client with no name, gives `(unknown)`. |
+| `yi` | `n` | After each `ds`, `dmstr` and `dt` line the current y moves down by `n` pixels, so a column of lines needs no `yt` before each line. 0 at the start of every layout. |
+| `pica` | `percent` | The alpha of `picn` and `pic` pictures: 100 is solid. 75 at the start of every layout, which is the 1999 value. |
+| `pic` | `stat` | Draws the picture the stat `stat` (8 to 31) holds, at the current x and y, at the `pica` alpha. Nothing is drawn if the stat holds no picture. The 1999 client ignores `pic`. |
+
+The stats and the positions are those of the 1999 layouts: x and y come from `xl`, `xr`, `xv`, `xm` and `yt`, `yb`, `yv`.
+
 ## PAK files and `redownload` { #pak-files }
 
 **Which PAK files.** At the start of the precache the client looks at every configstring of the server. Each name ending in
