@@ -3,8 +3,6 @@ title: "Console messages"
 description: "Console messages from the engine and the renderer about your mod files, what they mean and how to fix them."
 ---
 
-**Works with:** messages from the renderer (both setups) and from the engine (Community Kingpin).
-
 This page lists the console messages that your mod files, a start-up or the graphics driver can cause, what they mean and how to fix them. For a game that does not start or looks wrong without a mod, see [Troubleshooting](/players/troubleshooting/). Messages marked **(developer)** print only with `developer 1`. The others always print.
 
 ## Images
@@ -114,7 +112,7 @@ goes on.
 | `WARNING: configstring N ignored` | the server named a file outside the game folders, or sent a value the client cannot use. That value is left empty. |
 | `WARNING: configstring N cut to 63 characters` (server) | the game library set a configstring longer than its slot. It is cut. |
 | `WARNING: name too long, no index: NAME...` (server) | the game library asked for a model, sound or picture name of 64 characters or more. It gets index 0. |
-| `WARNING: FILE will not be offered for download` (server) | see [The download list](/modding/online/#download-list). |
+| `WARNING: FILE will not be offered for download` (server) | see [The download list](/modding/game-dll/#download-list). |
 | `Rcon command too long.` (server) | the `rcon` command does not fit the server's buffer. It is not run. |
 | `Line exceeded 1024 chars, discarded.` | a console or config line is too long. It is not run. |
 | `setenv: value too long (N characters, at most 999)` | `setenv`'s value does not fit. The variable is left as it was. |
@@ -124,7 +122,7 @@ goes on.
 | Message | Meaning and fix |
 |---|---|
 | `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | the game quits. Install your graphics card maker's driver (see [Troubleshooting](/players/troubleshooting/#the-game-quits-at-startup-with-opengl-21-with-glsl-120-is-required)). |
-| `NAME has incompatible api_version` | the DLL that `vid_ref` names does not speak the Kingpin renderer interface (for example a renderer from another Quake II based game). Put the `ref_gl.dll` from the Community Kingpin download, or the original one, in the game folder. |
+| `NAME has incompatible api_version` | the DLL that `vid_ref` names does not speak the Kingpin renderer interface (for example a renderer from another Quake II based game). The `ref_gl.dll` in the game folder is not the one from the Community Kingpin download. Reinstall `kingpin.exe` and `ref_gl.dll` from the same download. |
 | `basedir is too long: "..." has N characters, the limit is M` (also `cddir`, `game directory path`) | the engine keeps a game directory path in a 128-character buffer, and adds `/main` and `/pak0.pak`. Move the game to a shorter folder. |
 | `command line argument N is too long (... the limit is 127)` | a single command line word (a `+set basedir` path, for example) must be shorter than 128 characters. |
 | `basedir is too long for the game DLL: "..." has N characters ...` (when a map starts; also `cddir`) | the game DLL (stock or a mod's) builds names such as `BASEDIR/main/navdata/MAP.nav` and `BASEDIR/main/teammaps.lst` in 64-character buffers. The message gives the number of characters left for `basedir`. Start the server from the game folder without `+set basedir`, or use a shorter folder. |

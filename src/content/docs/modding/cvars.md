@@ -2,8 +2,6 @@
 title: "Console variables"
 ---
 
-**Works with:** the renderer's own settings (`gl_*`, `r_*`, `screenshot_*`) exist with both setups; see [Players: Settings](/players/settings/). The rest, and the defaults on this page, are Community Kingpin's.
-
 This page lists the console variables (cvars) and commands that matter to players and modders. "Archived" means the value is saved to `config.cfg`. An archived value in your `config.cfg` overrides a changed default. Some cvars that the original game saved are no longer archived, as in the community patch: `cam_zofs`, `cam_speed`, `cam_dist`, `rate`, `msg` (default 0), `cl_vwep`, `s_loadas8bit`, `s_khz`, `s_primary`, `gl_mode`, `gl_modulate`, `gl_finish`, `gl_texturemode`, `gl_maxtexsize` and the `gl_ext_*`, `gl_vertex_arrays` and `gl_3dlabs_broken` settings. An old `config.cfg` that sets them still applies them, and the game does not write them back.
 
 Where the original 1.21 game and the community patch differ, the default here follows the patch. `exec retail.cfg` sets the original 1999 look back: the original brightness, texture size, view angle, HUD, menu and console size, the console line width, and every extra off. Put that line in `main\autoexec.cfg` to keep it. Some values it sets are not archived, so they need the line at every start.
@@ -167,12 +165,12 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
 | `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
 | `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
-| `ver` | 122 | no | The client's version, as servers and game DLLs see it. Set by the engine. See [Hosting](/modding/online/#game-features). |
+| `ver` | 122 | no | The client's version, as servers and game DLLs see it. Set by the engine. See [Writing a game DLL](/modding/game-dll/#game-features). |
 | `nostdout` | 0 | no | Linux only: 1 stops the console's text from going to standard output (a dedicated server's terminal or log). See [Linux](/players/linux/#dedicated-servers). |
 
 ## Server
 
-For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#game-features).
+For game DLLs written for kpded2. See [Writing a game DLL](/modding/game-dll/#game-features).
 
 | Cvar | Default | Archived | Meaning |
 |---|---|---|---|
@@ -180,7 +178,7 @@ For game DLLs written for kpded2. See [Online play, Hosting](/modding/online/#ga
 | `g_features` | 0 | no | Set by the game DLL in its `Init` to the extensions it uses; read only from the console. 0, as the original game DLL leaves it, turns all of them off. |
 | `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
 | `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
-| `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Hosting](/modding/online/#game-features). |
+| `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Writing a game DLL](/modding/game-dll/#game-features). |
 
 ## Screenshots and input
 

@@ -11,8 +11,6 @@ exec retail.cfg
 
 Put the line in `main\autoexec.cfg` to keep it. Some values it sets are not saved, so they need the line at every start.
 
-With **just `ref_gl.dll`, in the original `kingpin.exe`**, `retail.cfg` does not exist. Use the block of settings at the end of the next section instead.
-
 ## The classic look and the modern features
 
 The defaults stay close to the look of the original renderer: the larger modern features (per-pixel world lighting,

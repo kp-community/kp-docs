@@ -14,11 +14,7 @@ If you have started the game again since, send `last-run.prev.log` too. See
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
 The driver is too old or is the Windows
-fallback driver. Install your graphics card maker's driver. If you cannot, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)).
-
-## The game says `ref_gl.dll` is unrecognised and closes
-
-This happens with Community Kingpin's `ref_gl.dll` in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use Community Kingpin's `ref_gl.dll` (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept it is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
+fallback driver. Install your graphics card maker's driver. If you cannot, go back to the original game files (see [Install](/players/install/#uninstall)).
 
 ## The game starts in a window
 

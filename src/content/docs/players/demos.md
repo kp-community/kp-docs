@@ -1,13 +1,34 @@
 ---
 title: "Watching demos"
-description: "Slow a demo down, speed it up, stop it, step it and wind it back, and keep it on its last frame."
+description: "Play a demo from any folder, look around while it plays, slow it down, speed it up, stop it, step it and wind it back, and keep it on its last frame."
 ---
 
-**Works with:** Community Kingpin. The original game plays a demo at one speed, from the start to the end.
+The original game plays a demo at one speed, from the start to the end.
 
 A demo is a recording of a game, played with `demomap NAME.dm2` (the file is in the `demos` folder of the game
 directory). While it plays you control it with the mouse wheel, as in MonkeyHarris's community patch. The
 wheel is for the demo only when the game view is showing: with the console open it scrolls the console.
+
+## Playing a demo { #demos }
+
+`demomap name.dm2` plays a demo from the `demos` folder. Give the full path, such as `demomap "D:\Videos\run one.dm2"`,
+to play a demo from any folder on a local drive (as in MonkeyHarris's community patch). The name or path can end in `.dm2` in any case, and the
+same goes for the `.cin`, `.pcx` and `.tga` files that `map` and `demomap` can show.
+
+Playing a demo, a cinematic or a picture does not start the game library, so these start faster, and the console command `sv`
+answers `No game loaded.` Going from one to a map, or the other way, restarts the server as `map` does. A `begin` that arrives
+late from the previous map no longer restarts a demo, and while a demo plays the server ignores connection requests, queries
+and `rcon` from the network. Going from a map to a cinematic, demo or picture no longer writes an autosave of it.
+
+A path on the command line, such as `kingpin.exe +demomap "C:\My Demos\run-1.dm2"`, can contain `-`, and spaces if it
+is in quotes. A `+` at the start of a word still begins a new command.
+
+While a demo plays, you can turn the view by hand, as in MonkeyHarris's community patch. Hold the left mouse button and
+move the mouse: the view looks where you turn it, starting from the view on screen, and the up-down look stops at 89
+degrees. Let go and the view goes back to the recorded one. While you hold the button the gun is not drawn, and neither
+is the flame of the flamethrower. In third person (the chase camera) the camera stays where it is and turns. It works
+in demos only, not in live play, and it does not need any setting. A demo recorded at another field of view can be
+played at yours with `cl_demofov` (see [Console variables](/modding/cvars/)).
 
 ## The mouse wheel
 

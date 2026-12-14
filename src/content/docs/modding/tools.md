@@ -2,8 +2,6 @@
 title: "Tools"
 ---
 
-**Works with:** any setup. The tools run on their own and write files for either one.
-
 The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools) repository, under the paths named below. The scripts on this page use only the Python standard library (3.10 or newer). The validator is a small C program: see [The validator](/modding/validate/). kp-tools also holds the Blender add-ons, the map exporter and other tools; its README lists them all.
 
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` take the path of **your own installed copy** of the game as an argument. `gltf2mdx.py` reads only your own model.
@@ -172,8 +170,7 @@ Copy OUTDIR into the install as a mod folder and start with `+set game NAME`. Re
 
 ## `refvideo` { #refvideo }
 
-`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: the Community Kingpin `ref_gl.dll`, or the original
-`ref_gl.dll`. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
+`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: Community Kingpin's `ref_gl.dll`, or the original one. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
 so on), its own model files (a folder or a `.pak` searched first) or its own skins. Every frame is posed with the game's
 interpolation at a fixed time step, so a recording comes out the same on every run.
 

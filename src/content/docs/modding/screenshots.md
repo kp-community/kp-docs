@@ -2,8 +2,6 @@
 title: "Screenshots"
 ---
 
-**Works with:** the original `kingpin.exe` 1.21 with Community Kingpin's renderer, and Community Kingpin.
-
 The `screenshot` console command (or the key bound to it) saves the whole window to the `scrnshot` folder of the game directory, for example `main/scrnshot/`. The renderer writes the file, at the window's resolution.
 
 ## Format

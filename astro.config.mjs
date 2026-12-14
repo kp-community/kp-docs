@@ -55,6 +55,7 @@ export default defineConfig({
             { label: 'Casings (.eject)', slug: 'modding/casings' },
             { label: 'Map overlays (draft)', slug: 'modding/environment' },
             { label: 'Online play', slug: 'modding/online' },
+            { label: 'Writing a game DLL', slug: 'modding/game-dll' },
             { label: 'Screenshots', slug: 'modding/screenshots' },
             { label: 'Console variables', slug: 'modding/cvars' },
             { label: 'The validator', slug: 'modding/validate' },

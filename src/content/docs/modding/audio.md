@@ -2,7 +2,7 @@
 title: "Audio"
 ---
 
-**Works with:** Community Kingpin only. The original `kingpin.exe` plays WAV files and CD music as it did in 1999.
+**Works with:** Community Kingpin only. The original game plays WAV files and CD music as it did in 1999.
 
 Community Kingpin plays music from Ogg Vorbis files instead of the CD. It plays sound effects in stereo, at any sample rate, from 24-bit, float and Ogg Vorbis
 files. Sound sets add variations and layers to a single original sound. Everything on this page is client-only: nothing changes on the network, so

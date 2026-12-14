@@ -2,8 +2,6 @@
 title: "Getting started"
 ---
 
-**Works with:** these install steps are for Community Kingpin. With the original `kingpin.exe` 1.21 you install only Community Kingpin's `ref_gl.dll` (see [Install](/players/install/)); the other pages say what that setup supports.
-
 This page covers installing the engine, where your files go, when the game reads them again, and the console messages
 that tell you whether a file was accepted.
 
@@ -26,11 +24,10 @@ packages need a 64-bit game library (see [Which package](/players/install/#which
 3. Start `kingpin.exe`. The release number is at the bottom left of the menus, and in the output of the `version`
    command.
 
-The engine plays the original game's files, its `gamex86.dll`, savegames, demos and servers. The original 1.21
-`ref_gl.dll` also works with it, but without the modern features. Do not use the community `wsock32.dll` patch with
+The engine plays the original game's files, its `gamex86.dll`, savegames, demos and servers. Do not use the community `wsock32.dll` patch with
 this engine. That patch modifies the original executable, and its features are built into Community Kingpin.
 
-To build the engine or the renderer yourself, see [Building kingpin.exe and ref_gl.dll](https://github.com/kp-community/Kingpin#build). The changes since 1.21 are listed
+To build the game yourself, see [Building Community Kingpin](https://github.com/kp-community/Kingpin#build). The changes since 1.21 are listed
 in the [Changelog](/changelog/).
 
 ## Game directories
@@ -55,7 +52,7 @@ community patch, the window and the sound device are not restarted, and:
   version. A mod's `config.cfg` is read and saved only when the game starts with `+set game <mod>` and the file already
   exists.
 
-With the original `ref_gl.dll` (or another renderer without the `FreeImages` export) pictures and textures keep their
+With a renderer that lacks the `FreeImages` export, pictures and textures keep their
 old look until `vid_restart`.
 
 ```text
@@ -172,7 +169,7 @@ What you see when it works:
 | `... ignored, ... comes from a higher-priority game directory` | the rank rule skipped your file (developer mode) |
 | `textures/x.tga: material from its .props (differs N)` | a map texture has a `.props` that changes a value. Printed at map load. |
 | `effect NAME: K .props line(s) apply (differs N)` | an effect has `.props` lines. Printed at map load. When more than 12 effects differ, one summary line is printed instead. |
-| `Game features: ...` | the server runs a game DLL that uses kpded2's game-feature extensions; the line names them. `Game features not supported by this server: N` lists requested bits the server lacks. See [Hosting](/modding/online/#game-features). |
+| `Game features: ...` | the server runs a game DLL that uses kpded2's game-feature extensions; the line names them. `Game features not supported by this server: N` lists requested bits the server lacks. See [Writing a game DLL](/modding/game-dll/#game-features). |
 
 Messages about a file that was refused (a bad image, model, `.props` or `.frames` file) are always printed and are listed on [Console messages](/modding/troubleshooting/). To check your files before you start the game, use
 [the validator](/modding/validate/).

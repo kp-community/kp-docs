@@ -7,8 +7,7 @@ description: "What the renderer needs from Windows and the graphics driver, and 
   and 64-bit Windows. The Windows x64 package needs 64-bit Windows and a 64-bit game library (see
   [Install](/players/install/#which-package)). The engine and renderer also run on x86-64 Linux: see
   [Linux](/players/linux/).
-- **Kingpin: Life of Crime 1.21.** Community Kingpin plays its data, and its `ref_gl.dll` also loads in the retail
-  `kingpin.exe` 1.21. You need your own copy of the game.
+- **Kingpin: Life of Crime 1.21.** Community Kingpin plays its data. You need your own copy of the game.
 - **An OpenGL 2.1 driver with GLSL 1.20.** This is the one hard requirement.
 
 ## What is required

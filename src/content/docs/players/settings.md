@@ -4,7 +4,7 @@ description: "Every console variable and command that the renderer adds, with de
 ---
 
 :::note[Defaults]
-The defaults on this page are those of `ref_gl.dll` itself, as used with the original `kingpin.exe` 1.21. Community Kingpin creates a few of these settings itself and sets them differently: `vid_gamma` (0.5), `vid_nativefs` (1) and `gl_maxtexsize` (4096). The full list for Community Kingpin is on [Console variables](/modding/cvars/).
+A few of these settings are created by the engine, which sets them differently from the defaults in the tables below: `vid_gamma` (0.5), `vid_nativefs` (1) and `gl_maxtexsize` (4096). The full list for Community Kingpin is on [Console variables](/modding/cvars/).
 :::
 
 Type a setting's name in the console to see its value, or `name value` to change it. Settings marked **saved** have the

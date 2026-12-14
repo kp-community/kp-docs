@@ -2,8 +2,6 @@
 title: "The validator"
 ---
 
-**Works with:** any setup. It is an offline program that checks files before you start the game.
-
 `kpvalidate` checks your mod files (models, textures, properties, effects, music, sounds and casings) without starting the game. It is built from the engine's own loaders, so it accepts and rejects what the game does, and it reports in the engine's own words.
 
 ```text

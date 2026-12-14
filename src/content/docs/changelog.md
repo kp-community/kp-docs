@@ -114,7 +114,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - `nocurse 1` asks kpded2 servers for no cursing sounds, in mods that have them.
 - For mod authors: the server supports several of kpded2's extensions for game DLLs, such as hiding the viewed player from a
   chase camera, giving a reason for a refused connection, and offering extra files for download. See
-  [Hosting: game DLLs written for kpded2](/modding/online/#game-features).
+  [Writing a game DLL: game DLLs written for kpded2](/modding/game-dll/#game-features).
 - The Join Server menu asks the servers that have not answered again while it is open, and a new search (clearing the list and asking the master
   server) happens at most once every 60 seconds, as in MonkeyHarris's community patch. See
   [Online play](/modding/online/#servers-txt).
@@ -137,7 +137,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 **Demos**
 
 - While a demo plays, holding the left mouse button turns the view by hand, as in MonkeyHarris's community patch. Let go
-  and the view returns to the recording. See [Watching demos](/players/online/#demos).
+  and the view returns to the recording. See [Watching demos](/players/demos/#demos).
 - A playing demo can be sped up, slowed down, stopped, stepped a frame at a time and wound back, with the mouse wheel (as in
   MonkeyHarris's community patch). A demo stays on its last frame when it ends (`cl_demowait`, 1 by default; 0 ends it as before), where it can be wound back. `cl_demowait` and `cl_async` are not saved to `config.cfg`, as in MonkeyHarris's community patch: a value left in an old `config.cfg` is used for that session, and the setting is 1 again after the next save and restart. The speed and the
   time into the demo show on the screen. See [Watching demos](/players/demos/).
@@ -189,7 +189,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 **Platforms**
 
-- The engine and the renderer on x86-64 Linux (`kingpin`, `ref_gl.so`, through SDL3), with dedicated servers, in a
+- Community Kingpin on x86-64 Linux (`kingpin` and `ref_gl.so`, through SDL3), with dedicated servers, in a
   package of their own (`kingpin-<version>-linux-x86_64.tar.gz`, with SDL3; glibc 2.31 or later) or built from the
   source. Player files go to `~/.kingpin`, crash reports to `~/.kingpin/crash`; the game library is `gamex86_64.so`.
   See [Linux](/players/linux/).
@@ -218,14 +218,14 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - `condump` writes plain ASCII: chat and coloured text lose their high bit (as in MonkeyHarris's community patch).
 - Centre prints are no longer echoed to the console (as in MonkeyHarris's community patch).
 - `demomap` (and `map`, `gamemap`) play a `.dm2` given by its full path, from any folder on a local drive (as in MonkeyHarris's community patch).
-  See [Playing a demo](/players/online/#demos).
+  See [Playing a demo](/players/demos/#demos).
 - `.dm2`, `.cin`, `.pcx` and `.tga` are recognised in any case, so `DEMO1.DM2` plays (as in MonkeyHarris's community patch).
 - Cinematics, demos and pictures run without the game library, and the server restarts when going between them and a map (as
   in MonkeyHarris's community patch). `gamemap` writes its autosave only when a game is running.
 - While a demo plays, the server ignores a late `begin` from the previous map, and connection requests, queries and `rcon`
   from the network (as in MonkeyHarris's community patch).
 - Layout strings can use the tokens `dt` (a line of text with a player's name), `yi` (line spacing), `pica` (picture alpha) and
-  `pic` (a picture from a stat), as in MonkeyHarris's community patch. See [Layout strings](/modding/online/#layout-tokens).
+  `pic` (a picture from a stat), as in MonkeyHarris's community patch. See [Layout strings](/modding/game-dll/#layout-tokens).
 - The team scores on the HUD are 19 pixels further from the right edge, so they no longer overlap their pictures
   (as in MonkeyHarris's community patch). `hudsize -1` (classic) keeps the 1999 place.
 - The weapon icon on the HUD is drawn at its own size, centred, and the cash pickup number is drawn next to it, at the same
@@ -303,7 +303,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
   under a second, and a light there for a quarter of a second. It replaces the eight sprites and the sparks. The beam is red
   unless the server sends another colour, and the flare and the light take it. The railgun's muzzle flash has the same colour,
   where it was bluish. There is no setting for the old look. For the server's side, see
-  [Online play: the railgun's colour](/modding/online/#rail-colour) (as in MonkeyHarris's community patch).
+  [Writing a game DLL: the railgun's colour](/modding/game-dll/#rail-colour) (as in MonkeyHarris's community patch).
 - Beams that are not opaque, such as the beams of lasers, are drawn after the glass, the water and the sprite effects, and add to what is behind them.
   A beam that is behind glass or water is hidden by it, as the sprite effects and the particles are, where it was seen through
   it. See [Effects: blend under `blend = auto`](/modding/effects/#blend-under-blend-auto)
@@ -430,7 +430,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - On Windows, a file search (for example the lists of maps, demos and saved games, or a search for a folder) could stop at the
   first entry that did not fit instead of going on to the next one (as in MonkeyHarris's community patch).
 - Setting `game` to an empty name uses the `main` folder.
-- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch). With the original `kingpin.exe` 1.21 the window keeps that version's plain title bar, also with `vid_nativefs 1`: 1.21 does not quit when its window is closed.
+- With `vid_nativefs 0` the game window has a minimize button and a window menu (as in MonkeyHarris's community patch). The original 1.21 window keeps a plain title bar, also with `vid_nativefs 1`: 1.21 does not quit when its window is closed.
 - Closing the window with its close button or Alt+F4 quits the game, as `quit` does (as in MonkeyHarris's community patch). Before, it did nothing during a game, and in the menus it stopped the game with the error `GLimp_EndFrame() - SwapBuffers() failed!`.
 - A demo recorded at more than 10 updates a second plays at the speed it was recorded at, not slower (as in MonkeyHarris's
   community patch).
