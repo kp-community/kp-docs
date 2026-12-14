@@ -442,6 +442,7 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - The deathmatch flags menu shows each box's own setting when it opens. "Force respawn" used to show the model teams flag and
   "teamplay by model & skin" always showed "no", so `dmflags 128` opened as "force respawn: yes" and "teamplay: no". The
   `dmflags` value itself was always right.
+- Rotating items and lights no longer stop turning after many hours on one map.
 
 ### 1.22.0-rc.1 (2026-12-07)
 
