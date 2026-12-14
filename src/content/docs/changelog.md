@@ -78,6 +78,11 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
   their place and size when the HUD is scaled.
 - The 3D view fills the exact share of the screen that `viewsize` asks for, with no rounding to a multiple of 8 pixels wide and
   2 high, so there is no border at some resolutions (as in MonkeyHarris's community patch).
+- Holding a key repeats it in the menus, the console and the chat prompt, as in MonkeyHarris's community patch. In the game a held key is still sent once.
+- During the demo loop at the start, a key no longer opens the menu by itself; Esc does (as in MonkeyHarris's community patch).
+- Esc opens the menu while the scoreboard is shown; it only puts away the inventory or the help computer (as in MonkeyHarris's community patch).
+- The arrow keys send their commands (`cmd leftarrow` and so on) to the game only when the new cvar `cl_sendarrows` is 1 or a server runs in the same process, as in MonkeyHarris's community patch. The default is 0.
+- A key without a binding prints "is unbound, hit F4 to set" on the first press only, not on every repeat (as in MonkeyHarris's community patch).
 - The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
 - A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
   console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
