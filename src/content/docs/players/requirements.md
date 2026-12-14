@@ -33,6 +33,7 @@ what was found at startup (lines beginning with `...`).
 | Anisotropic filtering (`gl_anisotropy`) | `GL_EXT_texture_filter_anisotropic` | The setting has no effect. |
 | Multisample anti-aliasing (`gl_multisample`) | `WGL_ARB_multisample` | The ordinary pixel format is used; a warning is printed. |
 | Vertical sync control (`gl_swapinterval`) | `WGL_EXT_swap_control` | The driver's own setting applies. |
+| Adaptive vertical sync (`gl_swapinterval -1`) | `WGL_EXT_swap_control_tear` | Ordinary vertical sync (1) is used. Console: `gl_swapinterval -1 (adaptive) needs WGL_EXT_swap_control_tear, using 1` |
 | PBR materials on replacement models (`r_pbr`) | At least 6 texture image units, 268 fragment uniform components, 14 varying floats and 15 vertex attributes | Those models are drawn with the classic shading. |
 | Faster buffer uploads | OpenGL 3.0 or `GL_ARB_map_buffer_range` | Uploads use `glBufferSubData`; the picture is the same. |
 | Multitexturing (`gl_ext_multitexture`) | `GL_ARB_multitexture` | The world is drawn with a separate lightmap pass. Map overlays, per-pixel world lighting (`r_worldshader`) and bloom are not available, and replacement models lose their metallic-roughness, emissive and custom environment images. The same happens with `gl_ext_multitexture 0`. |

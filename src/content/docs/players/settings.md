@@ -28,7 +28,7 @@ the renderer restart the video system by itself at the next frame.
 | `vid_xpos`, `vid_ypos` | `0`, `0` | no | The window's position on the desktop, in windowed mode. |
 | `gl_bitdepth` | `0` | no | Colour depth for a fullscreen mode change; 0 = the desktop's. |
 | `gl_multisample` | `0` | saved | Multisample anti-aliasing: 0 = off, 2 or more = that many samples (at most 16), if the driver offers them. |
-| `gl_swapinterval` | `0` | saved | Vertical sync: 1 = wait for the display's refresh, 0 = do not. Applies at once. |
+| `gl_swapinterval` | `0` | saved | Vertical sync: 1 = wait for the display's refresh, 0 = do not, -1 = adaptive (the video menu's "adaptive"; needs `WGL_EXT_swap_control_tear`, otherwise 1 is used and the console says so). Applies at once. |
 | `vid_gamma` | `1.0` | saved | Brightness curve applied to textures as they load. Lower values are brighter. **vid_restart** |
 | `vid_ref` | `gl` | saved | Which renderer the game loads. Leave it at `gl`. |
 | `gl_driver` | `opengl32` | saved | The OpenGL library to load. Leave it at `opengl32`. |

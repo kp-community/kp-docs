@@ -64,6 +64,9 @@ Changes for players and modders, in two parts: [Community Kingpin](#community-ki
 - Saving the server list after a write error no longer closes the file twice, and the message names the real cause.
   See [Public server list](/modding/online/#servers-txt).
 - A soft effect (the `soft` key) now fades out over the distance it is given. It faded over half of it, so `soft 32` faded over 16 units; effects tuned by eye may now look softer. See [Soft effects](/modding/effects/#soft-effects).
+- Adaptive vertical sync (`gl_swapinterval -1`, "adaptive" in the video menu) did nothing on drivers without the
+  `WGL_EXT_swap_control_tear` extension. Ordinary vertical sync (1) is used there, and the console says so. See
+  [Settings](/players/settings/).
 
 ### 1.22.0-rc.1 (2026-12-07)
 
