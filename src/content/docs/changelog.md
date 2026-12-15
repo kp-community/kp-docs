@@ -406,7 +406,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
-- A game DLL that sets a status bar (`gi.configstring (CS_STATUSBAR, ...)`) of more than 1380 characters no longer ends the
+- A game DLL that sets a status bar (`gi.configstring (CS_STATUSBAR, ...)`) of more than 1357 characters no longer ends the
   server with a `SZ_GetSpace` error: the string is refused with a console line, and the server keeps running. See
   [Game DLL](/modding/game-dll/#layout-tokens).
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
