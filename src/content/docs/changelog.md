@@ -650,6 +650,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- An image that failed to load (a damaged TGA, a texture that is too big) with a `.props` that sets `texture scale` or
+  `texture max size` no longer gives those settings to the next image that loads without a `.props`.
 
 ## Earlier renderer releases { #renderer }
 
