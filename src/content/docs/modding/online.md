@@ -53,6 +53,27 @@ Also:
 - `skinfolder.txt` and `extras.txt` are read through the file system, so player models inside a pak work. The extras parser
   keeps the 1999 grammar and drops groups above 4.
 - With `allow_download_players` set to 0, the client does not download `players/` files or `.tga` files under `actors/`.
+  This is the only download switch a client has (see [What turns downloads off](#download-switches)).
+
+### What turns downloads off { #download-switches }
+
+On a client, `allow_download_players` is the only one of the `allow_download` cvars that does anything. It is the "download
+skins" entry of the player setup menu, saved in `config.cfg`, and set to 0 it stops the client asking for `players/` files and
+`.tga` files under `actors/`. As in Kingpin 1.21, a client does not look at `allow_download`, `allow_download_models`,
+`allow_download_sounds` or `allow_download_maps`: with `allow_download 0` it still asks a server for the map, models, sounds,
+pictures and PAK files it lacks. Those four are **server settings**, which decide what a server offers:
+
+| Cvar | Default | Saved | What it does on a server |
+|---|---|---|---|
+| `allow_download` | 1 | no | 0 offers nothing to anyone, and no [download list](/modding/game-dll/#download-list) |
+| `allow_download_players` | 1 | yes | 0 refuses `players/` files (and, on a client, stops the client asking for them) |
+| `allow_download_models` | 1 | no | 0 refuses `models/` files |
+| `allow_download_sounds` | 1 | no | 0 refuses `sound/` files |
+| `allow_download_maps` | 1 | no | 0 refuses `maps/` files |
+
+A listen server is a server too: the same cvars decide what it offers to the players who join it. The listen server's own client
+never downloads from itself, so the switches change nothing for the host. To stop your client downloading maps, models
+and sounds, there is no cvar: join only servers whose files you have.
 
 **Which files.** The client downloads only the types of file the game uses, each in the folders the game keeps it in, and
 a server offers and sends only these:

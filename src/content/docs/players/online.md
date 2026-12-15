@@ -25,4 +25,7 @@ A demo recorded at more than 10 updates a second plays correctly in Community Ki
 
 kpded2 does not send `hires/` files to Community Kingpin. The ones you already have still work.
 
-For downloads, see [Faster downloads](/modding/online/#fast-downloads).
+For downloads, see [Faster downloads](/modding/online/#fast-downloads). The only download switch you have is "download
+skins" in player setup (`allow_download_players`): off, your game does not ask for player models and skins. The other
+`allow_download` cvars are settings for a server, and have no effect on your own downloads; see
+[What turns downloads off](/modding/online/#download-switches).

@@ -73,8 +73,8 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
   [which files](/modding/online/#what-the-client-downloads)). The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - Every client downloads these files when it connects, the 1999 one too.
-- The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,
-  `allow_download_sounds`, `allow_download_maps`).
+- The server offers them under the usual `allow_download` rules, which are server settings (`allow_download_players`,
+  `allow_download_models`, `allow_download_sounds`, `allow_download_maps`; see [What turns downloads off](/modding/online/#download-switches)).
 
 With `g_features` 0, `imageindex` is unchanged.
 
