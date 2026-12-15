@@ -106,6 +106,17 @@ the output of the `version` command and in the start-up log.
 
 Releases of the renderer, newest first. Earlier releases are not listed.
 
+### Next release
+
+#### Fixed
+
+- A glTF model with a weights animation whose frames times morph targets is very large is rejected (`model too large`) instead of
+  crashing the 32-bit renderer. See [Morph frames](/modding/models/#morph-frames).
+- A skinned glTF model whose inverse bind matrices are missing or too few is rejected with its message, also when a static mesh node sits
+  under a joint.
+- A `.frames` `use` path of 64 characters or more is rejected instead of overrunning the name. See [Animation](/modding/animation/).
+- A glTF model whose path is 71 characters long loads like a shorter one.
+
 ### 1.2.0
 
 - Problem reports: when the game crashes in the renderer or the graphics driver, or the renderer stops with an error, it writes a report folder (`report.txt`, and a minidump for a crash) in `main\kp-refgl-reports\`. `r_bugreport` makes one on demand, with an optional note. Nothing is sent anywhere: to report a problem, zip the folder and attach it. See [Problem reports](/players/problem-reports/).

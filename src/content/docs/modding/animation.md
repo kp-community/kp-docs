@@ -115,7 +115,8 @@ use tomgun.frames
 ```
 
 `use FILE` reads another declaration at that point. `FILE` is relative to the folder of the file that names it, unless it contains a `/`. Files
-can use files up to 4 levels deep.
+can use files up to 4 levels deep. `FILE` as written must be under 64 characters, else the line is rejected with `use: the path is 64 characters
+or more`.
 
 For a skeletal hand, add its own `range` lines too. A used file's `range` lines are **not** taken, only its state, blend, layer, event
 and mute lines.

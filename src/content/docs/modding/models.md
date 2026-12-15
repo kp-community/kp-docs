@@ -94,6 +94,9 @@ without a `weights` channel for the node, uses the node's `weights`, else the me
   `extras.kingpin.morph`;
 - otherwise: `animation`.
 
+With `animation`, the loader keeps one weight per target per game frame: a node whose frames times targets would take more than 512 MB of
+weights (4 bytes each) is **rejected** with `model too large (F frames x T morph targets)`.
+
 Other animation channels (translation, rotation, scale of nodes) are not read for a morph-target file.
 
 ### Geometry
