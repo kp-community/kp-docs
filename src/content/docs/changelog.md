@@ -406,6 +406,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- With `+set in_initmouse 0` (no mouse), losing the window's focus no longer marks the mouse as in use. On Windows the cursor was pulled to the top-left corner of the screen while the window was in the background.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
