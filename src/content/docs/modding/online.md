@@ -201,7 +201,7 @@ Files download much faster than in the original game. Downloads are no longer he
 |---|---|---|---|
 | `max_download_rate` | 0 | yes | The most bytes per second to download. 0 = no limit of your own. It limits only downloads. |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading, 10 to 250. kpded2 servers kick clients that keep going over their `sv_maxpps`, so stay well under it. |
-| `net_compress` | 1 | no | 1 = use kpded2's faster, compressed downloads. 0 = the original kind. |
+| `net_compress` | 1 | no | 1 = use kpded2's faster, compressed downloads, and accept the spawn data of a joining game compressed. 0 = the original kind. |
 
 The speed also depends on the server, such as kpded2's `sv_bandwidth`.
 
@@ -221,6 +221,8 @@ A demo recorded on a kpded2 server may not play in the original game. It plays i
 - **`Download of <file> failed: <why>`**: the file arrived damaged or could not be written. The partial file is removed and the
   next file is downloaded. Connect again to retry it.
 - **`Packet decompression error`**: the connection is dropped. Type `net_compress 0` and connect again.
+- **`The server sends compressed packets (net_compress 0 turns them off).`**: not an error. It appears once per connection, when the
+  server first sends you compressed data: the game's data as you join, or a download.
 
 ## Game DLLs: kpded2 features, rail colour, layout tokens
 

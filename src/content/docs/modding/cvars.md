@@ -161,7 +161,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
 | `max_download_rate` | 0 | yes | The most bytes per second to download. 0 is no limit of your own. See [Online play](/modding/online/#fast-downloads). |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
-| `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads. 0 uses the original kind. See [Online play](/modding/online/#kpded2). |
+| `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads and accepts the spawn data of a joining game compressed. 0 uses the original kind. See [Online play](/modding/online/#kpded2). |
 | `cl_master` | `master.kingpin.info` | yes | Master server (`host` or `host:port`, port 28900) the Join Server menu asks for the live list, which is saved to `servers.txt`. See [Online play](/modding/online/#master). Empty is none. |
 | `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
 | `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
@@ -177,6 +177,7 @@ For game DLLs written for kpded2. See [Writing a game DLL](/modding/game-dll/#ga
 | `sv_features` | 777 | no | Read only. The kpded2 game-feature extensions this server has, as a bit mask: 1 pov, 8 all disconnects, 256 team, 512 no entities. |
 | `g_features` | 0 | no | Set by the game DLL in its `Init` to the extensions it uses; read only from the console. 0, as the original game DLL leaves it, turns all of them off. |
 | `g_idle` | 0 | no | Set to 1 by the game DLL to suspend the game while the server is empty; read only from the console. Cleared when a client connects. |
+| `sv_compress` | 1 | no | 1 sends the spawn data of a joining client compressed to clients that announced `cmp=1` (our client and the community patch's); 0 sends it as the original game does. The original game's client always gets it uncompressed. |
 | `sv_uptime` | 0 | no | 1 adds `uptime` to the server info sent to server browsers. |
 | `sv_snap_nearest` | 0 | no | 1 rounds player positions to the nearest eighth of a unit for clients that support it, as kpded2 does. 0 keeps Kingpin 1.21's movement exactly. See [Writing a game DLL](/modding/game-dll/#game-features). |
 | `sv_seed` | 0 | no | Seed of the server's own random numbers, such as the spawn count. A fixed seed makes test runs repeat. Set it on the command line (`+set sv_seed N`); it is read once at start. 0 or unset takes the seed from the system's random source. |

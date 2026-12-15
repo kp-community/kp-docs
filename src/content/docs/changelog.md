@@ -403,6 +403,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - A damaged or cut-short cinematic (`.cin`) or demo ends with an error message instead of a fatal error.
 - A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
   areas.
+- A server sends the spawn data of a joining client compressed when the client announced `cmp=1` (our client and the community
+  patch's do), so joining takes about half the packets and time; the original game's client gets it as before. `sv_compress 0`
+  turns it off. See [Console variables](/modding/cvars/).
 
 #### Fixed
 
