@@ -650,6 +650,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- On Linux, listing a folder whose path has 128 characters or more (with `dir` and a long folder name, or the player
+  model and skin lists with a long model folder name) wrote past the end of a buffer. Such a folder is refused and lists
+  no files, as on Windows.
 
 ## Earlier renderer releases { #renderer }
 
