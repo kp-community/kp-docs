@@ -650,6 +650,10 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A crash report on Linux can no longer hang or be lost when the crash is inside the C library, or while another thread
+  is in it. The part of the game that writes the report no longer calls the C library's text formatting, character tests
+  or mutex functions, which are not safe to call from a crash handler. The report and the log have the same text as
+  before.
 
 ## Earlier renderer releases { #renderer }
 
