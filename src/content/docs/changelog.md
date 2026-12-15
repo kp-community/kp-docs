@@ -210,6 +210,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Changed
 
+- Joining a server is faster: the server sends a joining player the map's settings and entities in full packets
+  instead of half packets, each as soon as the player's game has received the last, so a join takes about half as many
+  round trips. The original game's client joins faster too.
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
