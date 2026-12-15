@@ -403,9 +403,13 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - A damaged or cut-short cinematic (`.cin`) or demo ends with an error message instead of a fatal error.
 - A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
   areas.
+- `patch_snapshot` and `patch_create` work on Linux too, and write the same files as on Windows. Before, they only said
+  that they were available on Windows.
 
 #### Fixed
 
+- `patch_snapshot` writes the checksum 0 for a file it cannot read; it wrote the previous file's checksum. On Windows it
+  no longer leaves a search handle open for each file it lists.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
