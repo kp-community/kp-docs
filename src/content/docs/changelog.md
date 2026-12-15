@@ -650,6 +650,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- The error for a bad direction byte in a server message names the right function:
+  "MSG_ReadDir: out of range", not "MSF_ReadDir".
 
 ## Earlier renderer releases { #renderer }
 
