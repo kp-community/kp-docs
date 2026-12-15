@@ -60,6 +60,7 @@ usual beige text. The colour stays when the console is laid out again, after a c
 | Cvar | Default | Archived | Meaning |
 |---|---|---|---|
 | `r_hires` | 1 | yes | Use the `hires/` overlay for images and models. Needs `vid_restart`. |
+| `r_async` | 1 | yes | Decodes `.tga` images (skins, model, sprite, effect and sky images; not pictures) on a thread, from the first frame. 0 loads them in the frame that asks. See [Loading images in the background](/modding/textures/#r-async). |
 | `r_gltf` | 1 | no | 0 ignores `.glb` replacement models. Read when a model loads. |
 | `r_md3` | 1 | no | 0 ignores `.md3` replacement models ([MD3 models](/modding/models/#md3)). Read when a model loads. |
 | `r_dewobble` | 1 | yes | 1 smooths the vertex positions of standard `.md2` / `.mdx` models with more than 20 frames in time, never more than half a step from the stored position, and averages the normals at the seams of player models. HD files are drawn as stored. 0 draws every model exactly as its file has it. Read when a model loads ([HD frames and smoothing](/modding/models/#hd-frames)). |
