@@ -210,6 +210,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Changed
 
+- A dedicated server no longer sleeps a millisecond before each frame: it reads a packet or a console line as soon as
+  it arrives and otherwise waits for its next frame, and without a socket (`noudp 1`, or before a map is loaded) it
+  waits instead of spinning, so it uses less CPU. See [Console variables](/modding/cvars/).
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
