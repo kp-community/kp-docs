@@ -23,7 +23,7 @@ Check your files with [`kpvalidate`](/modding/validate/), or read the console wi
 
 ## Syntax
 
-- One item per line. `;` can also end an item.
+- One item per line. `;` can also end an item. An item is read up to 511 characters; the rest of a longer one is dropped without a message.
 - `#` starts a comment that runs to the end of the line.
 - Words are separated by spaces or tabs. A line has at most 64 words. Keywords are not case sensitive.
 - Names (states, layers, clips) are matched without regard to case.
@@ -35,6 +35,8 @@ A bad line in the state, blend, layer, event or mute lines rejects the **whole d
 ```text
 Mod_ForName: animation declaration for X rejected: sidecar line N: REASON (the model loads without it)
 ```
+
+In the message, `N` counts items (a `;` starts a new one), not only lines. An error inside a file read by `use` names that file, as the `use` line wrote it, in place of `sidecar`.
 
 An error in a `range` line rejects the replacement model instead: `Mod_ForName: replacement for X rejected: frame mapping line N: REASON (using the original)`.
 A glTF-only or MD3-only model has no original to fall back to, so there the error stops the load.
@@ -106,8 +108,8 @@ state putaway 41 6
 use tomgun.frames
 ```
 
-`use FILE` reads another declaration at that point. `FILE` is relative to the folder of the file that names it, unless it contains a `/`. Files
-can use files up to 4 levels deep.
+`use FILE` reads another declaration at that point. `FILE` is relative to the folder of the model's own `.frames` file, even in a file that another `use` read, unless it contains a `/` or a backslash:
+then it is game-relative. A `..` in it is refused. Files can use files up to 4 levels deep.
 
 For a skeletal hand, add its own `range` lines too. A used file's `range` lines are **not** taken, only its state, blend, layer, event
 and mute lines.
@@ -273,7 +275,7 @@ put them in the file that every part uses. Positions are on the game's frame lin
   It must lie inside the model's frames (0 to below the frame count).
 - `event clip CLIP SECONDS sound NAME [volume DB]`: a time in a glTF animation clip. It is converted to a frame position at load through the `range`
   lines (only for a skeletal replacement; an original MD2 / MDX has no clips). A time that no `range` line maps is an error.
-- NAME is a sound name below `sound/`: relative, with `.wav` or `.ogg`, under 64 characters, and without `..`, a drive letter, `*` or `#`. The file must
+- NAME is a sound name below `sound/`: relative, with `.wav` or `.ogg`, under 64 characters, and without `..`, `:`, a leading slash or backslash, `*` or `#`. The file must
   exist (`sound/NAME`, or the `.ogg` beside a `.wav` name). It can have a [sound set](/modding/audio/#sound-sets) of its own: variations
   and layers come for free. `volume` is -60 to +6 dB (default 0).
 - `mute sound NAME`: while this model is your view weapon, the sound NAME **from your own player** is not played. Use it for the sounds the server

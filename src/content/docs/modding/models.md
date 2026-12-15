@@ -17,9 +17,9 @@ see [MD3 models](#md3).
 - files beside it, by a **relative** path: `"uri": "y.bin"`, `"uri": "textures/y_color.png"` (percent-encoded characters such as `%20` are
   decoded). They are read through the game's file system, so they can sit in a mod folder or a `.pak` like any other file.
 
-The file is rejected, with a message that names the path, for an absolute path, a drive letter, a scheme (`http://`), a backslash, a path that
+The file is rejected, with a message that names the path, for a `:` anywhere in the path (a drive letter, or a scheme such as `http://`), a backslash, a path that
 leaves the game folder with `..`, a file that does not exist, and an image that is not PNG or JPEG. A `.glb` can use image files by `uri` the
-same way.
+same way. A leading `/` is not an absolute path here: it is joined to the model's folder like any other.
 
 Only one of `y.glb`, `y.gltf` and `y.md3` can exist in one game folder. If two or more do, none is used and the console says which to remove.
 When they are in different game folders, the one from the higher-priority folder is used.
@@ -402,7 +402,8 @@ escapes and whitespace are fine). Keys:
 | `shading` | **material**, string | `"retail"` (default) or `"pbr"`: the material's shading ([PBR materials](#pbr)) |
 
 An unknown key in `extras.kingpin`, or a key of the wrong type, **rejects the file** with a message naming the node, mesh, primitive or material. Other
-top-level extras (anything Blender or another tool writes) are ignored.
+top-level extras (anything Blender or another tool writes) are ignored, except a key that starts with `kingpin_` and is not one of the
+deprecated flat names listed below: that rejects the file too.
 
 **Sub-object numbers** come from the first of these that exists:
 

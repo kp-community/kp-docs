@@ -184,7 +184,7 @@ beside the sound it describes, named after the sound's full name plus `.props`:
 - Sets are read when a map loads and when sound restarts. A set for a sound that is asked for by an `.ogg` name directly is `X.ogg.props`.
 
 **Syntax.** One `key = value` per line. A `#` starts a comment that runs to the end of the line. Blank lines, tabs, a UTF-8 byte order mark and Windows line
-endings are fine. Key names and the words used as values (`own`, `shuffle`) are not case sensitive. A file may have up to 256 lines and 64 KB.
+endings are fine. Key names and the words used as values (`own`, `shuffle`) are not case sensitive. A file may have up to 256 lines and 64 KB. A line is read up to 511 characters; the rest of a longer line is dropped without a message.
 
 ### Groups: `use` { #sound-sets-use }
 
@@ -288,8 +288,8 @@ Set keys (outside a block):
 | `use` | a sound name | none | This sound plays the set of that sound. It must be the only key; the target must hold a set itself. |
 | `variation` | `shuffle` / `random` / `sequence` | `shuffle` | `shuffle`: every file once per round in a random order, never the same file twice in a row (across rounds too). `random`: any file each time. `sequence`: in the order written. |
 
-Layer keys. A file without `layer NAME:` blocks is one layer. A layer key written above the first block is the default of every layer. After the first block,
-every layer key must be inside a block.
+Layer keys. A file without `layer NAME:` blocks is one layer. A layer key written above the first block is the default of every layer. A key written after a
+`layer NAME:` line belongs to that block, up to the next `layer` line or the end of the file; there is no way back to the defaults, so write them above the first block.
 
 | Key | Values | Default | Meaning |
 |---|---|---|---|
@@ -318,9 +318,8 @@ Each of these rejects the set (the validator reports the same, with the line):
 | a value out of range or of the wrong kind | `'volume': out of range: expected decibels from -60 to 6` |
 | a key written twice in one scope | `'volume' is written twice` |
 | `use` or `variation` inside a block | `'variation' is a key of the whole set` |
-| a layer key after the first block that is outside a block | `'volume' outside a block after the first 'layer' block` |
-| more than 8 layers, more than 16 files, a layer name used twice | `more than 8 layers`, `more than 16 files`, `a layer of this name is declared twice` |
-| a file name that is not a sound name (`..`, a drive, a leading slash, `*`, `?`, `#`, not `.wav` / `.ogg`, 64 characters or more) | `'x' is not a sound name` |
+| more than 8 layers, more than 16 files, a layer name used twice (case is ignored) | `more than 8 layers`, `more than 16 files`, `a layer of this name is declared twice` |
+| a file name that is not a sound name (`..`, `:`, a leading slash or backslash, `"`, `*`, `?`, `<`, `>`, `|`, `#`, a character that is not printable ASCII, not `.wav` / `.ogg`, 64 characters or more) | `'x' is not a sound name` |
 | a layer without `files` | `layer 'a' has no 'files'` |
 | a file that does not exist, or that the sound loader refuses | `sound/x.wav does not exist`, `sound/x.wav is refused by the sound loader: REASON` |
 | a file with a loop point (a WAV cue chunk) | `has a loop point: a layer file must end` |

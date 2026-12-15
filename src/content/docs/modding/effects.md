@@ -121,8 +121,8 @@ soft effects while `gl_ztrick` is set (it halves the depth range, and reverses i
 
 ## Sprite models
 
-A sprite model's `.props` (`s.sp2.props`) uses `blend`, `color`, `intensity`, `alpha` (the blend factor), `size` and `fog`.
-The renderer reads the other keys only for the effect types.
+A sprite model's `.props` (`s.sp2.props`) accepts every effect key without an error, but the sprite uses only `blend`, `color`,
+`intensity`, `alpha` (the blend factor), `size` and `fog`. The renderer reads the other keys only for the effect types.
 
 ## Examples
 
