@@ -650,6 +650,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- The server no longer ends with `MOVETYPE_PUSH with a non bsp model` when a game library makes an entity solid with a
+  model that is not a brush model of the map. The entity is left out of the collision test, and the console names it once
+  on that map.
 
 ## Earlier renderer releases { #renderer }
 
