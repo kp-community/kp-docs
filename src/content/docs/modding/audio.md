@@ -107,6 +107,7 @@ With `developer 1` and `verbose 1` the console says so when a stereo sound loads
 A file that breaks a rule is **refused when it loads**, with one console line that names the file and the problem, for example
 `sound/weapons/x.wav: rejected: truncated: the data chunk says 4410 bytes, only 162 follow`. A refused `.ogg` replacement falls back to the original;
 a refused `.wav` stays silent (as a missing one). A refused WAV is reported once until the sound is registered again (at the next map or `snd_restart`).
+A mono 8 or 16 bit file whose RIFF size is 0x80000000 or more is one of them: the original sound code reads that size as a signed number and cannot play it.
 
 ### Mixer rate { #mixer-rate }
 
