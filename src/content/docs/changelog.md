@@ -210,6 +210,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Changed
 
+- The renderer and the engine say Community Kingpin where they said kp-refgl or kp-engine: the start-up line (`ref_gl: Community Kingpin <version> (...)`), the build line and headings of the problem reports, the text of `GetRefVersion` and the product name in the files' properties. The problem report folders are named `community-kingpin-reports` in the game directory and `%LOCALAPPDATA%\community-kingpin\reports` (they were `kp-refgl-reports` and `%LOCALAPPDATA%\kp-refgl\reports`). Reports already written stay where they are, and a game that crashed in the old build is not reported once by the new one. See [Problem reports](/players/problem-reports/).
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
