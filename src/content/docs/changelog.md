@@ -606,6 +606,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - Each `vid_restart` no longer leaks about 640 KB of the renderer's memory.
 - A damaged glTF model whose animation is extremely long or endless is refused instead of getting a frame count out of
   range.
+- A skeletal glTF model with a normal map and no tangents of its own, and with vertices that no triangle uses, no longer
+  overruns a buffer when it loads.
 - At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
 - A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
 - The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.
