@@ -606,6 +606,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - Each `vid_restart` no longer leaks about 640 KB of the renderer's memory.
 - A damaged glTF model whose animation is extremely long or endless is refused instead of getting a frame count out of
   range.
+- A glTF model is refused, with a message that names the problem, when a texture coordinate is not finite, when two
+  skeletal animations have the same name in their first 31 characters (or a morph file's frame mapping line matches
+  two), or when a joint, static mesh node or emitter node has more than 64 nodes above it. Before, the coordinate was
+  set to 0, the first animation won, a static mesh node stayed where it was and a too-deep emitter was counted for the
+  model. See [Models](/modding/models/).
 - At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
 - A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
 - The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.

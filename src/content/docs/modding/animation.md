@@ -63,7 +63,10 @@ Rules:
 
 - A file has at most 1024 `range` lines. Ranges must not overlap.
 - A frame in no range plays the first clip at time 0 (for an MD3 file, MD3 frame 0).
-- Times beyond the clip are an error, as are a clip name the file does not have and frames beyond the original's frame count.
+- Times beyond the clip are an error, as are a clip name the file does not have and frames beyond the original's frame
+  count. So is a clip name that two animations match: in a skeletal file, animations that are the same in their first 31
+  characters (or in case only) are refused whether or not a line names them; in a morph file, only a line that matches
+  two.
 - The mapping is checked when the model loads. A problem rejects the replacement.
 - For a skeletal model, a `.frames` file replaces the default mapping. Without a file, frame *k* plays the first clip at *k* / 10 seconds.
   With a file that has no `range` lines (only states, for example), **every** frame is in no range and plays the first clip at time 0.
