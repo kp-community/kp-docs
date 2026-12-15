@@ -650,6 +650,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A `.frames` file of exactly 65,536 bytes was refused for a morph or MD3 model, and an over-long
+  `extras.kingpin.frames` text was ignored without a message. Every model reads up to 65,536 bytes, as documented, and
+  refuses more.
 
 ## Earlier renderer releases { #renderer }
 
