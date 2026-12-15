@@ -210,6 +210,10 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Changed
 
+- A server whose game sets a download list (a game DLL written for kpded2, [Game DLL](/modding/game-dll/#download-list))
+  sends the image names to a client that is entering the game in full packets, each as soon as the last was received, not
+  half a packet at a time with a round trip each. On a slow or lossy link the client enters sooner. The original game's
+  client and the community patch's client get the same messages as before.
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).

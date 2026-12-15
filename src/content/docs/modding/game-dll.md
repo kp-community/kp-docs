@@ -75,6 +75,8 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
 - Every client downloads these files when it connects, the 1999 one too.
 - The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,
   `allow_download_sounds`, `allow_download_maps`).
+- The image names themselves reach the client when it enters the game, after the downloads: the server sends them in full
+  packets, each as soon as the last was received, so a long list costs few round trips on a slow or lossy link.
 
 With `g_features` 0, `imageindex` is unchanged.
 
