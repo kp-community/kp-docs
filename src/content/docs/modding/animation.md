@@ -250,7 +250,7 @@ and defaults to 4, the 1999 value. At 4, arms and parts that come closer to the 
 | Animation keys | 2097152 (2^21) |
 | Joint palettes | 256 |
 
-Joints per draw are limited by the GPU, up to 128 (64 when the driver does not say). A mesh that needs more joints is split into runs at load; this is automatic.
+Joints per draw are limited by the GPU, up to 128 (64 when the driver does not say). A mesh that needs more joints is split into runs at load; this is automatic. A single triangle can use up to 12 joints (three vertices with four influences each); on a GPU that holds fewer than 12 per draw, such a triangle makes the file fail to load, with a message that names the primitive, the triangle, its joint count and the number a draw holds (a "palette").
 
 Also required: every joint is a TRS node (a joint placed by a matrix is rejected); the skin has `inverseBindMatrices`; weights
 are in 0 to 1 and sum to 1 within 1 percent; a joint index is inside the skin; keyframe times do not decrease and values are finite.

@@ -406,6 +406,10 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- A skinned glTF model with a triangle that uses more joints than one draw holds (a GPU with few vertex uniforms,
+  where a draw holds 8 to 11 joints and a triangle can use 12) is refused with a message that names the primitive, the
+  triangle and both numbers;
+  before, the triangle drew wrongly. See [Animation](/modding/animation/).
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
