@@ -357,13 +357,12 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
   MonkeyHarris's community patch.
 
-- Text a server sends to your console can no longer remove your key bindings (`unbind`, `unbindall`), start a
-  local game or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the
-  game writes (`log_file` and the other log and test file cvars and commands, `patch_create`, `patch_snapshot`), or use
-  `link` or `nextserver`. The console says what was refused, such as `unbindall can only be used locally: unbindall`,
-  and the log has a `cmd.refused` line. An alias the server defines counts as the
-  server's text when it runs. Your console, config files and command line use all of them as before. See
-  [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- Text a server sends to your console can no longer remove your key bindings (`unbind`, `unbindall`), start a local game
+  or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the game
+  writes (`log_file` and the other log and test file cvars and commands), or use `link` or `nextserver`. The console
+  says what was refused, such as `unbindall can only be used locally: unbindall`, and the log has a `cmd.refused` line.
+  An alias the server defines counts as the server's text when it runs. Your console, config files and command line use
+  all of them as before. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - A server can still bind keys, as mods do for their own commands (a CTF mod binds `9` to `use harpoon`). The console
   says `Server bound 9 to "use harpoon"`. When you press the key, the command runs as the server's text, so it can only
   do what a server is allowed to. A server's bindings are not saved to `config.cfg`, and `bindlist` marks them
@@ -403,6 +402,12 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - A damaged or cut-short cinematic (`.cin`) or demo ends with an error message instead of a fatal error.
 - A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
   areas.
+
+#### Removed
+
+- The developer commands `patch_snapshot` and `patch_create` and their cvar `patch_snapshotfile`, which listed the files
+  of the `main` folder and wrote the new, changed and missing ones to `patch.txt` and `deleted.bat`. Version control or
+  any folder comparison tool does the same job.
 
 #### Fixed
 
