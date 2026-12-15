@@ -17,7 +17,7 @@ see [MD3 models](#md3).
 - files beside it, by a **relative** path: `"uri": "y.bin"`, `"uri": "textures/y_color.png"` (percent-encoded characters such as `%20` are
   decoded). They are read through the game's file system, so they can sit in a mod folder or a `.pak` like any other file.
 
-The file is rejected, with a message that names the path, for a `:` anywhere in the path (a drive letter, or a scheme such as `http://`), a backslash, a path that
+The file is rejected, with a console message that names the path (a buffer with a scheme such as `http://` only gets "not a glTF binary (or an unsupported buffer)"), for a `:` anywhere in the path (a drive letter, or a scheme such as `http://`), a backslash, a path that
 leaves the game folder with `..`, a file that does not exist, and an image that is not PNG or JPEG. A `.glb` can use image files by `uri` the
 same way. A leading `/` is not an absolute path here: it is joined to the model's folder like any other.
 
@@ -94,10 +94,12 @@ without a `weights` channel for the node, uses the node's `weights`, else the me
 
 Other animation channels (translation, rotation, scale of nodes) are not read for a morph-target file.
 
+A frame's name is `mesh.extras.targetNames[k]` of the first mesh node, as Blender writes the shape key names, cut to 15 characters. A frame with no entry has no name.
+
 ### Geometry
 
 - Only triangle lists. `POSITION` and `NORMAL` (both vec3) are required. `TEXCOORD_0` (vec2) is used.
-- Every vertex is kept as it is (no welding). Limit: **32768 vertices** per model.
+- Every vertex is kept as it is (no welding). Limit: **32768 vertices** per model (the 2048 of an `.md2` or `.mdx` does not apply to a replacement).
 - Axes: the engine uses +X forward, +Y left, +Z up. The glTF axes are Y up. Positions are converted
   (glTF x, y, z = game x, z, -y). Units are **not** scaled: one glTF unit is one game unit. In Blender, with the exporter's
   "+Y Up" option, a model built in the game's axes imports and exports unrotated.
@@ -425,7 +427,7 @@ model's `.props` instead; see [Properties](/modding/props/#deprecated).
 
 An emitter is attached to a vertex of your mesh:
 
-1. If a node is named `emitter_<n>` (for example `emitter_0` or `emitter_0_type_102`) or has `extras.kingpin.emitter = n`, the
+1. If a node is named `emitter_<n>` followed by anything that does not start with another digit (for example `emitter_0` or `emitter_0_type_102`; `emitter_01` is entry 1, `emitter_0x` entry 0) or has `extras.kingpin.emitter = n`, the
    mesh vertex nearest to that node, in frame 0, carries the effect through every frame.
 2. Otherwise the vertex nearest to the **original's** attachment point is used.
 3. If no vertex can be found, the entry is dropped with a warning.
@@ -449,6 +451,10 @@ emitter node, when the original has no entry *n*, or when another node marks ent
 | Vertices per model | 32768 |
 | Frames | 1024 |
 | File size | 256 MB |
+| Elements in one accessor (every accessor of the file, used or not) | 16777216 (`accessor N has more than 16777216 elements`) |
+| Indices of all drawn primitives together | 3000000 (`too many indices (more than 3000000)`) |
+| External file path (buffer or image), joined to the model's folder | 63 characters, at most 64 folders |
+| Vertex data of all frames | 512 MB (`model too large (F frames x V vertices)`) |
 | Joints in a skin | 255 |
 | Influences per vertex | 4 |
 | Animation clips | 64 (more is rejected) |

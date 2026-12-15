@@ -28,7 +28,7 @@ Check your files with [`kpvalidate`](/modding/validate/), or read the console wi
 - Words are separated by spaces or tabs. A line has at most 64 words. Keywords are not case sensitive.
 - Names (states, layers, clips) are matched without regard to case.
 - An unknown keyword is an error.
-- The text may start with a UTF-8 byte order mark. The file is at most 65536 bytes.
+- The text may start with a UTF-8 byte order mark. The file is at most 65536 bytes (a glTF-only model, which has no original, takes at most 65535, and its message says so).
 
 A bad line in the state, blend, layer, event or mute lines rejects the **whole declaration** with one console line:
 
@@ -57,6 +57,8 @@ range FIRST COUNT CLIP START [END]
 | `FIRST COUNT` | game frames `FIRST` to `FIRST + COUNT - 1`. `FIRST` is 0 to 1024, `COUNT` is 1 to 1024. |
 | `CLIP` | the animation's name in the glTF file (not case sensitive, up to 31 characters); `md3` for an MD3 file |
 | `START`, `END` | seconds inside the clip |
+
+A seventh word on a `range` line is ignored without a message.
 
 Frame `FIRST + i` plays the clip at `START + (END - START) * i / (COUNT - 1)`. If `END` is missing, or is `-`, it is
 `START + (COUNT - 1) / 10`: the game's 10 Hz.
