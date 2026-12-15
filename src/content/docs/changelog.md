@@ -650,6 +650,10 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- An image that fails to load (a damaged TGA, a texture that is too big) no longer leaks the memory of its `.props` and
+  of its decoded pixels, which added up when a game asked for the same damaged file again and again.
+- With the test cvar `gl_test_specular` on, a map texture that failed to load no longer leaves the specular alpha
+  channel switched on for the images that load after it.
 
 ## Earlier renderer releases { #renderer }
 
