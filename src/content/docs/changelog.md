@@ -650,6 +650,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A skin that is not installed (a player skin, an MDX model's skin, or a pain skin such as `<skin>p1.tga`) made the next
+  texture or model skin that loaded about half as bright, for as long as the game kept it. It loads at its full brightness
+  now.
 
 ## Earlier renderer releases { #renderer }
 
