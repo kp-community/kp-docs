@@ -366,8 +366,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - A server can still bind keys, as mods do for their own commands (a CTF mod binds `9` to `use harpoon`). The console
   says `Server bound 9 to "use harpoon"`. When you press the key, the command runs as the server's text, so it can only
-  do what a server is allowed to. A server's bindings are not saved to `config.cfg`, and `bindlist` marks them
-  `(server)`. Bind the key yourself to replace one. See
+  do what a server is allowed to. A server's bindings last only while you are on that server: your own binding of the key
+  is kept aside and comes back when you leave, and `config.cfg` always holds your own bindings. `bindlist` marks a
+  server's binding `(server)`. Bind the key yourself to replace it. See
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - `exec`, `record`, `serverrecord`, `condump`, `dir`, `play` and `s_setplay` refuse a name with `..`, a `:` or a leading
   slash, so they read and write only inside the game folders. `savegame` and `loadgame` stop at `Bad savedir.` instead
@@ -406,6 +407,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- A key a server binds no longer takes your own binding of it for good: your binding comes back when you leave the server
+  or connect to another one, and `config.cfg` is written with your own bindings even when you quit while connected.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
