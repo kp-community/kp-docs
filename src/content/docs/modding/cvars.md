@@ -136,7 +136,7 @@ The audio cvars are described on the [Audio](/modding/audio/) page: [music](/mod
 | `s_models` | 1 | yes | Custom model sounds. See [Player sounds](/modding/audio/#player-sounds). |
 | `s_sets` | 1 | yes | Read [sound sets](/modding/audio/#sound-sets). 0 reads none. Takes effect at the next map or `snd_restart`. |
 
-The command `ogg play N | loop N | stop | pause | resume | info` controls the music. The original `cd` command acts on the music too. The names follow Yamagi Quake II.
+The command `ogg play N | loop N | stop | pause | resume | info` controls the music. The original `cd` command is removed. The names follow Yamagi Quake II.
 
 ## Network and frame rate
 

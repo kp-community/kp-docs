@@ -211,6 +211,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Changed
 
+- IPX networking is removed (the `noipx` variable with it): the game uses UDP over IP only. Servers and clients see no difference on the network.
+- Audio-CD playback is removed, with the `cd` command: the CD tracks a map asks for play from the Ogg files in `music/` (and only from them). The `ogg` command, `ogg_enable`, `cd_nocd` and the loop settings stay. See [Audio](/modding/audio/#music).
 - The `gl_log` variable and its `gl.log` file are removed (the log of every OpenGL call made the game very slow). `gl_debug` replaces it for driver messages; a tool such as apitrace gives a trace of the calls. See [Problem reports](/players/problem-reports/).
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and

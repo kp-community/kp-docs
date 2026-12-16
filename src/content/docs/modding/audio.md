@@ -16,7 +16,6 @@ A map (or the server) asks for **CD track N**. The game plays the first of these
 |---|---|---|
 | 1 | `music/TrackNN.ogg` | `ogg_enable 1` (the default) |
 | 2 | `music/NN.ogg` | `ogg_enable 1` |
-| 3 | the CD in the drive | as in the original |
 
 - `NN` is the track number with two digits: track 2 is `music/Track02.ogg` or `music/02.ogg`. Both names are common in Quake II ports; use either.
   Letter case does not matter.
@@ -26,7 +25,7 @@ A map (or the server) asks for **CD track N**. The game plays the first of these
   directory `TrackNN.ogg` wins.
 - **Track 0** means no music, as with the CD.
 - **Missing track:** when some `.ogg` file is installed in a `music/` folder but not the track the map asks for, the console says
-  `music: no music/Track06.ogg or music/06.ogg for CD track 6` and the game goes on to the CD (which usually plays nothing). With no `.ogg` in
+  `music: no music/Track06.ogg or music/06.ogg for CD track 6` and the music stays silent. With no `.ogg` in
   any `music/` folder the game stays silent about it, as in the original.
 - **Looping** follows the CD rules: a looping track plays `cd_loopcount` times (4), then the game switches to `cd_looptrack` (6), which loops for ever.
   The loop is gapless. If there is no file for `cd_looptrack`, the console says
@@ -53,7 +52,7 @@ Check your files with the [validator](/modding/validate/) before you ship them.
 
 | Name | Default | Archived | Meaning |
 |---|---|---|---|
-| `ogg_enable` | 1 | yes | 0: never play `.ogg` music (the CD only, as in the original). Switching it back to 1 starts the requested track again. |
+| `ogg_enable` | 1 | yes | 0: no music. Switching it back to 1 starts the requested track again. |
 | `ogg_volume` | 0.7 | yes | music volume, 0 to 1. Separate from `s_volume` (sound effects), as the CD's volume was. Values above 1 are not limited and can clip. |
 | `ogg_pausewithgame` | 0 | yes | 1: the music pauses while the game is paused |
 | `cd_loopcount` | 4 | no | (original) how many times a looping track plays before `cd_looptrack` |
@@ -61,9 +60,7 @@ Check your files with the [validator](/modding/validate/) before you ship them.
 
 The `ogg_` names are the ones Yamagi Quake II uses, so players who know that port find them.
 
-Commands: `ogg play N` (once), `ogg loop N`, `ogg stop`, `ogg pause`, `ogg resume`, `ogg info`. The original `cd` command does the same when the track has a
-file, or for `stop`, `pause`, `resume` and `info` while music is playing: `cd play 2`, `cd loop 2`, `cd stop`, `cd pause`, `cd resume`, `cd info`. `cd` exists
-only when a CD drive was found (and `cd_nocd` is 0); `ogg` always exists.
+Commands: `ogg play N` (once), `ogg loop N`, `ogg stop`, `ogg pause`, `ogg resume`, `ogg info`. The original game's `cd` command is gone: the game no longer plays audio CDs, only these files.
 
 ## Sound effects { #sounds }
 
