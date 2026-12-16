@@ -650,6 +650,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A damaged map with a face whose lightmap is wider than a lightmap page and has no height is refused when it loads, with a message that names it; before, the game wrote past the lightmap allocation table and drew some lightmap pixels wrong.
 
 ## Earlier renderer releases { #renderer }
 
