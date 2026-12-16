@@ -406,6 +406,7 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- The start-server menu draws a map list entry (`maps.lst`) whose name or title is 100 characters or more cut to fit, where it could write past the end of its buffer.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
