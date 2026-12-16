@@ -650,6 +650,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A map whose lumps do not start on 4-byte boundaries, as in some community maps, is read through an aligned copy of those
+  lumps instead of through misaligned pointers; such maps load as before.
+- The player setup menu reads a player model's `extras.txt` without a last pass on a character it did not read.
+- On a Windows dedicated server, a console line of 254 characters no longer writes one byte past a buffer when something is
+  printed while it is being typed.
 
 ## Earlier renderer releases { #renderer }
 
