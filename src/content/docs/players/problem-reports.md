@@ -78,8 +78,10 @@ The renderer line at startup (`ref_gl: kp-refgl <version> (abcdef123456, ...)`) 
   extensions were found (`...using`, `...not found`), the limits line, and any warning.
 - **Driver details.** `gl_strings` prints the driver's name, version and extensions. Lines printed only with
   `developer 1` include the OpenGL and GLSL versions and whether PBR materials are available (and, if not, why).
-- **OpenGL call log.** `gl_log 1` writes every OpenGL call to `gl.log` in the game directory. Use it only for a few
-  frames.
+- **Driver messages.** `gl_debug 1` (then `vid_restart`) writes the graphics driver's own error and warning messages to
+  the game's log, as `gl.debug` lines (`gl_debug 2` adds its minor messages). A message that repeats is written three
+  times and then counted; the totals are written when the renderer shuts down. Drivers without debug output say so on
+  the console. For a trace of every OpenGL call, use a tool such as apitrace; the game no longer has its own call log.
 - **Structured log (newer engines only).** An engine that uses the extended interface collects the renderer's messages
   in log areas (`video`, `render`, `model`, `map`, `perf`) with levels (error, warn, info, debug, trace). That engine's
   `log_file`, `log_level` and `con_loglevel` settings choose what goes to a file and to the console. Community Kingpin
