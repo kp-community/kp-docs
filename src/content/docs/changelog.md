@@ -613,6 +613,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
   particles no longer come from leftover memory.
 - A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
   the page.
+- After a map change that came while a player was still joining, the server no longer waits too long before sending a
+  lost packet of that player's joining data again.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
