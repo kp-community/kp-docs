@@ -650,6 +650,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- Joining the next map after a map change no longer waits up to a second: on about half of all map changes the client
+  acknowledged the server's `changing` message only with its one-second keep-alive, and the server waited for that.
 
 ## Earlier renderer releases { #renderer }
 
