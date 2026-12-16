@@ -16,7 +16,7 @@ the original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64
 
 #### Security
 
-Sixteen security advisories are fixed in this release; each link has the details.
+Twenty-one security advisories are fixed in this release; each link has the details.
 
 - [GHSA-whw7-wr7f-gr4g](https://github.com/kp-community/Kingpin/security/advisories/GHSA-whw7-wr7f-gr4g): Client exits with a fatal error on an empty sound name or a short cinematic file from a server.
 - [GHSA-3xwx-vx22-rqqp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3xwx-vx22-rqqp): Client downloads program libraries from a server, which the engine later loads as game code.
@@ -31,6 +31,11 @@ Sixteen security advisories are fixed in this release; each link has the details
 - [GHSA-444m-73fc-vw3r](https://github.com/kp-community/Kingpin/security/advisories/GHSA-444m-73fc-vw3r): Client: unchecked values from the server and from files.
 - [GHSA-5mr3-j447-533q](https://github.com/kp-community/Kingpin/security/advisories/GHSA-5mr3-j447-533q): CL_Setenv_f copies its arguments without a length check.
 - [GHSA-7xv4-cm5r-92qv](https://github.com/kp-community/Kingpin/security/advisories/GHSA-7xv4-cm5r-92qv): Unbounded formatting into fixed buffers in print and error functions.
+- [GHSA-2hgx-3v29-x857](https://github.com/kp-community/Kingpin/security/advisories/GHSA-2hgx-3v29-x857): Client: values from a server or a demo (areabits length, sound entity number, alias loop, menu stack).
+- [GHSA-8c77-445c-66xh](https://github.com/kp-community/Kingpin/security/advisories/GHSA-8c77-445c-66xh): Renderer: damaged maps (inline model head node, fatal map errors).
+- [GHSA-3mpj-76qf-h534](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3mpj-76qf-h534): Client: the player setup menu (extras list, folder names).
+- [GHSA-x65v-jff7-65p2](https://github.com/kp-community/Kingpin/security/advisories/GHSA-x65v-jff7-65p2): Windows server: a reply to a closed port ends a listen server.
+- [GHSA-46wv-qwc3-h9cj](https://github.com/kp-community/Kingpin/security/advisories/GHSA-46wv-qwc3-h9cj): Server: loading a saved game while a game is running.
 - [GHSA-hp2h-8h7p-c443](https://github.com/kp-community/Kingpin/security/advisories/GHSA-hp2h-8h7p-c443): Renderer: damaged maps (warped and sky face edges, leaf contents, warped face bounds, a face drawn twice in one frame).
 - [GHSA-69hr-cmx7-qmwp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-69hr-cmx7-qmwp): Client: values from a server or a demo (negative frame number, download chunk size).
 - [GHSA-v822-rmvf-6cvg](https://github.com/kp-community/Kingpin/security/advisories/GHSA-v822-rmvf-6cvg): Engine: a file of 2 GB or more is read into a block sized from a wrong length.
@@ -665,6 +670,19 @@ Sixteen security advisories are fixed in this release; each link has the details
 - A file of 2 GB or more under a name the game loads is not used, and the console says so: `WARNING: <path> is 2 GB or more, or
   its length cannot be told: it is not used`. A pak file that large is refused (`is too large and is not used`), and the start
   server menu stops with an error on a map list of that size (GHSA-v822-rmvf-6cvg).
+- A frame message with an area-bits length that does not fit, a sound message for an entity number outside the table, an alias that
+  calls itself and a ninth menu opened in a row no longer write past a buffer, read before a table, freeze the client or end the game
+  (GHSA-2hgx-3v29-x857): the connection ends with an error, an alias is expanded at most 1024 times in one pass, and the ninth menu is not
+  opened.
+- A map whose inline model has a head node that names no node or leaf, that has no vertexes, or whose lightmap cannot be placed is refused
+  when it loads (GHSA-8c77-445c-66xh); before, the renderer read memory at an address computed from the number, or the game ended with a
+  fatal error.
+- The Player Setup menu no longer reads past the list of extras when a model has a group of eight names, keeps the stored choice of an extra
+  in range and leaves out a model whose folder names do not fit (GHSA-3mpj-76qf-h534).
+- A Windows listen server no longer stops when it replies to a port that has been closed (GHSA-x65v-jff7-65p2).
+- Loading a saved game while a game is running shuts the running server down first, ends the names and values it reads from the save and
+  sets only the settings a save holds, so a save made with more clients than the running server has no longer reads past its client
+  table (GHSA-46wv-qwc3-h9cj).
 
 ## Earlier renderer releases { #renderer }
 
