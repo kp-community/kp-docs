@@ -16,7 +16,7 @@ the original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64
 
 #### Security
 
-Thirteen security advisories are fixed in this release; each link has the details.
+Sixteen security advisories are fixed in this release; each link has the details.
 
 - [GHSA-whw7-wr7f-gr4g](https://github.com/kp-community/Kingpin/security/advisories/GHSA-whw7-wr7f-gr4g): Client exits with a fatal error on an empty sound name or a short cinematic file from a server.
 - [GHSA-3xwx-vx22-rqqp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3xwx-vx22-rqqp): Client downloads program libraries from a server, which the engine later loads as game code.
@@ -31,6 +31,9 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - [GHSA-444m-73fc-vw3r](https://github.com/kp-community/Kingpin/security/advisories/GHSA-444m-73fc-vw3r): Client: unchecked values from the server and from files.
 - [GHSA-5mr3-j447-533q](https://github.com/kp-community/Kingpin/security/advisories/GHSA-5mr3-j447-533q): CL_Setenv_f copies its arguments without a length check.
 - [GHSA-7xv4-cm5r-92qv](https://github.com/kp-community/Kingpin/security/advisories/GHSA-7xv4-cm5r-92qv): Unbounded formatting into fixed buffers in print and error functions.
+- [GHSA-hp2h-8h7p-c443](https://github.com/kp-community/Kingpin/security/advisories/GHSA-hp2h-8h7p-c443): Renderer: damaged maps (warped and sky face edges, leaf contents, warped face bounds, a face drawn twice in one frame).
+- [GHSA-69hr-cmx7-qmwp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-69hr-cmx7-qmwp): Client: values from a server or a demo (negative frame number, download chunk size).
+- [GHSA-v822-rmvf-6cvg](https://github.com/kp-community/Kingpin/security/advisories/GHSA-v822-rmvf-6cvg): Engine: a file of 2 GB or more is read into a block sized from a wrong length.
 
 #### Added
 
@@ -650,6 +653,18 @@ Thirteen security advisories are fixed in this release; each link has the detail
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
+- A map with a warped face of more than 60 edges or a sky face of more than 62, a leaf of contents -1, a warped face with a vertex
+  more than 16384 units from the origin (or not a number), or a face that two nodes hold is refused when it loads, with a message
+  that names the map (GHSA-hp2h-8h7p-c443); before, the client could crash with a stack overflow or write a pointer out of bounds, or
+  stop answering for good. Two entities that use the same inline model no longer freeze the drawing of its translucent faces.
+- A negative or very large frame number from a server or a demo no longer freezes or crashes the client when a brush model has an
+  animated texture (GHSA-69hr-cmx7-qmwp). The client also leaves the server with `CL_ParseFrame: server frame N` when its frame
+  count is negative or too large for a clock in milliseconds (after about 24.8 days on one map), instead of running with a wrong clock.
+- A download chunk that is longer than the rest of its message ends the connection; before, the client wrote the memory past the message
+  into the download's file (GHSA-69hr-cmx7-qmwp).
+- A file of 2 GB or more under a name the game loads is not used, and the console says so: `WARNING: <path> is 2 GB or more, or
+  its length cannot be told: it is not used`. A pak file that large is refused (`is too large and is not used`), and the start
+  server menu stops with an error on a map list of that size (GHSA-v822-rmvf-6cvg).
 
 ## Earlier renderer releases { #renderer }
 
