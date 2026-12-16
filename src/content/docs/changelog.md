@@ -613,6 +613,8 @@ Thirteen security advisories are fixed in this release; each link has the detail
   particles no longer come from leftover memory.
 - A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
   the page.
+- The sound device (SDL) no longer lets the mixer and the audio thread use the sound buffer at the same time (the original
+  game's DirectSound device locked its buffer too); before, a map change or a long frame could leave a short click.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
