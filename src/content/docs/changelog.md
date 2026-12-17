@@ -739,6 +739,7 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - The player setup menu reads a player model's `extras.txt` without a last pass on a character it did not read.
 - On a Windows dedicated server, a console line of 254 characters no longer writes one byte past a buffer when something is
   printed while it is being typed.
+- A damaged map with a face whose lightmap is wider than a lightmap page and has no height is refused when it loads, with a message that names it; before, the game wrote past the lightmap allocation table and drew some lightmap pixels wrong.
 
 ## Earlier renderer releases { #renderer }
 
