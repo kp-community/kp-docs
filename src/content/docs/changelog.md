@@ -795,6 +795,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   `texture max size` no longer gives those settings to the next image that loads without a `.props`.
 - The error for a bad direction byte in a server message names the right function:
   "MSG_ReadDir: out of range", not "MSF_ReadDir".
+- A skin that is not installed (a player skin, an MDX model's skin, or a pain skin such as `<skin>p1.tga`) made the next
+  texture or model skin that loaded about half as bright, for as long as the game kept it. It loads at its full brightness
+  now.
 
 ## Earlier renderer releases { #renderer }
 
