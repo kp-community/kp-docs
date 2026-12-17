@@ -218,6 +218,10 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 
 #### Changed
 
+- The release builds turn on the compiler and linker defences against buffer overflows: stack checks on Windows and
+  Linux, the exception handler check (SafeSEH) on 32-bit Windows, and on Linux checked string and memory functions and
+  a read-only import table. More overflows in code that reads server messages, demos and downloads now stop the game
+  instead of being exploitable.
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
