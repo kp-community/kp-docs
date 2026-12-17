@@ -4,9 +4,7 @@ title: "Changelog"
 
 Changes for players and modders, newest first. Each item links to the page with the details where there is one.
 
-## Community Kingpin
-
-### 1.22.0 (17 December 2026)
+## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21 engine. The `version` cvar reads `1.22`; the network protocol is
 still 32, so the original game, its servers and its demos keep working. The release number appears at the bottom left of
@@ -14,7 +12,7 @@ the menus, in the output of the `version` command and in the start-up log. It sh
 the original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64-bit game library (`gamex86_64.dll`,
 `gamex86_64.so`) that is not part of the release. See [Install](/players/install/).
 
-#### Security
+### Security
 
 Twenty-three security advisories are fixed in this release; each link has the details. The last two are published together with the release.
 
@@ -42,7 +40,7 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - [GHSA-x46c-5mvp-wv47](https://github.com/kp-community/Kingpin/security/advisories/GHSA-x46c-5mvp-wv47): Client: a layout or status bar names stats and players outside their tables; the crosshair name checks both skin strings.
 - [GHSA-99gp-9p4v-jvpf](https://github.com/kp-community/Kingpin/security/advisories/GHSA-99gp-9p4v-jvpf): Client: text from a server sets cvar flags and protected cvars, runs setenv and file-writing commands, reads the player's passwords, or changes the server list file and the master.
 
-#### Added
+### Added
 
 **Models**
 
@@ -226,7 +224,7 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - Model conversion and other modding tools in [kp-tools](https://github.com/kp-community/kp-tools). See
   [Tools](/modding/tools/).
 
-#### Changed
+### Changed
 
 - The release builds turn on the compiler and linker defences against buffer overflows: stack checks on Windows and
   Linux, the exception handler check (SafeSEH) on 32-bit Windows, and on Linux checked string and memory functions and
@@ -446,7 +444,7 @@ Twenty-three security advisories are fixed in this release; each link has the de
   Community Kingpin's engine: use the `ref_gl.dll` of the same release. The renderer still runs in the original
   `kingpin.exe`. See [Install](/players/install/) and [Troubleshooting](/players/troubleshooting/#no-sound).
 
-#### Removed
+### Removed
 
 - The developer commands `patch_snapshot` and `patch_create` and their cvar `patch_snapshotfile`, which listed the files
   of the `main` folder and wrote the new, changed and missing ones to `patch.txt` and `deleted.bat`. Version control or
@@ -457,7 +455,7 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - `s_wavonly` and `s_primary`, the settings of the old Windows sound code. SDL3 chooses the sound system; the
   environment variable `SDL_AUDIO_DRIVER` (for example `directsound`) picks another.
 
-#### Fixed
+### Fixed
 
 - A game DLL that sets a status bar (`gi.configstring (CS_STATUSBAR, ...)`) of more than 1357 characters no longer ends the
   server with a `SZ_GetSpace` error: the string is refused with a console line, and the server keeps running. See
@@ -691,22 +689,3 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - A skin that is not installed (a player skin, an MDX model's skin, or a pain skin such as `<skin>p1.tga`) made the next
   texture or model skin that loaded about half as bright, for as long as the game kept it. It loads at its full brightness
   now.
-
-## Earlier renderer releases { #renderer }
-
-These versions of `ref_gl.dll` were published on their own before 1.22, newest first. Earlier versions are not listed.
-
-### 1.2.0
-
-- Problem reports: when the game crashes in the renderer or the graphics driver, or the renderer stops with an error, it writes a report folder (`report.txt`, and a minidump for a crash) in `main\kp-refgl-reports\`. `r_bugreport` makes one on demand, with an optional note. Nothing is sent anywhere: to report a problem, zip the folder and attach it. See [Problem reports](/players/problem-reports/).
-- Images are uploaded at their own size by default (`gl_pow2 0`), as with the 1.2 community patch; the game's own 2D pictures are still rescaled as before. `gl_pow2 1` gives the original behaviour. A `config.cfg` saved by an earlier version keeps `gl_pow2 1`: type `set gl_pow2 0` and then `vid_restart` to get the new default.
-- Every build names its version and commit in the start-up line, its version resource and its reports, and ships with its symbols. The same commit built with the same compiler gives the same DLL.
-- Fixes: paletted textures with an odd width upload correctly; the glTF colour note names the `intensity` cvar; the replacement-alpha warning no longer loses its last word. The [Settings](/players/settings/) and [original look](/players/original-look/) pages list the picture settings that are on by default, with their original values; the MD3 normals and the `lighting` key are corrected in the modding pages.
-
-### 1.1.2
-
-- Model lighting as the 1.2 community patch: `r_directional_lighting 2` (the new default) adds an ambient floor from the world's light, so models no longer go black on their shadow side; the view weapon is lit by its own muzzle flash (`r_gunflashlight`), over-bright light keeps its colour (`r_lightkeephue`), glowing items pulse (`r_glowpulse`). `r_directional_lighting 1` and the others at 0 give the original look.
-- Fullscreen as the community patch: an on-top window that minimises on Alt+Tab; at the desktop resolution (`vid_nativefs 1`) the display mode is never changed. The borderless mode is gone.
-- Defaults as the community patch: vertical sync off, anisotropic filtering 16x, screenshots as JPEG at 95% (`screenshot_quality 0` for PNG / TGA), `gl_round_down 0`, `gl_finish 0`. Brush entities get their lightmap pass (`r_alphalightmaps`), pictures are drawn blended (`r_picblend`).
-- Out of memory now stops the game with the size and the place that asked, instead of crashing later; hardened loaders (glTF, overlays, file lists, TGA) and several smaller fixes.
-- Extended interface: new export `DrawPicColor` (slot 38) for tinted HUD pictures such as a coloured crosshair; the original interface is unchanged. See [The renderer interface](/engine-authors/renderer-interface/).
