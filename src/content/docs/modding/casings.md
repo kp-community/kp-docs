@@ -137,4 +137,4 @@ angles at any `fov`: what you see near the gun is the same.
 | `cl_casingeject [N]` | command: N ejections now (1 to 64, default 1) from the view weapon's ejector |
 | `cl_casingseed`, `cl_casingdebug`, `cl_casinglog` | a fixed seed for the generator; one console line per ejection and impact (`cl_casingdebug 1`); the same lines appended to the file named by `cl_casinglog` |
 
-See [Console variables](/modding/cvars/) for the full list.
+See [Development cvars and commands](/modding/cvars/) for the full list.

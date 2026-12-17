@@ -242,7 +242,7 @@ start a `shot frame` layer, the layer starts once when the same frame is seen ag
 
 For a gun and two hands, export three times with the same settings (one mesh and the armature each time).
 
-**How near the eye.** A view weapon (gun and hands) is drawn with a near plane of its own, [`r_gunnear`](/modding/cvars/). It is 0.1 to 4 units
+**How near the eye.** A view weapon (gun and hands) is drawn with a near plane of its own, [`r_gunnear`](/players/settings/#models). It is 0.1 to 4 units
 and defaults to 4, the 1999 value. At 4, arms and parts that come closer to the eye than 4 units are cut open. Set a lower value, for example
 `r_gunnear 1`, to avoid that. The world always uses the 1999 near plane of 4 units.
 
@@ -326,7 +326,7 @@ the same frame as a server sound can be heard before it.
 | `cl_animlog FILE` | write these lines to `FILE` (appended) instead of the console |
 | `cl_animstats` | print the tracker's counters |
 
-See [Console variables](/modding/cvars/) for the others.
+See [Development cvars and commands](/modding/cvars/) for the others.
 
 ## Format version 1 { #format-version-1 }
 

@@ -156,7 +156,7 @@ before.
 A player's voice sounds (names that start with `*`, such as `*pain25_1.wav`) come from `sound/actors/player/<model>/`, where `<model>` is that player's model. A
 sound the model does not have there comes from `male/` or, when the model name contains "female", from `female/`. `s_models 0` skips the first step, so
 every player uses `male/` or `female/` as in the original. `s_models` is 1 by default, is archived and has the menu entry "custom model sounds".
-See [Console variables](/modding/cvars/).
+See [Settings](/players/settings/#sound).
 
 ## Sound sets { #sound-sets }
 

@@ -59,7 +59,7 @@ server.
   for an exact one.
 - **Coloured text.** On kpded2 a mod can add a colour code (1 to 7) above the print level in the byte of a print. Chat still
   plays its sound, and the line is drawn in that colour in the console, in the lines at the top of the screen and in the chat
-  lines, as in the community patch. See [Console line colours](/modding/cvars/#console-colours).
+  lines, as in the community patch. See [Console line colours](/players/settings/#console-colours).
 
 This server always runs at 10 frames a second.
 

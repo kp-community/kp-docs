@@ -28,7 +28,7 @@ move the mouse: the view looks where you turn it, starting from the view on scre
 degrees. Let go and the view goes back to the recorded one. While you hold the button the gun is not drawn, and neither
 is the flame of the flamethrower. In third person (the chase camera) the camera stays where it is and turns. It works
 in demos only, not in live play, and it does not need any setting. A demo recorded at another field of view can be
-played at yours with `cl_demofov` (see [Console variables](/modding/cvars/)).
+played at yours with `cl_demofov` (see [Settings](/players/settings/#display-and-interface)).
 
 ## The mouse wheel
 
@@ -58,7 +58,7 @@ While the demo is stopped, hold the left mouse button and move the mouse to turn
 button puts the view back on the recording. The button does nothing while the demo plays.
 
 A stopped demo also names the player under the crosshair, as in a game (see `crosshairnames` in the
-[cvar list](/modding/cvars/)), also in a demo not recorded in deathmatch. Scorch marks and the other marks that light the
+[settings](/players/settings/#display-and-interface)), also in a demo not recorded in deathmatch. Scorch marks and the other marks that light the
 map do not get darker while a demo stands still: a frame lights them once, whether you stop on it, step to it or wind back
 to it.
 

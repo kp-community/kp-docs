@@ -58,7 +58,7 @@ export default defineConfig({
             { label: 'Map overlays (draft)', slug: 'modding/environment' },
             { label: 'Online play', slug: 'modding/online' },
             { label: 'Writing a game DLL', slug: 'modding/game-dll' },
-            { label: 'Console variables', slug: 'modding/cvars' },
+            { label: 'Development cvars', slug: 'modding/cvars' },
             { label: 'The validator', slug: 'modding/validate' },
             { label: 'Tools', slug: 'modding/tools' },
             { label: 'Console messages', slug: 'modding/troubleshooting' },
