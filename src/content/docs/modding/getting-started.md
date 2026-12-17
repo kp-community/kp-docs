@@ -109,6 +109,7 @@ Most files are read when something loads, not every frame.
 | `sprites/effects.props` | at every registration, which means every map load |
 | Menu, HUD and console pictures | when next drawn after a [game change](#changing-the-game-while-it-runs), or `vid_restart`; the fonts and `pics/colormap.pcx` at `vid_restart` |
 | `r_gltf`, `r_md3`, `r_dewobble`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
+| `r_async` | the next image that is asked for |
 | `s_reverb` | at once |
 
 When in doubt, type `vid_restart`. It reloads every image and model; the sounds that are playing go on. If a map still looks unchanged, check the console

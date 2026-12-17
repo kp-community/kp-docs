@@ -70,6 +70,21 @@ stock textures, as the community patch does not either.
 Texture size does not change anything on the network.
 :::
 
+## Loading images in the background { #r-async }
+
+With `r_async 1` (the default, as in MonkeyHarris's community patch) the renderer decodes the `.tga` images the game asks for
+on a second thread, from the first frame on and in the menus too: a player's or an actor's skin, the images of a model's
+materials, sprite frames, and effect, environment and sky images. A joining player, or a new model in the menu, no longer
+stalls the frame while a large `hires/` TGA, PNG or JPEG is decoded. Until the thread has finished and the next frame has
+uploaded the image, a model or sprite that uses it is drawn with the missing-texture picture, and then it shows its own.
+
+Still loaded at once: the pictures of the menus, the HUD and the console, everything a map registers while it loads (the
+loading screen waits for it), and a file the loader cannot take (one that is missing, or that is damaged: the game then
+reports it as it always did). Up to 16 images can wait; a further request loads at once. A change of `r_async` applies to
+the next image that is asked for. `r_async 0` loads every image in the frame that asks for it, as the original game does.
+`r_async` is saved to `config.cfg`. The renderer reads the files through the game's own file functions and the thread
+only decodes them, so this works with the original `kingpin.exe` too.
+
 ## Crosshair pictures { #crosshairs }
 
 The `crosshair` cvar picks the picture `pics/ch<n>.pcx`, where `<n>` is its value. The original game ships 1 to 3. A mod

@@ -73,6 +73,11 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 
 **Textures and effects**
 
+- Images load on a second thread (`r_async`, on by default, as in MonkeyHarris's community patch): the `.tga` images of skins,
+  model materials, sprites, effects and the sky are decoded in the background from the first frame, so a joining player or a
+  new model no longer stalls the game while a large `hires/` image loads. A model whose image is still loading is drawn with
+  the missing-texture picture until it is ready. `r_async 0` loads each image in the frame that asks for it, as the original
+  game does. See [Loading images in the background](/modding/textures/#r-async).
 - PNG and JPEG textures beside the originals, uploaded at their own size, up to 4096 pixels a side (`gl_maxtexsize`),
   as the community patch does (`gl_pow2 1` rescales to a power of two as the original); and the `hires/` folder. Very large maps can run out of memory in the 32-bit engine; 4096 or smaller is recommended. See
   [Textures](/modding/textures/) and [Texture sizes](/modding/textures/#sizes).
