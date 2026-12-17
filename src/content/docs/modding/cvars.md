@@ -158,7 +158,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `rate` | 25000 | no | Network rate. The original default was 4000. |
 | `download_main` | 1 | yes | `maps/`, `textures/`, `env/` and `sound/` downloads go to `main`, not to the mod directory (`players/` and `models/actors/` always do). |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
-| `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
+| `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. A dedicated server does not use it: it waits for a packet, a console line or its next frame. |
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
 | `allow_download_players` | 1 | yes | On a client, 0 stops it asking for `players/` files and `.tga` files under `actors/` ("download skins" in player setup): its only download switch. On a server, 0 refuses `players/` files. |
 | `allow_download`, `allow_download_models`, `allow_download_sounds`, `allow_download_maps` | 1 | no | **Server settings**: what a server offers (nothing, `models/`, `sound/`, `maps/`). A client does not look at them, so `allow_download 0` does not stop your client downloading. See [Online play](/modding/online/#download-switches). |

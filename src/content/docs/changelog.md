@@ -240,6 +240,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   instead of half packets, each as soon as the player's game has received the last, so a join takes about half as many
   round trips. The original game's client joins faster too.
 - The renderer and the engine say Community Kingpin where they said kp-refgl or kp-engine: the start-up line (`ref_gl: Community Kingpin <version> (...)`), the build line and headings of the problem reports, the text of `GetRefVersion` and the product name in the files' properties. The problem report folders are named `community-kingpin-reports` in the game directory and `%LOCALAPPDATA%\community-kingpin\reports` (they were `kp-refgl-reports` and `%LOCALAPPDATA%\kp-refgl\reports`). Reports already written stay where they are, and a game that crashed in the old build is not reported once by the new one. See [Problem reports](/players/problem-reports/).
+- A dedicated server no longer sleeps a millisecond before each frame: it reads a packet or a console line as soon as
+  it arrives and otherwise waits for its next frame, and without a socket (`noudp 1`, or before a map is loaded) it
+  waits instead of spinning, so it uses less CPU. See [Console variables](/modding/cvars/).
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
