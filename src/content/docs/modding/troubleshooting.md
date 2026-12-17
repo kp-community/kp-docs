@@ -103,6 +103,7 @@ goes on.
 
 | Message | Meaning and fix |
 |---|---|
+| The game still downloads files after `allow_download 0` | on a client only `allow_download_players` ("download skins") has an effect; `allow_download` and the others are server settings (see [What turns downloads off](/modding/online/#download-switches)). |
 | `Refusing to download FILE: the game does not download a file of that name or type` | the server named a file the client does not download (see [which files](/modding/online/#what-the-client-downloads)). |
 | `PAK: N of M files ignored (not a type the game downloads)` | a downloaded `.pak` holds other types of file; only the downloadable types in it are used. |
 | `could not write FILE.dl: the downloaded pak is not kept` | the game folder could not be written to. Check the folder's permissions and disk space. |

@@ -159,6 +159,8 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
 | `cl_serverlist` | `servers.txt` | no | File in the base directory whose servers (GameSpy query ports) the Join Server menu queries and lists. See [Online play](/modding/online/#servers-txt). Empty is off. |
+| `allow_download_players` | 1 | yes | On a client, 0 stops it asking for `players/` files and `.tga` files under `actors/` ("download skins" in player setup): its only download switch. On a server, 0 refuses `players/` files. |
+| `allow_download`, `allow_download_models`, `allow_download_sounds`, `allow_download_maps` | 1 | no | **Server settings**: what a server offers (nothing, `models/`, `sound/`, `maps/`). A client does not look at them, so `allow_download 0` does not stop your client downloading. See [Online play](/modding/online/#download-switches). |
 | `max_download_rate` | 0 | yes | The most bytes per second to download. 0 is no limit of your own. See [Online play](/modding/online/#fast-downloads). |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
 | `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads. 0 uses the original kind. See [Online play](/modding/online/#kpded2). |
