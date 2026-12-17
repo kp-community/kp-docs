@@ -6,7 +6,7 @@ Changes for players and modders, newest first. Each item links to the page with 
 
 ## Community Kingpin
 
-### 1.22 (upcoming)
+### 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21 engine. The `version` cvar reads `1.22`; the network protocol is
 still 32, so the original game, its servers and its demos keep working. The release number appears at the bottom left of
