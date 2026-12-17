@@ -722,6 +722,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A `.frames` file of exactly 65,536 bytes was refused for a morph or MD3 model, and an over-long
   `extras.kingpin.frames` text was ignored without a message. Every model reads up to 65,536 bytes, as documented, and
   refuses more.
+- The server no longer ends with `MOVETYPE_PUSH with a non bsp model` when a game library makes an entity solid with a
+  model that is not a brush model of the map. The entity is left out of the collision test, and the console names it once
+  on that map.
 
 ## Earlier renderer releases { #renderer }
 
