@@ -16,7 +16,7 @@ the original game's `gamex86.dll`; Windows x64 and Linux x86-64, which need a 64
 
 #### Security
 
-Twenty-one security advisories are fixed in this release; each link has the details.
+Twenty-three security advisories are fixed in this release; each link has the details. The last two are published together with the release.
 
 - [GHSA-whw7-wr7f-gr4g](https://github.com/kp-community/Kingpin/security/advisories/GHSA-whw7-wr7f-gr4g): Client exits with a fatal error on an empty sound name or a short cinematic file from a server.
 - [GHSA-3xwx-vx22-rqqp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-3xwx-vx22-rqqp): Client downloads program libraries from a server, which the engine later loads as game code.
@@ -39,6 +39,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - [GHSA-hp2h-8h7p-c443](https://github.com/kp-community/Kingpin/security/advisories/GHSA-hp2h-8h7p-c443): Renderer: damaged maps (warped and sky face edges, leaf contents, warped face bounds, a face drawn twice in one frame).
 - [GHSA-69hr-cmx7-qmwp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-69hr-cmx7-qmwp): Client: values from a server or a demo (negative frame number, download chunk size).
 - [GHSA-v822-rmvf-6cvg](https://github.com/kp-community/Kingpin/security/advisories/GHSA-v822-rmvf-6cvg): Engine: a file of 2 GB or more is read into a block sized from a wrong length.
+- [GHSA-x46c-5mvp-wv47](https://github.com/kp-community/Kingpin/security/advisories/GHSA-x46c-5mvp-wv47): Client: a layout or status bar names stats and players outside their tables; the crosshair name checks both skin strings.
+- [GHSA-99gp-9p4v-jvpf](https://github.com/kp-community/Kingpin/security/advisories/GHSA-99gp-9p4v-jvpf): Client: text from a server sets cvar flags and protected cvars, runs setenv and file-writing commands, reads the player's passwords, or changes the server list file and the master.
 
 #### Added
 
@@ -235,9 +237,6 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   half a packet at a time with a round trip each. On a slow or lossy link the client enters sooner. The original game's
   client gets the same messages as before; a client that asks for compressed packets (the community patch's and this
   project's) gets them compressed.
-- IPX networking is removed (the `noipx` variable with it): the game uses UDP over IP only. Servers and clients see no difference on the network.
-- Audio-CD playback is removed, with the `cd` command: the CD tracks a map asks for play from the Ogg files in `music/` (and only from them). The `ogg` command, `ogg_enable`, `cd_nocd` and the loop settings stay. See [Audio](/modding/audio/#music).
-- The `gl_log` variable and its `gl.log` file are removed (the log of every OpenGL call made the game very slow). `gl_debug` replaces it for driver messages; a tool such as apitrace gives a trace of the calls. See [Problem reports](/players/problem-reports/).
 - Joining a server is faster: the server sends a joining player the map's settings and entities in full packets
   instead of half packets, each as soon as the player's game has received the last, so a join takes about half as many
   round trips. The original game's client joins faster too.
@@ -391,7 +390,6 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - `vid_restart` no longer stops the sounds that are playing, as in MonkeyHarris's community patch.
 - With `s_focus 1` (the default) the sound is muted, not stopped, while the window is not active, so it is in step when you come back. As in
   MonkeyHarris's community patch.
-
 - Text a server sends to your console can no longer remove your key bindings (`unbind`, `unbindall`), start a local game
   or demo (`map`, `gamemap`, `demomap`), choose the renderer library (`gl_driver`, `vid_ref`), name a file the game
   writes (`log_file` and the other log and test file cvars and commands), or use `link` or `nextserver`. The console
@@ -439,18 +437,27 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
   areas.
 - While a demo plays, only the demo's `play` commands and the `precache` that starts it run. Any other command in a demo (a bind, a cvar, `exec`, `connect`, `demomap`) is dropped, as in MonkeyHarris's community patch: a demo file can come from anyone. Live play is as before.
-
-#### Removed
-
-- The developer commands `patch_snapshot` and `patch_create` and their cvar `patch_snapshotfile`, which listed the files
-  of the `main` folder and wrote the new, changed and missing ones to `patch.txt` and `deleted.bat`. Version control or
-  any folder comparison tool does the same job.
 - A server sends the spawn data of a joining client compressed when the client announced `cmp=1` (our client and the community
   patch's do), so joining takes about half the packets and time; the original game's client gets it as before. `sv_compress 0`
   turns it off. See [Console variables](/modding/cvars/).
 - When a packet of the data a joining client is sent is lost, the server sends it again after the client's round trip and a
   short margin instead of after a full second, so the original game's client joins sooner over a lossy connection. Nothing
   changes when no packet is lost.
+- On Windows the game window, the keyboard, the mouse and the sound come from SDL3, as on Linux. `SDL3.dll` and its
+  licence are in the release zip and go beside `kingpin.exe`. The original 1.21 `ref_gl.dll` no longer runs in
+  Community Kingpin's engine: use the `ref_gl.dll` of the same release. The renderer still runs in the original
+  `kingpin.exe`. See [Install](/players/install/) and [Troubleshooting](/players/troubleshooting/#no-sound).
+
+#### Removed
+
+- The developer commands `patch_snapshot` and `patch_create` and their cvar `patch_snapshotfile`, which listed the files
+  of the `main` folder and wrote the new, changed and missing ones to `patch.txt` and `deleted.bat`. Version control or
+  any folder comparison tool does the same job.
+- IPX networking is removed (the `noipx` variable with it): the game uses UDP over IP only. Servers and clients see no difference on the network.
+- Audio-CD playback is removed, with the `cd` command: the CD tracks a map asks for play from the Ogg files in `music/` (and only from them). The `ogg` command, `ogg_enable`, `cd_nocd` and the loop settings stay. See [Audio](/modding/audio/#music).
+- The `gl_log` variable and its `gl.log` file are removed (the log of every OpenGL call made the game very slow). `gl_debug` replaces it for driver messages; a tool such as apitrace gives a trace of the calls. See [Problem reports](/players/problem-reports/).
+- `s_wavonly` and `s_primary`, the settings of the old Windows sound code. SDL3 chooses the sound system; the
+  environment variable `SDL_AUDIO_DRIVER` (for example `directsound`) picks another.
 
 #### Fixed
 
@@ -461,26 +468,13 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - With `+set in_initmouse 0` (no mouse), losing the window's focus no longer marks the mouse as in use. On Windows the cursor was pulled to the top-left corner of the screen while the window was in the background.
 - The Join Server menu no longer stops while the game looks up host names from the master server's list. The list is addresses with query ports: only IPv4 addresses with a port are used, and any other entry is skipped with a line in the console. See [Online play](/modding/online/#master).
 - A master server greeting that arrives in two parts is answered correctly, and a slow greeting is given 6 seconds in all (it was 6 seconds for each part).
-- An address of 64 to 71 characters in the master server's list is skipped; it was written past the end of its entry.
 - A zero byte in the master server's list no longer makes the game wait for the rest of its 12 seconds.
-- The console lines about the master server and the saved `servers.txt` name the master that was asked.
 - A skinned glTF model with a triangle that uses more joints than one draw holds (a GPU with few vertex uniforms,
   where a draw holds 8 to 11 joints and a triangle can use 12) is refused with a message that names the primitive, the
   triangle and both numbers;
   before, the triangle drew wrongly. See [Animation](/modding/animation/).
-- A `.props` line with the wrong number of values now says how many its key takes: `expected two numbers` for `frames`, `expected ten numbers` for `ramp` (it said "three" for both).
-- The `.frames` message for a bad `volume` now says what is wrong and quotes the value, instead of naming the word `volume`; a `while` list with an unknown state now says `unknown state 'NAME'`, as a `hold` list does.
-- A mono 8 or 16 bit WAV whose RIFF size is 0x80000000 or more is refused once, with a line that names the file and the reason, instead of two lines without the name ("Missing RIFF/WAVE chunks", "is a stereo sample") on every play.
-- `patch_snapshot` and `patch_create` work on Linux too, and write the same files as on Windows. Before, they only said
-  that they were available on Windows.
-
-#### Fixed
-
-- `patch_snapshot` writes the checksum 0 for a file it cannot read; it wrote the previous file's checksum. On Windows it
-  no longer leaves a search handle open for each file it lists.
 - A key a server binds no longer takes your own binding of it for good: your binding comes back when you leave the server
   or connect to another one, and `config.cfg` is written with your own bindings even when you quit while connected.
-- The start-server menu draws a map list entry (`maps.lst`) whose name or title is 100 characters or more cut to fit, where it could write past the end of its buffer.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - The Start Server menu offers every map of `maps.lst` and `teammaps.lst`: a list saved with Unix line endings no longer shows only its first map, and a line written all in capital letters is no longer left out.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
@@ -687,8 +681,6 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   two), or when a joint, static mesh node or emitter node has more than 64 nodes above it. Before, the coordinate was
   set to 0, the first animation won, a static mesh node stayed where it was and a too-deep emitter was counted for the
   model. See [Models](/modding/models/).
-- A skeletal glTF model with a normal map and no tangents of its own, and with vertices that no triangle uses, no longer
-  overruns a buffer when it loads.
 - At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
 - A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
 - The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.
@@ -696,13 +688,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   particles no longer come from leftover memory.
 - A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
   the page.
-- A map with an overlay whose faces, texinfo or models lump is not inside the file is refused with the usual "funny lump
-  size" message, as without an overlay; before, the overlay read from outside the file while the map loaded and the game
-  could crash.
 - The sound device (SDL) no longer lets the mixer and the audio thread use the sound buffer at the same time (the original
   game's DirectSound device locked its buffer too); before, a map change or a long frame could leave a short click.
-- After a map change that came while a player was still joining, the server no longer waits too long before sending a
-  lost packet of that player's joining data again.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
@@ -740,63 +727,19 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - In a game that is not deathmatch on a listen server, players on other machines get the configstrings one by one, as in
   deathmatch.
 - A server that sends an empty game directory no longer undoes a game change the host made for the next map.
-- A map with a warped face of more than 60 edges or a sky face of more than 62, a leaf of contents -1, a warped face with a vertex
-  more than 16384 units from the origin (or not a number), or a face that two nodes hold is refused when it loads, with a message
-  that names the map (GHSA-hp2h-8h7p-c443); before, the client could crash with a stack overflow or write a pointer out of bounds, or
-  stop answering for good. Two entities that use the same inline model no longer freeze the drawing of its translucent faces.
-- A negative or very large frame number from a server or a demo no longer freezes or crashes the client when a brush model has an
-  animated texture (GHSA-69hr-cmx7-qmwp). The client also leaves the server with `CL_ParseFrame: server frame N` when its frame
-  count is negative or too large for a clock in milliseconds (after about 24.8 days on one map), instead of running with a wrong clock.
-- A download chunk that is longer than the rest of its message ends the connection; before, the client wrote the memory past the message
-  into the download's file (GHSA-69hr-cmx7-qmwp).
-- A file of 2 GB or more under a name the game loads is not used, and the console says so: `WARNING: <path> is 2 GB or more, or
-  its length cannot be told: it is not used`. A pak file that large is refused (`is too large and is not used`), and the start
-  server menu stops with an error on a map list of that size (GHSA-v822-rmvf-6cvg).
-- A frame message with an area-bits length that does not fit, a sound message for an entity number outside the table, an alias that
-  calls itself and a ninth menu opened in a row no longer write past a buffer, read before a table, freeze the client or end the game
-  (GHSA-2hgx-3v29-x857): the connection ends with an error, an alias is expanded at most 1024 times in one pass, and the ninth menu is not
-  opened.
-- A map whose inline model has a head node that names no node or leaf, that has no vertexes, or whose lightmap cannot be placed is refused
-  when it loads (GHSA-8c77-445c-66xh); before, the renderer read memory at an address computed from the number, or the game ended with a
-  fatal error.
-- The Player Setup menu no longer reads past the list of extras when a model has a group of eight names, keeps the stored choice of an extra
-  in range and leaves out a model whose folder names do not fit (GHSA-3mpj-76qf-h534).
-- A Windows listen server no longer stops when it replies to a port that has been closed (GHSA-x65v-jff7-65p2).
-- Loading a saved game while a game is running shuts the running server down first, ends the names and values it reads from the save and
-  sets only the settings a save holds, so a save made with more clients than the running server has no longer reads past its client
-  table (GHSA-46wv-qwc3-h9cj).
 - Joining the next map after a map change no longer waits up to a second: on about half of all map changes the client
   acknowledged the server's `changing` message only with its one-second keep-alive, and the server waited for that.
 - A server that is asked for a challenge again by an address that already has one counts the entry as used just now.
   When the challenge table was full, an address that kept asking (for example one of several players behind one router)
   could still be dropped as if it had been idle, and its connection then failed.
-- On Linux, listing a folder whose path has 128 characters or more (with `dir` and a long folder name, or the player
-  model and skin lists with a long model folder name) wrote past the end of a buffer. Such a folder is refused and lists
-  no files, as on Windows.
 - A `.frames` file of exactly 65,536 bytes was refused for a morph or MD3 model, and an over-long
   `extras.kingpin.frames` text was ignored without a message. Every model reads up to 65,536 bytes, as documented, and
   refuses more.
 - The server no longer ends with `MOVETYPE_PUSH with a non bsp model` when a game library makes an entity solid with a
   model that is not a brush model of the map. The entity is left out of the collision test, and the console names it once
   on that map.
-- An image that fails to load (a damaged TGA, a texture that is too big) no longer leaks the memory of its `.props` and
-  of its decoded pixels, which added up when a game asked for the same damaged file again and again.
-- With the test cvar `gl_test_specular` on, a map texture that failed to load no longer leaves the specular alpha
-  channel switched on for the images that load after it.
-- A crash report on Linux can no longer hang or be lost when the crash is inside the C library, or while another thread
-  is in it. The part of the game that writes the report no longer calls the C library's text formatting, character tests
-  or mutex functions, which are not safe to call from a crash handler. The report and the log have the same text as
-  before.
-- A map whose lumps do not start on 4-byte boundaries, as in some community maps, is read through an aligned copy of those
-  lumps instead of through misaligned pointers; such maps load as before.
-- The player setup menu reads a player model's `extras.txt` without a last pass on a character it did not read.
-- On a Windows dedicated server, a console line of 254 characters no longer writes one byte past a buffer when something is
-  printed while it is being typed.
-- A damaged map with a face whose lightmap is wider than a lightmap page and has no height is refused when it loads, with a message that names it; before, the game wrote past the lightmap allocation table and drew some lightmap pixels wrong.
 - An image that failed to load (a damaged TGA, a texture that is too big) with a `.props` that sets `texture scale` or
   `texture max size` no longer gives those settings to the next image that loads without a `.props`.
-- The error for a bad direction byte in a server message names the right function:
-  "MSG_ReadDir: out of range", not "MSF_ReadDir".
 - A skin that is not installed (a player skin, an MDX model's skin, or a pain skin such as `<skin>p1.tga`) made the next
   texture or model skin that loaded about half as bright, for as long as the game kept it. It loads at its full brightness
   now.
