@@ -436,6 +436,11 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   [Game DLL](/modding/game-dll/#layout-tokens).
 - A download (a map, model, sound or pak) no longer waits for ever when the datagram with the file's last piece is lost on the way to you. The server freed the file as soon as it had sent that piece, so it could not send it again when asked; it now keeps the file until you start another download, enter the game or leave.
 - With `+set in_initmouse 0` (no mouse), losing the window's focus no longer marks the mouse as in use. On Windows the cursor was pulled to the top-left corner of the screen while the window was in the background.
+- The Join Server menu no longer stops while the game looks up host names from the master server's list. The list is addresses with query ports: only IPv4 addresses with a port are used, and any other entry is skipped with a line in the console. See [Online play](/modding/online/#master).
+- A master server greeting that arrives in two parts is answered correctly, and a slow greeting is given 6 seconds in all (it was 6 seconds for each part).
+- An address of 64 to 71 characters in the master server's list is skipped; it was written past the end of its entry.
+- A zero byte in the master server's list no longer makes the game wait for the rest of its 12 seconds.
+- The console lines about the master server and the saved `servers.txt` name the master that was asked.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - The Start Server menu offers every map of `maps.lst` and `teammaps.lst`: a list saved with Unix line endings no longer shows only its first map, and a line written all in capital letters is no longer left out.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
