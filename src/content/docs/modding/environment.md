@@ -1,5 +1,6 @@
 ---
 title: "Map overlays (draft format)"
+description: "Map overlays: a glTF scene that redraws the look of a map while the BSP keeps collision and gameplay. A draft format."
 ---
 
 :::caution[Draft format]

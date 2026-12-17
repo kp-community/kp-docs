@@ -1,5 +1,6 @@
 ---
 title: "Models (glTF and MD3)"
+description: "glTF 2.0 and MD3 models as replacements or new models: what is read, PBR materials, limits and the Blender export."
 ---
 
 The engine loads glTF 2.0 files, binary (`.glb`) or JSON (`.gltf` with its `.bin` and image files), as **replacements** for `.mdx`

@@ -1,5 +1,6 @@
 ---
 title: "Getting started"
+description: "What every modding page assumes: game directories, where files go, reloading, the command line and the console messages."
 ---
 
 This page covers what every modding page assumes: where your files go, when the game reads them again, the command

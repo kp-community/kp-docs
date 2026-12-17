@@ -1,5 +1,6 @@
 ---
 title: "Animation (`.frames`)"
+description: "The .frames file: mapping game frames to clips, states, blends, layers and sound events for a model."
 ---
 
 The server sends model frame numbers at 10 Hz. The game DLL decides which frame plays, for example "draw is 0 to 3".

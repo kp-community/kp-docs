@@ -1,5 +1,6 @@
 ---
 title: "Casings (`.eject`)"
+description: "The .eject file: shell casings thrown from the view weapon, their physics and their sounds."
 ---
 
 A weapon can throw a spent casing out of its ejection port on every shot, each one a little different. The direction, the speed and the spin of every casing are

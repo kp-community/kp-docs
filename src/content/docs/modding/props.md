@@ -1,5 +1,6 @@
 ---
 title: "Properties (`.props`)"
+description: "The .props file: the keys that set how a model, a material or an image is drawn."
 ---
 
 A `.props` file changes how the renderer draws one model, one image or one effect. Every setting is a **property** with a

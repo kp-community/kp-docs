@@ -1,5 +1,6 @@
 ---
 title: "Writing a game DLL"
+description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, the railgun's colour, layout tokens, and who owns saved games."
 ---
 
 A game DLL (a server mod) can send a few things that Community Kingpin understands and the 1999 client does not: the extensions

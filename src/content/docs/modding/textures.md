@@ -1,5 +1,6 @@
 ---
 title: "Textures"
+description: "Image formats and sizes, loading in the background, colour handling, clarity and the keys of a texture's .props."
 ---
 
 This page covers every image the game draws: world textures, model skins, sprites, sky boxes, HUD and menu pictures.

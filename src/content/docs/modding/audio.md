@@ -1,5 +1,6 @@
 ---
 title: "Audio"
+description: "Music from Ogg Vorbis files, the sound formats the game plays, the room reverb, player sounds and sound sets."
 ---
 
 Community Kingpin plays music from Ogg Vorbis files instead of the CD. It plays sound effects in stereo, at any sample rate, from 24-bit, float and Ogg Vorbis

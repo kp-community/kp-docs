@@ -1,5 +1,6 @@
 ---
 title: "Effects (`sprites/effects.props`)"
+description: "The keys of sprites/effects.props, which change the game's sprites, particles, beams and muzzle flash."
 ---
 
 Effects are the game's sprites: fire, smoke, explosions, light flares, bullet impacts, rain, beams and the muzzle flash.
