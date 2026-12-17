@@ -418,6 +418,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 
 #### Fixed
 
+- A game DLL that sets a status bar (`gi.configstring (CS_STATUSBAR, ...)`) of more than 1357 characters no longer ends the
+  server with a `SZ_GetSpace` error: the string is refused with a console line, and the server keeps running. See
+  [Game DLL](/modding/game-dll/#layout-tokens).
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".

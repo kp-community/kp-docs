@@ -108,3 +108,8 @@ as tokens it does not know.
 | `pic` | `stat` | Draws the picture the stat `stat` (8 to 31) holds, at the current x and y, at the `pica` alpha. Nothing is drawn if the stat holds no picture. The 1999 client ignores `pic`. |
 
 The stats and the positions are those of the 1999 layouts: x and y come from `xl`, `xr`, `xv`, `xm` and `yt`, `yb`, `yv`.
+
+The status bar string (`gi.configstring (CS_STATUSBAR, ...)`) goes to every client in one message, so it can be at most 1357
+characters. A longer one is refused with a console line, `WARNING: configstring 7 of N characters not set`, and the string
+the game set before stays (none at the start of a level, so no status bar is drawn); before, the server ended with a
+`SZ_GetSpace` error. The status bars of the original game are well under the limit.
