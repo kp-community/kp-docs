@@ -3,7 +3,7 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-Community Kingpin uses the extended interface described here. The renderer still exposes the original `GetRefAPI`; running it in the original `kingpin.exe` 1.21 is not supported.
+Community Kingpin ships `kingpin.exe` and `ref_gl.dll` together, and they talk through the extended interface described here. The renderer still exposes the original `GetRefAPI`, but running it in the original `kingpin.exe` 1.21 is not supported for players.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
@@ -389,7 +389,7 @@ SDL3 is loaded in the process, that its video is started before `Init`, and that
 - Without the bit, or through `GetRefAPI`, a Windows renderer makes its own Win32 window from `Init`'s arguments, as the
   original renderer does.
 - An engine that needs an SDL3 window refuses a renderer that has no `GetRefAPIEx`, declines it, or leaves
-  `REFEX_REF_SDL` clear. Renderers 1.0 to 1.2 never set it.
+  `REFEX_REF_SDL` clear.
 
 ## Detecting the renderer
 
@@ -526,7 +526,7 @@ In a retail-loaded renderer every extended slot is NULL, so the same code works 
 
 ## What each host gets
 
-The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; Community Kingpin is an extended host.
+The same features seen from the interface. A retail host is an engine that knows only `GetRefAPI`, as the original `kingpin.exe` 1.21 does; Community Kingpin is an extended host.
 
 | Feature | Retail host (`GetRefAPI`) | Extended host (`GetRefAPIEx`) |
 |---|---|---|
