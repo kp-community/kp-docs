@@ -92,6 +92,8 @@ goes on.
 | Message | Meaning and fix |
 |---|---|
 | `MOD_LoadBmodel: ... in maps/NAME.bsp` (for example `bad plane number`, `funny lump size`, `the nodes of ... are not a tree`), `Map ...` (for example `Map node N has a bad child`, `Map has a funny visibility lump`), `Bad surface extents of face N in ...`, `... is shorter than a map's header` | the map file is damaged or cut short: a part of it lies outside the file, or a number in it points past what the map holds. Get or compile the map again. |
+| `GL_SubdivideSurface: a warped face has N edges in maps/NAME.bsp (at most 60)`, `a vertex of a warped face is out of range`, `Mod_LoadLeafs: bad contents of leaf N in maps/NAME.bsp`, `MOD_LoadBmodel: face N of maps/NAME.bsp belongs to more than one node` | the map file is damaged and is refused on purpose. Get or compile the map again. |
+| `WARNING: PATH is 2 GB or more, or its length cannot be told: it is not used` | a file in the game's folders is too large to be read; the game goes on as if it were not there. A `.pak` that large is refused with `is too large and is not used`. |
 | `Corrupt tga file NAME`, `LoadTGA: bad image size WxH in NAME` | the TGA picture is damaged, or larger than 8192 pixels on a side. A damaged player skin part is removed so that it is downloaded again. |
 | `PCX file NAME was malformed` | the PCX picture is damaged or cut short. It is not shown. |
 | `NAME is shorter than a sprite's header`, `NAME is shorter than its N frames`, `NAME has no frames` | the `.sp2` sprite is damaged. A sprite has 1 to 32 frames. A frame whose picture is missing is not drawn. |
@@ -103,7 +105,6 @@ goes on.
 
 | Message | Meaning and fix |
 |---|---|
-| The game still downloads files after `allow_download 0` | on a client only `allow_download_players` ("download skins") has an effect; `allow_download` and the others are server settings (see [Playing online](/players/online/#downloads)). |
 | `Refusing to download FILE: the game does not download a file of that name or type` | the server named a file the client does not download (see [which files](/modding/online/#what-the-client-downloads)). |
 | `PAK: N of M files ignored (not a type the game downloads)` | a downloaded `.pak` holds other types of file; only the downloadable types in it are used. |
 | `could not write FILE.dl: the downloaded pak is not kept` | the game folder could not be written to. Check the folder's permissions and disk space. |
@@ -121,12 +122,10 @@ goes on.
 
 ## Start-up
 
+Messages about the graphics driver, `ref_gl.dll`, SDL3 and sound are on the players' [Troubleshooting](/players/troubleshooting/) page.
+
 | Message | Meaning and fix |
 |---|---|
-| `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | the game quits. Install your graphics card maker's driver (see [Troubleshooting](/players/troubleshooting/#the-game-quits-at-startup-with-opengl-21-with-glsl-120-is-required)). |
-| `NAME has only the original renderer interface. This engine needs the renderer it was shipped with (one that makes its window with SDL3): install the ref_gl of the same package.` (also `declined the extended interface`, `does not make its window with SDL3`) | the game quits. The `ref_gl.dll` in the game folder is not the one that came with this `kingpin.exe`. Extract the whole release again: the two files belong together. |
-| `SDL3 video could not start: ...` | the game quits. SDL3 found no display it can use; the text after the colon is SDL's reason. |
-| `SDL audio: ...` | no sound this time; the text is SDL's reason. See [Troubleshooting: No sound](/players/troubleshooting/#no-sound). |
 | `basedir is too long: "..." has N characters, the limit is M` (also `cddir`, `game directory path`) | the engine keeps a game directory path in a 128-character buffer, and adds `/main` and `/pak0.pak`. Move the game to a shorter folder. |
 | `command line argument N is too long (... the limit is 127)` | a single command line word (a `+set basedir` path, for example) must be shorter than 128 characters. |
 | `basedir is too long for the game DLL: "..." has N characters ...` (when a map starts; also `cddir`) | the game DLL (stock or a mod's) builds names such as `BASEDIR/main/navdata/MAP.nav` and `BASEDIR/main/teammaps.lst` in 64-character buffers. The message gives the number of characters left for `basedir`. Start the server from the game folder without `+set basedir`, or use a shorter folder. |

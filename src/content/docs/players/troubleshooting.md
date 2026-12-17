@@ -25,6 +25,10 @@ Community Kingpin's `kingpin.exe` needs `SDL3.dll` in the same folder. Extract t
 The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release as `kingpin.exe`. Extract
 the whole release zip again: the two files belong together.
 
+## The game stops with "SDL3 video could not start"
+
+SDL3 found no display it can use; the text after the colon is its reason.
+
 ## No sound
 
 The console says why at startup, in a line that begins with `SDL audio:`. Check that Windows has a working playback
@@ -67,17 +71,15 @@ Check `r_gltf 1` (glTF models), `r_md3 1` (MD3 models) and
 model is drawn. If the driver lacks what PBR needs, those models are drawn with classic shading; `developer 1` shows the
 reason.
 
-## A map is refused when it loads, or the console says a file "is not used"
+## A map is refused when it loads
 
-A damaged map stops with a message that names it, and the game returns to the console or the menu. These messages mean the map is
-refused on purpose; get the map again, or leave it out:
+A damaged map stops with a message that names it, and the game returns to the console or the menu. Get the map again,
+or leave it out. The messages are listed on [Console messages](/modding/troubleshooting/#damaged-files).
 
-- `GL_SubdivideSurface: a warped face has N edges in maps/NAME.bsp (at most 60)`, or `a vertex of a warped face is out of range`;
-- `Mod_LoadLeafs: bad contents of leaf N in maps/NAME.bsp`;
-- `MOD_LoadBmodel: face N of maps/NAME.bsp belongs to more than one node`.
+## The game still downloads files after `allow_download 0`
 
-`WARNING: PATH is 2 GB or more, or its length cannot be told: it is not used` means a file in the game's folders is too large to be
-read; the game goes on as if the file were not there. A `.pak` that large is refused with `is too large and is not used`.
+`allow_download` and its relatives are settings for a server. The only download switch you have is "download skins" in
+player setup (`allow_download_players`). See [Downloads](/players/online/#downloads).
 
 ## "fullscreen unavailable in this mode" or "invalid mode"
 
