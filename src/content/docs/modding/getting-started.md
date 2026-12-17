@@ -147,8 +147,7 @@ arguments (`cmd=unbindall args=""`). These lines are refused:
 - a local game or demo: `map`, `gamemap`, `demomap`;
 - the libraries the engine loads: `gl_driver`, `vid_ref`;
 - files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
-  `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest`, `r_pbrtest`, `patch_snapshot`,
-  `patch_snapshotfile` and `patch_create`;
+  `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest` and `r_pbrtest`;
 - `link` and `nextserver`.
 
 A server may bind keys (`bind`). The binding is marked as the server's: when the player presses the key, its command
