@@ -3,7 +3,7 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-Community Kingpin uses the extended interface described here. The renderer still exposes the original `GetRefAPI`, and loads in the original `kingpin.exe` 1.21, which uses it.
+Community Kingpin uses the extended interface described here. The renderer still exposes the original `GetRefAPI`; running it in the original `kingpin.exe` 1.21 is not supported.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
