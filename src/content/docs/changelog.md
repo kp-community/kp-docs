@@ -689,6 +689,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   table (GHSA-46wv-qwc3-h9cj).
 - Joining the next map after a map change no longer waits up to a second: on about half of all map changes the client
   acknowledged the server's `changing` message only with its one-second keep-alive, and the server waited for that.
+- A server that is asked for a challenge again by an address that already has one counts the entry as used just now.
+  When the challenge table was full, an address that kept asking (for example one of several players behind one router)
+  could still be dropped as if it had been idle, and its connection then failed.
 
 ## Earlier renderer releases { #renderer }
 
