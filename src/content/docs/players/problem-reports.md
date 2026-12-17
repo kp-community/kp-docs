@@ -38,8 +38,8 @@ The rest of this page covers the renderer. Console messages about your own mod f
 ## Reporting a problem
 
 The renderer writes a report folder whenever something goes wrong, so you do not have to have logging switched on
-beforehand. The folders are in `kp-refgl-reports` in the game directory (for example `main/kp-refgl-reports/`), or in
-`%LOCALAPPDATA%\kp-refgl\reports` when the game directory cannot be written to. One folder per problem, named after the
+beforehand. The folders are in `community-kingpin-reports` in the game directory (for example `main/community-kingpin-reports/`), or in
+`%LOCALAPPDATA%\community-kingpin\reports` when the game directory cannot be written to. One folder per problem, named after the
 date and time and the kind of problem:
 
 - `...-crash`: the game crashed in the renderer or in the graphics driver. Holds `report.txt` and `crash.dmp`.
@@ -68,7 +68,7 @@ renderer; the folder stays on your computer until you delete it.
 `r_crashtest null|driver|stack|exit|kill|error` ends the game on purpose in each of the ways above, to check that
 reports work on your computer.
 
-The renderer line at startup (`ref_gl: kp-refgl <version> (abcdef123456, ...)`) names the exact build; the
+The renderer line at startup (`ref_gl: Community Kingpin <version> (abcdef123456, ...)`) names the exact build; the
 `ref_gl.pdb` file beside `ref_gl.dll` is what lets the report name functions. Keep it there.
 
 ## Logs
