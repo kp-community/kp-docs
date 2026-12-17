@@ -98,4 +98,4 @@ the required version and the version the driver reports. Bloom also needs OpenGL
 1. [Getting started](/modding/getting-started/): directories, mods, reloading and console messages.
 2. [How files are found](/modding/lookup/): which file wins when several could apply.
 3. [Tools](/modding/tools/) for converters and exporters, and [The validator](/modding/validate/) to check your files.
-4. [Console variables](/modding/cvars/), [Online play](/modding/online/), [Screenshots](/modding/screenshots/) and [Console messages](/modding/troubleshooting/) for reference.
+4. [Console variables](/modding/cvars/), [Online play](/modding/online/), [Screenshots](/players/screenshots/) and [Console messages](/modding/troubleshooting/) for reference.
