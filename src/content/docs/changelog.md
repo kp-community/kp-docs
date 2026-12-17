@@ -415,6 +415,7 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A damaged or cut-short cinematic (`.cin`) or demo ends with an error message instead of a fatal error.
 - A map may have more than 256 area portals, up to the map format's limit; such a map was refused as having too many
   areas.
+- While a demo plays, only the demo's `play` commands and the `precache` that starts it run. Any other command in a demo (a bind, a cvar, `exec`, `connect`, `demomap`) is dropped, as in MonkeyHarris's community patch: a demo file can come from anyone. Live play is as before.
 
 #### Fixed
 
