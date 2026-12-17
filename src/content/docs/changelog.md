@@ -683,6 +683,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - Loading a saved game while a game is running shuts the running server down first, ends the names and values it reads from the save and
   sets only the settings a save holds, so a save made with more clients than the running server has no longer reads past its client
   table (GHSA-46wv-qwc3-h9cj).
+- Joining the next map after a map change no longer waits up to a second: on about half of all map changes the client
+  acknowledged the server's `changing` message only with its one-second keep-alive, and the server waited for that.
 
 ## Earlier renderer releases { #renderer }
 
