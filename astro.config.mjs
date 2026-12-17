@@ -35,6 +35,7 @@ export default defineConfig({
             { label: 'Linux', slug: 'players/linux' },
             { label: 'Settings', slug: 'players/settings' },
             { label: 'Playing online', slug: 'players/online' },
+            { label: 'Saved games', slug: 'players/saved-games' },
             { label: 'Watching demos', slug: 'players/demos' },
             { label: 'The original look', slug: 'players/original-look' },
             { label: 'Problem reports', slug: 'players/problem-reports' },
@@ -67,6 +68,7 @@ export default defineConfig({
           label: 'Engine authors',
           items: [
             { label: 'The renderer interface', slug: 'engine-authors/renderer-interface' },
+            { label: 'Saved games and game libraries', slug: 'engine-authors/saved-games' },
           ],
         },
         { label: 'Changelog', slug: 'changelog' },
