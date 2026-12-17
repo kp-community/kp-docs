@@ -56,13 +56,17 @@ export default defineConfig({
             { label: 'Audio', slug: 'modding/audio' },
             { label: 'Casings (.eject)', slug: 'modding/casings' },
             { label: 'Map overlays (draft)', slug: 'modding/environment' },
-            { label: 'Online play', slug: 'modding/online' },
+            { label: 'Mods and online play', slug: 'modding/online' },
             { label: 'Writing a game DLL', slug: 'modding/game-dll' },
             { label: 'Development cvars', slug: 'modding/cvars' },
             { label: 'The validator', slug: 'modding/validate' },
             { label: 'Tools', slug: 'modding/tools' },
             { label: 'Console messages', slug: 'modding/troubleshooting' },
           ],
+        },
+        {
+          label: 'Server hosts',
+          items: [{ label: 'Hosting a server', slug: 'server-hosts/hosting' }],
         },
         {
           label: 'Engine authors',

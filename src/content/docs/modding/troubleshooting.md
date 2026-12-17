@@ -103,11 +103,11 @@ goes on.
 
 | Message | Meaning and fix |
 |---|---|
-| The game still downloads files after `allow_download 0` | on a client only `allow_download_players` ("download skins") has an effect; `allow_download` and the others are server settings (see [What turns downloads off](/modding/online/#download-switches)). |
+| The game still downloads files after `allow_download 0` | on a client only `allow_download_players` ("download skins") has an effect; `allow_download` and the others are server settings (see [Playing online](/players/online/#downloads)). |
 | `Refusing to download FILE: the game does not download a file of that name or type` | the server named a file the client does not download (see [which files](/modding/online/#what-the-client-downloads)). |
 | `PAK: N of M files ignored (not a type the game downloads)` | a downloaded `.pak` holds other types of file; only the downloadable types in it are used. |
 | `could not write FILE.dl: the downloaded pak is not kept` | the game folder could not be written to. Check the folder's permissions and disk space. |
-| `The server's game directory is not usable: REASON` | the server runs a mod whose folder name cannot be used (see [Online play](/modding/online/#what-the-client-downloads)). You are disconnected. |
+| `The server's game directory is not usable: REASON` | the server runs a mod whose folder name cannot be used (see [Mods and online play](/modding/online/#what-the-client-downloads)). You are disconnected. |
 | `Not a usable game directory: REASON` | `game` was set to a name that cannot be a folder. The current game directory is kept. |
 | `NAME can only be used locally: COMMAND` | the server sent a command or cvar only the player may use; COMMAND is what it sent. It is not run. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
 | `Server bound KEY to "COMMAND"` | a server bound a key for its mod. When pressed it can only do what a server is allowed to. Your own binding comes back when you leave the server, and `config.cfg` keeps it. Bind the key yourself to replace the server's. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |

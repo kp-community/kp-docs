@@ -4,8 +4,8 @@ title: "Writing a game DLL"
 
 A game DLL (a server mod) can send a few things that Community Kingpin understands and the 1999 client does not: the extensions
 kpded2 offers, the railgun's colour and new layout tokens. None of them changes the network protocol, which stays 32. The 1999
-client ignores them, so the same server plays for both clients. For what players and server admins see, and what the client
-downloads, see [Online play and compatibility](/modding/online/).
+client ignores them, so the same server plays for both clients. For what players download from a server, see [Mods and online play](/modding/online/); for running a server, see
+[Hosting a server](/server-hosts/hosting/).
 
 ## Game DLLs written for kpded2 { #game-features }
 
@@ -74,9 +74,7 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
   `WARNING: no room to offer <file> for download`.
 - Every client downloads these files when it connects, the 1999 one too.
 - The server offers them under the usual `allow_download` rules, which are server settings (`allow_download_players`,
-  `allow_download_models`, `allow_download_sounds`, `allow_download_maps`; see [What turns downloads off](/modding/online/#download-switches)).
-- The image names themselves reach the client when it enters the game, after the downloads: the server sends them in full
-  packets, each as soon as the last was received, so a long list costs few round trips on a slow or lossy link.
+  `allow_download_models`, `allow_download_sounds`, `allow_download_maps`; see [Hosting a server](/server-hosts/hosting/#downloads)).
 
 With `g_features` 0, `imageindex` is unchanged.
 
@@ -113,8 +111,7 @@ The stats and the positions are those of the 1999 layouts: x and y come from `xl
 
 The status bar string (`gi.configstring (CS_STATUSBAR, ...)`) goes to every client in one message, so it can be at most 1357
 characters. A longer one is refused with a console line, `WARNING: configstring 7 of N characters not set`, and the string
-the game set before stays (none at the start of a level, so no status bar is drawn); before, the server ended with a
-`SZ_GetSpace` error. The status bars of the original game are well under the limit.
+the game set before stays (none at the start of a level, so no status bar is drawn). The status bars of the original game are well under the limit.
 
 ## Saved games { #saved-games }
 

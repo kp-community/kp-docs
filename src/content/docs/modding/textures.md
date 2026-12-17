@@ -293,5 +293,5 @@ reflection strength = 0.6
 
 :::note[Online compatibility]
 World properties are client-side. They can change what a player sees. Keep them for single-player or agreed
-servers; see [Online play](/modding/online/#fairness).
+servers; see [Mods and online play](/modding/online/#fairness).
 :::

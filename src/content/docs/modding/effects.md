@@ -167,7 +167,7 @@ effect 21:
 
 :::note[Online compatibility]
 The client draws effects. Making smoke thinner (`alpha`, `size`, `lifetime`) or fire dimmer can change what a player sees.
-See [Online play](/modding/online/#fairness).
+See [Mods and online play](/modding/online/#fairness).
 :::
 :::note[Not supported]
 Effect files per map, names instead of numbers, and trimming of the fade-quad sprite types.

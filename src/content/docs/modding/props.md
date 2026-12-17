@@ -240,7 +240,7 @@ material glass:
 
 :::note[Online compatibility]
 `.props` files are client-side. Keys that brighten a model (`lighting rgb`, `lighting min`, `lighting fullbright`) or make it
-see-through (`alpha`) can show a player more than the 1999 look does. See [Online play](/modding/online/#fairness).
+see-through (`alpha`) can show a player more than the 1999 look does. See [Mods and online play](/modding/online/#fairness).
 :::
 ## Removed { #deprecated }
 
