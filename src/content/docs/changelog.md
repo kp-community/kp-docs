@@ -446,6 +446,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A server sends the spawn data of a joining client compressed when the client announced `cmp=1` (our client and the community
   patch's do), so joining takes about half the packets and time; the original game's client gets it as before. `sv_compress 0`
   turns it off. See [Console variables](/modding/cvars/).
+- When a packet of the data a joining client is sent is lost, the server sends it again after the client's round trip and a
+  short margin instead of after a full second, so the original game's client joins sooner over a lossy connection. Nothing
+  changes when no packet is lost.
 
 #### Fixed
 
