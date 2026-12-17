@@ -115,3 +115,28 @@ The status bar string (`gi.configstring (CS_STATUSBAR, ...)`) goes to every clie
 characters. A longer one is refused with a console line, `WARNING: configstring 7 of N characters not set`, and the string
 the game set before stays (none at the start of a level, so no status bar is drawn); before, the server ended with a
 `SZ_GetSpace` error. The status bars of the original game are well under the limit.
+
+## Saved games { #saved-games }
+
+A saved game is a folder under `save` in the game directory: `save\current` while playing, and a copy for each named
+save. The engine writes two of its files; the game library writes the rest:
+
+| File | Written by | Holds |
+|---|---|---|
+| `server.ssv` | the engine | a comment, the map command, and the latched settings (`deathmatch`, `skill`, `maxclients` and the like) |
+| `<map>.sv2` | the engine | the map's configuration strings and which area portals are open |
+| `game.ssv` | the game library (`WriteGame`, `ReadGame`) | the state kept between levels: the players' health, inventory and other persistent data |
+| `<map>.sav` | the game library (`WriteLevel`, `ReadLevel`) | the entities of one level and the level's own state |
+
+The engine gives the library a file name, and the library reads or writes that file itself. **A save belongs to the game
+library that wrote it:** the engine does not open `game.ssv` or `<map>.sav`, and adds no version check, refusal or
+conversion of its own. If you change your library in a way that changes its files, deal with the old files yourself:
+
+- Put a stamp at the start of each file you write: a format version of your own, and what the layout depends on (the
+  size of a pointer and of the structures written, for a library that writes its structures as they are in memory).
+- When you read a file, compare the stamp. Convert a file you can convert. Refuse any other with an error message that
+  says what is wrong (`gi.error`), before changing any game state.
+
+A 64-bit library that writes the game's structures as they are in memory writes different files from the 32-bit
+library, because pointers and many structures differ in size. For what players see, see
+[Saved games](/players/saved-games/).

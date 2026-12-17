@@ -68,7 +68,6 @@ export default defineConfig({
           label: 'Engine authors',
           items: [
             { label: 'The renderer interface', slug: 'engine-authors/renderer-interface' },
-            { label: 'Saved games and game libraries', slug: 'engine-authors/saved-games' },
           ],
         },
         { label: 'Changelog', slug: 'changelog' },
