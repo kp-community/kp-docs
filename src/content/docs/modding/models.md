@@ -372,7 +372,14 @@ The replacement is refused, and the original is used (the console says why, nami
 - a texture on `TEXCOORD_2` or above, the textures of one material on different sets, or a set the primitive does not have;
 - a `baseColorFactor` or `emissiveFactor` outside 0..1, a negative emissive strength, a texture transform that is not finite;
 - a primitive that is not a triangle list; a missing `POSITION` or `NORMAL`;
-- a frame count that differs from the original; non-finite or absurd coordinates; more than 32768 vertices;
+- a frame count that differs from the original; a position or a texture coordinate that is not finite or beyond 10
+  million (texture coordinates outside 0 to 1 are fine, for tiling); more than 32768 vertices;
+- animation names: in a skeletal file, two animations whose names are the same in their first 31 characters, ignoring
+  case; in a morph file, a frame mapping line whose clip name two animations match (without such a line, equal names do
+  no harm);
+- a node nested too deep: in a skeletal file, a joint or a static mesh node with more than 64 nodes between it and the
+  joint above it (or the top of the hierarchy), and an emitter node with more than 64 nodes above it. The message names
+  the node;
 - **more than 64 materials**, or (skeletal) **more than 64 animation clips**;
 - an **image** (base colour, metallic-roughness, emissive, normal or occlusion) without data, or not PNG or JPEG (WebP, KTX2 and other sources); a `data:` URI that is not base64; an image or
   buffer file that does not exist or whose path is refused ([.glb or .gltf](#gltf-files));
