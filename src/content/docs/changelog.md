@@ -705,6 +705,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - On Linux, listing a folder whose path has 128 characters or more (with `dir` and a long folder name, or the player
   model and skin lists with a long model folder name) wrote past the end of a buffer. Such a folder is refused and lists
   no files, as on Windows.
+- A `.frames` file of exactly 65,536 bytes was refused for a morph or MD3 model, and an over-long
+  `extras.kingpin.frames` text was ignored without a message. Every model reads up to 65,536 bytes, as documented, and
+  refuses more.
 
 ## Earlier renderer releases { #renderer }
 
