@@ -302,6 +302,8 @@ Twenty-three security advisories are fixed in this release; each link has the de
   network protocol is still 32.
 - `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
   records made before it existed.
+- A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
+  console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
 - The special cases for 1990s graphics cards and drivers are gone: 3dfx's MiniGL (`3dfxgl`) and Voodoo cards, 3Dlabs,
   PowerVR, Rendition, Riva 128 and Intergraph cards, 8-bit paletted textures and SGIS multitexturing. None of them has the
   OpenGL 2.1 driver that the renderer needs, so every supported card draws as before. `gl_finish`,
@@ -409,9 +411,22 @@ Twenty-three security advisories are fixed in this release; each link has the de
   the game folder itself; and `skinfolder.txt` and `extras.txt` in `players/`. Any other file is refused with a console
   line, and a server answers that it does not have it. A downloaded `.pak` only provides files of those types; a `.pak`
   you put in the folder yourself is used whole. See [What the client downloads](/modding/online/#what-the-client-downloads).
+- A server whose game directory cannot be a folder name (too long, a path, a leading dot, a trailing dot or space, or a
+  Windows device name such as `CON`) is refused with `The server's game directory is not usable: ...`, instead of
+  ending the game. Setting `game` to such a name prints `Not a usable game directory: ...` and keeps the current one.
+- A model, sound, picture, sky, player model or skin name a server sends that leads out of the game folders is ignored,
+  with `WARNING: configstring N ignored`.
+- While connecting, the client takes the connection replies only from the server it is connecting to.
+- A server no longer replaces `$name` in a client's commands with the value of its own cvars. Players' own clients
+  already replace `$name` before they send, so nothing changes for them.
+- A console or config line of 1024 characters or more is discarded with `Line exceeded 1024 chars, discarded.`, and
+  `setenv` refuses a value of 1000 characters or more.
 - For mod authors: a configstring the game library sets that is longer than its slot is cut, with
   `WARNING: configstring N cut to 63 characters` (the status bar may still run on through the following slots). A model,
   sound or picture name of 64 characters or more gets no index, with `WARNING: name too long, no index: ...`.
+- `rcon` refuses a command too long for the server's buffer, with `Rcon command too long.`
+- An empty sound name, or one of 64 characters or more, is ignored with a warning instead of ending the game. A long
+  sound that the server asks to play at a very low pitch plays at its own pitch instead of taking hundreds of MB.
 - A damaged map, picture (TGA, PCX, WAL, PNG), sprite, `.mdx`, MD3 or glTF model, or `.frames` file is refused with a
   message, as other damaged files are, instead of crashing the game. A damaged `.pak` is reported on the console and
   skipped, instead of stopping the game at every start. A model that was refused is loaded again the next time it is
