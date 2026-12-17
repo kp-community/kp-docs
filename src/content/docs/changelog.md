@@ -656,6 +656,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   particles no longer come from leftover memory.
 - A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
   the page.
+- A map with an overlay whose faces, texinfo or models lump is not inside the file is refused with the usual "funny lump
+  size" message, as without an overlay; before, the overlay read from outside the file while the map loaded and the game
+  could crash.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
