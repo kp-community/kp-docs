@@ -684,6 +684,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A map with an overlay whose faces, texinfo or models lump is not inside the file is refused with the usual "funny lump
   size" message, as without an overlay; before, the overlay read from outside the file while the map loaded and the game
   could crash.
+- The sound device (SDL) no longer lets the mixer and the audio thread use the sound buffer at the same time (the original
+  game's DirectSound device locked its buffer too); before, a map change or a long frame could leave a short click.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
