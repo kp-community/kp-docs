@@ -13,8 +13,8 @@ If you have started the game again since, send `last-run.prev.log` too. See
 
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
-The driver is too old or is the Windows
-fallback driver. Install your graphics card maker's driver. If you cannot, and you use the renderer alone in the original `kingpin.exe`, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Community Kingpin's engine does not run with the original `ref_gl.dll`.
+The driver is too old or is the Windows fallback driver. Install your graphics card maker's driver. If you cannot, go
+back to the original game files (see [Install](/players/install/#uninstall)).
 
 ## Windows says `SDL3.dll` was not found
 
@@ -22,15 +22,19 @@ Community Kingpin's `kingpin.exe` needs `SDL3.dll` in the same folder. Extract t
 
 ## The game stops with "This engine needs the renderer it was shipped with"
 
-The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release: the original 1.21 renderer, or another one, cannot draw in the engine's SDL3 window. Put the release's `ref_gl.dll` back.
+The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release as `kingpin.exe`. Extract
+the whole release zip again: the two files belong together.
 
 ## No sound
 
-The console says why at startup, in a line that begins with `SDL audio:`. Check that Windows has a working playback device and that no other program holds it exclusively, then type `snd_restart`. SDL3 uses the Windows audio system (WASAPI); to make it use DirectSound instead, set the Windows environment variable `SDL_AUDIO_DRIVER` to `directsound` before starting the game. This replaces the old `s_wavonly` setting.
+The console says why at startup, in a line that begins with `SDL audio:`. Check that Windows has a working playback
+device and that no other program holds it exclusively, then type `snd_restart`. To use DirectSound instead of the
+Windows audio system, set the Windows environment variable `SDL_AUDIO_DRIVER` to `directsound` before starting the game.
 
-## The game says `ref_gl.dll` is unrecognised and closes
+## The community patch's `wsock32.dll` is in the game folder
 
-This happens with the new renderer in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
+Community Kingpin does not use the community patch, and has its features built in. Remove or rename the patch's
+`wsock32.dll`.
 
 ## The game starts in a window
 
@@ -77,7 +81,7 @@ read; the game goes on as if the file were not there. A `.pak` that large is ref
 
 ## "fullscreen unavailable in this mode" or "invalid mode"
 
-The renderer fell back to a window or to the previous
+The game fell back to a window or to the previous
 mode. Pick another size in the video menu (or set `vid_size`), or use `vid_nativefs 1`.
 
 ## Alt-Tab minimises the game, or another window cannot go on top
