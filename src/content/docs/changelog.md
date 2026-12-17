@@ -730,6 +730,10 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   of its decoded pixels, which added up when a game asked for the same damaged file again and again.
 - With the test cvar `gl_test_specular` on, a map texture that failed to load no longer leaves the specular alpha
   channel switched on for the images that load after it.
+- A crash report on Linux can no longer hang or be lost when the crash is inside the C library, or while another thread
+  is in it. The part of the game that writes the report no longer calls the C library's text formatting, character tests
+  or mutex functions, which are not safe to call from a crash handler. The report and the log have the same text as
+  before.
 
 ## Earlier renderer releases { #renderer }
 
