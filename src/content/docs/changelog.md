@@ -443,6 +443,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - The developer commands `patch_snapshot` and `patch_create` and their cvar `patch_snapshotfile`, which listed the files
   of the `main` folder and wrote the new, changed and missing ones to `patch.txt` and `deleted.bat`. Version control or
   any folder comparison tool does the same job.
+- A server sends the spawn data of a joining client compressed when the client announced `cmp=1` (our client and the community
+  patch's do), so joining takes about half the packets and time; the original game's client gets it as before. `sv_compress 0`
+  turns it off. See [Console variables](/modding/cvars/).
 
 #### Fixed
 
