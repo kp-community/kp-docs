@@ -202,6 +202,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - `gl_debug 1` writes the graphics driver's own error and warning messages to the log (`gl_debug 2`: all of them), with repeats counted instead of repeated. It needs a driver with `KHR_debug` or `ARB_debug_output`. See [Problem reports](/players/problem-reports/).
 - `sv_seed` fixes the seed of the server's own random numbers (such as the spawn count), so test runs repeat. See
   [Console variables](/modding/cvars/#server).
+- `sys_testcrash 1` (command line only) adds the console command `crash`, which crashes the game on purpose, so the
+  crash reports can be tested. Off by default; a server cannot run it. See [Console variables](/modding/cvars/).
 
 **Platforms**
 
