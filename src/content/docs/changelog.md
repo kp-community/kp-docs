@@ -771,6 +771,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A damaged map with a face whose lightmap is wider than a lightmap page and has no height is refused when it loads, with a message that names it; before, the game wrote past the lightmap allocation table and drew some lightmap pixels wrong.
 - An image that failed to load (a damaged TGA, a texture that is too big) with a `.props` that sets `texture scale` or
   `texture max size` no longer gives those settings to the next image that loads without a `.props`.
+- The error for a bad direction byte in a server message names the right function:
+  "MSG_ReadDir: out of range", not "MSF_ReadDir".
 
 ## Earlier renderer releases { #renderer }
 
