@@ -441,6 +441,10 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - An address of 64 to 71 characters in the master server's list is skipped; it was written past the end of its entry.
 - A zero byte in the master server's list no longer makes the game wait for the rest of its 12 seconds.
 - The console lines about the master server and the saved `servers.txt` name the master that was asked.
+- A skinned glTF model with a triangle that uses more joints than one draw holds (a GPU with few vertex uniforms,
+  where a draw holds 8 to 11 joints and a triangle can use 12) is refused with a message that names the primitive, the
+  triangle and both numbers;
+  before, the triangle drew wrongly. See [Animation](/modding/animation/).
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - The Start Server menu offers every map of `maps.lst` and `teammaps.lst`: a list saved with Unix line endings no longer shows only its first map, and a line written all in capital letters is no longer left out.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
