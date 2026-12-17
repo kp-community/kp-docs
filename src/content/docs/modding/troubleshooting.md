@@ -110,7 +110,7 @@ goes on.
 | `The server's game directory is not usable: REASON` | the server runs a mod whose folder name cannot be used (see [Online play](/modding/online/#what-the-client-downloads)). You are disconnected. |
 | `Not a usable game directory: REASON` | `game` was set to a name that cannot be a folder. The current game directory is kept. |
 | `NAME can only be used locally: COMMAND` | the server sent a command or cvar only the player may use; COMMAND is what it sent. It is not run. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
-| `Server bound KEY to "COMMAND"` | a server bound a key for its mod. When pressed it can only do what a server is allowed to, and it is not saved. Bind the key yourself to replace it. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
+| `Server bound KEY to "COMMAND"` | a server bound a key for its mod. When pressed it can only do what a server is allowed to. Your own binding comes back when you leave the server, and `config.cfg` keeps it. Bind the key yourself to replace the server's. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends). |
 | `WARNING: configstring N ignored` | the server named a file outside the game folders, or sent a value the client cannot use. That value is left empty. |
 | `WARNING: configstring N cut to 63 characters` (server) | the game library set a configstring longer than its slot. It is cut. |
 | `WARNING: name too long, no index: NAME...` (server) | the game library asked for a model, sound or picture name of 64 characters or more. It gets index 0. |

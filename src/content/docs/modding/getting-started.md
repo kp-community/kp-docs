@@ -151,9 +151,11 @@ arguments (`cmd=unbindall args=""`). These lines are refused:
 - `link` and `nextserver`.
 
 A server may bind keys (`bind`). The binding is marked as the server's: when the player presses the key, its command
-runs as the server's text, so it can only do what a server is allowed to, and it is not saved to the player's
-`config.cfg`. The console prints `Server bound <key> to "<command>"`, and `bindlist` shows `(server)` after it. The
-player binding the key replaces it.
+runs as the server's text, so it can only do what a server is allowed to. The player's own binding of the key is kept
+aside: it comes back when the player leaves the server (or connects to another one), and `config.cfg` always holds the
+player's own bindings. The console prints `Server bound <key> to "<command>"`, and `bindlist` shows `(server)` after
+it. The player binding or unbinding the key replaces both. A `bind` in the server's text that runs after the player has
+left (a `disconnect` followed by a `bind` in the same text) is ignored.
 
 Your console, your config files and the command line use them as before. So do the commands the game makes from your own
 files when the server changes the game directory: the binds of `main`'s `config.cfg` and the new directory's
