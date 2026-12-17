@@ -725,6 +725,10 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - The server no longer ends with `MOVETYPE_PUSH with a non bsp model` when a game library makes an entity solid with a
   model that is not a brush model of the map. The entity is left out of the collision test, and the console names it once
   on that map.
+- An image that fails to load (a damaged TGA, a texture that is too big) no longer leaks the memory of its `.props` and
+  of its decoded pixels, which added up when a game asked for the same damaged file again and again.
+- With the test cvar `gl_test_specular` on, a map texture that failed to load no longer leaves the specular alpha
+  channel switched on for the images that load after it.
 
 ## Earlier renderer releases { #renderer }
 
