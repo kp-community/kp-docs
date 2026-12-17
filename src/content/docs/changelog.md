@@ -445,6 +445,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   where a draw holds 8 to 11 joints and a triangle can use 12) is refused with a message that names the primitive, the
   triangle and both numbers;
   before, the triangle drew wrongly. See [Animation](/modding/animation/).
+- A `.props` line with the wrong number of values now says how many its key takes: `expected two numbers` for `frames`, `expected ten numbers` for `ramp` (it said "three" for both).
+- The `.frames` message for a bad `volume` now says what is wrong and quotes the value, instead of naming the word `volume`; a `while` list with an unknown state now says `unknown state 'NAME'`, as a `hold` list does.
+- A mono 8 or 16 bit WAV whose RIFF size is 0x80000000 or more is refused once, with a line that names the file and the reason, instead of two lines without the name ("Missing RIFF/WAVE chunks", "is a stereo sample") on every play.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - The Start Server menu offers every map of `maps.lst` and `teammaps.lst`: a list saved with Unix line endings no longer shows only its first map, and a line written all in capital letters is no longer left out.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.

@@ -73,7 +73,7 @@ models/x/y.mdx.props rejected: 1 error(s), none of the file is applied
 A `material NAME:` or `material N:` block that names a material the model does not have is an error. So is `shading = pbr` on a
 model that is not a glTF model.
 
-Messages you may see: `unknown key`, `unknown value`, `no value`, `expected numbers`, `expected one number`, `expected three numbers`,
+Messages you may see: `unknown key`, `unknown value`, `no value`, `expected numbers`, `expected one number`, `expected two numbers`, `expected three numbers`, `expected ten numbers`, `wrong count of numbers` (a key that takes one or two),
 `number out of range`, `expected 'key = value'`, `a model key inside a material block`, `a model key in a texture's .props`,
 `a texture's .props cannot name a skin`, `an effect key: it belongs in sprites/effects.props ...`, `not an effect key`, and
 `no material 'X' in this model`. Texture-level keys in a model's file (`texture scale`, `texture max size`, `texture wrap`,
