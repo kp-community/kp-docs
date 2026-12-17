@@ -29,7 +29,7 @@ for the Windows packages; on Linux, see [Linux](/players/linux/).
     | `kingpin.exe`, `ref_gl.dll` | the game: the engine and its renderer. They belong together; always take both from the same release. |
     | `kingpin.pdb`, `ref_gl.pdb` | their symbols. With these beside the game, a problem report names functions and lines (see [Problem reports](/players/problem-reports/)). |
     | `SDL3.dll`, `SDL3-LICENSE.txt` | the SDL3 library and its licence. The game makes its window and reads the keyboard, the mouse and the sound device through it, so it must sit beside `kingpin.exe`. |
-    | `mainetail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look (see [The original look](/players/original-look/)). |
+    | `main\retail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look (see [The original look](/players/original-look/)). |
     | `README.md`, `LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
 
 3. Start `kingpin.exe`. The release number is at the bottom left of the menus, and in the output of the `version` command.
