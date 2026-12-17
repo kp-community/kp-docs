@@ -302,8 +302,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
   network protocol is still 32.
 - `r_modeldigest` and `r_modeltest` draw models with `r_dewobble` as it is set: use `r_dewobble 0` to compare with
   records made before it existed.
-- A sound effect that would be longer than 67,108,864 sample frames at the mixer rate is refused when it loads, with one
-  console line, as other refused sounds are. See [Sound effects](/modding/audio/#sound-files).
 - The special cases for 1990s graphics cards and drivers are gone: 3dfx's MiniGL (`3dfxgl`) and Voodoo cards, 3Dlabs,
   PowerVR, Rendition, Riva 128 and Intergraph cards, 8-bit paletted textures and SGIS multitexturing. None of them has the
   OpenGL 2.1 driver that the renderer needs, so every supported card draws as before. `gl_finish`,
@@ -411,24 +409,9 @@ Twenty-three security advisories are fixed in this release; each link has the de
   the game folder itself; and `skinfolder.txt` and `extras.txt` in `players/`. Any other file is refused with a console
   line, and a server answers that it does not have it. A downloaded `.pak` only provides files of those types; a `.pak`
   you put in the folder yourself is used whole. See [What the client downloads](/modding/online/#what-the-client-downloads).
-- A server whose game directory cannot be a folder name (too long, a path, a leading dot, a trailing dot or space, or a
-  Windows device name such as `CON`) is refused with `The server's game directory is not usable: ...`, instead of
-  ending the game. Setting `game` to such a name prints `Not a usable game directory: ...` and keeps the current one.
-- A model, sound, picture, sky, player model or skin name a server sends that leads out of the game folders is ignored,
-  with `WARNING: configstring N ignored`.
-- While connecting, the client takes the connection replies only from the server it is connecting to.
-- A server no longer replaces `$name` in a client's commands with the value of its own cvars. Players' own clients
-  already replace `$name` before they send, so nothing changes for them.
-- A quoted word longer than 127 characters is cut to 127, and a quote that is never closed ends the text.
-- A console or config line of 1024 characters or more is discarded with `Line exceeded 1024 chars, discarded.`, and
-  `setenv` refuses a value of 1000 characters or more.
-- A long text printed by the engine, the server or the game library is cut at the end of its buffer.
 - For mod authors: a configstring the game library sets that is longer than its slot is cut, with
   `WARNING: configstring N cut to 63 characters` (the status bar may still run on through the following slots). A model,
   sound or picture name of 64 characters or more gets no index, with `WARNING: name too long, no index: ...`.
-- `rcon` refuses a command too long for the server's buffer, with `Rcon command too long.`
-- An empty sound name, or one of 64 characters or more, is ignored with a warning instead of ending the game. A long
-  sound that the server asks to play at a very low pitch plays at its own pitch instead of taking hundreds of MB.
 - A damaged map, picture (TGA, PCX, WAL, PNG), sprite, `.mdx`, MD3 or glTF model, or `.frames` file is refused with a
   message, as other damaged files are, instead of crashing the game. A damaged `.pak` is reported on the console and
   skipped, instead of stopping the game at every start. A model that was refused is loaded again the next time it is
@@ -482,10 +465,8 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - On servers that send a new PAK file and reconnect you (kpded2), the binds were not reloaded (`unbindall can only be used
   locally`), and after that the commands you typed, such as `bind`, were refused as if the server had sent them. See
   [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
-- A dedicated server with a very long base directory crashed at map start; it now stops with a clear error.
 - A public server no longer crashes when the GameSpy master server cannot be reached, and long player lists no longer
   overflow the query reply.
-- Parsing an unterminated quoted string at the end of a text could read past its end.
 - Frames shorter than 1 ms are no longer counted as 1 ms: above 1000 frames a second the game, the clock and the commands
   could run up to three times too fast.
 - Alt+Tab works in fullscreen. Windows' compatibility entry for the original game kept it from working; the engine now
@@ -538,7 +519,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - `skins` lists the players' skins; it no longer reloads them (as in MonkeyHarris's community patch).
 - A grenade that moves into solid is raised half a unit, so it is no longer drawn inside the floor (as in MonkeyHarris's community patch).
 - An entity keeps moving smoothly when server updates were dropped (as in MonkeyHarris's community patch).
-- A sound that has no name is not played (as in MonkeyHarris's community patch).
 - Sounds from doors, lifts and other moving brush models, looping sounds included, are heard from the nearest point of the model and move with it, and the looping sound of your own entity is heard from where you are (as in MonkeyHarris's community patch).
 - Closing the game window from outside the game (Task Manager's End task, `taskkill`) quits normally instead of ending
   in a "SwapBuffers() failed" error.
@@ -582,14 +562,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - Adaptive vertical sync (`gl_swapinterval -1`, "adaptive" in the video menu) did nothing on drivers without the
   `WGL_EXT_swap_control_tear` extension. Ordinary vertical sync (1) is used there, and the console says so. See
   [Settings](/players/settings/).
-- The light level the client sends to the game (`r_lightlevel`) no longer wraps around above 255: a brightly lit
-  player (for example with a raised `gl_modulate`, or next to a muzzle flash) is reported as 255, not as nearly dark.
-- For engine authors: the renderer no longer crashes on a `refdef_t` whose `lightstyles` is NULL; it draws every light
-  style at full. See [refdef_t](/engine-authors/renderer-interface/#refdef_t). The
-  [renderer interface](/engine-authors/renderer-interface/) now also says that the renderer must be called with the
-  floating-point exceptions masked.
-- A player whose skin setting is shorter than the three skin numbers no longer makes other clients ask the server for
-  files with garbled names; they ask for the default skins instead.
 - With `s_loadas8bit 1`, a crash or a burst of noise when one of your own sounds, such as the flamethrower, played while
   the room echo was on (`s_khz 22`, under a ceiling). 8-bit sounds have no echo.
 - With `s_loadas8bit 1`, an 8-bit sound no longer starts a moment early with a short gap after its first part, and a
@@ -629,9 +601,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
   in use" box), `snd_restart` now tries DirectSound and wave output again instead of only printing "No sound device
   initialized". After `s_wavonly 0` and `snd_restart`, sound that was last started with `s_wavonly 1` tries DirectSound;
   after `s_wavonly 1` and `snd_restart`, sound that was using DirectSound switches to wave output.
-- When DirectSound cannot report the device's capabilities, the start-up no longer reads an unset value that could make it
-  give up on DirectSound. With `s_primary 1`, a failure to read the primary buffer's capabilities no longer keeps the
-  device busy.
 - On a crowded scene, a frame that was too big for one packet was thrown away whole, so the player got no update. The server
   now sends it with fewer entities (the ones with the highest numbers are left out) and drops the sounds and effects of that
   frame first if they still do not fit, as in MonkeyHarris's community patch. See [Online play](/modding/online/#frame-overflow).
@@ -645,10 +614,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - The renderer no longer stops with `mod_numknown == MAX_MOD_KNOWN` when more than 512 models are loaded at once: it has no
   limit on the number of models. (The community patch frees every model when its table is full; here the limit is gone
   instead.)
-- A damaged map whose leaf face or visibility numbers are out of range is refused with a message
-  (`Mod_LoadLeafs: bad firstleafface number` or `bad cluster number`, see [Console messages](/modding/troubleshooting/#maps))
-  instead of crashing the renderer; the leaf face
-  numbers of a map with more than 32767 leaf faces are read correctly (the community patch refuses such a map).
 - Changing `gl_texturemode` to a mode with mipmaps no longer makes textures with transparency (sprites, some skins and wall
   textures) draw without their texture until the next map or `vid_restart`.
 - Typing a character with AltGr in the console, in chat or in a menu text field no longer also runs a Ctrl shortcut. On the
@@ -661,21 +626,6 @@ Twenty-three security advisories are fixed in this release; each link has the de
   "teamplay by model & skin" always showed "no", so `dmflags 128` opened as "force respawn: yes" and "teamplay: no". The
   `dmflags` value itself was always right.
 - Rotating items and lights no longer stop turning after many hours on one map.
-- For engine authors: a refdef with more than 32 dynamic lights no longer lights the wrong surfaces; the renderer uses the
-  first 32 (`MAX_DLIGHTS`). See [The renderer interface](/engine-authors/renderer-interface/#refdef_t).
-- A brush side that the map compiler left without a texture counts as having no surface, as in the original game. Player
-  movement that touched one read a surface from outside the map's list.
-- A point inside a wall or outside the map is outside every visibility set. The server read a byte before the visibility
-  data for it, so a sound or effect there could be sent to players by chance.
-- Beams, such as lasers, are sent to the players who can see them. A beam in no visibility cluster could be sent to the
-  wrong players, or not sent to the right ones.
-- A fatal error very early at start-up (for example more than 50 command line arguments) shows its message instead of
-  crashing.
-- The renderer forgets the graphics driver's name and version strings when it shuts down, so a renderer kept loaded
-  across `vid_restart` (as some frame-capture tools do) no longer reads freed memory.
-- Each `vid_restart` no longer leaks about 640 KB of the renderer's memory.
-- A damaged glTF model whose animation is extremely long or endless is refused instead of getting a frame count out of
-  range.
 - A glTF model is refused, with a message that names the problem, when a texture coordinate is not finite, when two
   skeletal animations have the same name in their first 31 characters (or a morph file's frame mapping line matches
   two), or when a joint, static mesh node or emitter node has more than 64 nodes above it. Before, the coordinate was
@@ -684,42 +634,25 @@ Twenty-three security advisories are fixed in this release; each link has the de
 - At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
 - A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
 - The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.
-- In a frame where no model is drawn after the world, the light level sent to the game and the direction of weather
-  particles no longer come from leftover memory.
-- A map overlay whose lightmap coordinates lie past the edge of its lightmap page no longer gets a lightmap from outside
-  the page.
 - The sound device (SDL) no longer lets the mixer and the audio thread use the sound buffer at the same time (the original
   game's DirectSound device locked its buffer too); before, a map change or a long frame could leave a short click.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
-- The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
-- After a map change, surfaces lit through `.props` materials no longer take the old map's lights for a frame.
 - In a demo, your own flamethrower flame and the hovercar and bike wobble follow the recording, and the bike leans as it
   turns.
 - Servers no longer send the model parts or the model lighting of an entity, or the parts of the view weapon, when
   nothing that is sent for them changed. This saves a little of each update.
 - A map without fog no longer gets a random fog and background colour (seen with `gl_clear 1`).
-- Quitting shuts the client down once on every path, and the console no longer shows a recursive shutdown line.
-- When the renderer stops with a fatal error (a bad palette or colour), it no longer carries on and reads missing data
-  first.
 - A map that uses all 128 light flare slots draws its flares; it drew none, as in Kingpin 1.21.
 - Above 1000 frames a second, light flares that last one frame expire instead of piling up on top of each other: the
   effect clock reads the performance counter.
 - Fences, grates and other alpha walls are uploaded once at their own size: they were resampled and lit again for mip
   levels that were never smaller and never used.
 - An `rcon quit`, or an `rcon` command that ends in an error, sends its output instead of losing it with the reply.
-- A network packet too short to hold a header is dropped; it could be read with bytes left from an earlier packet.
-- A model file shorter than four bytes is refused as an unknown format (`Mod_NumForName: unknown fileid`) instead of being
-  read past its end.
-- The Player Setup and Start Server menus no longer keep file lists and files open each time they are used.
 - The separator lines of `path`, `dumpuser` and `imagelist` show in the console and in `qconsole.log` again.
 - `soundlist` also lists the sounds loaded before the first map, such as the menu sounds.
 - A model that is not in the game folders is looked up once, not at every frame: a demo with such models in view made
   thousands of failed file searches a second, and their log lines pushed older lines out of the log.
-- A packet far ahead of the others no longer stalls the client while the network graph counts the packets in between.
-- A light flare or model light configstring with fewer values than it should have leaves the missing values at 0
-  instead of those of an earlier one.
-- A fatal error is recorded in the log file before the log closes.
 - `allow_download_maps 0` refuses map downloads on a server; it had no effect.
 - A HUD picture a server names (`/pics/...`) that you lack is looked for in your paks and downloaded under its own name.
 - On a listen server, another player's `+activate` no longer presses the host's activate button, and a player's
