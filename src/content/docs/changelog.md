@@ -698,6 +698,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   could crash.
 - The sound device (SDL) no longer lets the mixer and the audio thread use the sound buffer at the same time (the original
   game's DirectSound device locked its buffer too); before, a map change or a long frame could leave a short click.
+- After a map change that came while a player was still joining, the server no longer waits too long before sending a
+  lost packet of that player's joining data again.
 - Sprites drawn in the near depth range (light flares, for example) are drawn hard when they have a soft effect, sprite
   by sprite, instead of by whichever sprite was drawn first.
 - The antialiasing (multisample) check accepts only the extension's whole name, not a longer name that starts the same.
