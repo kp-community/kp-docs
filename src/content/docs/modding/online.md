@@ -37,6 +37,8 @@ A player's game asks a server for the files it is missing. It asks for:
 - **the sky**: the six `env/<sky>` faces (`rt`, `bk`, `lf`, `ft`, `up`, `dn`) and the `winrefl` image, all `.tga`;
 - **the map's textures**, as `textures/<name>.tga`.
 
+Also:
+
 - Files under `players/` and `models/actors/` go to the player's `main` folder; so do `maps/`, `textures/`, `env/` and
   `sound/` files unless the player set `download_main 0`.
 - For each `*` player sound the male and the female file are asked for, and so is a fixed list of 77 files that every
