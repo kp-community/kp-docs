@@ -5,8 +5,6 @@ title: "Effects (`sprites/effects.props`)"
 Effects are the game's sprites: fire, smoke, explosions, light flares, bullet impacts, rain, beams and the muzzle flash.
 They follow the same property model as models. Every key defaults to the 1999 look.
 
-Effects are drawn by the renderer, so the keys work with any engine that loads it.
-
 ## Where effect keys go
 
 | Place | Form | Applies to |

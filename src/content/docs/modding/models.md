@@ -525,7 +525,7 @@ between 0 and 255. Nothing else in the file changes, except that every offset af
 
 - The renderer reads the fractions whenever the frame size says so.
 - The original renderer steps from frame to frame by `framesize`, so it loads an HD file too, at byte precision.
-- Keep the file under 2 MB. That is the original game's model memory block, and the renderer enforces the same limit.
+- Keep the file under 2 MB if it should also load in the original game: that is the original game's model memory block.
 
 **Smoothing standard files (`r_dewobble`).** For a standard file with more than 20 frames, `r_dewobble 1` (the default)
 smooths each vertex over the five frames around it, inside its animation sequence:

@@ -3,7 +3,7 @@ title: "Console messages"
 description: "Console messages from the engine and the renderer about your mod files, what they mean and how to fix them."
 ---
 
-This page lists the console messages that your mod files, a start-up or the graphics driver can cause, what they mean and how to fix them. For a game that does not start or looks wrong without a mod, see [Troubleshooting](/players/troubleshooting/). Messages marked **(developer)** print only with `developer 1`. The others always print.
+This page lists the console messages that your mod files, a server, a start-up or the graphics driver can cause, what they mean and how to fix them. Lines marked (server) appear in a server's console. For a game that does not start or looks wrong without a mod, see [Troubleshooting](/players/troubleshooting/). Messages marked **(developer)** print only with `developer 1`. The others always print.
 
 ## Images
 
@@ -124,7 +124,7 @@ goes on.
 | Message | Meaning and fix |
 |---|---|
 | `OpenGL 2.1 with GLSL 1.20 is required; driver reports OpenGL X.Y, GLSL Z` | the game quits. Install your graphics card maker's driver (see [Troubleshooting](/players/troubleshooting/#the-game-quits-at-startup-with-opengl-21-with-glsl-120-is-required)). |
-| `NAME has only the original renderer interface. This engine needs the renderer it was shipped with (one that makes its window with SDL3): install the ref_gl of the same package.` (also `declined the extended interface`, `does not make its window with SDL3`) | the game quits. The `ref_gl.dll` in the game folder is the original 1.21 renderer, one from another Quake II based game, or one from another release. Put the `ref_gl.dll` from the same Community Kingpin download in the game folder. |
+| `NAME has only the original renderer interface. This engine needs the renderer it was shipped with (one that makes its window with SDL3): install the ref_gl of the same package.` (also `declined the extended interface`, `does not make its window with SDL3`) | the game quits. The `ref_gl.dll` in the game folder is not the one that came with this `kingpin.exe`. Extract the whole release again: the two files belong together. |
 | `SDL3 video could not start: ...` | the game quits. SDL3 found no display it can use; the text after the colon is SDL's reason. |
 | `SDL audio: ...` | no sound this time; the text is SDL's reason. See [Troubleshooting: No sound](/players/troubleshooting/#no-sound). |
 | `basedir is too long: "..." has N characters, the limit is M` (also `cddir`, `game directory path`) | the engine keeps a game directory path in a 128-character buffer, and adds `/main` and `/pak0.pak`. Move the game to a shorter folder. |

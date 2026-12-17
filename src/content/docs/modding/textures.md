@@ -80,10 +80,9 @@ uploaded the image, a model or sprite that uses it is drawn with the missing-tex
 
 Still loaded at once: the pictures of the menus, the HUD and the console, everything a map registers while it loads (the
 loading screen waits for it), and a file the loader cannot take (one that is missing, or that is damaged: the game then
-reports it as it always did). Up to 16 images can wait; a further request loads at once. A change of `r_async` applies to
+reports it as it always did). A change of `r_async` applies to
 the next image that is asked for. `r_async 0` loads every image in the frame that asks for it, as the original game does.
-`r_async` is saved to `config.cfg`. The renderer reads the files through the game's own file functions and the thread
-only decodes them, so this works with the original `kingpin.exe` too.
+`r_async` is saved to `config.cfg`.
 
 ## Crosshair pictures { #crosshairs }
 
