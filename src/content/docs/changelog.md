@@ -702,6 +702,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - A server that is asked for a challenge again by an address that already has one counts the entry as used just now.
   When the challenge table was full, an address that kept asking (for example one of several players behind one router)
   could still be dropped as if it had been idle, and its connection then failed.
+- On Linux, listing a folder whose path has 128 characters or more (with `dir` and a long folder name, or the player
+  model and skin lists with a long model folder name) wrote past the end of a buffer. Such a folder is refused and lists
+  no files, as on Windows.
 
 ## Earlier renderer releases { #renderer }
 
