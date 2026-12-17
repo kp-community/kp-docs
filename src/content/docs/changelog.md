@@ -194,6 +194,7 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - `in_script 1` (command line only) for scripted plays that are the same on every run: the keyboard, mouse and joystick
   are ignored, and with `fixedtime` the held keys of a console script are timed by the frames. See
   [Console variables](/modding/cvars/).
+- `gl_debug 1` writes the graphics driver's own error and warning messages to the log (`gl_debug 2`: all of them), with repeats counted instead of repeated. It needs a driver with `KHR_debug` or `ARB_debug_output`. See [Problem reports](/players/problem-reports/).
 - `sv_seed` fixes the seed of the server's own random numbers (such as the spawn count), so test runs repeat. See
   [Console variables](/modding/cvars/#server).
 
@@ -227,6 +228,9 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   half a packet at a time with a round trip each. On a slow or lossy link the client enters sooner. The original game's
   client gets the same messages as before; a client that asks for compressed packets (the community patch's and this
   project's) gets them compressed.
+- IPX networking is removed (the `noipx` variable with it): the game uses UDP over IP only. Servers and clients see no difference on the network.
+- Audio-CD playback is removed, with the `cd` command: the CD tracks a map asks for play from the Ogg files in `music/` (and only from them). The `ogg` command, `ogg_enable`, `cd_nocd` and the loop settings stay. See [Audio](/modding/audio/#music).
+- The `gl_log` variable and its `gl.log` file are removed (the log of every OpenGL call made the game very slow). `gl_debug` replaces it for driver messages; a tool such as apitrace gives a trace of the calls. See [Problem reports](/players/problem-reports/).
 - Defaults follow the community patch: frame rate limit 120 (`r_maxfps`), vertical sync off (`gl_swapinterval 0`), 16x
   anisotropic filtering (`gl_anisotropy 16`), JPEG screenshots at 95% (`screenshot_quality 95`; 0 gives PNG) and
   crosshair names below the crosshair (`crosshairnames 1`). See [Console variables](/modding/cvars/).
