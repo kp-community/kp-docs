@@ -637,6 +637,8 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   two), or when a joint, static mesh node or emitter node has more than 64 nodes above it. Before, the coordinate was
   set to 0, the first animation won, a static mesh node stayed where it was and a too-deep emitter was counted for the
   model. See [Models](/modding/models/).
+- A skeletal glTF model with a normal map and no tangents of its own, and with vertices that no triangle uses, no longer
+  overruns a buffer when it loads.
 - At shutdown, the renderer no longer reports its effect buffers as `GL buffers still allocated` after effects were drawn.
 - A `vid_restart` while a demo plays, or a demo recorded on a server, no longer stops with `CM_InlineModel: bad number`.
 - The scoreboard's leader model, whose view is taller than the screen, is drawn in the right part of the screen.
