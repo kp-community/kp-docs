@@ -29,7 +29,7 @@ view weapon is drawn at the moment the event is due (for example after a weapon 
 
 ## The file
 
-`key = value` lines, `#` comments, keys case-insensitive with single spaces, at most 256 lines and 64 KB, and an optional UTF-8 byte order mark. There are no blocks.
+`key = value` lines, `#` comments, keys case-insensitive with single spaces, at most 256 lines and 64 KB, and an optional UTF-8 byte order mark. A line is read up to 511 characters; the rest of a longer line is dropped without a message. There are no blocks.
 A pair `MEAN, SD` is a normal distribution; every draw is clamped to `MEAN` plus or minus `3 SD`. One value means `SD = 0`. A key may be written once. The defaults
 are starting values for you to tune.
 
@@ -57,7 +57,7 @@ are starting values for you to tune.
 | `sound bounces` | 1 to 16, whole number | 4 | only a casing's first N audible impacts make a sound |
 | `hide model` | PATH | none | while this weapon is the view weapon, packet entities with this model are not drawn. Use it for the game's own single-player shell (an `.mdx`, `.md2`, `.sp2`, `.glb`, `.gltf` or `.md3` name) |
 
-A name for `model`, `hide model` or a sound must be relative, shorter than 64 characters, and free of `..`, a drive letter, a leading slash or backslash, `*`, `?`, `#`,
+A name for `model`, `hide model` or a sound must be relative, shorter than 64 characters, and free of `..`, `:`, a backslash anywhere, a leading slash, `*`, `?`, `#`,
 `"`, `<`, `>`, `|` and non-printable characters.
 
 ### Errors
