@@ -266,20 +266,22 @@ public GameSpy list protocol:
    `gslist.cfg` on aluigi.org. For the challenge `TXKOAT` the answer is `wwke+FSs`.
 5. The reply is `\ip\a.b.c.d:port\ip\...\final\`: plain text, one entry per server. Then the master closes the connection. The
    addresses are the servers' **query ports**, the same kind as in `servers.txt`: a `\status\` query to them answers with
-   `hostport`, the game port.
+   `hostport`, the game port. The game takes only entries that are an IPv4 address with a port (`a.b.c.d:port`); a host name, an
+   address that is too long for an entry, a repeat or anything else is skipped, with a line in the console.
 
 What the game does when you press "refresh server list", and when the Join Server menu opens:
 
 1. The servers of `servers.txt` are queried **at once**, so the menu fills while the master is asked.
-2. The master is asked in a background thread, so the game does not wait. The limits are 6 s to connect, 6 s for the greeting and
-   12 s in all. When the list arrives, the servers not queried yet are queried. A refresh that comes less than 60 seconds after
+2. The master is asked in a background thread, so the game does not wait. The limits are 6 s to connect, 6 s for the greeting (counted from
+   the connection, however many parts it comes in) and 12 s in all. When the list arrives, the servers not queried yet are queried. A refresh that comes less than 60 seconds after
    the last time the master was asked does not ask it again.
 3. A complete list (one that ended with `\final\`) is saved to the file named by `cl_serverlist`: it is written to
    `servers.txt.tmp`, the old file is moved to **`servers.txt.bak`** (the one before it is dropped), and the new one is renamed in
    place. An unchanged list is not written again. A cut-off list is used for this refresh but **not saved**, so a bad answer never
    replaces a good file.
 4. When the master cannot be reached (no connection, no answer, an empty or refused reply), the console says why, and
-   `servers.txt` stays as it is and is used.
+   `servers.txt` stays as it is and is used. The console lines about the master and the first line of the saved `servers.txt` name the
+   master that was asked, even if `cl_master` was changed while it answered.
 
 `servers.txt` is rewritten by the game. Put servers you want to keep in a second file and point `cl_serverlist` at it, or keep a
 copy of your own. The previous version is in `servers.txt.bak` only until the next change.

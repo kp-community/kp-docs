@@ -406,6 +406,11 @@ Thirteen security advisories are fixed in this release; each link has the detail
 
 #### Fixed
 
+- The Join Server menu no longer stops while the game looks up host names from the master server's list. The list is addresses with query ports: only IPv4 addresses with a port are used, and any other entry is skipped with a line in the console. See [Online play](/modding/online/#master).
+- A master server greeting that arrives in two parts is answered correctly, and a slow greeting is given 6 seconds in all (it was 6 seconds for each part).
+- An address of 64 to 71 characters in the master server's list is skipped; it was written past the end of its entry.
+- A zero byte in the master server's list no longer makes the game wait for the rest of its 12 seconds.
+- The console lines about the master server and the saved `servers.txt` name the master that was asked.
 - A map compiled without lighting (an empty lighting lump) loads again; its faces draw without lightmaps, as in Kingpin 1.21.
 - A sky name with `..` that stays inside the game folders (such as `../textures/sky/cloudy_`) is accepted again, as in Kingpin 1.21; so is a sound name. A name that climbs out of the game folders is still refused.
 - A model over 2 MB, such as the community patch's hi-res player bodies, loads when its file holds all of it; before, it was refused with "Hunk_Alloc overflow".
