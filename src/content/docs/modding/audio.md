@@ -1,8 +1,7 @@
 ---
 title: "Audio"
+description: "Music from Ogg Vorbis files, the sound formats the game plays, the room reverb, player sounds and sound sets."
 ---
-
-**Works with:** Community Kingpin only. The original game plays WAV files and CD music as it did in 1999.
 
 Community Kingpin plays music from Ogg Vorbis files instead of the CD. It plays sound effects in stereo, at any sample rate, from 24-bit, float and Ogg Vorbis
 files. Sound sets add variations and layers to a single original sound. Everything on this page is client-only: nothing changes on the network, so
@@ -16,7 +15,6 @@ A map (or the server) asks for **CD track N**. The game plays the first of these
 |---|---|---|
 | 1 | `music/TrackNN.ogg` | `ogg_enable 1` (the default) |
 | 2 | `music/NN.ogg` | `ogg_enable 1` |
-| 3 | the CD in the drive | as in the original |
 
 - `NN` is the track number with two digits: track 2 is `music/Track02.ogg` or `music/02.ogg`. Both names are common in Quake II ports; use either.
   Letter case does not matter.
@@ -26,7 +24,7 @@ A map (or the server) asks for **CD track N**. The game plays the first of these
   directory `TrackNN.ogg` wins.
 - **Track 0** means no music, as with the CD.
 - **Missing track:** when some `.ogg` file is installed in a `music/` folder but not the track the map asks for, the console says
-  `music: no music/Track06.ogg or music/06.ogg for CD track 6` and the game goes on to the CD (which usually plays nothing). With no `.ogg` in
+  `music: no music/Track06.ogg or music/06.ogg for CD track 6` and the music stays silent. With no `.ogg` in
   any `music/` folder the game stays silent about it, as in the original.
 - **Looping** follows the CD rules: a looping track plays `cd_loopcount` times (4), then the game switches to `cd_looptrack` (6), which loops for ever.
   The loop is gapless. If there is no file for `cd_looptrack`, the console says
@@ -53,7 +51,7 @@ Check your files with the [validator](/modding/validate/) before you ship them.
 
 | Name | Default | Archived | Meaning |
 |---|---|---|---|
-| `ogg_enable` | 1 | yes | 0: never play `.ogg` music (the CD only, as in the original). Switching it back to 1 starts the requested track again. |
+| `ogg_enable` | 1 | yes | 0: no music. Switching it back to 1 starts the requested track again. |
 | `ogg_volume` | 0.7 | yes | music volume, 0 to 1. Separate from `s_volume` (sound effects), as the CD's volume was. Values above 1 are not limited and can clip. |
 | `ogg_pausewithgame` | 0 | yes | 1: the music pauses while the game is paused |
 | `cd_loopcount` | 4 | no | (original) how many times a looping track plays before `cd_looptrack` |
@@ -61,9 +59,7 @@ Check your files with the [validator](/modding/validate/) before you ship them.
 
 The `ogg_` names are the ones Yamagi Quake II uses, so players who know that port find them.
 
-Commands: `ogg play N` (once), `ogg loop N`, `ogg stop`, `ogg pause`, `ogg resume`, `ogg info`. The original `cd` command does the same when the track has a
-file, or for `stop`, `pause`, `resume` and `info` while music is playing: `cd play 2`, `cd loop 2`, `cd stop`, `cd pause`, `cd resume`, `cd info`. `cd` exists
-only when a CD drive was found (and `cd_nocd` is 0); `ogg` always exists.
+Commands: `ogg play N` (once), `ogg loop N`, `ogg stop`, `ogg pause`, `ogg resume`, `ogg info`. The original game's `cd` command is gone: the game no longer plays audio CDs, only these files.
 
 ## Sound effects { #sounds }
 
@@ -107,6 +103,7 @@ With `developer 1` and `verbose 1` the console says so when a stereo sound loads
 A file that breaks a rule is **refused when it loads**, with one console line that names the file and the problem, for example
 `sound/weapons/x.wav: rejected: truncated: the data chunk says 4410 bytes, only 162 follow`. A refused `.ogg` replacement falls back to the original;
 a refused `.wav` stays silent (as a missing one). A refused WAV is reported once until the sound is registered again (at the next map or `snd_restart`).
+A mono 8 or 16 bit file whose RIFF size says 2 GB or more is one of them.
 
 ### Mixer rate { #mixer-rate }
 
@@ -158,7 +155,7 @@ before.
 A player's voice sounds (names that start with `*`, such as `*pain25_1.wav`) come from `sound/actors/player/<model>/`, where `<model>` is that player's model. A
 sound the model does not have there comes from `male/` or, when the model name contains "female", from `female/`. `s_models 0` skips the first step, so
 every player uses `male/` or `female/` as in the original. `s_models` is 1 by default, is archived and has the menu entry "custom model sounds".
-See [Console variables](/modding/cvars/).
+See [Settings](/players/settings/#sound).
 
 ## Sound sets { #sound-sets }
 
@@ -184,7 +181,7 @@ beside the sound it describes, named after the sound's full name plus `.props`:
 - Sets are read when a map loads and when sound restarts. A set for a sound that is asked for by an `.ogg` name directly is `X.ogg.props`.
 
 **Syntax.** One `key = value` per line. A `#` starts a comment that runs to the end of the line. Blank lines, tabs, a UTF-8 byte order mark and Windows line
-endings are fine. Key names and the words used as values (`own`, `shuffle`) are not case sensitive. A file may have up to 256 lines and 64 KB.
+endings are fine. Key names and the words used as values (`own`, `shuffle`) are not case sensitive. A file may have up to 256 lines and 64 KB. A line is read up to 511 characters; the rest of a longer line is dropped without a message.
 
 ### Groups: `use` { #sound-sets-use }
 
@@ -288,8 +285,8 @@ Set keys (outside a block):
 | `use` | a sound name | none | This sound plays the set of that sound. It must be the only key; the target must hold a set itself. |
 | `variation` | `shuffle` / `random` / `sequence` | `shuffle` | `shuffle`: every file once per round in a random order, never the same file twice in a row (across rounds too). `random`: any file each time. `sequence`: in the order written. |
 
-Layer keys. A file without `layer NAME:` blocks is one layer. A layer key written above the first block is the default of every layer. After the first block,
-every layer key must be inside a block.
+Layer keys. A file without `layer NAME:` blocks is one layer. A layer key written above the first block is the default of every layer. A key written after a
+`layer NAME:` line belongs to that block, up to the next `layer` line or the end of the file; there is no way back to the defaults, so write them above the first block.
 
 | Key | Values | Default | Meaning |
 |---|---|---|---|
@@ -318,9 +315,8 @@ Each of these rejects the set (the validator reports the same, with the line):
 | a value out of range or of the wrong kind | `'volume': out of range: expected decibels from -60 to 6` |
 | a key written twice in one scope | `'volume' is written twice` |
 | `use` or `variation` inside a block | `'variation' is a key of the whole set` |
-| a layer key after the first block that is outside a block | `'volume' outside a block after the first 'layer' block` |
-| more than 8 layers, more than 16 files, a layer name used twice | `more than 8 layers`, `more than 16 files`, `a layer of this name is declared twice` |
-| a file name that is not a sound name (`..`, a drive, a leading slash, `*`, `?`, `#`, not `.wav` / `.ogg`, 64 characters or more) | `'x' is not a sound name` |
+| more than 8 layers, more than 16 files, a layer name used twice (case is ignored) | `more than 8 layers`, `more than 16 files`, `a layer of this name is declared twice` |
+| a file name that is not a sound name (`..`, `:`, a leading slash or backslash, `"`, `*`, `?`, `<`, `>`, `|`, `#`, a character that is not printable ASCII, not `.wav` / `.ogg`, 64 characters or more) | `'x' is not a sound name` |
 | a layer without `files` | `layer 'a' has no 'files'` |
 | a file that does not exist, or that the sound loader refuses | `sound/x.wav does not exist`, `sound/x.wav is refused by the sound loader: REASON` |
 | a file with a loop point (a WAV cue chunk) | `has a loop point: a layer file must end` |

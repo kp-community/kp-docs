@@ -5,10 +5,11 @@ The documentation site for the kp-community projects around *Kingpin: Life of Cr
 - [Community Kingpin](https://github.com/kp-community/Kingpin): the game engine and its OpenGL renderer, `ref_gl.dll` (GPL)
 - [kp-tools](https://github.com/kp-community/kp-tools): modding tools (MIT)
 
-The site has four parts: **Players** (install, settings, the original look, problem reports, troubleshooting), **Modding**
-(textures, models, animation, properties, effects, audio, casings, map overlays, online play, console variables, the
-validator and the tools), **Engine authors** (the renderer interface) and the **Changelog**. It describes Community
-Kingpin 1.22, with renderer 1.3.0.
+The site has a part for each kind of reader: **Players** (install, settings, playing online, saved games, demos,
+screenshots, the original look, problem reports, troubleshooting), **Modding** (the file formats, mods and online play,
+writing a game DLL, development cvars, the validator and the tools), **Server hosts** (hosting a server) and **Engine
+authors** (the renderer interface), and the **Changelog**. It describes Community Kingpin 1.22: one setup, `kingpin.exe`
+and `ref_gl.dll` together.
 
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The pages are Markdown files
 in `src/content/docs`. Search is Pagefind, built into Starlight.
@@ -34,8 +35,11 @@ npm run check     # check the pages for leftover `!!!` or `.md` link syntax, the
   (see `plugins/heading-ids.mjs`), so older `page#anchor` links keep working.
 - Link to another page with its route from the site root, for example `/modding/textures/#sizes`. The build adds the base path,
   and checks every internal link and anchor (`starlight-links-validator`).
-- Each modding page starts with a line that says whether it works with the original `kingpin.exe` 1.21 plus Community Kingpin's
-  renderer, or needs Community Kingpin.
+- Each page has one audience: players, modders, server hosts or engine authors. Put a piece of text on the page of the
+  reader who needs it, and link to it from the others.
+- The changelog has a line only for what players, modders or server hosts notice: one plain sentence that says what
+  changed for the reader, in the right section and next to the related lines. Security fixes appear as advisory links
+  only.
 
 ## Publishing
 

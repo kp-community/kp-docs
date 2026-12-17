@@ -1,5 +1,6 @@
 ---
 title: "Textures"
+description: "Image formats and sizes, loading in the background, colour handling, clarity and the keys of a texture's .props."
 ---
 
 This page covers every image the game draws: world textures, model skins, sprites, sky boxes, HUD and menu pictures.
@@ -70,6 +71,20 @@ stock textures, as the community patch does not either.
 Texture size does not change anything on the network.
 :::
 
+## Loading images in the background { #r-async }
+
+With `r_async 1` (the default, as in MonkeyHarris's community patch) the renderer decodes the `.tga` images the game asks for
+on a second thread, from the first frame on and in the menus too: a player's or an actor's skin, the images of a model's
+materials, sprite frames, and effect, environment and sky images. A joining player, or a new model in the menu, no longer
+stalls the frame while a large `hires/` TGA, PNG or JPEG is decoded. Until the thread has finished and the next frame has
+uploaded the image, a model or sprite that uses it is drawn with the missing-texture picture, and then it shows its own.
+
+Still loaded at once: the pictures of the menus, the HUD and the console, everything a map registers while it loads (the
+loading screen waits for it), and a file the loader cannot take (one that is missing, or that is damaged: the game then
+reports it as it always did). A change of `r_async` applies to
+the next image that is asked for. `r_async 0` loads every image in the frame that asks for it, as the original game does.
+`r_async` is saved to `config.cfg`.
+
 ## Crosshair pictures { #crosshairs }
 
 The `crosshair` cvar picks the picture `pics/ch<n>.pcx`, where `<n>` is its value. The original game ships 1 to 3. A mod
@@ -77,7 +92,7 @@ adds more by putting `ch4.pcx`, `ch5.pcx` and so on in its `pics` folder, as the
 `pics/ch<n>.tga` works too, and is used when there is no `.pcx` of that number. The pictures are counted from 1 up to the first
 number that has neither file, and at most 30. The options menu lists them as "none", 1, 2, 3 and so on. A `crosshair` value
 that has no picture draws no crosshair. The picture is centred on the view and drawn at its own size, times
-[`crosshairsize`](/modding/cvars/), tinted by `crosshaircolor` and made see-through by `crosshairalpha`. A `hires/` or PNG version of a picture (see
+[`crosshairsize`](/players/settings/#display-and-interface), tinted by `crosshaircolor` and made see-through by `crosshairalpha`. A `hires/` or PNG version of a picture (see
 [Formats](#formats)) works as for any other.
 
 ## Colour handling { #colour }
@@ -278,5 +293,5 @@ reflection strength = 0.6
 
 :::note[Online compatibility]
 World properties are client-side. They can change what a player sees. Keep them for single-player or agreed
-servers; see [Online play](/modding/online/#fairness).
+servers; see [Mods and online play](/modding/online/#fairness).
 :::

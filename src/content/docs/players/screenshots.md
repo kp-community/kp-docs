@@ -1,12 +1,13 @@
 ---
 title: "Screenshots"
+description: "The screenshot command: where the files go, their format and their names."
 ---
 
-The `screenshot` console command (or the key bound to it) saves the whole window to the `scrnshot` folder of the game directory, for example `main/scrnshot/`. The renderer writes the file, at the window's resolution.
+The `screenshot` console command (or the key bound to it) saves the whole window to the `scrnshot` folder of the game directory, for example `main/scrnshot/`. The picture has the window's resolution.
 
 ## Format
 
-| Cvar | Default | Saved | Meaning |
+| Setting | Default | Saved | What it does |
 |---|---|---|---|
 | `screenshot_quality` | `95` | yes | 1 to 100: save a JPEG at that quality, whatever `screenshot_format` says. 0: save a lossless file (see `screenshot_format`). Values above 100 are treated as 100. |
 | `screenshot_format` | `png` | yes | The lossless format, used when `screenshot_quality` is 0: `png` or `tga`. Any other value gives PNG. |
@@ -14,9 +15,7 @@ The `screenshot` console command (or the key bound to it) saves the whole window
 
 With the defaults, a screenshot is a JPEG at quality 95. This matches the community patch. In the patch, quality 0 means TGA. Here, quality 0 gives PNG unless you set `screenshot_format tga`. The TGA file is uncompressed 24-bit.
 
-The cvars are created when the first screenshot is taken, or when the Options menu opens. Both places use the same defaults.
-
-The Options menu has a **screenshot format** list. It sets both cvars:
+The Options menu has a **screenshot format** list. It sets both settings:
 
 | Menu entry | `screenshot_quality` | `screenshot_format` |
 |---|---|---|
@@ -40,8 +39,8 @@ Files are named `kingpin000.jpg` to `kingpin999.jpg`, or `<map>000.jpg` with `sc
 
 ## Capturing frames for video
 
-`r_shot` is a renderer cvar for capturing exact frames. It is not saved. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the renderer writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`).
+`r_shot` captures exact frames. It is not saved. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the game writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`).
 
-:::note[Not supported]
-The community patch's `screenshot nomsg`, `nohud` and `nogun` variants are not supported. See [Online play and compatibility](/modding/online/).
+:::danger[Not supported]
+The community patch's `screenshot nomsg`, `nohud` and `nogun` variants are not supported.
 :::

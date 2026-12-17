@@ -1,11 +1,10 @@
 ---
 title: "Effects (`sprites/effects.props`)"
+description: "The keys of sprites/effects.props, which change the game's sprites, particles, beams and muzzle flash."
 ---
 
 Effects are the game's sprites: fire, smoke, explosions, light flares, bullet impacts, rain, beams and the muzzle flash.
 They follow the same property model as models. Every key defaults to the 1999 look.
-
-Effects are drawn by the renderer, so the keys work with any engine that loads it.
 
 ## Where effect keys go
 
@@ -121,8 +120,8 @@ soft effects while `gl_ztrick` is set (it halves the depth range, and reverses i
 
 ## Sprite models
 
-A sprite model's `.props` (`s.sp2.props`) uses `blend`, `color`, `intensity`, `alpha` (the blend factor), `size` and `fog`.
-The renderer reads the other keys only for the effect types.
+A sprite model's `.props` (`s.sp2.props`) accepts every effect key without an error, but the sprite uses only `blend`, `color`,
+`intensity`, `alpha` (the blend factor), `size` and `fog`. The renderer reads the other keys only for the effect types.
 
 ## Examples
 
@@ -167,7 +166,7 @@ effect 21:
 
 :::note[Online compatibility]
 The client draws effects. Making smoke thinner (`alpha`, `size`, `lifetime`) or fire dimmer can change what a player sees.
-See [Online play](/modding/online/#fairness).
+See [Mods and online play](/modding/online/#fairness).
 :::
 :::note[Not supported]
 Effect files per map, names instead of numbers, and trimming of the fade-quad sprite types.

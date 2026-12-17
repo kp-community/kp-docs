@@ -1,11 +1,12 @@
 ---
 title: "Writing a game DLL"
+description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, the railgun's colour, layout tokens, and who owns saved games."
 ---
 
 A game DLL (a server mod) can send a few things that Community Kingpin understands and the 1999 client does not: the extensions
 kpded2 offers, the railgun's colour and new layout tokens. None of them changes the network protocol, which stays 32. The 1999
-client ignores them, so the same server plays for both clients. For what players and server admins see, and what the client
-downloads, see [Online play and compatibility](/modding/online/).
+client ignores them, so the same server plays for both clients. For what players download from a server, see [Mods and online play](/modding/online/); for running a server, see
+[Hosting a server](/server-hosts/hosting/).
 
 ## Game DLLs written for kpded2 { #game-features }
 
@@ -59,7 +60,7 @@ server.
   for an exact one.
 - **Coloured text.** On kpded2 a mod can add a colour code (1 to 7) above the print level in the byte of a print. Chat still
   plays its sound, and the line is drawn in that colour in the console, in the lines at the top of the screen and in the chat
-  lines, as in the community patch. See [Console line colours](/modding/cvars/#console-colours).
+  lines, as in the community patch. See [Console line colours](/players/settings/#console-colours).
 
 This server always runs at 10 frames a second.
 
@@ -73,8 +74,8 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
   [which files](/modding/online/#what-the-client-downloads)). The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - Every client downloads these files when it connects, the 1999 one too.
-- The files are downloaded under the usual `allow_download` rules (`allow_download_players`, `allow_download_models`,
-  `allow_download_sounds`, `allow_download_maps`).
+- The server offers them under the usual `allow_download` rules, which are server settings (`allow_download_players`,
+  `allow_download_models`, `allow_download_sounds`, `allow_download_maps`; see [Hosting a server](/server-hosts/hosting/#downloads)).
 
 With `g_features` 0, `imageindex` is unchanged.
 
@@ -108,3 +109,32 @@ as tokens it does not know.
 | `pic` | `stat` | Draws the picture the stat `stat` (8 to 31) holds, at the current x and y, at the `pica` alpha. Nothing is drawn if the stat holds no picture. The 1999 client ignores `pic`. |
 
 The stats and the positions are those of the 1999 layouts: x and y come from `xl`, `xr`, `xv`, `xm` and `yt`, `yb`, `yv`.
+
+The status bar string (`gi.configstring (CS_STATUSBAR, ...)`) goes to every client in one message, so it can be at most 1357
+characters. A longer one is refused with a console line, `WARNING: configstring 7 of N characters not set`, and the string
+the game set before stays (none at the start of a level, so no status bar is drawn). The status bars of the original game are well under the limit.
+
+## Saved games { #saved-games }
+
+A saved game is a folder under `save` in the game directory: `save\current` while playing, and a copy for each named
+save. The engine writes two of its files; the game library writes the rest:
+
+| File | Written by | Holds |
+|---|---|---|
+| `server.ssv` | the engine | a comment, the map command, and the latched settings (`deathmatch`, `skill`, `maxclients` and the like) |
+| `<map>.sv2` | the engine | the map's configuration strings and which area portals are open |
+| `game.ssv` | the game library (`WriteGame`, `ReadGame`) | the state kept between levels: the players' health, inventory and other persistent data |
+| `<map>.sav` | the game library (`WriteLevel`, `ReadLevel`) | the entities of one level and the level's own state |
+
+The engine gives the library a file name, and the library reads or writes that file itself. **A save belongs to the game
+library that wrote it:** the engine does not open `game.ssv` or `<map>.sav`, and adds no version check, refusal or
+conversion of its own. If you change your library in a way that changes its files, deal with the old files yourself:
+
+- Put a stamp at the start of each file you write: a format version of your own, and what the layout depends on (the
+  size of a pointer and of the structures written, for a library that writes its structures as they are in memory).
+- When you read a file, compare the stamp. Convert a file you can convert. Refuse any other with an error message that
+  says what is wrong (`gi.error`), before changing any game state.
+
+A 64-bit library that writes the game's structures as they are in memory writes different files from the 32-bit
+library, because pointers and many structures differ in size. For what players see, see
+[Saved games](/players/saved-games/).

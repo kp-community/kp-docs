@@ -3,7 +3,7 @@ title: "The engine interface of ref_gl.dll"
 description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
 ---
 
-Community Kingpin uses the extended interface described here. The renderer still exposes the original `GetRefAPI`, and loads in the original `kingpin.exe` 1.21, which uses it.
+Community Kingpin ships `kingpin.exe` and `ref_gl.dll` together, and they talk through the extended interface described here. The renderer still exposes the original `GetRefAPI`, but running it in the original `kingpin.exe` 1.21 is not supported for players.
 
 This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
@@ -389,7 +389,7 @@ SDL3 is loaded in the process, that its video is started before `Init`, and that
 - Without the bit, or through `GetRefAPI`, a Windows renderer makes its own Win32 window from `Init`'s arguments, as the
   original renderer does.
 - An engine that needs an SDL3 window refuses a renderer that has no `GetRefAPIEx`, declines it, or leaves
-  `REFEX_REF_SDL` clear. Renderers 1.0 to 1.2 never set it.
+  `REFEX_REF_SDL` clear.
 
 ## Detecting the renderer
 
@@ -419,12 +419,12 @@ There are three ways to read the version, and none of them needs the renderer to
 
 - **`GetRefVersion` export.** `int GetRefVersion (const char **text);` (declared in `ref_ex.h` as `GetRefVersion_t`).
   It returns `(major << 16) | (minor << 8) | patch`, and when `text` is not NULL it sets `*text` to a static string
-  such as `"kp-refgl <version>"`. The retail `ref_gl.dll` has no such export, so `GetProcAddress (dll, "GetRefVersion")`
+  such as `"Community Kingpin <version>"`. The retail `ref_gl.dll` has no such export, so `GetProcAddress (dll, "GetRefVersion")`
   returning NULL means "not this renderer". It needs no import table and can be called before `GetRefAPI` or
   `GetRefAPIEx`, which makes it the simplest test for a loader such as a community patch.
-- **Version resource.** The DLL carries a standard Windows version resource: product name `kp-refgl`, file and
+- **Version resource.** The DLL carries a standard Windows version resource: product name `Community Kingpin`, file and
   product version, and the licence notice (readable with `GetFileVersionInfo` or the file's Properties dialog).
-- **Console line.** At start-up the renderer prints `ref_gl: kp-refgl <version>` to the console.
+- **Console line.** At start-up the renderer prints `ref_gl: Community Kingpin <version>` to the console.
 
 ## Example: loading the DLL
 
@@ -526,7 +526,7 @@ In a retail-loaded renderer every extended slot is NULL, so the same code works 
 
 ## What each host gets
 
-The same features seen from the interface. The retail host is the original `kingpin.exe` 1.21; Community Kingpin is an extended host.
+The same features seen from the interface. A retail host is an engine that knows only `GetRefAPI`, as the original `kingpin.exe` 1.21 does; Community Kingpin is an extended host.
 
 | Feature | Retail host (`GetRefAPI`) | Extended host (`GetRefAPIEx`) |
 |---|---|---|

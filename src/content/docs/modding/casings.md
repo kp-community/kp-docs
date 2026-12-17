@@ -1,8 +1,7 @@
 ---
 title: "Casings (`.eject`)"
+description: "The .eject file: shell casings thrown from the view weapon, their physics and their sounds."
 ---
-
-**Works with:** Community Kingpin only. The original game does not read `.eject` files.
 
 A weapon can throw a spent casing out of its ejection port on every shot, each one a little different. The direction, the speed and the spin of every casing are
 drawn from **normal distributions** (a mean and a standard deviation per number). Then simple physics takes over: gravity, bounces off the world with a
@@ -29,7 +28,7 @@ view weapon is drawn at the moment the event is due (for example after a weapon 
 
 ## The file
 
-`key = value` lines, `#` comments, keys case-insensitive with single spaces, at most 256 lines and 64 KB, and an optional UTF-8 byte order mark. There are no blocks.
+`key = value` lines, `#` comments, keys case-insensitive with single spaces, at most 256 lines and 64 KB, and an optional UTF-8 byte order mark. A line is read up to 511 characters; the rest of a longer line is dropped without a message. There are no blocks.
 A pair `MEAN, SD` is a normal distribution; every draw is clamped to `MEAN` plus or minus `3 SD`. One value means `SD = 0`. A key may be written once. The defaults
 are starting values for you to tune.
 
@@ -57,7 +56,7 @@ are starting values for you to tune.
 | `sound bounces` | 1 to 16, whole number | 4 | only a casing's first N audible impacts make a sound |
 | `hide model` | PATH | none | while this weapon is the view weapon, packet entities with this model are not drawn. Use it for the game's own single-player shell (an `.mdx`, `.md2`, `.sp2`, `.glb`, `.gltf` or `.md3` name) |
 
-A name for `model`, `hide model` or a sound must be relative, shorter than 64 characters, and free of `..`, a drive letter, a leading slash or backslash, `*`, `?`, `#`,
+A name for `model`, `hide model` or a sound must be relative, shorter than 64 characters, and free of `..`, `:`, a backslash anywhere, a leading slash, `*`, `?`, `#`,
 `"`, `<`, `>`, `|` and non-printable characters.
 
 ### Errors
@@ -137,4 +136,4 @@ angles at any `fov`: what you see near the gun is the same.
 | `cl_casingeject [N]` | command: N ejections now (1 to 64, default 1) from the view weapon's ejector |
 | `cl_casingseed`, `cl_casingdebug`, `cl_casinglog` | a fixed seed for the generator; one console line per ejection and impact (`cl_casingdebug 1`); the same lines appended to the file named by `cl_casinglog` |
 
-See [Console variables](/modding/cvars/) for the full list.
+See [Development cvars and commands](/modding/cvars/) for the full list.

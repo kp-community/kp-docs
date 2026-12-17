@@ -3,7 +3,7 @@ title: "Linux"
 description: "Install and run the engine on x86-64 Linux: what it needs, where your files go, and dedicated servers."
 ---
 
-The engine and the renderer also run on x86-64 Linux, through SDL3. Each release has a Linux package,
+Community Kingpin also runs on x86-64 Linux. Each release has a Linux package,
 `kingpin-<version>-linux-x86_64.tar.gz`, beside the two Windows packages (see
 [Install](/players/install/#which-package)). You can also build them from the source, as the `README.md` of the
 [Kingpin repository](https://github.com/kp-community/Kingpin) describes (section "Linux"); the install step lays out the
@@ -54,7 +54,7 @@ files are enabled, the system writes one as well.
 
 The server's console reads commands typed on its standard input, from a terminal or a pipe, and writes its text to
 standard output; `nostdout 1` silences that output. SIGTERM, SIGINT (Ctrl+C) and SIGHUP stop the server as the `quit`
-command does; a second one ends it at once.
+command does; a second one ends it at once. The server's settings are on [Hosting a server](/server-hosts/hosting/).
 
 ## What differs from Windows
 
@@ -62,4 +62,4 @@ command does; a second one ends it at once.
 - `gl_driver`: the default `opengl32` (as saved by Windows) means the system's OpenGL library; any other value is the
   file name of an OpenGL library to load instead.
 - `gl_swapinterval -1` (adaptive sync) needs the driver's `GLX_EXT_swap_control_tear`.
-- The renderer writes no problem report folders: the engine's crash report above covers the renderer too.
+- There are no problem report folders: the crash report above covers the whole game.

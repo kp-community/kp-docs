@@ -1,5 +1,6 @@
 ---
 title: "Map overlays (draft format)"
+description: "Map overlays: a glTF scene that redraws the look of a map while the BSP keeps collision and gameplay. A draft format."
 ---
 
 :::caution[Draft format]
@@ -70,7 +71,7 @@ mymod/
   glTF files.
 - The renderer refuses a file whose `asset.extras.kingpin.units` is anything but `"kingpin"` (a file in metres, for example).
 - **Surface detail scale.** Repeating surface patterns (brick, block, tile) read as fine grain when they are drawn at their real size, because the
-  game's field of view (default `fov` 90, Hor+, see [Console variables](/modding/cvars/)) is wider than the angle the monitor fills. Author them larger than life
+  game's field of view (default `fov` 90, Hor+, see [Settings](/players/settings/#display-and-interface)) is wider than the angle the monitor fills. Author them larger than life
   (about twice their real size is a good start). The 1999 maps go further, with brick courses of about 8 units.
 
 ## Extras keys
@@ -362,7 +363,7 @@ the map as 1999 (the fallback paths of [Fail early](#fail-early)), the map's own
 ## Bloom { #bloom }
 
 `asset.extras.kingpin.bloom` asks for the glow round bright lights on this map. It is used while `r_bloom` is 1. `r_bloom 2` puts bloom on every map with the
-player's own values. `r_bloom 0` turns it off. See [Console variables](/modding/cvars/#bloom). Bloom needs `r_post` to be 1 or 2 as well, because `r_post 0` never
+player's own values. `r_bloom 0` turns it off. See [Settings](/players/settings/#bloom). Bloom needs `r_post` to be 1 or 2 as well, because `r_post 0` never
 uses the post-processing frame. In this release `r_bloom` and `r_post` both default to 0, so a player has to turn bloom on.
 
 | Member | Range | Default (the cvar's) | Meaning |
@@ -547,5 +548,5 @@ starting the game. `kpvalidate` does not check overlays yet.
 | `r_overlay_detail` | 1 | 0 draws overlays without detail (the relief stays) |
 | `r_overlay_reliefmax` | 2048 | the largest side of a relief or detail image's upload, 16 to 4096. Read when the map loads |
 | `r_dripstats` | 0 | 1 prints the drip counts every frame |
-| `r_bloom`, `r_bloom_*`, `r_post` | see [Console variables](/modding/cvars/#bloom) | bloom |
+| `r_bloom`, `r_bloom_*`, `r_post` | see [Settings](/players/settings/#bloom) | bloom |
 | `gl_fog` | 1 | 0 turns fog off on every map |

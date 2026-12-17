@@ -1,34 +1,65 @@
 ---
 title: "Getting started"
+description: "What every modding page assumes: game directories, where files go, reloading, the command line and the console messages."
 ---
 
-This page covers installing the engine, where your files go, when the game reads them again, and the console messages
-that tell you whether a file was accepted.
+This page covers what every modding page assumes: where your files go, when the game reads them again, the command
+line, what a server may do in a player's console, and the console messages that tell you whether a file was accepted.
 
 ## Install
 
-You need your own copy of *Kingpin: Life of Crime*, patched to version 1.21. Community Kingpin does not include any game data.
-These steps use the Windows x86 package, which plays the original game's `gamex86.dll`; the Windows x64 and Linux x86-64
-packages need a 64-bit game library (see [Which package](/players/install/#which-package)).
+Install Community Kingpin as a player does: see [Install](/players/install/). The Windows x86 package plays the original
+game's `gamex86.dll`; the Windows x64 and Linux x86-64 packages need a 64-bit game library. To build the game yourself,
+see [Building Community Kingpin](https://github.com/kp-community/Kingpin#build).
 
-1. Make a backup copy of the original `kingpin.exe` and `ref_gl.dll` in your Kingpin folder: the release zip replaces both.
-2. Extract the release zip into the Kingpin folder. It contains:
+## Defaults match the original game
 
-    | File | Purpose |
-    |---|---|
-    | `kingpin.exe`, `kingpin.pdb` | the engine and its symbols. Crash reports name functions and lines when the `.pdb` sits beside the exe. |
-    | `ref_gl.dll`, `ref_gl.pdb` | the renderer and its symbols. It provides the glTF, MD3, PBR, bloom and overlay features described in this guide. |
-    | `main\retail.cfg` | `exec retail.cfg` restores the original 1.21 settings and look. |
-    | `README.md`, `LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SOURCE.txt` | licence, credits, and where the source code is published |
+With no extra files in the game directory, the game draws and sounds as it did in 1999.
 
-3. Start `kingpin.exe`. The release number is at the bottom left of the menus, and in the output of the `version`
-   command.
+Content opts in by adding files. A replacement texture, a `.glb` model, a `.props` file, an `.ogg` sound or a music
+track changes only the thing it describes. Every property has a default value, and that default is the 1999 behaviour. A
+`.props` file that repeats the defaults changes nothing. The optional renderer features, such as bloom (`r_bloom`) and
+the world lighting shader (`r_worldshader`), are off by default.
 
-The engine plays the original game's files, its `gamex86.dll`, savegames, demos and servers. Do not use the community `wsock32.dll` patch with
-this engine. That patch modifies the original executable, and its features are built into Community Kingpin.
+:::note[One deliberate exception]
+The 1999 renderer cut every stock texture to 256 by 256 pixels at most. Community Kingpin does not cut them, as the
+community patch does not either: stock world textures, item skins and sprites keep their size, and images are not
+rescaled to a power of two (`gl_pow2 0`; `gl_pow2 1` restores the rescale). Menu and HUD pictures (`pics/`)
+keep the 1999 upload. `gl_maxtexsize 256` brings the old limit back. See [Textures](/modding/textures/#sizes).
+:::
 
-To build the game yourself, see [Building Community Kingpin](https://github.com/kp-community/Kingpin#build). The changes since 1.21 are listed
-in the [Changelog](/changelog/).
+## Online compatibility
+
+:::note[Online compatibility]
+Servers and 1999 clients are not affected by anything in these pages.
+
+- Every replacement is **client-side**. Nothing here changes the network protocol, the demo format or the game API.
+- The server still uses the original `.mdx` and `.md2` files for hit boxes and frame counts. A replacement must
+  match them (see [Models](/modding/models/)).
+- A client never asks a server for a `.png`, `.glb`, `.props` or `.frames` file, and a server cannot push one. Players
+  install replacements themselves.
+- Some properties change what a player can see. See [Mods and online play](/modding/online/#fairness).
+:::
+Pages that deal with this carry an "Online compatibility" box.
+
+## How these pages mark things
+
+:::note[Online compatibility]
+What a feature means for servers and other players.
+:::
+:::caution[Draft format]
+A format that the engine reads today but that can still change. [Map overlays](/modding/environment/) is a draft format.
+:::
+:::danger[Not supported]
+Something that looks as if it should work but does not. The page says what happens instead.
+:::
+
+## Format versions
+
+The `.props`, `.frames` and `effects.props` formats are at version 1. Each page that has one ends with a "Format version
+1" section that lists every accepted key; a key that is not listed is an error. Some keys are deprecated and give a
+warning. They are removed in the next format version. The [validator](/modding/validate/) checks all of this without starting the
+game, and the [changelog](/changelog/) lists what changed in each release.
 
 ## Game directories
 
@@ -52,9 +83,6 @@ community patch, the window and the sound device are not restarted, and:
   even when you quit. The Options, Customize Controls, Video and Player Setup menus say so at the bottom left, above the
   version. A mod's `config.cfg` is read and saved only when the game starts with `+set game <mod>` and the file already
   exists.
-
-With a renderer that lacks the `FreeImages` export, pictures and textures keep their
-old look until `vid_restart`.
 
 ```text
 Kingpin/
@@ -109,6 +137,7 @@ Most files are read when something loads, not every frame.
 | `sprites/effects.props` | at every registration, which means every map load |
 | Menu, HUD and console pictures | when next drawn after a [game change](#changing-the-game-while-it-runs), or `vid_restart`; the fonts and `pics/colormap.pcx` at `vid_restart` |
 | `r_gltf`, `r_md3`, `r_dewobble`, `r_pbr`, `r_hires`, `gl_pow2` | the next load, or `vid_restart` |
+| `r_async` | the next image that is asked for |
 | `s_reverb` | at once |
 
 When in doubt, type `vid_restart`. It reloads every image and model; the sounds that are playing go on. If a map still looks unchanged, check the console
@@ -146,14 +175,15 @@ arguments (`cmd=unbindall args=""`). These lines are refused:
 - a local game or demo: `map`, `gamemap`, `demomap`;
 - the libraries the engine loads: `gl_driver`, `vid_ref`;
 - files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
-  `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest`, `r_pbrtest`, `patch_snapshot`,
-  `patch_snapshotfile` and `patch_create`;
+  `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest` and `r_pbrtest`;
 - `link` and `nextserver`.
 
 A server may bind keys (`bind`). The binding is marked as the server's: when the player presses the key, its command
-runs as the server's text, so it can only do what a server is allowed to, and it is not saved to the player's
-`config.cfg`. The console prints `Server bound <key> to "<command>"`, and `bindlist` shows `(server)` after it. The
-player binding the key replaces it.
+runs as the server's text, so it can only do what a server is allowed to. The player's own binding of the key is kept
+aside: it comes back when the player leaves the server (or connects to another one), and `config.cfg` always holds the
+player's own bindings. The console prints `Server bound <key> to "<command>"`, and `bindlist` shows `(server)` after
+it. The player binding or unbinding the key replaces both. A `bind` in the server's text that runs after the player has
+left (a `disconnect` followed by a `bind` in the same text) is ignored.
 
 Your console, your config files and the command line use them as before. So do the commands the game makes from your own
 files when the server changes the game directory: the binds of `main`'s `config.cfg` and the new directory's

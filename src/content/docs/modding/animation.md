@@ -1,5 +1,6 @@
 ---
 title: "Animation (`.frames`)"
+description: "The .frames file: mapping game frames to clips, states, blends, layers and sound events for a model."
 ---
 
 The server sends model frame numbers at 10 Hz. The game DLL decides which frame plays, for example "draw is 0 to 3".
@@ -23,18 +24,20 @@ Check your files with [`kpvalidate`](/modding/validate/), or read the console wi
 
 ## Syntax
 
-- One item per line. `;` can also end an item.
+- One item per line. `;` can also end an item. An item is read up to 511 characters; the rest of a longer one is dropped without a message.
 - `#` starts a comment that runs to the end of the line.
 - Words are separated by spaces or tabs. A line has at most 64 words. Keywords are not case sensitive.
 - Names (states, layers, clips) are matched without regard to case.
 - An unknown keyword is an error.
-- The text may start with a UTF-8 byte order mark. The file is at most 65536 bytes.
+- The text may start with a UTF-8 byte order mark. The file is at most 65536 bytes (a glTF-only model, which has no original, takes at most 65535, and its message says so).
 
 A bad line in the state, blend, layer, event or mute lines rejects the **whole declaration** with one console line:
 
 ```text
 Mod_ForName: animation declaration for X rejected: sidecar line N: REASON (the model loads without it)
 ```
+
+In the message, `N` counts items (a `;` starts a new one), not only lines. An error inside a file read by `use` names that file, as the `use` line wrote it, in place of `sidecar`.
 
 An error in a `range` line rejects the replacement model instead: `Mod_ForName: replacement for X rejected: frame mapping line N: REASON (using the original)`.
 A glTF-only or MD3-only model has no original to fall back to, so there the error stops the load.
@@ -56,6 +59,8 @@ range FIRST COUNT CLIP START [END]
 | `CLIP` | the animation's name in the glTF file (not case sensitive, up to 31 characters); `md3` for an MD3 file |
 | `START`, `END` | seconds inside the clip |
 
+A seventh word on a `range` line is ignored without a message.
+
 Frame `FIRST + i` plays the clip at `START + (END - START) * i / (COUNT - 1)`. If `END` is missing, or is `-`, it is
 `START + (COUNT - 1) / 10`: the game's 10 Hz.
 
@@ -63,7 +68,10 @@ Rules:
 
 - A file has at most 1024 `range` lines. Ranges must not overlap.
 - A frame in no range plays the first clip at time 0 (for an MD3 file, MD3 frame 0).
-- Times beyond the clip are an error, as are a clip name the file does not have and frames beyond the original's frame count.
+- Times beyond the clip are an error, as are a clip name the file does not have and frames beyond the original's frame
+  count. So is a clip name that two animations match: in a skeletal file, animations that are the same in their first 31
+  characters (or in case only) are refused whether or not a line names them; in a morph file, only a line that matches
+  two.
 - The mapping is checked when the model loads. A problem rejects the replacement.
 - For a skeletal model, a `.frames` file replaces the default mapping. Without a file, frame *k* plays the first clip at *k* / 10 seconds.
   With a file that has no `range` lines (only states, for example), **every** frame is in no range and plays the first clip at time 0.
@@ -106,8 +114,8 @@ state putaway 41 6
 use tomgun.frames
 ```
 
-`use FILE` reads another declaration at that point. `FILE` is relative to the folder of the file that names it, unless it contains a `/`. Files
-can use files up to 4 levels deep.
+`use FILE` reads another declaration at that point. `FILE` is relative to the folder of the model's own `.frames` file, even in a file that another `use` read, unless it contains a `/` or a backslash:
+then it is game-relative. A `..` in it is refused. Files can use files up to 4 levels deep.
 
 For a skeletal hand, add its own `range` lines too. A used file's `range` lines are **not** taken, only its state, blend, layer, event
 and mute lines.
@@ -235,7 +243,7 @@ start a `shot frame` layer, the layer starts once when the same frame is seen ag
 
 For a gun and two hands, export three times with the same settings (one mesh and the armature each time).
 
-**How near the eye.** A view weapon (gun and hands) is drawn with a near plane of its own, [`r_gunnear`](/modding/cvars/). It is 0.1 to 4 units
+**How near the eye.** A view weapon (gun and hands) is drawn with a near plane of its own, [`r_gunnear`](/players/settings/#models). It is 0.1 to 4 units
 and defaults to 4, the 1999 value. At 4, arms and parts that come closer to the eye than 4 units are cut open. Set a lower value, for example
 `r_gunnear 1`, to avoid that. The world always uses the 1999 near plane of 4 units.
 
@@ -250,7 +258,7 @@ and defaults to 4, the 1999 value. At 4, arms and parts that come closer to the 
 | Animation keys | 2097152 (2^21) |
 | Joint palettes | 256 |
 
-Joints per draw are limited by the GPU, up to 128 (64 when the driver does not say). A mesh that needs more joints is split into runs at load; this is automatic.
+Joints per draw are limited by the GPU, up to 128 (64 when the driver does not say). A mesh that needs more joints is split into runs at load; this is automatic. A single triangle can use up to 12 joints (three vertices with four influences each); on a GPU that holds fewer than 12 per draw, such a triangle makes the file fail to load, with a message that names the primitive, the triangle, its joint count and the number a draw holds (a "palette").
 
 Also required: every joint is a TRS node (a joint placed by a matrix is rejected); the skin has `inverseBindMatrices`; weights
 are in 0 to 1 and sum to 1 within 1 percent; a joint index is inside the skin; keyframe times do not decrease and values are finite.
@@ -273,7 +281,7 @@ put them in the file that every part uses. Positions are on the game's frame lin
   It must lie inside the model's frames (0 to below the frame count).
 - `event clip CLIP SECONDS sound NAME [volume DB]`: a time in a glTF animation clip. It is converted to a frame position at load through the `range`
   lines (only for a skeletal replacement; an original MD2 / MDX has no clips). A time that no `range` line maps is an error.
-- NAME is a sound name below `sound/`: relative, with `.wav` or `.ogg`, under 64 characters, and without `..`, a drive letter, `*` or `#`. The file must
+- NAME is a sound name below `sound/`: relative, with `.wav` or `.ogg`, under 64 characters, and without `..`, `:`, a leading slash or backslash, `*` or `#`. The file must
   exist (`sound/NAME`, or the `.ogg` beside a `.wav` name). It can have a [sound set](/modding/audio/#sound-sets) of its own: variations
   and layers come for free. `volume` is -60 to +6 dB (default 0).
 - `mute sound NAME`: while this model is your view weapon, the sound NAME **from your own player** is not played. Use it for the sounds the server
@@ -319,7 +327,7 @@ the same frame as a server sound can be heard before it.
 | `cl_animlog FILE` | write these lines to `FILE` (appended) instead of the console |
 | `cl_animstats` | print the tracker's counters |
 
-See [Console variables](/modding/cvars/) for the others.
+See [Development cvars and commands](/modding/cvars/) for the others.
 
 ## Format version 1 { #format-version-1 }
 

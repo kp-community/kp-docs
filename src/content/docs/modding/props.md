@@ -1,5 +1,6 @@
 ---
 title: "Properties (`.props`)"
+description: "The .props file: the keys that set how a model, a material or an image is drawn."
 ---
 
 A `.props` file changes how the renderer draws one model, one image or one effect. Every setting is a **property** with a
@@ -46,18 +47,18 @@ material *:              # every material
   specular = 1
 ```
 
-- One `key = value` per line. `#` starts a comment that runs to the end of the line. A line is read up to 511 characters.
+- One `key = value` per line. `#` starts a comment that runs to the end of the line. A line is read up to 511 characters; the rest of a longer line is dropped without a message.
 - Keys are not case sensitive. Words in a key are separated by single spaces. Extra spaces and tabs are ignored.
 - Values are numbers, words or paths. Lists are separated by commas or spaces.
 - Colours are 0 to 255 per channel. A value above 255 brightens, up to 1024.
-- `material NAME:` or `material N:` starts a block. `N` is an MDX sub-object number or a glTF material index (0 to 999). `NAME` is a
+- `material NAME:` or `material N:` starts a block. `N` is an MDX sub-object number or a glTF material index (0 to 999; any other number, such as `material 1000:`, is read as a name). `NAME` is a
   glTF material name (up to 31 characters). `*` is every material. Lines before the first block apply to every material.
 - A block runs to the next block line or the end of the file. Model keys are not allowed inside a block, so write model keys, and
   any material keys that apply to every material, before the first block.
-- File names in values are game-relative: no `..`, no drive letter, no leading slash, fewer than 64 characters, printable
+- File names in values are game-relative: no `..`, no `:` anywhere, no leading slash or backslash, fewer than 64 characters, printable
   characters only, none of `" * ? < > |`.
 - A file has at most **256 `key = value` lines** (block lines and comments do not count) and at most **64 KB**. A file with
-  more than 256 lines is rejected. A file over 64 KB is ignored, and the console says so.
+  more than 256 lines is rejected, and the rest of it is not read, so later errors are not reported. A file over 64 KB is ignored, and the console says so.
 - A file may start with a UTF-8 byte order mark. It is skipped.
 
 ### Error reporting { #error-reporting }
@@ -73,7 +74,7 @@ models/x/y.mdx.props rejected: 1 error(s), none of the file is applied
 A `material NAME:` or `material N:` block that names a material the model does not have is an error. So is `shading = pbr` on a
 model that is not a glTF model.
 
-Messages you may see: `unknown key`, `unknown value`, `no value`, `expected numbers`, `expected one number`, `expected three numbers`,
+Messages you may see: `unknown key`, `unknown value`, `no value`, `expected numbers`, `expected one number`, `expected two numbers`, `expected three numbers`, `expected ten numbers`, `wrong count of numbers` (a key that takes one or two),
 `number out of range`, `expected 'key = value'`, `a model key inside a material block`, `a model key in a texture's .props`,
 `a texture's .props cannot name a skin`, `an effect key: it belongs in sprites/effects.props ...`, `not an effect key`, and
 `no material 'X' in this model`. Texture-level keys in a model's file (`texture scale`, `texture max size`, `texture wrap`,
@@ -121,7 +122,7 @@ are also valid in an image's `.props`, except `skin` and `skin N`.
 | `skin` | `engine`, `embedded`, `PATH` | `engine` | `engine`: the 1999 skin rules. `embedded`: the glTF material's own base-colour image. `PATH`: an image file. |
 | `skin N` | `PATH`; N 0 to 63 | none | The image to use where the engine would choose skin number N (the entity's skin number, a part skin or a pain skin slot). Up to 8 per material; further lines are ignored. |
 | `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` | `auto` | A glTF `alphaMode` becomes the value here. `mask` cuts pixels below the cutoff (default 0.5). `blend` draws the model translucent and multiplies its alpha by FACTOR (default 1). Numbers are 0 to 1. |
-| `reflection` | `auto`, `none`, `PATH` [`, alpha`] | `auto` | `auto`: the skin's alpha channel decides the two-pass reflection (see [alpha rules](/modding/lookup/#alpha-rules)). `none`: no reflection. `PATH`: the reflection image, always drawn. |
+| `reflection` | `auto`, `none`, `PATH` [`, alpha`] | `auto` | `auto`: the skin's alpha channel decides the two-pass reflection (see [alpha rules](/modding/lookup/#alpha-rules)). `none`: no reflection. `PATH`: the reflection image, always drawn. `, alpha` may follow any of the three. |
 | `reflection strength` | 0 to 4 | 1 | |
 | `specular` | 0, 1 | 0; 1 for a glTF material with metallic above 0.01 | Turns the specular highlight on. The keys `metallic`, `roughness`, `specular floor`, `env`, `env strength`, `env gain` and `mr texture` change a highlight only where `specular` is 1 (unless the material uses `shading = pbr`). |
 | `metallic` | 0 to 1 | 0 | From the glTF `metallicFactor`. |
@@ -240,7 +241,7 @@ material glass:
 
 :::note[Online compatibility]
 `.props` files are client-side. Keys that brighten a model (`lighting rgb`, `lighting min`, `lighting fullbright`) or make it
-see-through (`alpha`) can show a player more than the 1999 look does. See [Online play](/modding/online/#fairness).
+see-through (`alpha`) can show a player more than the 1999 look does. See [Mods and online play](/modding/online/#fairness).
 :::
 ## Removed { #deprecated }
 

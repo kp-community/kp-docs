@@ -13,7 +13,7 @@ Put the line in `main\autoexec.cfg` to keep it. Some values it sets are not save
 
 ## The classic look and the modern features
 
-The defaults stay close to the look of the original renderer: the larger modern features (per-pixel world lighting,
+The defaults stay close to the look of the original game: the larger modern features (per-pixel world lighting,
 bloom, texture clarity, multisampling, large original textures) start off. Features that only act on content files you
 add (PNG/JPEG and hi-res textures, glTF and MD3 models, `.props` files, map overlays) stay on, because without those
 files they do nothing. These settings that change the picture are on by default; each one's original value is given:
@@ -53,11 +53,8 @@ To use a modern feature, set its cvar, for example in the console or in `autoexe
 | Texture clarity | `gl_tex_clarity 1` (see [Settings](/players/settings/#textures)), then `vid_restart` |
 | Bloom on every map | `r_bloom 2` |
 
-**A config saved by an older version keeps its values.** Kingpin saves most of these settings in `main/config.cfg`. If
-an older version saved, for example, `r_gunnear 1` there (older versions
-used those as defaults), those values stay in force. In the same
-way a config saved by an older version may hold `gl_pow2 1` (the default then); `set gl_pow2 0` and `vid_restart`
-give images at their own size. To get the original look, whatever the config holds, paste this into the console:
+**Your config keeps its values.** Kingpin saves most of these settings in `main/config.cfg`, and a saved value wins
+over a default. To get the original look, whatever the config holds, paste this into the console:
 
 ```
 set vid_nativefs 0

@@ -1,5 +1,6 @@
 ---
 title: "How files are found"
+description: "Which file the game uses when several could answer: images, models, music, sounds, and the rules of rank, size and alpha."
 ---
 
 When the game wants an image, a model or a sound, several files could answer. This page gives the order.

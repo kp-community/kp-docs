@@ -1,5 +1,6 @@
 ---
 title: "Tools"
+description: "The kp-tools scripts that convert models and make replacement, casing and sound set files."
 ---
 
 The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools) repository, under the paths named below. The scripts on this page use only the Python standard library (3.10 or newer). The validator is a small C program: see [The validator](/modding/validate/). kp-tools also holds the Blender add-ons, the map exporter and other tools; its README lists them all.
