@@ -734,6 +734,11 @@ Twenty-one security advisories are fixed in this release; each link has the deta
   is in it. The part of the game that writes the report no longer calls the C library's text formatting, character tests
   or mutex functions, which are not safe to call from a crash handler. The report and the log have the same text as
   before.
+- A map whose lumps do not start on 4-byte boundaries, as in some community maps, is read through an aligned copy of those
+  lumps instead of through misaligned pointers; such maps load as before.
+- The player setup menu reads a player model's `extras.txt` without a last pass on a character it did not read.
+- On a Windows dedicated server, a console line of 254 characters no longer writes one byte past a buffer when something is
+  printed while it is being typed.
 
 ## Earlier renderer releases { #renderer }
 
