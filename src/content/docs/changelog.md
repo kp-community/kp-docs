@@ -39,6 +39,33 @@ Twenty-one security advisories are fixed in this release; each link has the deta
 - [GHSA-hp2h-8h7p-c443](https://github.com/kp-community/Kingpin/security/advisories/GHSA-hp2h-8h7p-c443): Renderer: damaged maps (warped and sky face edges, leaf contents, warped face bounds, a face drawn twice in one frame).
 - [GHSA-69hr-cmx7-qmwp](https://github.com/kp-community/Kingpin/security/advisories/GHSA-69hr-cmx7-qmwp): Client: values from a server or a demo (negative frame number, download chunk size).
 - [GHSA-v822-rmvf-6cvg](https://github.com/kp-community/Kingpin/security/advisories/GHSA-v822-rmvf-6cvg): Engine: a file of 2 GB or more is read into a block sized from a wrong length.
+- On Windows the game window, the keyboard, the mouse and the sound come from SDL3, as on Linux. `SDL3.dll` and its
+  licence are in the release zip and go beside `kingpin.exe`. The original 1.21 `ref_gl.dll` no longer runs in
+  Community Kingpin's engine: use the `ref_gl.dll` of the same release. The renderer still runs in the original
+  `kingpin.exe`. See [Install](/players/install/) and [Troubleshooting](/players/troubleshooting/#no-sound).
+- The version that servers see (`ver`) is 122, not 121. The `version` cvar still reads `1.21`.
+
+#### Removed
+
+- `s_wavonly` and `s_primary`, the settings of the old Windows sound code. SDL3 chooses the sound system; the
+  environment variable `SDL_AUDIO_DRIVER` (for example `directsound`) picks another.
+
+#### Fixed
+
+- A crash (heap corruption) when the original game's `spawn` command is used, such as `spawn cast_punk`.
+- After a respawn or a teleport the view no longer faces the ceiling or the floor.
+- A player with a coloured shell who carries the money bag no longer fills the console with `no such frame` messages from the renderer.
+- Connecting to a kpded2 server no longer waits up to a second between steps.
+- Coloured chat from a kpded2 mod plays the chat sound. The colour is not drawn.
+- A crash on some maps, such as `bom_dust_cz_b7`, while a model was drawn on the HUD or in a menu.
+- With `cl_async 1`, the server measured a ping up to 100 ms too high for a player standing still. The client now answers
+  each server update at once. See [Online play](/modding/online/).
+
+### 1.22.0-rc.1 (2026-12-07)
+
+The first release candidate. Changes are listed against the original Kingpin 1.21 engine. The `version` cvar still reads
+`1.21`, because servers and server browsers depend on it. The release number appears at the bottom left of the menus, in
+the output of the `version` command and in the start-up log.
 
 #### Added
 

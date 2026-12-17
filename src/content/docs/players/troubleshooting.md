@@ -14,7 +14,23 @@ If you have started the game again since, send `last-run.prev.log` too. See
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
 The driver is too old or is the Windows
-fallback driver. Install your graphics card maker's driver. If you cannot, go back to the original game files (see [Install](/players/install/#uninstall)).
+fallback driver. Install your graphics card maker's driver. If you cannot, and you use the renderer alone in the original `kingpin.exe`, put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Community Kingpin's engine does not run with the original `ref_gl.dll`.
+
+## Windows says `SDL3.dll` was not found
+
+Community Kingpin's `kingpin.exe` needs `SDL3.dll` in the same folder. Extract the whole release zip into the Kingpin folder (see [Install](/players/install/)).
+
+## The game stops with "This engine needs the renderer it was shipped with"
+
+The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release: the original 1.21 renderer, or another one, cannot draw in the engine's SDL3 window. Put the release's `ref_gl.dll` back.
+
+## No sound
+
+The console says why at startup, in a line that begins with `SDL audio:`. Check that Windows has a working playback device and that no other program holds it exclusively, then type `snd_restart`. SDL3 uses the Windows audio system (WASAPI); to make it use DirectSound instead, set the Windows environment variable `SDL_AUDIO_DRIVER` to `directsound` before starting the game. This replaces the old `s_wavonly` setting.
+
+## The game says `ref_gl.dll` is unrecognised and closes
+
+This happens with the new renderer in the original `kingpin.exe` when the community patch's `wsock32.dll` is in the game folder, because the patch only accepts the original renderer. Remove or rename the patch's `wsock32.dll` to use this renderer (the patch's own features are then gone), or keep the patch and put the original `ref_gl.dll` back (see [Install](/players/install/#uninstall)). Whether the patch will accept this renderer is up to the patch's author. Community Kingpin does not use the patch: remove its `wsock32.dll`.
 
 ## The game starts in a window
 

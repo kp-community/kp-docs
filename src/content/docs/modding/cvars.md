@@ -130,10 +130,10 @@ The audio cvars are described on the [Audio](/modding/audio/) page: [music](/mod
 | `ogg_enable` | 1 | yes | Play CD tracks from `music/TrackNN.ogg` or `music/NN.ogg`. 0 uses the CD only. |
 | `ogg_volume` | 0.7 | yes | Music volume, 0 to 1. Separate from `s_volume`. |
 | `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
-| `s_khz` | 22 | no | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
-| `s_focus` | 1 | yes | 1: silent while the window is not active, as in the original (muted, so sounds carry on; with `s_primary 1` the sound is stopped instead). 0: the sound keeps playing in the background (a DirectSound secondary buffer; not with `s_primary 1` or `s_wavonly 1`). Menu entry "mute when inactive", as in the community patch. |
 | `s_reverb` | 2 | yes | 0: no reverb. 1: the original's room echo (`s_khz 22` only). 2 or more (the default): the [room reverb](/modding/audio/#reverb), as in the community patch. Takes effect at once. |
 | `s_async` | 1 | no | Loads sounds on a thread. See [Loading sounds](/modding/audio/#s-async). |
+| `s_khz` | 22 | yes | Mixer rate: 11, 22, 44 or 48. Room echo works only at 22. See [Mixer rate](/modding/audio/#mixer-rate). |
+| `s_focus` | 1 | yes | 1: silent while the window is not active, as in the original. 0: the sound keeps playing in the background. Menu entry "mute when inactive", as in the community patch. |
 | `s_models` | 1 | yes | Custom model sounds. See [Player sounds](/modding/audio/#player-sounds). |
 | `s_sets` | 1 | yes | Read [sound sets](/modding/audio/#sound-sets). 0 reads none. Takes effect at the next map or `snd_restart`. |
 

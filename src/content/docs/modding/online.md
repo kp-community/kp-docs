@@ -315,5 +315,8 @@ copy of your own. The previous version is in `servers.txt.bak` only until the ne
 
 ## Builds and the 1999 modules
 
-The engine and the renderer each have two interfaces: the 1999 one and an extended one. The engine loads a renderer through the
-extended interface when the renderer has it. Otherwise it uses the 1999 interface and every extension is off, so a 1999 renderer runs in Community Kingpin with the original features only. Features that need both sides, such as the animation layer, work only with Community Kingpin's own engine and renderer together.
+The engine and the renderer each have two interfaces: the 1999 one and an extended one. The engine loads a renderer only
+through the extended interface, and the renderer must make its window with SDL3, so the 1999 `ref_gl.dll` does not run
+in the modern engine. The modern `ref_gl.dll` runs in the 1999 `kingpin.exe` through the 1999 interface, without the
+extensions. Features that need both sides, such as the animation layer and coloured console
+text, work only with the modern engine and the modern renderer together.
