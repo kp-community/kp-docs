@@ -11,7 +11,7 @@ both, and you start whichever you want. Both use the same settings (`main\config
 | Start | To play |
 |---|---|
 | `kingpin_kpc.exe` (Start menu: *Kingpin – Community Edition*) | Community Kingpin, with the original game's `gamex86.dll` or a mod's |
-| `kingpin_kpc64.exe` (Start menu: *Kingpin – Community Edition (64-bit)*) | Community Kingpin for a 64-bit game library, `gamex86_64.dll`, such as kp-mod's. It is not part of the release, and the original `gamex86.dll` does not load in it. |
+| `kingpin_kpc64.exe` (Start menu, if chosen: *Kingpin – Community Edition (64-bit)*) | Community Kingpin for a 64-bit game library, `gamex86_64.dll`, such as kp-mod's. It is not part of the release, and the original `gamex86.dll` does not load in it. |
 | `kingpin.exe` | the original game, unchanged |
 
 ## Windows: the installer
@@ -19,12 +19,13 @@ both, and you start whichever you want. Both use the same settings (`main\config
 1. Download the installer, `community-kingpin.msi`, from the
    [latest release](https://github.com/kp-community/Kingpin/releases/latest).
 2. Run it. It looks for your Kingpin folder (a CD, Steam or GOG install) and suggests it; choose another one if
-   yours is elsewhere. The folder must hold the original `kingpin.exe`.
-3. Choose whether you want shortcuts on the desktop and in the Start menu.
+   yours is elsewhere. The folder must hold the game: the original `kingpin.exe` and `main\pak0.pak`.
+3. Choose whether you want shortcuts on the desktop and in the Start menu. They start the 32-bit engine; tick *Also for
+   the 64-bit engine* for shortcuts to the 64-bit one as well.
 4. Start *Kingpin – Community Edition*. The release number is at the bottom left of the menus, and in the output of
    the `version` command.
 
-To remove it, uninstall *Community Kingpin* in Windows' Settings (Apps). That removes exactly the files it added: the
+To remove it, uninstall *Kingpin – Community Edition* in Windows' Settings (Apps). That removes exactly the files it added: the
 original game, your settings, saved games and demos stay.
 
 ## Which package
