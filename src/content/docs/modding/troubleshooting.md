@@ -76,6 +76,7 @@ My texture does not change: check the name and extension (`b.png` beside `b.tga`
 | Message | Meaning and fix |
 |---|---|
 | `SND_RsInit: out of memory (N bytes)` (also `SND_RsPush`, `SND_RsFlush`, `S_ScaleSfxStereo`) | the game stops with this error: resampling a sound needed more memory than the game had left. Usually a very long sound file is the cause. Shorten it, or save it at the game's sound rate (`s_khz`). |
+| `WARNING: the sound table is full (1536 sounds), NAME is not loaded` | the game holds up to 1536 different sound names until the next map, and more were played or registered (by the map, the game library, the server or a demo). No sound is played for that name and the game goes on; the next map frees the sounds it does not use. |
 
 ## Maps
 
@@ -122,7 +123,7 @@ goes on.
 
 ## Start-up
 
-Messages about the graphics driver, `ref_gl.dll`, SDL3 and sound are on the players' [Troubleshooting](/players/troubleshooting/) page.
+Messages about the graphics driver, the renderer, SDL3 and sound are on the players' [Troubleshooting](/players/troubleshooting/) page.
 
 | Message | Meaning and fix |
 |---|---|

@@ -7,23 +7,25 @@ Problems with your own mod files print a console line that says what is wrong: s
 
 ## The game crashed, stopped with an error or misbehaved
 
-Send `last-run.log` with your report: the game writes it on every run, beside `kingpin.exe` (in `~/.kingpin` on Linux).
+Send `last-run.log` with your report: the game writes it on every run, in the Kingpin folder (in `~/.kingpin` on Linux).
 If you have started the game again since, send `last-run.prev.log` too. See
 [The game's log](/players/problem-reports/#last-run-log).
 
 ## The game quits at startup with "OpenGL 2.1 with GLSL 1.20 is required"
 
-The driver is too old or is the Windows fallback driver. Install your graphics card maker's driver. If you cannot, go
-back to the original game files (see [Install](/players/install/#uninstall)).
+The driver is too old or is the Windows fallback driver. Install your graphics card maker's driver. If you cannot,
+play with the original `kingpin.exe`, which is still in the Kingpin folder (see [Install](/players/install/)).
 
-## Windows says `SDL3.dll` was not found
+## The game stops with "SDL3_kpc.dll is missing"
 
-Community Kingpin's `kingpin.exe` needs `SDL3.dll` in the same folder. Extract the whole release zip into the Kingpin folder (see [Install](/players/install/)).
+`kingpin_kpc.exe` needs `SDL3_kpc.dll` in the same folder (`kingpin_kpc64.exe` needs `SDL3_kpc64.dll`). Run the
+installer again, or extract the whole release zip into the Kingpin folder (see [Install](/players/install/)).
 
 ## The game stops with "This engine needs the renderer it was shipped with"
 
-The `ref_gl.dll` in the game folder is not the one from the same Community Kingpin release as `kingpin.exe`. Extract
-the whole release zip again: the two files belong together.
+The `ref_kpc.dll` in the game folder is not the one from the same Community Kingpin release as `kingpin_kpc.exe`
+(`ref_kpc64.dll` and `kingpin_kpc64.exe` for x64). Run the installer again, or extract the whole release zip again: the
+two files belong together.
 
 ## The game stops with "SDL3 video could not start"
 
@@ -37,8 +39,8 @@ Windows audio system, set the Windows environment variable `SDL_AUDIO_DRIVER` to
 
 ## The community patch's `wsock32.dll` is in the game folder
 
-Community Kingpin does not use the community patch, and has its features built in. Remove or rename the patch's
-`wsock32.dll`.
+That is fine: Community Kingpin has the patch's features built in and never loads its `wsock32.dll`, which stays there
+for the original `kingpin.exe`.
 
 ## The game starts in a window
 

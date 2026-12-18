@@ -4,6 +4,43 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## 1.22.1 (18 December 2026)
+
+### Security
+
+Two security advisories are fixed in this release; each link has the details.
+
+- [GHSA-cwjm-7f4x-jpj9](https://github.com/kp-community/Kingpin/security/advisories/GHSA-cwjm-7f4x-jpj9): Client: a server can make a menu write past its text fields (name, address book, host name).
+- [GHSA-mcv2-r742-64hw](https://github.com/kp-community/Kingpin/security/advisories/GHSA-mcv2-r742-64hw): `exec` runs a file a server supplied as the player's own text.
+
+### Changed
+
+- Community Kingpin installs beside the original game instead of replacing it: the engine is `kingpin_kpc.exe` with
+  `ref_kpc.dll` and `SDL3_kpc.dll` (`kingpin_kpc64.exe`, `ref_kpc64.dll` and `SDL3_kpc64.dll` for x64), and the original
+  `kingpin.exe` and `ref_gl.dll` stay as they are. Both use the same settings, saved games and demos. See
+  [Install](/players/install/). On Linux the engine is now `kingpin_kpc64` with `ref_kpc64.so`, the names of the Windows
+  x64 build: start `./kingpin_kpc64` (see [Linux](/players/linux/)).
+- A Windows installer, `community-kingpin.msi`, finds the Kingpin folder, adds both the x86 and the x64 engine with
+  optional desktop and Start menu shortcuts (*Kingpin – Community Edition*), and removes only its own files when
+  uninstalled. See [Install](/players/install/#windows-the-installer).
+- The community patch's `wsock32.dll` can stay in the Kingpin folder for the original game: Community Kingpin never
+  loads it. See [Troubleshooting](/players/troubleshooting/#the-community-patchs-wsock32dll-is-in-the-game-folder).
+
+### Fixed
+
+- More different sound names than the sound table holds (1536 until the next map) no longer end the game with
+  `S_FindName: out of sfx_t`: a name that does not fit is not loaded, with `WARNING: the sound table is full (1536 sounds),
+  NAME is not loaded`, and the game goes on. A new map that finds the table full frees the earlier map's sounds first. See
+  [Console messages](/modding/troubleshooting/#sound).
+- A sound whose loop holds no samples plays once; before, the game stopped answering when it played. A sound that the
+  original sound loader shortens to nothing no longer ends the game as an entity's looping sound.
+- Snow, rain, steam and burn effects from a server or a demo can no longer end or hold up the game: snow and rain with
+  no spread fall on their line, a burn effect beyond the 32 lights of a frame is left out, and the drops and puffs of
+  one effect are capped at the most the original game sends (1000 drops; 100 steps of 10 puffs).
+- With multitexturing off (`gl_ext_multitexture 0`), a map whose door, lift or other brush model has a sky face no longer
+  stops the game with `Consecutive calls to LM_AllocBlock(W,H) failed (dynamic)` or returns to the console with
+  `R_BuildLightMap called for non-lit surface`: the sky face is drawn with its texture.
+
 ## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21. The `version` cvar reads `1.22`; the network protocol is still 32, so

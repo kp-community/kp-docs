@@ -8,7 +8,7 @@ description: "The game's log of every run, the problem report folders, the other
 Community Kingpin writes a log of every run to `last-run.log`, with no setting needed. When the game crashed, stopped
 with an error, or did something odd, **send `last-run.log`** with your report.
 
-- **Where:** beside `kingpin.exe` on Windows (the Kingpin folder, not `main`). On Linux, in `~/.kingpin`. It stays
+- **Where:** in the Kingpin folder on Windows (not `main`). On Linux, in `~/.kingpin`. It stays
   there when you change to a mod during the game (`game crash`, for example): one file for the whole run, whatever the
   mod. Crash reports are in the `crash` folder next to it.
 - **Which run:** each start replaces it, and the run before is kept as `last-run.prev.log`. If you started the game
@@ -27,7 +27,7 @@ with an error, or did something odd, **send `last-run.log`** with your report.
 - **Turning it off:** start the game with `+set log_file ""` on its command line. `log_file NAME.log` writes to another
   file in the same folder instead (a file name ending in `.log`, without a folder).
 
-When the folder of `kingpin.exe` cannot be written to, the console prints `WARNING: log_file: cannot open ...` and no
+When the Kingpin folder cannot be written to, the console prints `WARNING: log_file: cannot open ...` and no
 log is written. A 32-bit game installed under `Program Files` writes its files, the log among them, to Windows'
 `VirtualStore` folder (`%LOCALAPPDATA%\VirtualStore\Program Files (x86)\Kingpin`). Two copies of the game started from
 the same folder cannot share the log: the second prints `WARNING: log_file: ... is in use by another program`; give it
@@ -69,7 +69,7 @@ the folder stays on your computer until you delete it.
 reports work on your computer.
 
 The line `ref_gl: Community Kingpin <version> (abcdef123456, ...)` at startup names the exact build; the `.pdb` files
-beside `kingpin.exe` and `ref_gl.dll` are what lets a report name functions. Keep them there.
+beside `kingpin_kpc.exe` and `ref_kpc.dll` (`kingpin_kpc64.exe` and `ref_kpc64.dll` for x64) are what lets a report name functions. Keep them there.
 
 On Linux there are no report folders: a crash writes one file to `~/.kingpin/crash/` (see [Linux](/players/linux/#where-your-files-go)).
 
@@ -106,7 +106,7 @@ For lag, hitches or motion that does not look smooth, a recording of every frame
 3. Play until the problem has shown itself, then type `cl_lagdump` and `r_lagdump`. Each recording also saves itself
    after 20000 frames, and at quit. To record again, type the two `set ... 20000` lines again.
 4. Quit and send:
-   - `full.log`, beside `kingpin.exe` (in `~/.kingpin` on Linux);
+   - `full.log`, in the Kingpin folder (in `~/.kingpin` on Linux);
    - `kplag_eng.csv`, `kplag_eng_events.csv`, `kplag_ref.csv`, `kplag_ref_events.csv` and `kplag_ref_types.csv`.
 
    They are in `main`, or in the mod's folder when you played a mod (for example `crash` for the Crash mod).

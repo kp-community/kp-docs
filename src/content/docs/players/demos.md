@@ -17,7 +17,7 @@ Playing a demo, a cinematic or a picture does not start the game library, so the
 game ignores connection requests, queries and `rcon` from the network, and of the commands in the demo file it runs only
 the demo's own `play` commands.
 
-A path on the command line, such as `kingpin.exe +demomap "C:\My Demos\run-1.dm2"`, can contain `-`, and spaces if it
+A path on the command line, such as `kingpin_kpc.exe +demomap "C:\My Demos\run-1.dm2"`, can contain `-`, and spaces if it
 is in quotes. A `+` at the start of a word still begins a new command.
 
 A demo recorded at another field of view can be

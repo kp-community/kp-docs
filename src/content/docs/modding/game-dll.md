@@ -11,7 +11,7 @@ client ignores them, so the same server plays for both clients. For what players
 ## Game DLLs written for kpded2 { #game-features }
 
 kpded2 offers game DLLs a set of extensions, which a game switches on with the cvar `g_features`. This engine's server
-(`kingpin.exe` as a dedicated or listen server) has some of them. With `g_features` 0, as the original game DLL leaves it, none
+(`kingpin_kpc.exe` as a dedicated or listen server) has some of them. With `g_features` 0, as the original game DLL leaves it, none
 of this section applies and the server does what the 1.21 server did.
 
 | Cvar | Default | Who sets it | Meaning |

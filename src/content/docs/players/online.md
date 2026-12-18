@@ -12,7 +12,7 @@ The Join Server menu lists public servers from two places:
 
 - the master server, `master.kingpin.info`, which the game asks for the live list when the menu opens and when you press
   "refresh server list";
-- `servers.txt`, a text file next to `kingpin.exe`. The game saves the master's last complete list there, so the menu
+- `servers.txt`, a text file in the Kingpin folder. The game saves the master's last complete list there, so the menu
   fills at once, and still has servers when the master cannot be reached (the console then says why).
 
 It also lists the servers of your address book and those on your own network, as the original game does. A server found

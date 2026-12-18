@@ -171,7 +171,7 @@ Copy OUTDIR into the install as a mod folder and start with `+set game NAME`. Re
 
 ## `refvideo` { #refvideo }
 
-`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: Community Kingpin's `ref_gl.dll`, or the original one. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
+`tools/models/refvideo.c` records a model's animation to an MP4 through a renderer DLL: Community Kingpin's `ref_kpc.dll`, or the original `ref_gl.dll`. Each **variant** is one panel of the video: the same model with its own cvars (`r_dewobble`, `r_gltf` and
 so on), its own model files (a folder or a `.pak` searched first) or its own skins. Every frame is posed with the game's
 interpolation at a fixed time step, so a recording comes out the same on every run.
 
@@ -179,7 +179,7 @@ It is a C program. Build it with `tools\build.cmd ... refvideo` (see the kp-tool
 without changing it, and needs a desktop, because the renderer opens its window while it records.
 
 ```
-refvideo.exe REF_GL.DLL GAMEDIR OUT.mp4 --seq tgun_rdy_ --slow 3 --focus 30 --dist 55
+refvideo.exe REF_KPC.DLL GAMEDIR OUT.mp4 --seq tgun_rdy_ --slow 3 --focus 30 --dist 55
     --variant "Stored|r_dewobble=0" --variant "Smoothed|r_dewobble=1"
 ```
 
