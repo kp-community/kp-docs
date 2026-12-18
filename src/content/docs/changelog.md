@@ -4,6 +4,15 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- More different sound names than the sound table holds (1536 until the next map) no longer end the game with
+  `S_FindName: out of sfx_t`: a name that does not fit is not loaded, with `WARNING: the sound table is full (1536 sounds),
+  NAME is not loaded`, and the game goes on. A new map that finds the table full frees the earlier map's sounds first. See
+  [Console messages](/modding/troubleshooting/#sound).
+
 ## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21. The `version` cvar reads `1.22`; the network protocol is still 32, so
