@@ -1,0 +1,18 @@
+/* Wide screens: a wider column for the page text than Starlight's 45rem. */
+@media (min-width: 120rem) {
+  :root {
+    --sl-content-width: 60rem;
+  }
+}
+
+/* The home page's hero: less space above and below it than Starlight's default. */
+.hero {
+  padding-block: 1rem 2rem;
+}
+
+/* its picture, the game icon: no larger than the icon's own size allows to stay sharp */
+.hero > img {
+  width: min(16rem, 100%);
+  height: auto;
+  justify-self: center;
+}
