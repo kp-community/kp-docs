@@ -2,6 +2,10 @@
 title: "Welcome"
 description: "Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime."
 hero:
+  image:
+    dark: ../../assets/kingpin-icon-dark.png
+    light: ../../assets/kingpin-icon-light.png
+    alt: "The Kingpin icon: a skull over crossed pistols"
   tagline: "A new engine for Kingpin: Life of Crime (1999). It installs beside the original game, and plays its files, mods, servers and demos."
   actions:
     - text: Download for Windows

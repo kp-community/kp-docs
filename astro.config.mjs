@@ -22,6 +22,7 @@ export default defineConfig({
       description:
         'Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kp-community' }],
+      customCss: ['./src/styles/custom.css'],
       plugins: [
         // Fails the build on a broken internal link or anchor.
         starlightLinksValidator({ errorOnRelativeLinks: false }),
