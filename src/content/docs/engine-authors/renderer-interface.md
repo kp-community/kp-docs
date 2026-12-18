@@ -1,11 +1,11 @@
 ---
-title: "The engine interface of ref_gl.dll"
-description: "How an engine loads ref_gl.dll: the two entry points, the tables, size rules, version and an example."
+title: "The renderer's engine interface"
+description: "How an engine loads the renderer: the two entry points, the tables, size rules, version and an example."
 ---
 
-Community Kingpin ships `kingpin.exe` and `ref_gl.dll` together, and they talk through the extended interface described here. The renderer still exposes the original `GetRefAPI`, but running it in the original `kingpin.exe` 1.21 is not supported for players.
+Community Kingpin ships its engine and renderer together (`kingpin_kpc.exe` and `ref_kpc.dll`; `kingpin_kpc64.exe` and `ref_kpc64.dll` for x64), and they talk through the extended interface described here. The renderer still exposes the original `GetRefAPI`, but running it in the original `kingpin.exe` 1.21 is not supported for players.
 
-This page is for engine programmers. It explains how an engine loads `ref_gl.dll` and talks to it. The DLL has two entry
+This page is for engine programmers. It explains how an engine loads the renderer and talks to it. The DLL has two entry
 points. `GetRefAPI` is the interface of the retail game: the retail `kingpin.exe` 1.21 uses it, and it never changes.
 `GetRefAPIEx` is the extended interface: an engine that knows it gets extra features (scaled 2D, an animation layer,
 structured logging). Everything here comes from `ref_gl/ref_ex.h`, `ref_gl/ref.h`,
@@ -383,9 +383,9 @@ SDL3 is loaded in the process, that its video is started before `Init`, and that
 - The renderer accepts by setting `REFEX_REF_SDL` in `refexport_t.caps`. It then makes the window and the GL context with
   SDL3, and ignores the two arguments of `Init` (the engine passes NULL). The engine finds the window when the renderer
   calls `Vid_NewWindow`, from the current GL context.
-- On Windows the renderer accepts only when the engine's `SDL3.dll` is already in the process and is at least the minor
-  release the renderer was built with. `ref_gl.dll` delay-loads `SDL3.dll`, so it still loads where there is none (the
-  original `kingpin.exe`), and it calls SDL3 only after accepting.
+- On Windows the renderer accepts only when the engine's SDL3 (`SDL3_kpc.dll`, `SDL3_kpc64.dll` for x64) is already in
+  the process and is at least the minor release the renderer was built with. The renderer delay-loads it, so it still
+  loads where there is none (the original `kingpin.exe`), and it calls SDL3 only after accepting.
 - Without the bit, or through `GetRefAPI`, a Windows renderer makes its own Win32 window from `Init`'s arguments, as the
   original renderer does.
 - An engine that needs an SDL3 window refuses a renderer that has no `GetRefAPIEx`, declines it, or leaves

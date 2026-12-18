@@ -4,6 +4,18 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+- Community Kingpin installs beside the original game instead of replacing it: the engine is `kingpin_kpc.exe` with
+  `ref_kpc.dll` and `SDL3_kpc.dll` (`kingpin_kpc64.exe`, `ref_kpc64.dll` and `SDL3_kpc64.dll` for x64), and the original
+  `kingpin.exe` and `ref_gl.dll` stay as they are. Both use the same settings, saved games and demos. See
+  [Install](/players/install/).
+- A Windows installer, `community-kingpin.msi`, finds the Kingpin folder, adds both the x86 and the x64 engine with
+  optional desktop and Start menu shortcuts (*Kingpin – Community Edition*), and removes only its own files when
+  uninstalled. See [Install](/players/install/#windows-the-installer).
+- The community patch's `wsock32.dll` can stay in the Kingpin folder for the original game: Community Kingpin never
+  loads it. See [Troubleshooting](/players/troubleshooting/#the-community-patchs-wsock32dll-is-in-the-game-folder).
+
 ## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21. The `version` cvar reads `1.22`; the network protocol is still 32, so

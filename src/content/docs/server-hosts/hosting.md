@@ -3,7 +3,7 @@ title: "Hosting a server"
 description: "Running a Community Kingpin server: starting it, its settings, what it offers for download, and crowded scenes."
 ---
 
-`kingpin.exe` is also the server: a dedicated server, or a listen server started from the Start Server menu. It speaks
+`kingpin_kpc.exe` is also the server: a dedicated server, or a listen server started from the Start Server menu. It speaks
 the original network protocol (32), so the original game's clients and Community Kingpin's play on it together. The
 Windows x86 package runs the original game's `gamex86.dll` and its mods; the Windows x64 and Linux packages need a 64-bit
 game library (see [Which package](/players/install/#which-package)).
@@ -11,11 +11,12 @@ game library (see [Which package](/players/install/#which-package)).
 ## Starting a dedicated server { #starting }
 
 ```text
-kingpin.exe +set dedicated 1 +set ip <address> +exec server.cfg +map kpdm1
+kingpin_kpc.exe +set dedicated 1 +set ip <address> +exec server.cfg +map kpdm1
 ```
 
 - `ip` is the address the server listens on. Without it the server listens on every address of the machine.
-- On Windows a dedicated server needs `SDL3.dll` beside `kingpin.exe`, though it opens no window.
+- On Windows a dedicated server needs `SDL3_kpc.dll` beside `kingpin_kpc.exe` (`SDL3_kpc64.dll` beside
+  `kingpin_kpc64.exe`), though it opens no window.
 - On Linux the program is `./kingpin`, and the console reads standard input: see
   [Linux](/players/linux/#dedicated-servers).
 - `quit` stops the server and tells the players that it has gone. On Windows so do Ctrl+C, Ctrl+Break, closing the

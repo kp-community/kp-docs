@@ -122,7 +122,7 @@ goes on.
 
 ## Start-up
 
-Messages about the graphics driver, `ref_gl.dll`, SDL3 and sound are on the players' [Troubleshooting](/players/troubleshooting/) page.
+Messages about the graphics driver, the renderer, SDL3 and sound are on the players' [Troubleshooting](/players/troubleshooting/) page.
 
 | Message | Meaning and fix |
 |---|---|

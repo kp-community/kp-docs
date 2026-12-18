@@ -5,9 +5,11 @@ description: "Guides for Community Kingpin and kp-tools: install, settings, modd
 
 These pages are the single guide to the kp-community projects around *Kingpin: Life of Crime* (1999, built on the Quake II engine). You need your own copy of the game, patched to version 1.21. No project here contains game data.
 
+**Download Community Kingpin for Windows:** [community-kingpin.msi](https://github.com/kp-community/Kingpin/releases/latest/download/community-kingpin.msi), the installer of the latest release. It adds the game beside the original in your Kingpin folder; see [Install](/players/install/). The [release page](https://github.com/kp-community/Kingpin/releases/latest) has the zip packages, the Linux package and the release notes.
+
 | Project | What it is | Licence |
 |---|---|---|
-| [Community Kingpin](https://github.com/kp-community/Kingpin) | The game engine (`kingpin.exe`) and its OpenGL renderer, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
+| [Community Kingpin](https://github.com/kp-community/Kingpin) | The game engine (`kingpin_kpc.exe`) and its OpenGL renderer, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
 | [kp-tools](https://github.com/kp-community/kp-tools) | Converters, a validator, Blender add-ons and tests for modders. | MIT |
 
 ## Where to start
