@@ -27,12 +27,12 @@ Extract the package into the game folder:
 tar -xzf kingpin-<version>-linux-x86_64.tar.gz -C <game folder>
 ```
 
-The game folder then holds `kingpin`, `ref_gl.so` and `libSDL3.so.0` side by side, `main/retail.cfg`, and the game's
-data. The package also has the symbols of both programs (`kingpin.debug`, `ref_gl.so.debug`), the licence and credits
+The game folder then holds `kingpin_kpc64`, `ref_kpc64.so` and `libSDL3.so.0` side by side, `main/retail.cfg`, and the game's
+data. The package also has the symbols of both programs (`kingpin_kpc64.debug`, `ref_kpc64.so.debug`), the licence and credits
 (`LICENSE`, `CREDITS.md`, `ref_gl-CREDITS.md`, `SDL3-LICENSE.txt`), the `README.md`, and `SOURCE.txt`, which says where
 the release's source code is.
 
-Start `./kingpin` from that folder.
+Start `./kingpin_kpc64` from that folder.
 
 ## Where your files go
 
@@ -49,7 +49,7 @@ files are enabled, the system writes one as well.
 ## Dedicated servers
 
 ```sh
-./kingpin +set dedicated 1 +set ip <address> +exec server.cfg +map kpdm1
+./kingpin_kpc64 +set dedicated 1 +set ip <address> +exec server.cfg +map kpdm1
 ```
 
 The server's console reads commands typed on its standard input, from a terminal or a pipe, and writes its text to

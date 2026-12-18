@@ -17,7 +17,7 @@ kingpin_kpc.exe +set dedicated 1 +set ip <address> +exec server.cfg +map kpdm1
 - `ip` is the address the server listens on. Without it the server listens on every address of the machine.
 - On Windows a dedicated server needs `SDL3_kpc.dll` beside `kingpin_kpc.exe` (`SDL3_kpc64.dll` beside
   `kingpin_kpc64.exe`), though it opens no window.
-- On Linux the program is `./kingpin`, and the console reads standard input: see
+- On Linux the program is `./kingpin_kpc64`, and the console reads standard input: see
   [Linux](/players/linux/#dedicated-servers).
 - `quit` stops the server and tells the players that it has gone. On Windows so do Ctrl+C, Ctrl+Break, closing the
   console window, logging off and shutting Windows down.

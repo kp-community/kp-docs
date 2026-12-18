@@ -9,7 +9,8 @@ What changed for players, modders and server hosts, newest first. A line links t
 - Community Kingpin installs beside the original game instead of replacing it: the engine is `kingpin_kpc.exe` with
   `ref_kpc.dll` and `SDL3_kpc.dll` (`kingpin_kpc64.exe`, `ref_kpc64.dll` and `SDL3_kpc64.dll` for x64), and the original
   `kingpin.exe` and `ref_gl.dll` stay as they are. Both use the same settings, saved games and demos. See
-  [Install](/players/install/).
+  [Install](/players/install/). On Linux the engine is now `kingpin_kpc64` with `ref_kpc64.so`, the names of the Windows
+  x64 build: start `./kingpin_kpc64` (see [Linux](/players/linux/)).
 - A Windows installer, `community-kingpin.msi`, finds the Kingpin folder, adds both the x86 and the x64 engine with
   optional desktop and Start menu shortcuts (*Kingpin – Community Edition*), and removes only its own files when
   uninstalled. See [Install](/players/install/#windows-the-installer).
