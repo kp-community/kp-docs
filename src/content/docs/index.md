@@ -1,11 +1,22 @@
 ---
 title: "Welcome"
 description: "Guides for Community Kingpin and kp-tools: install, settings, modding and the renderer interface for Kingpin: Life of Crime."
+hero:
+  tagline: "A new engine for Kingpin: Life of Crime (1999). It installs beside the original game, and plays its files, mods, servers and demos."
+  actions:
+    - text: Download for Windows
+      link: https://github.com/kp-community/Kingpin/releases/latest/download/community-kingpin.msi
+      icon: download
+      variant: primary
+    - text: All downloads and release notes
+      link: https://github.com/kp-community/Kingpin/releases/latest
+      icon: external
+      variant: minimal
 ---
 
 These pages are the single guide to the kp-community projects around *Kingpin: Life of Crime* (1999, built on the Quake II engine). You need your own copy of the game, patched to version 1.21. No project here contains game data.
 
-**Download Community Kingpin for Windows:** [community-kingpin.msi](https://github.com/kp-community/Kingpin/releases/latest/download/community-kingpin.msi), the installer of the latest release. It adds the game beside the original in your Kingpin folder; see [Install](/players/install/). The [release page](https://github.com/kp-community/Kingpin/releases/latest) has the zip packages, the Linux package and the release notes.
+**Download for Windows** gives the installer of the latest release, `community-kingpin.msi`. It finds your Kingpin folder and adds Community Kingpin beside the original game; see [Install](/players/install/). **All downloads** has the zip packages, the Linux package and the release notes.
 
 | Project | What it is | Licence |
 |---|---|---|
@@ -22,7 +33,7 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 ## Versions
 
 :::note[Versions]
-These pages describe **Community Kingpin 1.22**. The [changelog](/changelog/) lists what changed since the original 1.21 engine. The `version` cvar reads `1.22`; the network protocol is still 32, so the original game's servers, demos and `gamex86.dll` keep working.
+These pages describe the latest release of Community Kingpin. The [changelog](/changelog/) lists what each release changed, back to the original 1.21 engine. The network protocol is still 32, so the original game's servers, demos and `gamex86.dll` keep working.
 :::
 
 ## What Community Kingpin adds
