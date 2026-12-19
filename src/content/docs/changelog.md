@@ -4,6 +4,12 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Changed
+
+- The video mode (`gl_mode`) is no longer sent to servers with the player's other settings. No server or game library read it, and it took up part of the room a Kingpin 1.21 server reads when a player connects.
+
 ## 1.22.1 (18 December 2026)
 
 ### Security
