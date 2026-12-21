@@ -7,8 +7,8 @@ The documentation site for the kp-community projects around *Kingpin: Life of Cr
 
 The site has a part for each kind of reader: **Players** (install, settings, playing online, saved games, demos,
 screenshots, the original look, problem reports, troubleshooting), **Modding** (the file formats, mods and online play,
-writing a game DLL, development cvars, the validator and the tools), **Server hosts** (hosting a server) and **Engine
-authors** (the renderer interface), and the **Changelog**. It describes Community Kingpin 1.22: one setup, `kingpin.exe`
+writing a game DLL, development cvars, the validator and the tools), **Server hosts** (hosting a server), and the
+**Changelog**. It describes Community Kingpin 1.22: one setup, `kingpin.exe`
 and `ref_gl.dll` together.
 
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The pages are Markdown files
@@ -35,7 +35,7 @@ npm run check     # check the pages for leftover `!!!` or `.md` link syntax, the
   (see `plugins/heading-ids.mjs`), so older `page#anchor` links keep working.
 - Link to another page with its route from the site root, for example `/modding/textures/#sizes`. The build adds the base path,
   and checks every internal link and anchor (`starlight-links-validator`).
-- Each page has one audience: players, modders, server hosts or engine authors. Put a piece of text on the page of the
+- Each page has one audience: players, modders or server hosts. Put a piece of text on the page of the
   reader who needs it, and link to it from the others.
 - The changelog has a line only for what players, modders or server hosts notice: one plain sentence that says what
   changed for the reader, in the right section and next to the related lines. Security fixes appear as advisory links

@@ -32,7 +32,6 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 - **Players:** [install](/players/install/) Community Kingpin, check the [requirements](/players/requirements/), learn the [settings](/players/settings/), [play online](/players/online/), get [the original look](/players/original-look/) back, and read how to send a [problem report](/players/problem-reports/) or fix a [common problem](/players/troubleshooting/).
 - **Modders:** begin with [Getting started](/modding/getting-started/), then [How files are found](/modding/lookup/), then the page for what you make: [textures](/modding/textures/), [models](/modding/models/), [animation](/modding/animation/), [properties](/modding/props/), [effects](/modding/effects/), [casings](/modding/casings/), [audio](/modding/audio/) or [map overlays](/modding/environment/); [Mods and online play](/modding/online/) says what reaches other players. Use the [tools](/modding/tools/) and [the validator](/modding/validate/) to make and check your files.
 - **Server hosts:** [Hosting a server](/server-hosts/hosting/): starting a dedicated server, its settings, and what it offers for download.
-- **Engine authors:** [building the engine and renderer](https://github.com/kp-community/Kingpin#build) from source, and [the renderer interface](/engine-authors/renderer-interface/), which explains how an engine loads the renderer.
 
 ## Versions
 
