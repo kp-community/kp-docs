@@ -69,12 +69,6 @@ export default defineConfig({
           label: 'Server hosts',
           items: [{ label: 'Hosting a server', slug: 'server-hosts/hosting' }],
         },
-        {
-          label: 'Engine authors',
-          items: [
-            { label: 'The renderer interface', slug: 'engine-authors/renderer-interface' },
-          ],
-        },
         { label: 'Changelog', slug: 'changelog' },
       ],
     }),
