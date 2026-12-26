@@ -1,6 +1,6 @@
 ---
 title: "Writing a game DLL"
-description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, extensions looked up by name, the railgun's colour, layout tokens, lag compensation, and who owns saved games."
+description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, extensions looked up by name, the railgun's colour, layout tokens, lag compensation, the level number and marks for test logs, and who owns saved games."
 ---
 
 A game DLL (a server mod) can send a few things that Community Kingpin understands and the 1999 client does not: the extensions
@@ -212,6 +212,53 @@ to a non-zero value while its own is on; the server's then stays off for the gam
 `The game's own antilag is on: sv_antilag does nothing while it stays on`.
 The server looks the cvar up at the first trace of each level that would be compensated, so register it in `Init`
 or `SpawnEntities`. The server never changes `sv_antilag` for it.
+
+## Test logs: `sv_lev`, `run_id` and `mark` { #test-logs }
+
+A game library that writes a log of its own for a test session can tie its lines to the engine's
+[log](/players/problem-reports/#last-run-log) through two cvars and one command. They are a convention between this
+engine and game libraries, not an [extension](#extensions): a library uses them through the 1.21 game interface. On a
+server without them (the 1.21 server, kpded2) the cvars read 0 and empty, and `mark` comes as the player's game sent it.
+
+**`sv_lev`, the level's number.** A read-only cvar the server sets before it calls `SpawnEntities`: 1 for the first level
+a server process runs, one more at every map load after it (`map`, `gamemap`, a loaded game). It never starts again from
+1 while the process runs. Read it in `SpawnEntities`: `gi.cvar ("sv_lev", "0", 0)->value` (0: a server without it). Do
+not count levels yourself: `map` loads the game library again, so a count of its own would start again. The engine's
+lines of that level carry the same number as `lev`.
+
+**`run_id`, the session's name.** `gi.cvar ("run_id", "", 0)`; empty means none. Only the command line sets it (`+set
+run_id NAME`); the console cannot change it. The engine accepts 1 to 64 characters of `A-Z`, `a-z`, `0-9`, `.`, `_` and
+`-`, and logs `run=-` for any other value; apply the same rule before you use it in a file name.
+
+**Frames.** The server's lines carry the server frame, `sv_frame`. The server calls `RunFrame` a few times before server
+frame 1 (two frames to let the level settle, and those a loaded game needs); the `move.level` line of each level says how
+many, as `game_frame_offset`. A game that counts its frames from 0 at `SpawnEntities`, one for each `RunFrame`, is at
+frame `sv_frame + game_frame_offset` (a single-player game that was paused drifts from it). Lines written during
+`SpawnEntities`, before the first `RunFrame`, are at frame 0.
+
+**`mark`.** When a player types [`mark`](/players/problem-reports/#marks), or presses a key bound to it, the server
+passes it to `ClientCommand` as a plain client command, always in this one form, whatever the client sent:
+
+- `gi.argv (0)` is `mark` and `gi.argc ()` is 3;
+- `gi.argv (1)` is `n`, the player's mark number, in decimal: 1, 2, 3 and so on for each run of the player's game, or 0
+  when the client sent none (an older client);
+- `gi.argv (2)` is the text: 0 to 120 printable ASCII characters, with no `"`; it may be empty;
+- `gi.args ()` is `<n> "<text>"`.
+
+Every mark a player sends during a game reaches the game library; only the engine's own log keeps fewer (four a second
+for each player). A game library that does not handle `mark` does what it does with any command it does not know (the
+original game says it as chat).
+
+To join the logs, write in your mark's line the `run_id`, the `sv_lev`, your frame, the player's slot, `n` and the text.
+The server's `mark` line has `slot`, `conn`, `lev`, `sv_frame`, `n`, `text` and `pos`, the player's own has `n`, `text`,
+`srv_frame` and `ack`: `run`, `lev`, the slot and `n` match the three logs, and the server's `sv_frame` against your frame
+checks `game_frame_offset`.
+
+- Do not answer a mark by making the client run `mark` (`stuffcmd`).
+- Bind the key in the config your mod ships, such as `bind F8 "mark"` (Kingpin 1.21's `default.cfg` leaves F7 and F8
+  free, and the engine binds neither). A `bind` the server sends does not reach a player who plays over KPNP, whose game
+  runs only `play`, `cmd` and `disconnect` from the server's text; on a level with a
+  [movement module](/server-hosts/hosting/#movement-modules) every player but the listen server's own plays over KPNP.
 
 ## Saved games { #saved-games }
 

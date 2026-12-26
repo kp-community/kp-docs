@@ -259,7 +259,9 @@ that asks the engine to move a player.
 - The console prints the module's path, size and SHA-256 when it loads. A file that is missing, larger than 1 MiB, or
   refused by the checks leaves the server on the engine's movement; the console says which and why. Either way the server
   writes one log event, `move.module`, with the side, path, size, SHA-256 and the result
-  (`loaded` or `refused` with the reason).
+  (`loaded` or `refused` with the reason). It is in the log's `move` area, with the server's other
+  [movement lines](/players/problem-reports/#movement-lines) (a player stuck, a failed call, one `move.level` line a
+  level), which go to the log file and not to the console.
 - Clients that join over KPNP and have the extension (`cl_movecode 1`, the default) download the module from the server,
   so they predict with it: the server lists it among a level's files. A client that cannot get the module or cannot run
   it leaves the server.
