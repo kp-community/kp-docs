@@ -35,6 +35,87 @@ another name with `+set log_file second.log`.
 
 Console messages about your own mod files are listed on [Console messages](/modding/troubleshooting/).
 
+### Connection lines { #connection-lines }
+
+Each connection to a server leaves a line in the log when it ends, on the client's side and on the server's. The same
+count has the same name in every line, so two connections, or the two protocols, can be set side by side.
+
+- `client.disconnect` (the client): why and how the connection ended (`reason`, `via`), the server, the map, how long it
+  lasted (`seconds`), the protocol (`protocol=32`, or `protocol=kpnp` and the connection's `conn`) and the frames taken
+  in (`frames_received`). Over Kingpin's original network protocol also the bytes and packets sent and received (`bytes_sent`,
+  `bytes_received`, `datagrams_sent`, `datagrams_received`) and `drops`, the sequence numbers that were skipped. The
+  server numbers its own packets, so `drops` says something only about a server you trust.
+- `client.closed` (the server, for a client of the original protocol): the slot, the player's name and address, the last map,
+  `seconds`, the same bytes and packets, `frames_sent`, `frame_bytes_avg` and `frame_bytes_max` (a frame as written,
+  before the channel's header, reliable data and compression), `rate_suppressed` (frames held back for the client's
+  `rate`), `ping_ms`, `drops`, `send_ms` (the time spent sending to that client, building its frames included) and
+  `via` (`drop`, or `shutdown` when the server quit). The counts cover the whole connection, across map changes.
+- KPNP (`cl_kpnp`, `sv_kpnp`), on both sides: `kpnp.open` when the other side's first message arrives, with the limits
+  each side states; `kpnp.level` once a level, with the time from the level's data to ready (`ready_ms`), to entering
+  (`enter_ms`) and to the first snapshot (`snapshot_ms`); `kpnp.closed` when it ends, with the reason (`finished`,
+  `protocol`, ...), the snapshots, bytes and packets each way, `rtt_smoothed_us` (the round trip KPNP measures) and,
+  on the server, `send_ms`. Both sides' `kpnp.closed` lines carry seven more counts, 0 on the side they do not
+  concern: `snaps_gone` (snapshots the client no longer held when it came to read them, so it kept the last frame),
+  `rows_read` and `read_us` (the rows read from snapshots and the time that took), `signon_ignored` (the sign-on and
+  download commands of the original protocol that a KPNP client sent and the server ignored), `stepbacks` (the client's:
+  entities a snapshot showed where an older snapshot had shown them, after a newer snapshot had shown them elsewhere),
+  `gaps` (the client's: entities a snapshot showed that the update before it left out and the one before that showed) and
+  `cut_entities` (the server's: entities it left out of snapshots because they came to more than the client's limit). The
+  client also writes `kpnp.rate` each time it asks the server for another rate during the connection (`rate`, and
+  `fetching=1` while it fetches the level's files); the rate it asked for first is the `rate` of the server's `kpnp.open`
+  line. A KPNP connection continues across a level change (`gamemap`), with a `kpnp.level`
+  line for each level; a `map` command or a change of game folder restarts the server and closes it, and the client
+  connects again. Both sides' lines of one connection carry the same `conn`. With `log_level` at `debug` for the `net` area (`set log_level "info,net=debug"`) the server also logs a
+  `kpnp.decl` line for each class of data it declares at the start of a level, with `map`, `class`, `id`, `kind`,
+  `field_count` and `fields`.
+- The server's `kpnp.server`, one line for the server as a whole for each level, written when the next level begins and,
+  for the last, at the server's end: `level` (the level's number), `events_drain_max` (the most KPNP events the server took
+  from the library at once during that level) and `events_dropped` (the events the library dropped since the server
+  started, summed over the connections; while it is 0, `events_drain_max` says how full the library's queue got).
+- A [demo](/players/demos/#kpnp-demos) leaves one line when a recording stops (`demo.record`: `file`, `seconds`,
+  `server_frames`, `bytes` and `map`; for a KPNP recording `server_frames` counts snapshots) and, for a KPNP demo, one
+  when it stops playing (`demo.play`: `file`, `seconds` of the demo played, `snapshots`, `cause` and `real_seconds` the
+  play took). `cause` is `end` (the file's end), `cut`, `broken`, `extension`, `limit`, `peer_close` (a recorded close),
+  `refused` (not a KPNP demo), `protocol`, `fault`, `state` (the game refused what the demo showed, such as a map not
+  installed) or `disconnect` (you left the demo). A recording's `seconds` is the time it ran.
+- The files of a KPNP level: the client's `kpnp.files`, once a level, with `serial`, the files the server listed (`entries`), those
+  already installed (`held_installed`, counting a file a quit left whole in its `.tmp`), those fetched (`fetched`,
+  `fetched_bytes`), carried on after an interruption (`resumed`), skipped (`skipped`) or failed (`failed`), the times an answer to the server had to wait for room (`answers_waited`), and `seconds`.
+  The server's `kpnp.manifest`, once a level, with the files it lists (`entries`, `bytes`), those it sends inside the connection
+  (`in_band`), the names it left out because the protocol refuses them (`left_out_path`, a name with a space for one) or
+  because they are too long, there is no room or the file cannot be read (`left_out`), and `hash_ms`.
+
+`perf.window` (every 10 seconds) also says how long the server spent sending to each protocol's clients in the window,
+`send_p32_sum_ms` and `send_kpnp_sum_ms` (sums over the window, unlike `sv_ms` and the other per-frame averages in the
+line; `kpnp_tick_sum_ms` is the time of the server's KPNP tick, a sum like them), and `p32_clients` and `kpnp_clients`, the most clients of each protocol sent to at once (players still joining
+included).
+
+To compare the two protocols' cost, use the windows' sums: a KPNP connection's `send_ms` and the window's `send_kpnp_sum_ms` both leave
+out the server's tick, the one copy of the world that all KPNP connections share; the tick's time is the window's
+`kpnp_tick_sum_ms`. The round trips are not
+the same measurement: `ping_ms` is the server's ping of a client of the original protocol, from a frame to the command that answers
+it (so it includes the client's wait for its next frame), and `rtt_smoothed_us` is KPNP's own round trip. Set them side
+by side, not as a ratio.
+
+### Play-testing KPNP: what to send { #kpnp-play-test }
+
+In a KPNP play test the figures come from the logs; nothing needs to be switched on. They are kept in the log until it
+reaches 1 MB (after that only warnings and errors are written, and a `log.full` line says so).
+
+**Players:** play, then leave the server (`disconnect`, or quit the game) before you send anything: the connection's
+`kpnp.closed` line is written when it ends. Then send `last-run.log` from beside `kingpin.exe` (`~/.kingpin` on Linux).
+If you started the game again since, send `last-run.prev.log` instead. Say which server you played on, roughly when, and
+how it looked: other players jumping back for a moment, or vanishing and coming back. The lines that matter are your
+`kpnp.closed` (with `seconds`, `rtt_smoothed_us`, `stepbacks` and `gaps`, so step-backs a minute at your round trip can
+be worked out), `kpnp.open`, `kpnp.level` and any `kpnp.rate`. If you set `rate` yourself, say to what.
+
+**Server hosts:** send the server's `last-run.log` (beside the server's program on Windows, in `~/.kingpin` on Linux). It holds a `kpnp.open` and a
+`kpnp.closed` line for each player who joined over KPNP (the rate each asked for, the bytes sent and `paced_ms`), a
+`kpnp.server` line for each level and `perf.window` every 10 seconds. Each start of the server replaces it and keeps the
+one before as `last-run.prev.log`, so send it before restarting, or send both. A server that has run for a long time may
+have reached 1 MB: before the play test, type `log_file playtest.log` on its console to start a new log of that name in
+the same folder, and send that one.
+
 ## Reporting a problem
 
 On Windows the game also writes a report folder when it crashes while drawing, stops with a graphics error or ends

@@ -1,6 +1,6 @@
 ---
 title: "Watching demos"
-description: "Play a demo from any folder, look around while it plays, slow it down, speed it up, stop it, step it and wind it back, and keep it on its last frame."
+description: "Play a demo from any folder, look around while it plays, slow it down, speed it up, stop it, step it and wind it back, and keep it on its last frame; record and play demos of games played over KPNP."
 ---
 
 A demo is a recording of a game, played with `demomap NAME.dm2` (the file is in the `demos` folder of the game
@@ -63,5 +63,55 @@ With `cl_demowait 1`, `disconnect` (or a new `demomap`) leaves the demo.
 
 ## Demos from fast servers
 
-A demo recorded on a [kpded2](/players/online/#kpded2) server at more than 10 updates a second plays at the speed it was
-recorded at. It does not play correctly in the original game.
+A demo recorded on a [server above 10 frames a second](/players/online/#kpded2) at more than 10 updates a second plays
+at the speed it was recorded at. It does not play correctly in the original game.
+
+## Demos of a KPNP game { #kpnp-demos }
+
+In a build made with KPNP, a game played over KPNP (see [Playing online](/players/online/#network-play)) records a demo of its
+own kind, a `.kpnp` file, and the game plays it back to the screen the live game had. A game played over Kingpin's original
+network protocol records a `.dm2` file, as before.
+
+| | A game over the original protocol | A game over KPNP |
+|---|---|---|
+| `record NAME` | writes `demos/NAME.dm2` | writes `demos/NAME.kpnp` |
+| `stop` | closes the recording | ends the recording and closes it |
+| `demomap NAME.dm2`, `map NAME.dm2` | plays the demo | the same |
+| `demomap NAME.kpnp`, `map NAME.kpnp` | not a map | plays the demo |
+
+- **Recording.** Type `record NAME` while you are in a game, as for any demo; the file's kind follows the game's protocol.
+  The console says `recording to PATH.`, and `stop` ends it. A recording also ends when you leave the game, and the file
+  is kept. If it cannot start, the console says so (`KPNP: the recording could not start (N)`, N the library's code), and when it stops by
+  itself (its size limit, a failed write) it says `KPNP: the recording ended: WHY`; the file holds what was recorded until
+  then and plays to its last whole record. A demo that plays cannot be recorded: `record` says so.
+- **Playing.** `demomap NAME.kpnp` plays `demos/NAME.kpnp`; a full path (`demomap "D:\Videos\run one.kpnp"`) plays a file from
+  any folder on a local drive, as for a `.dm2`. No server starts: your game plays the file itself. A `.kpnp` demo plays with
+  `cl_kpnp` at 0 as well: that setting chooses the protocol of a connection, and a file names its own. A dedicated server
+  does not play one (`KPNP demos are played by the client: not on a dedicated server`), and a build made without KPNP says
+  `KPNP demos need a build with the KPNP library`.
+- **Controls.** The mouse wheel works as [above](#the-mouse-wheel): faster, slower, stopped, one step on (to the next
+  snapshot), and the line at the bottom of the screen with the speed, the time and how much of the file
+  has played. While a demo is stopped you can turn the view by hand as for a `.dm2`. A stopped demo is silent, and a fast one
+  is quieter, as before. Going back (a second or a step back, or Shift for the start) is not available for a `.kpnp` demo:
+  the console says `Going back is not available for KPNP demos.` To see a part again, play the demo again.
+- **The end.** When the file ends, the text of `nextserver` runs, and with none set you are back at the console, as for a
+  `.dm2`: a loop of demos is `set nextserver "demomap b.kpnp"` after each `demomap`. The console says why play ended when it
+  was not the file's end: `The demo file is cut short: play ended at its last whole record.`, `The demo file has a malformed
+  record: play ended before it.`, `The demo uses an extension this client lacks.`, `The demo goes beyond a limit of
+  this client's: play ended there.`, `The recorded connection was closed`, `The file is not a KPNP demo`, `The demo breaks the protocol` (each with
+  the reason, when there is one) or `The recorded server disconnected.` At the file's end it says `The demo ended.` `disconnect`, `connect`, `map` or another
+  `demomap` leaves the demo and neither runs nor clears `nextserver`. `demomap` and `map` clear it first.
+- **What a demo holds.** What the server showed you while you played: the picture, the sounds, the messages and the
+  level. It does not hold the files the game fetched from the server (a map, models or sounds are not copied into the
+  demo), nor what you did: your own keys and commands are not recorded, and a demo runs no command of its own, only its
+  sounds. The view is the recorded player's, without the prediction a live game has.
+- **The files a demo needs.** A demo plays with the files your game has installed, and with the files it holds from a
+  connection to the server of that game (a file fetched over KPNP stays in the `.downloads` folder, checked by its hash).
+  Nothing is fetched or written while a demo plays. A file the level needs (the map) that you do not have as the
+  server had it ends play with `the demo needs maps/NAME.bsp, which is not held here`; a map that is not installed when
+  the level loads, or not the server's, ends it with `the map maps/NAME.bsp is not installed` or `... differs from the
+  server's`. A model or a sound you do not have is drawn or played as in any game without it.
+- **Other games' demos.** The original Kingpin 1.21 cannot play a `.kpnp` demo, and Community Kingpin plays `.dm2` files as
+  before. A `.kpnp` demo is not a `.dm2` that has been renamed.
+
+The demo's lines in the log are on [Problem reports](/players/problem-reports/#connection-lines).

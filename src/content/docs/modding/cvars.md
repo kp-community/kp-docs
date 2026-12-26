@@ -27,6 +27,7 @@ are on [Hosting a server](/server-hosts/hosting/#settings).
 | `r_overlay_relief` | Default 1. Map overlay materials with a normal map draw their [relief](/modding/environment/#relief); 0 draws them without it (the lightmap alone), to compare. Takes effect at once. |
 | `r_overlay_reliefmax` | Default 2048. The largest side, in texels, of an overlay relief normal map's upload (16 to 4096). A larger map is halved at load, because of the 32-bit engine's memory. Read when the map loads. |
 | `r_overlay_detail` | Default 1. Map overlay materials with a detail map draw their [detail](/modding/environment/#detail); 0 draws them without it (their relief stays), to compare. Takes effect at once. |
+| `r_finelightmaps` | Default 1. A map's [fine lightmaps](/modding/map-lighting/#fine-lightmaps) are drawn where it has them; 0 draws its ordinary 16-unit lightmaps, to compare, or to load a map whose fine lightmap pages do not fit in memory. Read when a map loads. With `developer 1` the console says which faces keep their ordinary lightmap and why. |
 | `r_testdl`, `r_testdl2`, `r_testlp` | Scripted dynamic light and lightpaint. When the frame already has 32 dynamic lights, the two test lights take the place of the last two. |
 | `r_fxdigest`, `r_fxdigest_range`, `r_fxtest` | Effect digest and test tiles (`r_fxtest` is a command). |
 | `r_modeldigest`, `r_modeltest` | Commands: a digest of every model, and model draw tests. |

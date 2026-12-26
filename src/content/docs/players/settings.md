@@ -126,6 +126,7 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 | `gl_monolightmap` | 0 | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. |
 | `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright. |
 | `gl_lightmap` | 0 | no | 1 = draw only the lightmaps (no textures). |
+| `r_finelightmaps` | 1 | no | 1 = draw a map's [fine lightmaps](/modding/map-lighting/#fine-lightmaps) where it has them: more detailed lightmaps the map compiler baked beside the ordinary ones. 0 = the ordinary lightmaps, as the original game draws the map; this can also load a map whose fine lightmaps need more lightmap textures than the game or the video card has room for. **next map** |
 
 When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelighting`, `gl_monolightmap` or
 `gl_dynamic 0`), map overlays are not drawn and the map looks as it did in 1999.
@@ -215,7 +216,7 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `graphheight` | 32 | no | Height of the graph in pixels. A bar taller than this is cut at the top. |
 | `graphscale`, `graphshift` | 1, 0 | no | A graph value is drawn as value times `graphscale` plus `graphshift` pixels. |
 | `graphalpha` | 0.5 | no | Opacity of the graph's black background, 0 to 1. 0 draws no background. The original game drew an opaque grey one. |
-| `rate` | 25000 | no | Network rate. The original default was 4000. |
+| `rate` | 25000 | no | Network rate: the most bytes a second you ask a server to send you. The original default was 4000. Over KPNP the game asks for 40000 while `rate` is at its default, and for your value when you set another (from 2500: a lower one counts as 2500), so you can lower it for a slow connection; a change during a game reaches the server at once. See [Frame rate and network rate](/players/online/#async). |
 | `download_main` | 1 | yes | `maps/`, `textures/`, `env/` and `sound/` downloads go to `main`, not to the mod directory (`players/` and `models/actors/` always do). |
 | `sys_precisetiming` | 1 | yes | The frame loop is paced with the performance counter. |
 | `cpusleep` | 0 | yes | 1: the frame loop waits asleep and never spins. CPU use is lower and frames may start up to about 1 ms late. Menu entry "lower cpu usage", as in the community patch. |
@@ -225,8 +226,10 @@ The command `ogg play N | loop N | stop | pause | resume | info` controls the mu
 | `max_download_rate` | 0 | yes | The most bytes per second to download. 0 is no limit of your own. See [Playing online](/players/online/#downloads). |
 | `download_pps` | 60 | yes | Packets per second the client sends while downloading (10 to 250). Keep it under kpded2's `sv_maxpps`, which kicks clients above it. |
 | `net_compress` | 1 | no | 1 uses kpded2's faster, compressed downloads and accepts the spawn data of a joining game compressed. 0 uses the original kind. See [Playing online](/players/online/#downloads). |
-| `cl_updaterate` | 0 | yes | Updates a second to ask a kpded2 server for. 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
+| `cl_updaterate` | 0 | yes | Updates a second to ask a server above 10 frames a second for (kpded2, or a Community Kingpin server with `sv_fps` above 10). 0 is as many as it offers. See [Playing online](/players/online/#kpded2). |
+| `cl_movecode` | 1 | yes | 1 lets the game download a server's movement module over KPNP and predict with it. 0 never fetches one, and a server that runs one does not let you join. See [Playing online](/players/online/#movement-modules). |
 | `nocurse` | 0 | yes | 1 asks kpded2 servers for no cursing sounds, in mods that have them. |
+| `cl_kpnp` | 1 | no | 1 offers KPNP, the new network protocol being tested (KP-RFC 0003), when you connect: a server that takes it is played over KPNP, any other over Kingpin's original network protocol as before. 0 always connects with the original protocol. Read at each connect. Only in builds made with KPNP. Each connection leaves [lines in the log](/players/problem-reports/#connection-lines). It does not decide whether a `.kpnp` [demo](/players/demos/#kpnp-demos) plays, nor what `record` writes (that follows the connection's protocol). |
 
 ## Keys and mouse
 

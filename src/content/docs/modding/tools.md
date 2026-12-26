@@ -95,6 +95,16 @@ Limits of the 1999 formats:
 - the skin names come from `--skin`; the file carries no image (`--write-skin` writes the first material's colour only, so paint one atlas);
 - an `.md2` has no sub-objects and no emitters.
 
+## `gltf2glb.py` { #gltf2glb }
+
+[`tools/models/gltf2glb.py`](https://github.com/kp-community/kp-tools/tree/main/tools/models/gltf2glb.py) packs a multi-file `.gltf` (an external `.bin`, PNG and JPEG images, or `data:` URIs) into one `.glb`, the form a server sends over KPNP ([Shipping models for online play](/modding/online/#shipping-models)).
+
+```text
+python tools/models/gltf2glb.py MODEL.gltf [OUT.glb] [--max-size MIB] [--check]
+```
+
+It refuses a uri that leaves the model's folder, an `http:` or `https:` uri, an image that is not PNG or JPEG, and a file over the size limit. `--check` also warns about scene nodes with a parent and about unused extensions.
+
 ## `mkreplace.py` { #mkreplace }
 
 [`tools/textures/mkreplace.py`](https://github.com/kp-community/kp-tools/tree/main/tools/textures/mkreplace.py) makes PNG or JPEG replacements from the install's own TGA and PCX files.

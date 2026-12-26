@@ -1,11 +1,14 @@
 ---
 title: "Writing a game DLL"
-description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, the railgun's colour, layout tokens, and who owns saved games."
+description: "What a game DLL can send that Community Kingpin understands: kpded2's extensions, extensions looked up by name, the railgun's colour, layout tokens, lag compensation, and who owns saved games."
 ---
 
 A game DLL (a server mod) can send a few things that Community Kingpin understands and the 1999 client does not: the extensions
 kpded2 offers, the railgun's colour and new layout tokens. None of them changes the network protocol, which stays 32. The 1999
-client ignores them, so the same server plays for both clients. For what players download from a server, see [Mods and online play](/modding/online/); for running a server, see
+client ignores them, so the same server plays for both clients. A library that wants players beyond 4,096 units from the centre
+asks for [wide movement](/modding/wide-movement/), which a level plays over KPNP only. A library whose server runs a movement module can give
+that module values for each player through [movement values](/modding/move-values/), and read and set each player's
+[movement state record](/modding/movement-modules/#state-library). For what players download from a server, see [Mods and online play](/modding/online/); for running a server, see
 [Hosting a server](/server-hosts/hosting/).
 
 ## Game DLLs written for kpded2 { #game-features }
@@ -16,7 +19,7 @@ of this section applies and the server does what the 1.21 server did.
 
 | Cvar | Default | Who sets it | Meaning |
 |---|---|---|---|
-| `sv_features` | 777 | read only | The extensions this server has, as a bit mask (the bits below). |
+| `sv_features` | 2825 | read only | The extensions this server has, as a bit mask (the bits below). |
 | `g_features` | 0 | the game DLL, in its `Init` | The extensions the game uses. Read only from the console. It is reset to 0 before the game's `Init` and when the game is unloaded. |
 | `g_idle` | 0 | the game DLL | 1 suspends the game while the server is empty. Read only from the console. |
 | `sv_uptime` | 0 | the server admin | 1 adds the key `uptime` to the server info sent to server browsers. |
@@ -27,18 +30,29 @@ of this section applies and the server does what the 1.21 server did.
 | 8 | all disconnects | `ClientDisconnect` is called also for a client that never entered the game or was between levels. A client that connects again from the same address has its old connection ended first, with `ping` set to -1 ("reconnecting"). |
 | 256 | team | The player's `team` is sent in the GameSpy player list, as `team_N`. |
 | 512 | no entities | A client with `noents` set gets no entities, and no positioned effects or sounds. |
+| 2048 | variable frame rate | The server may run the game at `sv_fps` frames a second (10, 20, 40, 50 or 100; see [Frame rate](/server-hosts/hosting/#frame-rate)). Read `sv_fps` in `Init` (`gi.cvar ("sv_fps", "10", 0)`) for the length of a frame, 1000 / `sv_fps` ms. The server writes `framerate`, the frames a second that client is sent (10 until the client asks for more), before `ClientBegin` and whenever it changes. |
 
-kpded2's other bits (country, variable frame rate) are not offered. The bits a game asks for are AND-ed with `sv_features`.
-The server console shows the ones in use, `Game features: pov all-disconnects team no-entities`, and
+kpded2's other bit, country, is not offered. The bits a game asks for are AND-ed with `sv_features`.
+The server console shows the ones in use, `Game features: pov all-disconnects team no-entities variable-fps`, and
 `Game features not supported by this server: N` for requested bits it lacks.
 
-**The `gclient_s` fields.** A game that sets pov, team or no entities keeps three fields directly after `ping` in its
-`gclient_s`, in this order, as kpded2 expects: `int pov; int team; qboolean noents;`. The server reads a field only while its
-bit is set. The engine's `game.h` does not list them, because the original game DLL does not have them.
+**The `gclient_s` fields.** A game keeps the fields of the bits it sets directly after `ping` in its `gclient_s`, at
+kpded2's offsets, in this order: `int pov; int team; qboolean noents; int framerate;`. Each field has its fixed place, so a
+game that sets 2048 has all four; one that sets only pov, team or no entities may end after `noents`, as games written before
+kpded2 added `framerate` do. The server reads `pov`, `team` and `noents` only while their bit is set, and writes `framerate`
+only while 2048 is set. The engine's `game.h` defines the bits and the four fields (`gclient_features_t`, to put straight
+after `ping`), and says how `sv_fps` and bit 2048 set the frame rate. They start at offset 772 in 32-bit builds and 844
+in 64-bit builds.
+
+**A game without the variable frame rate** (bit 2048 not set, the original game DLL included) runs at 10 frames a second,
+as on the 1.21 server, whatever `sv_fps` says; when `sv_fps` is not 10 the console says `sv_fps N: the game does not
+support it; the server runs at 10`. A game that sets the bit in `g_features` runs at `sv_fps`. The server checks `sv_fps`
+before the game's `Init` (a value it does not run at, or one refused for memory, reads 10 by then), and decides from
+`g_features` after it.
 
 **Detecting support.** In `Init`, read `sv_features` (`gi.cvar ("sv_features", "0", 0)`). Non-zero means a server with these
 extensions; then set `g_features` with `gi.cvar_forceset` to the bits you use AND-ed with it. The same test works on kpded2, so
-one code path serves both. Do not test the `version` cvar for this: this server's `version` reads `1.22`. Monkey Mod 2.0 as
+one code path serves both. Do not test the `version` cvar for this: this server's `version` reads `1.23`. Monkey Mod 2.0 as
 released looks for a `version` that starts with `kpded`, so on this server it keeps the extensions off and runs as on the 1.21
 server.
 
@@ -62,8 +76,6 @@ server.
   plays its sound, and the line is drawn in that colour in the console, in the lines at the top of the screen and in the chat
   lines, as in the community patch. See [Console line colours](/players/settings/#console-colours).
 
-This server always runs at 10 frames a second.
-
 ### The download list { #download-list }
 
 For a game that set `g_features`, `gi.imageindex` works as on kpded2:
@@ -74,10 +86,54 @@ For a game that set `g_features`, `gi.imageindex` works as on kpded2:
   [which files](/modding/online/#what-the-client-downloads)). The last two print `WARNING: <file> will not be offered for download`. Up to 256 names; beyond that the console prints
   `WARNING: no room to offer <file> for download`.
 - Every client downloads these files when it connects, the 1999 one too.
+- A name in the list may be a model in a new format (`.glb` or `.md3`), or its `.frames` or `.eject` file. The Community Kingpin
+  client, joining over the original network protocol (protocol 32), asks for it only when the player has no original of that model
+  installed. To KPNP clients the server lists the files of its game folders: names in the download list are listed as well
+  (see [Over KPNP](/modding/online/#kpnp-downloads)).
 - The server offers them under the usual `allow_download` rules, which are server settings (`allow_download_players`,
   `allow_download_models`, `allow_download_sounds`, `allow_download_maps`; see [Hosting a server](/server-hosts/hosting/#downloads)).
 
 With `g_features` 0, `imageindex` is unchanged.
+
+## Extensions by name { #extensions }
+
+A game library can ask the server for services beyond the 1.21 game interface, each by a name such as
+`KP_DRAFT_COLLISION_1`. The interface is specified by
+[KP-RFC 0002](https://github.com/kp-community/Kingpin/blob/main/rfc/kp-rfc-0002-extension-interface.txt), and the header
+`game/kp_ext.h` of the engine's source declares it. The header is under the MIT licence (the engine is GPL), so you can copy
+it into your game's sources unchanged.
+
+**The entry point.** Export a second function next to `GetGameAPI`, under this exact name:
+
+```c
+void KP_EXT_CALL SetGameExtensions (const void *(KP_EXT_CALL *GetExtension) (const char *name));
+```
+
+The header names the two types `kp_set_game_extensions_t` and `kp_get_extension_t`. On Windows, list the function in your
+`.def` file beside `GetGameAPI`; on Linux, give it default visibility. A library that does not export it is called exactly
+as the 1.21 server calls it.
+
+**The call.** Each time the server loads your library, it calls `SetGameExtensions` once, after `GetGameAPI` and before
+your `Init`, with its `GetExtension`. Keep that pointer. There is nothing to check and nothing to return. Inside
+`SetGameExtensions` do not call `gi.error` or any other import of the game interface.
+
+**Looking an extension up.** Call `GetExtension ("NAME")` inside `SetGameExtensions`, in `Init` or later, until the server
+begins to call your `Shutdown`. It gives the extension's table, the same pointer each time, or NULL when the server does not
+have it. For each extension you use, keep a fallback for NULL: the 1.21 server and kpded2 never call `SetGameExtensions`, so
+there your library runs as a 1.21 library.
+
+**The extensions of this release.** All six are drafts: a draft's details can still change, and a change takes a new draft
+number, so keep the fallback for NULL. Each has a header in the `game` folder of the engine's source, under the MIT licence
+and written to be copied into your sources unchanged beside `kp_ext.h`; the header's comments are the extension's rules.
+
+| Name | Header | What it gives |
+|---|---|---|
+| `KP_DRAFT_COLLISION_1` | `game/kp_collision.h` | `TraceEntity` sweeps a box through one entity and nothing else (a checkpoint's trigger, the racer ahead), where `gi.trace` gives the nearest thing on the way and passes through triggers. |
+| `KP_DRAFT_FILE_1` | `game/kp_file.h` | `Load` reads a whole file as the server's own reads find it (its game folders and PAK files, in the order it searches them), `Free` gives the buffer back, and `Source` says where the file is. |
+| `KP_DRAFT_OBJECT_BOUNDS_1` | `game/kp_object_bounds.h` | `FrameCount` says how many boxes a block that `gi.GetObjectBounds` filled holds. |
+| `KP_DRAFT_MOVE_WIDE_1` | `game/kp_move_wide.h` | Levels whose players go past 4,096 units from the centre. See [Wide levels](/modding/wide-movement/). |
+| `KP_DRAFT_MOVE_VALUES_1` | `game/kp_move_values.h` | Sixteen values for each player that the server's movement module reads. See [Movement values](/modding/move-values/). |
+| `KP_DRAFT_MOVE_STATE_1` | `game/kp_move_state.h` | Reads and sets a player's movement state record. See [Movement modules](/modding/movement-modules/#state-library). |
 
 ## The railgun's colour { #rail-colour }
 
@@ -113,6 +169,49 @@ The stats and the positions are those of the 1999 layouts: x and y come from `xl
 The status bar string (`gi.configstring (CS_STATUSBAR, ...)`) goes to every client in one message, so it can be at most 1357
 characters. A longer one is refused with a console line, `WARNING: configstring 7 of N characters not set`, and the string
 the game set before stays (none at the start of a level, so no status bar is drawn). The status bars of the original game are well under the limit.
+
+## Lag compensation { #antilag }
+
+With `sv_antilag` on (the default; see [Lag compensation](/server-hosts/hosting/#antilag) for the settings) the server
+compensates some of the game's traces for the shooter's lag. Nothing in `game.h` changes, and a game DLL that knows
+nothing of it, the original one included, works as before.
+
+**Which traces.** A `gi.trace` is compensated when all of these hold:
+
+- `mins` and `maxs` are both zero or NULL (a point trace);
+- the content mask has every bit of `MASK_SHOT` (`MASK_SHOT | MASK_WATER` too, so every trace of one shot sees the same
+  players);
+- `passent` is a player's entity (1 to `maxclients`) without `SVF_DEADMONSTER`;
+- the shooter's client has told the server which update it shows. A client with `cl_nodelta 1` and a bot without a
+  network client never do, so their shots are not compensated.
+
+Player movement (`Pmove`, a box with `MASK_PLAYERSOLID`), volume traces and the traces of monsters are not compensated.
+
+**What the trace sees.** For that one trace, every other player entity that is in use, solid and linked is where the
+shooter saw it: its origin, `mins` and `maxs` of then (so a player who was ducking is hit as ducking). A player who was not
+there then (not yet joined, or since respawned or teleported) is left out of the trace. A player whose box of then
+would contain the trace's start stays where he is now for that trace. Monsters and other entities are never moved.
+So the trace can pass through the place where a player is now, and stop where he was.
+
+**What the game gets back.** Before `gi.trace` returns, every player is back where he is now, linked again. When the
+trace hit a moved player (`ent` is that player):
+
+- `endpos` is moved by how far that player has moved since, so the hit point lies on his body where he is now: blood,
+  sparks and hit location match the body that takes the damage. `plane` is unchanged: for an entity hit, `plane.dist`
+  is relative to the entity's origin, as in Quake II, so it holds for his body now as well.
+- `fraction` is still that of the hit along the shot as it was clipped. Do not work out the hit point again from
+  `start + fraction * (end - start)`; use `endpos`.
+- A player's `linkcount` rises by up to two for each compensated trace: by two when he was moved, by one when he was
+  left out, by none when his box did not change. A game that compares `linkcount` (to keep a `groundentity`, for
+  example) can see a player change for a frame.
+- Each player moved or left out is linked again at the end of the server's list for his part of the map, so
+  `gi.BoxEdicts` can list the players in a different order than with `sv_antilag 0`.
+
+**A game with its own compensation.** A game DLL that compensates lag itself registers the cvar `antilag` and sets it
+to a non-zero value while its own is on; the server's then stays off for the game's traces, and the console says
+`The game's own antilag is on: sv_antilag does nothing while it stays on`.
+The server looks the cvar up at the first trace of each level that would be compensated, so register it in `Init`
+or `SpawnEntities`. The server never changes `sv_antilag` for it.
 
 ## Saved games { #saved-games }
 
