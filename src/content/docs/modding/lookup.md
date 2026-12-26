@@ -150,6 +150,14 @@ A model with its own skin (`skin = embedded` or `skin = PATH`) follows its **own
 `reflection = auto`. An `alpha` property other than `auto` turns the second pass off under `reflection = auto`, because
 the alpha then means something else. Stock content is not affected.
 
+**A skin's alpha as transparency instead of reflection.** When the game asks for it on an entity (the render flag
+`RF2_SURF_ALPHA`, which the Crash mod's `misc_model` sets with spawnflag 16), a model whose skin has alpha is drawn
+without the reflection pass, blended by its skin's alpha, after the solid world and models. Where the skin is at least
+half opaque (alpha 128 or more), the model's near faces hide its far faces, so a stack of pallets or a tree top looks
+solid where its skin is and see-through where its skin is not; the soft edges in between still blend. Kingpin 1.21 drew
+such a model's faces in the order of the model file, the far ones over the near ones. An entity the game fades (a
+translucent entity) still shows everything behind it.
+
 ## Properties: the layers { #properties-the-layers }
 
 Property values come from layers. A later layer wins over an earlier one, key by key.

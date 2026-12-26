@@ -4,6 +4,15 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- A model whose skin's alpha the game asks to be drawn as transparency (such as the Crash mod's `misc_model` with
+  spawnflag 16: stacks of pallets, tree tops) no longer shows its far faces over its near ones: where the skin is at least
+  half opaque, the model looks solid, and only its see-through parts show what is behind them. See
+  [Alpha rules](/modding/lookup/#alpha-rules).
+
 ## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21. The `version` cvar reads `1.22`; the network protocol is still 32, so
