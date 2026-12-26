@@ -30,6 +30,7 @@ What changed for players, modders and server hosts, newest first. A line links t
 
 ### Changed
 
+- A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
 - The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
   `con_loglevel` no longer shows it on the console; the console's own line about the module stays.
 

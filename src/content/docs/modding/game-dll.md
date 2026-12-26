@@ -226,22 +226,24 @@ a server process runs, one more at every map load after it (`map`, `gamemap`, a 
 not count levels yourself: `map` loads the game library again, so a count of its own would start again. The engine's
 lines of that level carry the same number as `lev`.
 
-**`run_id`, the session's name.** `gi.cvar ("run_id", "", 0)`; empty means none. Only the command line sets it (`+set
-run_id NAME`); the console cannot change it. The engine accepts 1 to 64 characters of `A-Z`, `a-z`, `0-9`, `.`, `_` and
+**`run_id`, the session's name.** `gi.cvar ("run_id", "", 0)`; empty means none. The command line sets it (`+set
+run_id NAME`), or the player's `autoexec.cfg`; the console cannot change it. The engine accepts 1 to 64 characters of `A-Z`, `a-z`, `0-9`, `.`, `_` and
 `-`, and logs `run=-` for any other value; apply the same rule before you use it in a file name.
 
 **Frames.** The server's lines carry the server frame, `sv_frame`. The server calls `RunFrame` a few times before server
 frame 1 (two frames to let the level settle, and those a loaded game needs); the `move.level` line of each level says how
 many, as `game_frame_offset`. A game that counts its frames from 0 at `SpawnEntities`, one for each `RunFrame`, is at
 frame `sv_frame + game_frame_offset` (a single-player game that was paused drifts from it). Lines written during
-`SpawnEntities`, before the first `RunFrame`, are at frame 0.
+`SpawnEntities`, before the first `RunFrame`, are at frame 0. The offset counts the calls of this load only: a level
+restored from a save (single player) whose game restores its own frame count is that many frames further on.
 
 **`mark`.** When a player types [`mark`](/players/problem-reports/#marks), or presses a key bound to it, the server
 passes it to `ClientCommand` as a plain client command, always in this one form, whatever the client sent:
 
 - `gi.argv (0)` is `mark` and `gi.argc ()` is 3;
-- `gi.argv (1)` is `n`, the player's mark number, in decimal: 1, 2, 3 and so on for each run of the player's game, or 0
-  when the client sent none (an older client);
+- `gi.argv (1)` is `n`, the player's mark number, in decimal: 1, 2, 3 and so on for each run of the player's game. A
+  client that sends none (an older client) gives 0, unless its first word is a number that fits an int, which is then
+  taken as `n` (`mark 5 apples` from Kingpin 1.21 gives 5 and `apples`);
 - `gi.argv (2)` is the text: 0 to 120 printable ASCII characters, with no `"`; it may be empty;
 - `gi.args ()` is `<n> "<text>"`.
 
@@ -250,8 +252,8 @@ for each player). A game library that does not handle `mark` does what it does w
 original game says it as chat).
 
 To join the logs, write in your mark's line the `run_id`, the `sv_lev`, your frame, the player's slot, `n` and the text.
-The server's `mark` line has `slot`, `conn`, `lev`, `sv_frame`, `n`, `text` and `pos`, the player's own has `n`, `text`,
-`srv_frame` and `ack`: `run`, `lev`, the slot and `n` match the three logs, and the server's `sv_frame` against your frame
+The server's `mark` line has `slot`, `conn`, `lev`, `sv_frame`, `n`, `text`, `cut` and `pos`, the player's own has `n`,
+`text`, `srv_frame` and `ack`: `run`, `lev`, the slot and `n` match the three logs, and the server's `sv_frame` against your frame
 checks `game_frame_offset`.
 
 - Do not answer a mark by making the client run `mark` (`stuffcmd`).
