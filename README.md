@@ -8,7 +8,7 @@ The documentation site for the kp-community projects around *Kingpin: Life of Cr
 The site has a part for each kind of reader: **Players** (install, settings, playing online, saved games, demos,
 screenshots, the original look, problem reports, troubleshooting), **Modding** (the file formats, mods and online play,
 writing a game DLL, development cvars, the validator and the tools), **Server hosts** (hosting a server), and the
-**Changelog**. It describes Community Kingpin 1.22: one setup, `kingpin.exe`
+**Changelog**. It describes Community Kingpin 1.23: one setup, `kingpin.exe`
 and `ref_gl.dll` together.
 
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The pages are Markdown files

@@ -4,6 +4,178 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## 1.23.0 (26 December 2026)
+
+The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
+its servers and its demos keep working.
+
+### Added
+
+- Maps in the QBSP layout: the same file as the original layout with seven records widened to 32 bits, so a map is no longer
+  held to 16-bit counts. There is no limit of the engine's own on the records of a lump, on areas, clusters, edges per face or
+  the depth of the node tree: they come from the map. On a map of more than 2,040 areas, the local client treats the areas
+  past the first 2,040 as connected through doors. BSPX directories are read and logged; the light grid and the fine lightmaps
+  are read from them (see below), and every other BSPX lump is ignored. See
+  [Maps (QBSP)](/modding/maps/).
+- Maps that can't be played over the network: a map the original game cannot load (a QBSP map, more than 256 areas, or a
+  map beyond the original counts) refuses clients that connect with Kingpin's original network protocol and drops those already in when the server
+  changes to it. The local client is always admitted. Maps that can't be played over the network are played on the machine
+  that runs them and, in builds made with KPNP, by Community Kingpin clients that join over KPNP (see below). See [Hosting a server](/server-hosts/hosting/#network-play) and
+  [Playing online](/players/online/#network-play).
+- KPNP (KP-RFC 0003), the new network protocol being tested, in builds made with it: `cl_kpnp 1`, the default, offers it when
+  connecting and `sv_kpnp 1` lets a server take it, beside clients of the original protocol. See
+  [Settings](/players/settings/#network-and-frame-rate) and [Hosting a server](/server-hosts/hosting/#settings).
+- With KPNP on both sides (`sv_kpnp 1`, `cl_kpnp 1`, builds made with KPNP), Community Kingpin can join a map that can't
+  be played over the original network protocol, and follows the server from map to map without connecting again (`map` and
+  a change of game folder make it connect again). The refusal of a client that connects with the original protocol, on a
+  server with KPNP on, ends with ` (kpnp=1)`, and the server's console says that only KPNP clients (and on a listen server
+  the local client) can join. On a server that runs faster than 10 frames a second (`sv_fps`), a KPNP client is sent an
+  update in every frame, whatever its `rate`. A map the client lacks is fetched from the server when the server sends it (see
+  [Playing online](/players/online/#kpnp-downloads)); when it does not (`allow_download_maps 0`, a map kept in a PAK file, a
+  map whose name cannot be listed) the game leaves the server and says why, for example `the map maps/NAME.bsp is not installed`. The scoreboard shows a KPNP client's measured ping, no longer 0. A client whose
+  packets are too small for a level is disconnected at its first update with `the snapshot needs more than the client's
+  limits: record bytes N, part bytes M`. There is no check of the client's map format in this release. See
+  [Playing online](/players/online/#network-play) and [Hosting a server](/server-hosts/hosting/#network-play).
+- Over KPNP the game asks the server for 40000 bytes a second while `rate` is at its default, 25000, which it still asks of
+  servers of the original network protocol; any other `rate` is asked for as it is (from 2500), and a change during a game
+  reaches a KPNP server at once. After fetching a level's files it asks for that rate again. See
+  [Frame rate and network rate](/players/online/#async).
+- Files over KPNP, in builds made with it: a server that takes KPNP lists the files of each level (the map, models, skins,
+  sounds, images, sky, textures and its download list) and a Community Kingpin client fetches the ones it lacks in the same
+  connection, so a map the client does not have no longer stops the game when the server sends it. As over the original
+  protocol, files go into the game folder being played and stay there, are fetched only when you have no file of that name
+  and never replace one, and carry on after an interruption. A file of your own with the same name and other content (a
+  texture, a sound) is kept and used; a map of your own that differs from the server's makes the game leave with a line
+  that says to type `redownload`, which keeps yours as a backup and fetches the server's (from a server that does not send
+  the map, the game leaves with `needed file not held: maps/NAME.bsp` and no such line). A server lists its loose files only (a mod kept in PAK files offers nothing but its
+  map); PAK files, player models and skins are not downloaded over KPNP, nor are demos. A name with a space, or of 64 bytes
+  or more, is left out of the list. The files fetched from the servers at one IP address add up to at most 1 GiB while the
+  game runs; a file fetched again counts against the total again. A file of no bytes is not listed, and the client does not fetch `.pak` entries. See [Playing online](/players/online/#kpnp-downloads),
+  [Hosting a server](/server-hosts/hosting/#kpnp-downloads) and [Mods and online play](/modding/online/#kpnp-downloads).
+- New-format models (a glTF `.glb`, an `.md3`) can be downloaded when a player does not have the model: over KPNP and over
+  Kingpin's original network protocol, a `.glb`, `.md3`, `.frames` or `.eject` file is offered and downloaded only for a model
+  with no `.mdx` or `.md2` original anywhere, such as a glTF-only model, and `r_gltf` (for a `.glb`) or `r_md3` (for an `.md3`) still
+  decide whether it is drawn. A server never sends a replacement for a model the player has: if it has both `X.mdx` and `X.glb`,
+  players get the `.mdx` only, and a player's own replacements are the player's own. `.props` is never sent. A multi-file `.gltf` is
+  packed into one `.glb` with the new [`gltf2glb.py`](/modding/tools/#gltf2glb) entry. See
+  [Shipping models for online play](/modding/online/#shipping-models).
+- Demos of a KPNP game, in builds made with KPNP: `record NAME` in a game played over KPNP writes `demos/NAME.kpnp`, `stop` ends it,
+  and `demomap NAME.kpnp` (or `map NAME.kpnp`, or a full path) plays it on your own game with the picture, the sounds and the
+  level the game had, with the mouse wheel's speed, stop and step. At its end `nextserver` runs, as for a `.dm2`. A demo holds
+  what the server showed you, not the files that were fetched nor your own keys, and plays with the files you have installed or
+  fetched from that server's game. A game over the original network protocol records a `.dm2` as before; the original Kingpin
+  1.21 cannot play a `.kpnp` demo. See [Watching demos](/players/demos/#kpnp-demos). The `kpnp.closed` lines gain `stepbacks`,
+  `gaps` and `cut_entities`, the client logs a `kpnp.rate` line each time it asks for another rate, the server logs a
+  `kpnp.server` line, and a demo leaves a `demo.record` or `demo.play` line (see
+  [Connection lines](/players/problem-reports/#connection-lines)). What testers of KPNP send is on
+  [Play-testing KPNP](/players/problem-reports/#kpnp-play-test).
+- [Connection lines](/players/problem-reports/#connection-lines) in the log: the counts of a connection that ended on
+  both sides (`client.disconnect`, the server's `client.closed`, KPNP's `kpnp.open`, `kpnp.level` and `kpnp.closed`), the files
+  of a KPNP level (the client's `kpnp.files`, the server's `kpnp.manifest`),
+  and in `perf.window` the server's time sending to each protocol's clients and the time of its KPNP tick
+  (`kpnp_tick_sum_ms`, a total over the window). The client's `kpnp.closed` adds `snaps_gone`, `rows_read` and `read_us`, the server's `signon_ignored`,
+  and `log_level "info,net=debug"` logs a `kpnp.decl` line for each declared class.
+- Light grids: on a map compiled with a light grid (kp-compilers' `kpc-light -lightgrid`), models are lit by the light
+  the compiler baked where they stand, blended between the grid's points, instead of by the floor under them. Props
+  models take the grid too, so light paint on the floor no longer changes them on such a map. Maps without a grid are
+  lit as before. See [Light grids](/modding/map-lighting/#light-grids).
+- Fine lightmaps: on a map compiled with fine lightmaps (kp-compilers' `kpc-light -world_units_per_luxel N`, or the key
+  `_world_units_per_luxel`), each face is drawn with its more detailed lightmap, dynamic lights and light paint
+  included, and a model on the floor takes its light from it. A face whose fine lightmap does not fit, and every face
+  of a map with a map overlay, keeps its ordinary lightmap. The new setting `r_finelightmaps 0` draws the ordinary
+  lightmaps from the next map, which can also load a map whose fine lightmap pages need more memory than there is. See
+  [Fine lightmaps](/modding/map-lighting/#fine-lightmaps).
+- Movement modules: a mod can bring its player movement as one WebAssembly file. A server runs it in place of the engine's
+  movement (`sv_movement`, latched; empty is the engine's own movement), and a client that joined over KPNP downloads it,
+  keeps it in `kpmove/` in the game folder and predicts with it, so a movement mod no longer makes its players rubber-band.
+  `cl_movecode` (default 1) is the player's switch: 0 fetches no module. A server that runs a module lets in only clients
+  that run it: it refuses the original game, clients of the original protocol and KPNP clients without movement modules,
+  with a line that says what to use, and lets the player of a listen server in. A client that cannot get or run the module
+  leaves the server, saying why; a demo never stops for its movement. A
+  module runs in a sandbox, sees only the world's traces and point contents, and has a memory of at most 4 pages and a file
+  of at most 1 MiB. See [Movement modules](/modding/movement-modules/), [Hosting a server](/server-hosts/hosting/#movement-modules)
+  and [Playing online](/players/online/#movement-modules).
+- Movement values (draft): a game library can give its movement module 16 signed 32-bit values for each player (the
+  extension `KP_DRAFT_MOVE_VALUES_1`), which the module reads in every step of that player, on the server and in the
+  client's prediction: whether a jetpack may thrust and how hard, how many jumps a double jump allows. The library sets them
+  on events and keeps what a movement uses up, such as fuel, itself. Values are zero for a new connection, kept across
+  levels and not saved. See [Movement values](/modding/move-values/).
+- Movement modes and state (draft): a movement module may declare the movement types it runs (the engine's 0 to 9, or its
+  own from 16 to 255) and leave every other type to the engine's movement, declare how many movement values it reads
+  (only those are sent), and keep a state record of up to 64 words from one command to the next, which the player's client
+  predicts with, so a vehicle's heading, spin or gear is predicted as its position is. A game library reads and sets a
+  player's record through the game extension `KP_DRAFT_MOVE_STATE_1`. A client too old for a server's declaring module is
+  refused when it connects, before anything is downloaded, with
+  `This server's movement module needs a newer Community Kingpin client.` See
+  [Movement modules](/modding/movement-modules/#declaration) and
+  [Troubleshooting](/players/troubleshooting/#newer-client).
+- Wide levels (draft): a game library can ask the server for wide movement (the extension `KP_DRAFT_MOVE_WIDE_1`) and play
+  levels whose players go past the original 4,096 units from the centre. Such a level is played over KPNP only: protocol 32
+  clients are refused, remote players need `sv_kpnp 1`, and a dedicated server with `sv_kpnp 0` cannot run one. The host of a
+  listen server and a single-player game always play it, and are connected again when the game changes from an ordinary level
+  to a wide one. `serverrecord` is refused on a wide level. A server that runs a movement module (`sv_movement`) runs it on
+  wide levels too, with the 32-bit position and velocity.
+  See [Wide levels](/modding/wide-movement/),
+  [Hosting a server](/server-hosts/hosting/#wide-levels) and [Troubleshooting](/players/troubleshooting/#wide-level).
+- Servers compensate instant-hit shots for the shooter's lag, on by default: a player's bullets are checked against the
+  other players where he saw them. `sv_antilag` sets how far back it reaches (500 ms by default, at most 1500), and
+  `sv_antilag 0` plays as Kingpin 1.21. See [Lag compensation](/server-hosts/hosting/#antilag).
+- Servers can run the game at 20, 40, 50 or 100 frames a second (`sv_fps`, kpded2's variable server frame rate), with a
+  game DLL that supports it; with any other, the original one included, they run at 10. See
+  [Frame rate](/server-hosts/hosting/#frame-rate).
+- On such a server, Community Kingpin and the community patch 1.21p11 and later are sent up to as many updates a second
+  as the server runs frames (with a `rate` of 15000 or more, as the default is); the original game's client and older
+  community patches stay at 10. `sinfo` shows the rates. See
+  [Servers above 10 frames a second](/players/online/#kpded2).
+- Game DLLs: kpded2's variable frame rate, feature bit 2048 (`sv_features` now reads 2825), with the `gclient_s` field
+  `framerate`. See [Game DLLs written for kpded2](/modding/game-dll/#game-features).
+- Servers: `sv_maxrate` caps every player's `rate` (0, the default, caps nothing), over KPNP too; a change takes effect
+  at once. See [Players' rate](/server-hosts/hosting/#rate).
+- For modders: a game library can look up extensions by name. It exports `SetGameExtensions` next to `GetGameAPI`, and the server calls it once before the library's `Init` with its lookup function, `GetExtension` (KP-RFC 0002, header `game/kp_ext.h`, MIT licence). A library without the export, such as the original game's, is called as before. This release offers six draft extensions: a sweep through one entity (`KP_DRAFT_COLLISION_1`), reading files as the server does (`KP_DRAFT_FILE_1`), the frame count of the object bounds (`KP_DRAFT_OBJECT_BOUNDS_1`), and wide levels, movement values and the movement state record (see their entries above). See [Extensions by name](/modding/game-dll/#extensions).
+
+### Changed
+
+- Over Kingpin's original network protocol, the game now downloads a `.glb` or `.md3` model, with its `.frames` and `.eject`
+  files and an `.md3`'s skins, when a configstring or the game's download list names it, and only for a model with no `.mdx` or
+  `.md2` original on the player's machine. A model the player has is never replaced. From a PAK file downloaded over the original protocol, those files are used only while no original of that name exists.
+  A stock game library has no download list, so it offers no such model by itself. See
+  [Mods and online play](/modding/online/#what-the-client-downloads).
+- A model that exists only in a new format is not sent to a player on the original Kingpin 1.21. That game cannot draw it: the player
+  does not see the model and stays in the game.
+- A face's lightmap is no longer limited to 867 luxels and a page of 128 by 128: the light block and the lightmap pages are
+  sized from the map's largest face lightmap, so a map compiled with a larger `-subdivide`, or with `-nosubdivide`, loads.
+  Such a map can't be played over the original network protocol: the network test also reads each face's lightmap size. A lightmap
+  larger than the graphics card's largest texture is refused with a message. See [Maps (QBSP)](/modding/maps/#limits).
+- A map whose lightmaps do not fit in the graphics card's memory is refused with
+  `not enough video memory for map maps/NAME.bsp`, and the next map loads as usual. See
+  [Console messages](/modding/troubleshooting/).
+- The renderer's far plane and sky box grow with the map's diagonal, so large maps, including those in the original layout, now
+  draw further than before. Depth precision is lower at great distances.
+- On a server that sends more than 10 snapshots a second (kpded2's update rate), a model's change of frame is blended
+  over the time the frame before it was held, up to 100 ms, instead of over one snapshot: a game that animates at 10
+  frames a second no longer moves in a short snap followed by a hold. At 10 snapshots a second nothing changes. See
+  [Sound events](/modding/animation/#sound-events).
+- The game checks up to 64 skins of a model for download, as many as the renderer loads (it was 32). See
+  [Limits](/modding/models/#limits).
+- The video mode (`gl_mode`) is no longer sent to servers with the player's other settings. No server or game library read it, and it took up part of the room a Kingpin 1.21 server reads when a player connects.
+
+### Fixed
+
+- A glTF model whose image file is not found is no longer refused: that texture is drawn as if the material named none, and the console says so once. Before, a replacement was dropped back to the original, and a glTF-only model ended the connection. See [Models: .glb or .gltf](/modding/models/#gltf-files).
+- A glTF-only or MD3-only model draws its own images by default (`skin = embedded`), also when a game names part skins for it, as the original game does for weapons and items. Before, it showed the missing-texture image unless its `.props` said `skin = embedded`. See [Models: which skin is shown](/modding/models/#which-skin-is-shown).
+- The game and the dedicated server take any number of command-line arguments. Before, more than 49 (a long list of `+set` settings, for example) ended the game at start-up with the error `argc > MAX_NUM_ARGVS`.
+- A config file of any size runs to its end with `exec`, and a command line with any number of `+set` settings is read
+  whole. Before, text beyond the 16 KB the command buffer held was left out with `Cbuf_AddText: overflow` or
+  `Cbuf_InsertText: overflow`. Text a server sends is no longer cut off at that size either.
+- A server that stays up for days without being started again with `map` (a rotation that changes levels with `gamemap`
+  never does) no longer goes wrong once it has sent about two thousand million entity updates: some three and a half days
+  with 12 players in a busy game, sooner with more. From then on it read and wrote outside its table of entity updates.
+  The original game does the same.
+- After changing the game folder (starting another mod) or using `link`, a map with the same name as the one last played
+  is read again from the new files. Before, the game kept the walls and floors of the map it had loaded before.
+- Starting a map from the console, with `developer 1` or by `reconnect` after the start-up logo or another timed still
+  image has faded no longer brings the main menu back up over the map as it starts.
+
 ## 1.22.1 (18 December 2026)
 
 ### Security
