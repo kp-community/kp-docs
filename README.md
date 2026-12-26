@@ -4,10 +4,11 @@ The documentation site for the kp-community projects around *Kingpin: Life of Cr
 
 - [Community Kingpin](https://github.com/kp-community/Kingpin): the game engine and its OpenGL renderer, `ref_gl.dll` (GPL)
 - [kp-tools](https://github.com/kp-community/kp-tools): modding tools (MIT)
+- [kp-compilers](https://github.com/kp-community/kp-compilers): the map compilers `kpc-bsp`, `kpc-vis` and `kpc-light` (GPL)
 
 The site has a part for each kind of reader: **Players** (install, settings, playing online, saved games, demos,
 screenshots, the original look, problem reports, troubleshooting), **Modding** (the file formats, mods and online play,
-writing a game DLL, development cvars, the validator and the tools), **Server hosts** (hosting a server), and the
+writing a game DLL, development cvars, the validator, the map compilers and the tools), **Server hosts** (hosting a server), and the
 **Changelog**. It describes Community Kingpin 1.22: one setup, `kingpin.exe`
 and `ref_gl.dll` together.
 

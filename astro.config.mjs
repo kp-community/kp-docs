@@ -61,6 +61,7 @@ export default defineConfig({
             { label: 'Writing a game DLL', slug: 'modding/game-dll' },
             { label: 'Development cvars', slug: 'modding/cvars' },
             { label: 'The validator', slug: 'modding/validate' },
+            { label: 'Map compilers', slug: 'modding/map-compilers' },
             { label: 'Tools', slug: 'modding/tools' },
             { label: 'Console messages', slug: 'modding/troubleshooting' },
           ],
