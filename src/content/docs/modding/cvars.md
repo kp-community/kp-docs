@@ -15,8 +15,8 @@ are on [Hosting a server](/server-hosts/hosting/#settings).
 | `timescale` | Game speed (default 1): 0.05 plays a demo or the game at a twentieth of real time, 2 at double speed. It is exact at any frame rate. The game clock counts whole milliseconds, so the frame rate is at most 1000 x `timescale`: a frame that would advance the game by less than a millisecond is not drawn. Connecting and loading are slowed too. It is a cheat on a multiplayer server (reset to 1). A demo's playback speed (the mouse wheel, [Watching demos](/players/demos/)) multiplies it. |
 | `r_sfx_gametime` | 1 takes the age of sprite effects from game time instead of the wall clock (deterministic timedemo shots). Default 0. |
 | `r_profile`, `r_profreport` | Timings of each step of the renderer's frame: the cvar switches it on, the command prints the report. |
-| `r_framecap N`, `r_framecap_pics`, `r_framecap_gap`, `r_framecap_from` | The next N frames (at most 32) as shown, copied on the GPU without slowing the game, then written to `framecap/RUN/` with a log of frame times, view and changed pixels. `r_framecap_pics` (default 1): -1 logs up to 20000 frames without pictures. `r_framecap_from T` starts at the game time T in seconds. |
-| `r_frametrace`, `cl_lagtrace`, `r_lagdump`, `cl_lagdump` | Frame trace files. The `*dump` names are commands. |
+| `r_framecap N`, `r_framecap_pics`, `r_framecap_gap`, `r_framecap_from` | The next N frames (at most 32) as shown, copied on the GPU without slowing the game, then written to `framecap/RUN/` with a log of frame times, view and changed pixels. `r_framecap_pics` (default 1): -1 logs up to 20000 frames without pictures. `r_framecap_from T` starts at the game time T in seconds. A server cannot set `r_framecap`. |
+| `r_frametrace`, `cl_lagtrace`, `r_lagdump`, `cl_lagdump` | Frame trace files. The `*dump` names are commands. A server cannot set or run them. |
 | `cl_animdebug`, `cl_animlog`, `cl_animstats` | Animation tracker logs and counters. See [Animation](/modding/animation/). `cl_animstats` is a command. |
 | `r_animdebug` | Renderer-side animation debug output. Default 0. |
 | `cl_casings` | Default 1 (archived). Read `X.eject` files and eject casings; 0 is none, effective at the next map. See [Casings](/modding/casings/). |
@@ -34,7 +34,7 @@ are on [Hosting a server](/server-hosts/hosting/#settings).
 | `in_statsframes`, `in_stats` | Raw mouse statistics (`in_stats` is a command). |
 | `in_script` | Default 0, set on the command line only (`+set in_script 1`). For scripted plays that must be the same on every run: the keyboard, mouse, wheel and joystick are ignored and the game does not take the mouse pointer, while console commands such as `+forward` in a `.cfg` file still work. With `fixedtime` above 0, held keys are timed by a clock that gains `fixedtime` milliseconds per frame; with `fixedtime` 0 they follow the real time, as usual. |
 | `sys_testcrash`, `crash` | A test aid for the crash reports; not for play. Default 0, set on the command line only (`+set sys_testcrash 1`). With 1 the console command `crash` exists: it writes through a null pointer and so ends the game with an access violation (SIGSEGV on Linux), which writes a [crash report](/players/problem-reports/). Without the cvar there is no `crash` command; a config file cannot set the cvar, and a server cannot run the command either way (it is refused as text from a server or a demo). |
-| `gl_selftest` | Command: self test of the GL layer. |
+| `gl_selftest` | Command: self test of the GL layer. A server cannot run it. |
 | `s_setlist` | Command: the loaded [sound sets](/modding/audio/#sound-sets-console): layers, files, memory, triggers. |
 | `s_setplay NAME [own\|other] [DISTANCE] [indoor\|outdoor]` | Command: plays a sound set without a firefight. See [Sound sets, Console](/modding/audio/#sound-sets-console). |
 | `s_setenv` | Default -1. See [Sound sets, Console](/modding/audio/#sound-sets-console). |
@@ -64,8 +64,8 @@ These are for finding problems and comparing builds. They can change the picture
 | `gl_test_specular` | 0 | no | Marks textures as shiny for testing (1, 2 or 3 pick different sets). |
 | `r_hidefaces` | (empty) | no | A list of world face numbers to hide. |
 | `r_overlay_diag` | 0 | no | Map overlay checks (1, 2 or 5). |
-| `r_sample` | 0 | no | 1 = sampling profiler; writes `kpsample.txt` in the game directory with each `r_profile` report. |
-| `r_shot` | (empty) | no | Frame numbers (e.g. `100,200,300-310`) counted from the map load; writes `kpshot_N.tga` in the game directory for each. |
+| `r_sample` | 0 | no | 1 = sampling profiler; writes `kpsample.txt` in the game directory with each `r_profile` report. A server cannot set it. |
+| `r_shot` | (empty) | no | Frame numbers (e.g. `100,200,300-310`) counted from the map load; writes `kpshot_N.tga` in the game directory for each. A server cannot set it. |
 | `r_pbrlightalt` | 0 | no | Alternative PBR light sum, for comparison. |
 | `r_lightlevel_log` | (empty) | no | A file name: append the view weapon's light level on each draw. |
 | `r_lightlevel` | 0 | no | Not a setting: the game writes the light level at the view here: the map's own light, without dynamic lights. The client sends it to the game, limited to 0..255. |

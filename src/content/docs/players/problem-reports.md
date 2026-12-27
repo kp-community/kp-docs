@@ -149,6 +149,9 @@ the folder stays on your computer until you delete it.
 `r_crashtest null|driver|stack|exit|kill|error` ends the game on purpose in each of the ways above, to check that
 reports work on your computer.
 
+`r_bugreport` and `r_crashtest` work from your console, your config files and the command line only: a server cannot
+run them.
+
 The line `ref_gl: Community Kingpin <version> (abcdef123456, ...)` at startup names the exact build; the `.pdb` files
 beside `kingpin_kpc.exe` and `ref_kpc.dll` (`kingpin_kpc64.exe` and `ref_kpc64.dll` for x64) are what lets a report name functions. Keep them there.
 

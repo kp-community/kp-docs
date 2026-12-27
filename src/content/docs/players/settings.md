@@ -109,7 +109,7 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. |
+| `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. A value so large that the light passes the renderer's range draws fully bright. |
 | `gl_dynamic` | 1 | no | 1 = dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_flashblend` | 0 | no | 1 = draw dynamic lights as glowing balls instead of lighting surfaces. |
 | `r_worldshader` | 0 | yes | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `gl_monolightmap 0`. |
@@ -190,6 +190,7 @@ The sound settings are described on the [Audio](/modding/audio/) page: [music](/
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
+| `s_volume` | 0.7 | yes | Sound effect volume, 0 to 1. Above 1 is a boost; a value above 4 counts as 4. |
 | `ogg_enable` | 1 | yes | Play CD tracks from `music/TrackNN.ogg` or `music/NN.ogg`. 0 plays no music. |
 | `ogg_volume` | 0.7 | yes | Music volume, 0 to 1. Separate from `s_volume`. |
 | `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
@@ -251,9 +252,9 @@ The `screenshot` command and its settings (`screenshot_quality`, `screenshot_for
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
 | `log_file` | `last-run.log` | no | The [log of the run](/players/problem-reports/#last-run-log): a file name ending in `.log`, without a folder, in the Kingpin folder (in `~/.kingpin` on Linux) whatever the game directory. Any other value prints a warning and writes no log. The file starts empty each time it is opened; the one before is kept with `.prev` before its extension (`last-run.prev.log`). Empty: no log file (`+set log_file ""` on the command line turns it off from the start). A server cannot set it. |
-| `log_level` | `info` | no | What goes into the log file: a level (`off`, `error`, `warn`, `info`, `debug`, `trace`), optionally per area, such as `info,render=debug`. |
-| `log_private` | 1 | no | 1: the log file and crash reports have the home folder as `~`, the user name as `<user>`, password values (and the word after a password's name) as `***`, internet addresses without their last number, typed `rcon`, `say` and `say_team` commands without their arguments, and no chat. 0: the text as printed. |
-| `log_flush` | 0 | no | 1: write each line at once instead of at the end of the frame (warnings and errors are always written at once). |
+| `log_level` | `info` | no | What goes into the log file: a level (`off`, `error`, `warn`, `info`, `debug`, `trace`), optionally per area, such as `info,render=debug`. A server cannot set it. |
+| `log_private` | 1 | no | 1: the log file and crash reports have the home folder as `~`, the user name as `<user>`, password values (and the word after a password's name) as `***`, internet addresses without their last number, typed `rcon`, `say` and `say_team` commands without their arguments, and no chat. 0: the text as printed. A server cannot set it. |
+| `log_flush` | 0 | no | 1: write each line at once instead of at the end of the frame (warnings and errors are always written at once). A server cannot set it. |
 | `logfile` | 0 | no | Quake II's console log, `qconsole.log` in the game directory: 1 buffered, 2 written at once. |
 
 ## Console history, chat and `condump`
@@ -304,8 +305,8 @@ history (Up and Down) when the history already holds it: the older copy is dropp
 | Command | What it does |
 |---|---|
 | `screenshot` | Save a screenshot (see [Screenshots](/players/screenshots/)). |
-| `r_bugreport` | Write a problem report folder now, with an optional note (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
-| `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
+| `r_bugreport` | Write a problem report folder now, with an optional note (see [Problem reports](/players/problem-reports/#reporting-a-problem)). A server cannot run it. |
+| `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). A server cannot run it. |
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
 | `imagelist` | List the loaded textures: a type letter, `H` for an image that comes from the `hires/` folder, the size and the name. |
 | `modellist` | List the loaded models: `H` for a model whose file has HD frames (sub-unit vertex positions), `D` for one whose positions `r_dewobble` smoothed, the size in memory and the name. |
