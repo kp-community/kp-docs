@@ -10,8 +10,8 @@ What changed for players, modders and server hosts, newest first. A line links t
 
 - Text a server sends can no longer run the diagnostics that end the game or write report folders, screenshots, frame
   captures and traces (`r_crashtest`, `r_bugreport`, `r_shot`, `r_framecap`, `r_sample`, `r_frametrace`, `r_lagdump`,
-  `cl_lagtrace`, `cl_lagdump`, `gl_selftest`), nor change the log's settings (`log_private`, `log_level`, `log_flush`,
-  `log_keep`). The console says `NAME can only be used locally: COMMAND`. Your console, config files and the command line
+  `cl_lagtrace`, `cl_lagdump`, `gl_selftest`), nor turn on the frame statistics file (`log_stats`, which writes
+  `stats.log`), nor change the log's settings (`log_private`, `log_level`, `log_flush`, `log_keep`). The console says `NAME can only be used locally: COMMAND`. Your console, config files and the command line
   use them as before. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 - Text a server sends runs aliases at most 15 times in one pass of the command buffer: the 16th run and every later one
   is refused with `ALIAS_LOOP_COUNT`. Before, an alias that called itself ran 1,023 times. Your own text keeps its limit
