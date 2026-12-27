@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- Lag compensation (`sv_antilag`) covers the players who joined over KPNP too. Before, their shots were checked against
+  where the other players were when the shot reached the server, so a player far from it had to aim ahead of his target.
+  See [Lag compensation](/server-hosts/hosting/#antilag).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,

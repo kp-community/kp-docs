@@ -91,7 +91,8 @@ A player sees the other players a little in the past, and his shot takes time to
 arrives the target has moved on for a round trip plus up to one update (100 ms at 10 updates a second): with a ping of
 150 ms, some 150 to 250 ms. A shot aimed at what the player saw misses by that distance. With `sv_antilag` on (the default) the server checks each instant-hit shot, such as a bullet, against
 the other players where the shooter saw them, and then puts them back. The game DLL needs nothing for it, and every
-client gets it: Community Kingpin's, the community patch's and the original game's.
+client gets it: Community Kingpin's, the community patch's and the original game's, and in builds made with KPNP
+the players who joined over it.
 
 - Only players are put back, bots in player slots included. Monsters and other entities stay where they are, and
   rockets, grenades and other projectiles are not compensated.
