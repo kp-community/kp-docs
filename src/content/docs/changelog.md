@@ -26,6 +26,8 @@ What changed for players, modders and server hosts, newest first. A line links t
   black on Windows. See [Settings](/players/settings/#lighting).
 - A player falling faster than 4,096 units a second is no longer thrown upwards.
 - Pausing a single-player game no longer makes casings jump or vanish when it resumes. See [Casings](/modding/casings/).
+- The tommy gun's muzzle flash varies from flash to flash among its three images. Before, once a flash picked one of the
+  other two, every later flash of every gun using that model showed it until the model was loaded again.
 
 ## 1.23.0 (26 December 2026)
 
