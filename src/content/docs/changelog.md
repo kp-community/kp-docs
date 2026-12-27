@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
+  move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
+  Kingpin 1.21's behaviour, so sparks and explosions look as before.
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
