@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Changed
+
+- KPNP snapshots from a busy server are a little smaller: an animation's next frame costs one byte, and the fields are sent
+  in the order busy servers change them. A client on a long round trip no longer sends an acknowledgement of its own for
+  nearly every snapshot (libkpnp 0.4.0).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
