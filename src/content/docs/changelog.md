@@ -4,6 +4,17 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- Keys pressed during a hitch no longer drive the vehicle or get lost from the chat. When the game catches up on several
+  key presses at once, the chat key now opens the chat line before the keys after it are read, so what you typed goes into
+  the line instead of moving you (with W and S bound to forward and back), and Enter says it instead of an empty line.
+- On Windows, a copy of the game running in the background no longer slows the keyboard of the game you are playing (or
+  of other programs) while it loads or is busy: the game watches the keyboard for the Windows key and Alt+Tab only while
+  it is the active window.
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
