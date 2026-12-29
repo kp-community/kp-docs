@@ -4,6 +4,13 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- Chat stays on screen when the game centre-prints a message (a countdown, the message of the day, a pause or vote
+  notice). Before, every centre print removed the chat lines at once.
+
 ## 1.22.0 (17 December 2026)
 
 Changes are listed against the original Kingpin 1.21. The `version` cvar reads `1.22`; the network protocol is still 32, so
