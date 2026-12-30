@@ -51,7 +51,9 @@ still 32, so the original game, its servers and its demos keep working.
   a KPNP demo recorded before plays as it did. The original network protocol is unchanged.
 - The three movement extensions for game libraries (`KP_DRAFT_MOVE_STATE_1`, `KP_DRAFT_MOVE_VALUES_1` and
   `KP_DRAFT_MOVE_WIDE_1`) work as in 1.23.0. Community Kingpin 1.24 replaces them with `KP_DRAFT_MOVE_1`, a single
-  extension for movement that later releases add to. Wait for it before you start new work with them. See
+  extension for movement that later releases add to. Wait for it before you start new work with them. 1.24 no longer
+  offers the three old names. A game library built for 1.23 asks for them and gets NULL. It still loads and runs, but it
+  has no movement values, no state record and no wide levels. Rebuild it with `KP_DRAFT_MOVE_1` to get them back. See
   [Writing a game DLL](/modding/game-dll/).
 - A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
 - The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
