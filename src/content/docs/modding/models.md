@@ -19,8 +19,12 @@ see [MD3 models](#md3).
   decoded). They are read through the game's file system, so they can sit in a mod folder or a `.pak` like any other file.
 
 The file is rejected, with a console message that names the path (a buffer with a scheme such as `http://` only gets "not a glTF binary (or an unsupported buffer)"), for a `:` anywhere in the path (a drive letter, or a scheme such as `http://`), a backslash, a path that
-leaves the game folder with `..`, a file that does not exist, and an image that is not PNG or JPEG. A `.glb` can use image files by `uri` the
+leaves the game folder with `..`, a buffer file that does not exist, and an image that is not PNG or JPEG. An image file that does not exist is not
+an error: that texture is drawn as if the material named none (the material's factors alone), with one console line, in every texture slot, for
+replacements and glTF-only models alike. A `.glb` can use image files by `uri` the
 same way. A leading `/` is not an absolute path here: it is joined to the model's folder like any other.
+
+To ship a model for [online play](/modding/online/#shipping-models), use a `.glb`: servers send `.glb` and `.md3` files, never a `.gltf`. Pack a multi-file `.gltf` into one `.glb` with [`gltf2glb.py`](/modding/tools/#gltf2glb).
 
 Only one of `y.glb`, `y.gltf` and `y.md3` can exist in one game folder. If two or more do, none is used and the console says which to remove.
 When they are in different game folders, the one from the higher-priority folder is used.
@@ -44,7 +48,7 @@ A **glTF-only** model (no `y.mdx` or `y.md2` in any game folder) is loaded as if
     - otherwise it is the end of the last `range` line of `y.frames` (or of `extras.kingpin.frames`);
     - without `range` lines it is the length of the first clip (for a morph-target file, the first clip with a `weights` channel) at
       10 frames a second. A 1-second clip is 11 frames (0 to 10);
-- no skin names: the material's own base colour is drawn; no emitters; no hit boxes.
+- no skin names: the material's own base colour is drawn (`skin = embedded` is the default, whatever skin the entity or its parts name; a `skin` line in `y.mdx.props` still wins); no emitters; no hit boxes.
 
 A configstring may also name `models/x/y.glb` (or `.gltf`) itself. Modern clients load it the same way; 1999 clients cannot. A rejected
 glTF-only model stops the map load, because it has nothing to fall back to.
@@ -157,6 +161,8 @@ The engine's skin rules win by default: skin number, part skins, pain skins and 
 **original's** skin names. Your image is picked up by [replacing a skin by name](/modding/lookup/#images), not by embedding it.
 To draw the glTF material's own base colour (texture and factor), set `skin = embedded` in the model's `.props`. `skin = PATH`
 draws that image **instead** of the glTF base colour (the factor is not applied to it).
+
+A [glTF-only](#new-models) or [MD3-only](#md3-only) model has no original skin, so its default is `skin = embedded`. Replacements of a real `X.mdx` or `X.md2` keep the original's skin by default.
 
 A `baseColorFactor` other than white that is not drawn (the original's skin or a `skin = PATH` image is shown) gives a warning for each
 such material when the model loads. The emission, the sampler, the texture transform of the emissive and metallic-roughness
@@ -281,7 +287,7 @@ export tangents (Blender: *Tangents* on) so the engine uses the same tangents as
 - the key conflicts of the table above;
 - on a model with a pbr material: a `NORMAL` that is zero, not finite or not of unit length (1 +- 0.01) (a retail material keeps the
   documented silent normalisation);
-- a normal texture without the primitive's UV set, on another set than the material's other textures, not PNG or JPEG, missing, or that
+- a normal texture without the primitive's UV set, on another set than the material's other textures, not PNG or JPEG, or that
   does not decode; `KHR_texture_transform` with a rotation or a negative scale on it; a `normalTexture.scale` that is not finite;
   `occlusionTexture.strength` outside 0..1;
 - the normal map's content: every texel grey (R = G = B: a height map); more than 1 % of the texels with blue below 128 (not a
@@ -385,7 +391,7 @@ The replacement is refused, and the original is used (the console says why, nami
   the node;
 - **more than 64 materials**, or (skeletal) **more than 64 animation clips**;
 - an **image** (base colour, metallic-roughness, emissive, normal or occlusion) without data, or not PNG or JPEG (WebP, KTX2 and other sources); a `data:` URI that is not base64; an image or
-  buffer file that does not exist or whose path is refused ([.glb or .gltf](#gltf-files));
+  buffer file that does not exist, or an image file whose path is refused ([.glb or .gltf](#gltf-files));
 - a **multi-part original** (two or more sub-objects) whose replacement has parts without a sub-object number: the message names
   the parts. Give the number in the file ([extras keys](#extras-keys));
 - a sub-object number outside 0 to 31;
@@ -616,7 +622,7 @@ it `models/x/y.mdx`; a configstring may also name `models/x/y.md3` directly. It 
 - MDX rules: sub-object hiding and part skins by number, the 12-light directional lighting, MDX shadows;
 - the **frame count** of the file, or the end of the last [`range`](#md3-range) line of `y.frames`; sub-objects 0 to the highest `.sub<N>` of
   its surface names (a surface without the suffix is sub-object 0);
-- no skin names, so the MD3's own **shader images are drawn** (no `skin = embedded` needed); no emitters (a muzzle flash needs an `.mdx` with sfx
+- no skin names, so the MD3's own **shader images are drawn** (`skin = embedded` is the default, whatever skin the entity or its parts name; a `skin` line in `y.mdx.props` still wins); no emitters (a muzzle flash needs an `.mdx` with sfx
   entries beside it, which makes the MD3 a replacement); no hit boxes.
 
 Modern clients only: servers (hit boxes) and 1999 clients need an `.mdx` (a 1999 client drops with "not found"). With the stock game code a new gun

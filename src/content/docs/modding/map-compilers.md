@@ -68,8 +68,10 @@ lighting grow.
 | `kpc-bsp -qbsp` | write QBSP even when the map fits |
 
 :::note[Online compatibility]
-No released Kingpin loads a QBSP map yet: neither Kingpin 1.21 nor Community Kingpin 1.22.1. Community Kingpin's coming
-release will. For now keep your maps IBSP: compile with `-ibsp` to be told when a map no longer fits.
+Kingpin 1.21 cannot load a QBSP map; Community Kingpin 1.23.0 and later can. A QBSP map is not played over the
+original network protocol, so players on Kingpin 1.21 cannot join a server running it (see
+[Hosting a server](/server-hosts/hosting/#network-play)). For a map everyone can play, keep it IBSP: compile with
+`-ibsp` to be told when it no longer fits.
 
 Two compiles of the same map can give `.bsp` files that differ byte for byte (the order of some data changes from run
 to run; the map and its lighting do not). Give servers and players the same file.
@@ -134,7 +136,8 @@ change, and the forms each sun and sky key takes.
 ## Fine lightmaps and the light grid { #fine-lightmaps-and-light-grid }
 
 `kpc-light` 1.1.0 can write two more kinds of lighting data into the `.bsp` when you ask for them. Neither is on by
-default. Kingpin 1.21 loads such a map, ignores the extra data and draws the map as it always has.
+default. Kingpin 1.21 loads such a map, ignores the extra data and draws the map as it always has. Community Kingpin
+1.23.0 draws the fine lightmaps and lights models from the grid: see [Map lighting](/modding/map-lighting/).
 
 | Option | Writes |
 |---|---|

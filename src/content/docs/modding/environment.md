@@ -525,6 +525,8 @@ starting the game. `kpvalidate` does not check overlays yet.
 - **Collision, entities and game logic are the BSP's.** Make a wall look different, never be somewhere else.
 - **The lighting of models and monsters** reads the 1999 lightmap and the light entities. A room baked darker looks dark, but characters in it are lit by the
   old values.
+- **Fine lightmaps.** A map with an overlay is drawn with its ordinary lightmaps even when it was compiled with
+  [fine lightmaps](/modding/map-lighting/#faces-that-keep-the-ordinary-lightmap): the overlay's lighting is made to meet the ordinary ones.
 - **Size limits.** At most 256 MB per file, 1048576 triangles, vertices within +-65536 units, 64 lightmap pages, 64 drip emitters and 256 drops in the air.
   The engine is a 32-bit program, so a whole-map scene with large textures and lightmaps has to fit in memory with the rest of the game.
 - **One map at a time.** An overlay is for one exact map file. A new compile of the map (a different hash) needs a new export.

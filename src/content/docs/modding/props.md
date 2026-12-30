@@ -119,7 +119,7 @@ are also valid in an image's `.props`, except `skin` and `skin N`.
 
 | Key | Values | Default | Notes |
 |---|---|---|---|
-| `skin` | `engine`, `embedded`, `PATH` | `engine` | `engine`: the 1999 skin rules. `embedded`: the glTF material's own base-colour image. `PATH`: an image file. |
+| `skin` | `engine`, `embedded`, `PATH` | `engine` (`embedded` for a glTF-only or MD3-only model) | `engine`: the 1999 skin rules. `embedded`: the glTF material's own base-colour image. `PATH`: an image file. |
 | `skin N` | `PATH`; N 0 to 63 | none | The image to use where the engine would choose skin number N (the entity's skin number, a part skin or a pain skin slot). Up to 8 per material; further lines are ignored. |
 | `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` | `auto` | A glTF `alphaMode` becomes the value here. `mask` cuts pixels below the cutoff (default 0.5). `blend` draws the model translucent and multiplies its alpha by FACTOR (default 1). Numbers are 0 to 1. |
 | `reflection` | `auto`, `none`, `PATH` [`, alpha`] | `auto` | `auto`: the skin's alpha channel decides the two-pass reflection (see [alpha rules](/modding/lookup/#alpha-rules)). `none`: no reflection. `PATH`: the reflection image, always drawn. `, alpha` may follow any of the three. |

@@ -296,7 +296,8 @@ put them in the file that every part uses. Positions are on the game's frame lin
 and B (A excluded, B included) belong to that step, each at its place in it: an event at 20.5 on the step 20 to 21 belongs 50 ms after the
 step starts, when the picture is halfway there. Holding a frame or stepping backwards fires nothing. A loop fires at its wrap. A jump to frame F fires
 only events in (F - 1, F] of F's state (a cancelled reload does not clunk). A `free` state fires on its own clock. If packets are lost, an event more than
-100 ms in the past is dropped and the rest play.
+one step in the past is dropped and the rest play. A server that sends more snapshots (kpded2's update rate) makes a step as long as the frame
+before it was held, from one snapshot to 100 ms: a game that animates ten times a second keeps 100 ms steps.
 
 **On time.** The mixer works ahead of the speakers by `s_mixahead` (0.2 s by default), so a sound started at the moment
 it is asked for is heard that much later. For your own gun the engine knows what comes next, so it starts each sound event early: the mixer's
