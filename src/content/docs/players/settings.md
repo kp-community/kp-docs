@@ -122,9 +122,9 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 | `gl_shadows` | 2 | yes | Model shadows on the ground. 0 = off, 1 = always, 2 = only while the frame rate allows (they switch on above 40 fps and off at 20 fps or below). |
 | `gl_shadowstyle` | 1 | yes | 1 = the shadow is see-through, fades out as the model rises from the floor, leans away from the strongest light and is cast by translucent models too, as with the 1.2 community patch; where shadows overlap, the floor is darkened once (needs a graphics driver that gives the window a stencil buffer; without one, overlaps are darker). 0 = the original game's opaque black shadow. Set to `0` for the original look. |
 | `gl_specular` | 1 | no | 1 = dynamic lights do not light surfaces flagged as shiny (unless the texture's `.props` file says otherwise). |
-| `gl_saturatelighting` | 0 | no | 1 = draw lightmaps fully bright: the light is added to the textures instead of multiplying them. Switches the world to the older drawing path. |
+| `gl_saturatelighting` | 0 | no | 1 = the map's light is added to the textures instead of multiplying them, so the world is much brighter. Switches the world to the older drawing path. A cheat in a multiplayer game (reset to 0). |
 | `gl_monolightmap` | 0 | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. |
-| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright, without its light or dynamic lights. Switches the world to the older drawing path. |
+| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright, without the map's lighting or dynamic lights. Switches the world to the older drawing path. A cheat in a multiplayer game (reset to 0). |
 | `gl_lightmap` | 0 | no | 1 = draw only the lightmaps (no textures). |
 | `r_finelightmaps` | 1 | no | 1 = draw a map's [fine lightmaps](/modding/map-lighting/#fine-lightmaps) where it has them: more detailed lightmaps the map compiler baked beside the ordinary ones. 0 = the ordinary lightmaps, as the original game draws the map; this can also load a map whose fine lightmaps need more lightmap textures than the game or the video card has room for. **next map** |
 
