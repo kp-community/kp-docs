@@ -74,6 +74,12 @@ What changed for players, modders and server hosts, newest first. A line links t
   world, as with the community patch. Since 1.22.0 it was drawn with the first picture of its animation (the teleporter
   glow of the Crash maps `bom_sneak_b7` and `bom_sneak_b11`, for example). Translucent surfaces still keep their first picture, as in
   the original game. See [Notes](/modding/textures/#world).
+- Keys pressed during a hitch no longer drive the vehicle or get lost from the chat. When the game catches up on several
+  key presses at once, the chat key now opens the chat line before the keys after it are read, so what you typed goes into
+  the line instead of moving you (with W and S bound to forward and back), and Enter says it instead of an empty line.
+- On Windows, a copy of the game running in the background no longer slows the keyboard of the game you are playing (or
+  of other programs) while it loads or is busy: the game watches the keyboard for the Windows key and Alt+Tab only while
+  it is the active window.
 
 ## 1.23.0 (26 December 2026)
 
