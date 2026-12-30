@@ -198,10 +198,12 @@ Files with a path (`maps/...`) are found as before, anywhere in the search path.
 
 A server update has to fit in one packet. When the entities in view do not (a crowded scene), the server writes the update
 again with fewer entities: the ones with the highest numbers are left out, and at least 64 stay. The next update takes the
-missing entities up again as soon as they fit. If the sounds, prints and effects of that frame then no longer fit after the
-entities, they are dropped and the console of the server shows `WARNING: datagram overflowed for` the player's name. The
-entities come first: the player still gets the update. Only when even 64 entities do not fit is the whole update dropped,
-as in the original game.
+missing entities up again as soon as they fit. The sounds, prints, effects and layouts a mod sends a player without
+guarantee (unreliably) go after the entities, each in the order sent, when there is room for it in the packet beside the
+update and any reliable messages; one that has no room is left out on its own, and the others still go. The entities come
+first: the player still gets the update. How many messages were left out over a connection is `units_left_out` in the
+server's `client.closed` log event (see [Problem reports](/players/problem-reports/)). Only when even 64 entities do not
+fit is the whole update dropped, as in the original game.
 
 ## Maps that can't be played over the network { #network-play }
 

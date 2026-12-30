@@ -80,6 +80,14 @@ What changed for players, modders and server hosts, newest first. A line links t
 - On Windows, a copy of the game running in the background no longer slows the keyboard of the game you are playing (or
   of other programs) while it loads or is busy: the game watches the keyboard for the Windows key and Alt+Tab only while
   it is the active window.
+### Changed
+
+- A server keeps each message a mod sends a player unreliably (a print, a sound, an effect, a layout) apart: when there is
+  no room for all of them beside the player's update, only the ones with no room are left out, and the others go in the
+  order sent. Before, they were all dropped together, and an update that a reliable message left too little room for was
+  lost with them without a word. The console's `WARNING: datagram overflowed` line is gone; the server's `client.closed`
+  log event counts the messages left out (`units_left_out`). See
+  [Crowded scenes](/server-hosts/hosting/#frame-overflow).
 
 ## 1.23.0 (26 December 2026)
 
