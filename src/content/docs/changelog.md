@@ -93,6 +93,9 @@ What changed for players, modders and server hosts, newest first. A line links t
 - With `hudsize -1` (classic), the scoreboard, the other layouts a game shows and the inventory grow with the screen above
   600 pixels of height, as at the default HUD size (5), instead of keeping their 640x480 size on a large screen. The status
   bar keeps the 1999 game's look. See [Settings](/players/settings/).
+- A door, lift or other brush model with a warped (water) face draws all its other faces with their texture, and a
+  translucent one keeps them translucent. The faces that came after the warped face in the model were drawn with their
+  lightmap alone, a grey light gradient, or opaque on a translucent model, as in Quake II.
 
 ## 1.23.0 (26 December 2026)
 
