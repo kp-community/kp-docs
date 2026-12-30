@@ -4,6 +4,15 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- A server's scoreboard, status bar or other layout that gives a number out of range in one of its `leader`, `client`,
+  `ctf`, `anum` or `stat_string` entries no longer disconnects you: that entry is left out and the rest is drawn.
+- With the status bar turned off (`scr_hud 0`) on a screen more than 600 pixels high, an error that ends a game while a
+  scoreboard or other layout is being drawn no longer leaves the console and the menus laid out for a smaller screen.
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
