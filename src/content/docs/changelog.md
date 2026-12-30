@@ -28,6 +28,9 @@ What changed for players, modders and server hosts, newest first. A line links t
 - Pausing a single-player game no longer makes casings jump or vanish when it resumes. See [Casings](/modding/casings/).
 - The tommy gun's muzzle flash varies from flash to flash among its three images. Before, once a flash picked one of the
   other two, every later flash of every gun using that model showed it until the model was loaded again.
+- A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
+  move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
+  Kingpin 1.21's behaviour, so sparks and explosions look as before.
 
 ## 1.23.0 (26 December 2026)
 
