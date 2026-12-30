@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Changed
+
+- With `hudsize -1` (classic), the scoreboard, the other layouts a game shows and the inventory grow with the screen above
+  600 pixels of height, as at the default HUD size (5), instead of keeping their 640x480 size on a large screen. The status
+  bar keeps the 1999 game's look. See [Settings](/players/settings/).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
