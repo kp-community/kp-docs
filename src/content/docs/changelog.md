@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- A door, lift or other brush model with a warped (water) face draws all its other faces with their texture. The faces
+  that came after the warped face in the model were drawn with their lightmap alone, a grey light gradient, as in
+  Quake II.
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
