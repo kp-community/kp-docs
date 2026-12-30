@@ -267,6 +267,9 @@ Notes:
   key in the texture's `.props` replaces the test (with `alpha = mask CUTOFF`, pixels at or above CUTOFF stay). A fence whose face is no taller than one tile of
   its texture (to within half a texel) is drawn with the texture clamped to its edge, so the wire along the opposite edge
   does not show along the face's border. Without multitexture every fence is drawn with the translucent surfaces and not lit.
+- An animated fence texture (the texture names a next picture) animates either way: on a brush model with that entity's
+  frame (`EF_ANIM_*`), elsewhere with the map's (two pictures a second). Translucent surfaces (`trans33`, `trans66`) and
+  `blend` surfaces keep the first picture of their animation, as in the original game.
 - The world has no light direction, so a specular highlight comes from **dynamic lights only**. `specular = 1` on its own
   adds nothing, because the original game never drew a highlight there either. A surface takes the new shader only when its
   `.props` changes a shader value (`lighting rgb`, `specular`/`roughness`, `env`/`env strength`, or `alpha = mask` on an

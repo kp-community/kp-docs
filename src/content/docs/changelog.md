@@ -70,6 +70,10 @@ What changed for players, modders and server hosts, newest first. A line links t
   `ctf`, `anum` or `stat_string` entries no longer disconnects you: that entry is left out and the rest is drawn.
 - With the status bar turned off (`scr_hud 0`) on a screen more than 600 pixels high, an error that ends a game while a
   scoreboard or other layout is being drawn no longer leaves the console and the menus laid out for a smaller screen.
+- An animated fence whose texture is transparent at its edges animates, on doors and other brush models and in the
+  world, as with the community patch. Since 1.22.0 it was drawn with the first picture of its animation (the teleporter
+  glow of the Crash maps `bom_sneak_b7` and `bom_sneak_b11`, for example). Translucent surfaces still keep their first picture, as in
+  the original game. See [Notes](/modding/textures/#world).
 
 ## 1.23.0 (26 December 2026)
 
