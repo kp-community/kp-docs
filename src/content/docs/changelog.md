@@ -4,6 +4,15 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- `r_fullbright 1` and `gl_saturatelighting 1` work with two texture units, the default: the world, doors and other
+  brush models are drawn fully bright, or with their light added to the textures. They acted only with
+  `gl_ext_multitexture 0`, as in Quake II. Like `gl_saturatelighting`, `r_fullbright` now switches the world to the
+  older drawing path, so a map overlay is not drawn while it is set. See [Settings](/players/settings/#lighting).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,

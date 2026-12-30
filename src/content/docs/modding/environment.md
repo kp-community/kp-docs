@@ -23,7 +23,7 @@ that you model, light and texture in Blender.
 Pieces on doors, lifts and other moving brush models (`bmodel`) are not supported yet; see [Moving parts](#moving-parts).
 
 An overlay is drawn only while the renderer's per-pixel world lighting shader is in use. A map that has an overlay turns that shader on by itself,
-whatever `r_worldshader` says, as long as `gl_dynamic` is 1 and `gl_lightmap`, `gl_saturatelighting` and `gl_monolightmap` are 0. Otherwise the whole
+whatever `r_worldshader` says, as long as `gl_dynamic` is 1 and `gl_lightmap`, `gl_saturatelighting`, `r_fullbright` and `gl_monolightmap` are 0. Otherwise the whole
 map draws as in 1999 (see [Fail early](#fail-early)). Without multitexturing (`gl_ext_multitexture 0`) the overlay is not available.
 
 ## Workflow
@@ -500,7 +500,7 @@ An overlay is accepted completely or not at all. It never half-loads.
 | the file is in a lower-ranked game directory than the map (the map in a mod, the overlay in `main`) | the overlay is ignored, with one console line |
 | a [drip emitter](#drips) out of range, inside the map's solid or water, or with nothing below it | the overlay is refused, with one console line naming the emitter |
 | a lightmap that is missing, is not a Radiance `.hdr`, is larger than 2048 x 2048, or holds a value above 255; an unknown key; `bmodel`; a `BLEND` material that is not water; a water material that is not `BLEND` (or is unlit); a water `flow` outside -4096 to 4096; a water `normalTexture` that breaks its [rules](#ripples) or is not a normal map; `specular` or `ripple` without a `normalTexture`; a relief `normalTexture` that breaks its [rules](#relief) or is not an OpenGL normal map; `relief` without a `normalTexture` (or a `detail.normal`); a `detail` that breaks its [rules](#detail) (a colour tile not centred on mid-grey, a detail normal map that is not an OpenGL normal map, a missing image, a bad `tiling`, `strength` or `fade`, detail on water or an unlit material); a `TANGENT` that is not unit length with w of +1 or -1, or that changes handedness within a triangle; a `fog` that is not `"off"` or a complete `{color, density}`; `EXT_mesh_gpu_instancing`; an `extensionsRequired` other than `KHR_lights_punctual` and `KHR_materials_emissive_strength`; a face id that is out of range, names a sky face, or names a water or translucent face in a piece without a water material; a limit of [Known limits](#known-limits) exceeded | the overlay is refused, with one console line naming the first problem |
-| the renderer cannot draw overlays (an old GL, or the options `gl_dynamic 0`, `gl_lightmap`, `gl_saturatelighting` or `gl_monolightmap` that turn the shader path off) | **the whole map draws as 1999**, with one console line. It never draws half an overlay: the hidden faces would be holes. The overlay comes back when the option is changed back |
+| the renderer cannot draw overlays (an old GL, or the options `gl_dynamic 0`, `gl_lightmap`, `gl_saturatelighting`, `r_fullbright` or `gl_monolightmap` that turn the shader path off) | **the whole map draws as 1999**, with one console line. It never draws half an overlay: the hidden faces would be holes. The overlay comes back when the option is changed back |
 | no overlay file | nothing changes |
 
 Placement rules are not in this table: the engine does not check them, and a piece that breaks them still draws. `kp_overlay_check` reports them.

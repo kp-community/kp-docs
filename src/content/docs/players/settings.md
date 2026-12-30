@@ -112,7 +112,7 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 | `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. |
 | `gl_dynamic` | 1 | no | 1 = dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_flashblend` | 0 | no | 1 = draw dynamic lights as glowing balls instead of lighting surfaces. |
-| `r_worldshader` | 0 | yes | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `gl_monolightmap 0`. |
+| `r_worldshader` | 0 | yes | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `r_fullbright 0`, `gl_monolightmap 0`. |
 | `r_directional_lighting` | 2 | yes | Directional lighting on models that ask for it: lit from the side the light comes from, rather than evenly. 0 = off, 1 = directional only (the original game's look), 2 = directional plus an ambient floor: a model is never darker than a share of the world light under it (faces pointing sideways or down at least 0.6 of it, faces pointing up at least 1.1 of it). Full-bright models get a stronger floor. Set to `1` for the original look. |
 | `r_gunflashlight` | 1 | yes | 1 = dynamic lights at a model's own position (and the player's muzzle flash close to the view weapon) light the whole model. Set to `0` for the original look. |
 | `r_lightkeephue` | 1 | yes | 1 = a model lit brighter than full keeps the colour of its light (all channels scaled down together). 0 = each channel is cut off at full separately, as in the original game; set to `0` for the original look. |
@@ -122,14 +122,14 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 | `gl_shadows` | 2 | yes | Model shadows on the ground. 0 = off, 1 = always, 2 = only while the frame rate allows (they switch on above 40 fps and off at 20 fps or below). |
 | `gl_shadowstyle` | 1 | yes | 1 = the shadow is see-through, fades out as the model rises from the floor, leans away from the strongest light and is cast by translucent models too, as with the 1.2 community patch; where shadows overlap, the floor is darkened once (needs a graphics driver that gives the window a stencil buffer; without one, overlaps are darker). 0 = the original game's opaque black shadow. Set to `0` for the original look. |
 | `gl_specular` | 1 | no | 1 = dynamic lights do not light surfaces flagged as shiny (unless the texture's `.props` file says otherwise). |
-| `gl_saturatelighting` | 0 | no | 1 = draw lightmaps fully bright. Switches the world to the older drawing path. |
+| `gl_saturatelighting` | 0 | no | 1 = draw lightmaps fully bright: the light is added to the textures instead of multiplying them. Switches the world to the older drawing path. |
 | `gl_monolightmap` | 0 | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. |
-| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright. |
+| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright, without its light or dynamic lights. Switches the world to the older drawing path. |
 | `gl_lightmap` | 0 | no | 1 = draw only the lightmaps (no textures). |
 | `r_finelightmaps` | 1 | no | 1 = draw a map's [fine lightmaps](/modding/map-lighting/#fine-lightmaps) where it has them: more detailed lightmaps the map compiler baked beside the ordinary ones. 0 = the ordinary lightmaps, as the original game draws the map; this can also load a map whose fine lightmaps need more lightmap textures than the game or the video card has room for. **next map** |
 
-When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelighting`, `gl_monolightmap` or
-`gl_dynamic 0`), map overlays are not drawn and the map looks as it did in 1999.
+When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelighting`, `r_fullbright`, `gl_monolightmap`
+or `gl_dynamic 0`), map overlays are not drawn and the map looks as it did in 1999.
 
 ## World and effects
 
