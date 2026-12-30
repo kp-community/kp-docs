@@ -4,6 +4,17 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Changed
+
+- A server keeps each message a mod sends a player unreliably (a print, a sound, an effect, a layout) apart: when there is
+  no room for all of them beside the player's update, only the ones with no room are left out, and the others go in the
+  order sent. Before, they were all dropped together, and an update that a reliable message left too little room for was
+  lost with them without a word. The console's `WARNING: datagram overflowed` line is gone; the server's `client.closed`
+  log event counts the messages left out (`units_left_out`). See
+  [Crowded scenes](/server-hosts/hosting/#frame-overflow).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,

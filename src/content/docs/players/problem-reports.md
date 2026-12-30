@@ -48,7 +48,8 @@ count has the same name in every line, so two connections, or the two protocols,
 - `client.closed` (the server, for a client of the original protocol): the slot, the player's name and address, the last map,
   `seconds`, the same bytes and packets, `frames_sent`, `frame_bytes_avg` and `frame_bytes_max` (a frame as written,
   before the channel's header, reliable data and compression), `rate_suppressed` (frames held back for the client's
-  `rate`), `ping_ms`, `drops`, `send_ms` (the time spent sending to that client, building its frames included) and
+  `rate`), `units_left_out` (messages the game sent the player unreliably that were left out for lack of room beside
+  a frame), `ping_ms`, `drops`, `send_ms` (the time spent sending to that client, building its frames included) and
   `via` (`drop`, or `shutdown` when the server quit). The counts cover the whole connection, across map changes.
 - KPNP (`cl_kpnp`, `sv_kpnp`), on both sides: `kpnp.open` when the other side's first message arrives, with the limits
   each side states; `kpnp.level` once a level, with the time from the level's data to ready (`ready_ms`), to entering
