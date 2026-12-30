@@ -85,6 +85,9 @@ still 32, so the original game, its servers and its demos keep working.
 - Lag compensation (`sv_antilag`) covers the players who joined over KPNP too. Before, their shots were checked against
   where the other players were when the shot reached the server, so a player far from it had to aim ahead of his target.
   See [Lag compensation](/server-hosts/hosting/#antilag).
+- A public dedicated server whose `hostname`, map name or game name is longer than 189 characters (which only a game
+  library can set) cuts it to 189 characters in its answers to GameSpy queries, instead of writing past the end of the
+  space the answer is built in.
 - A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
   move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
   Kingpin 1.21's behaviour, so sparks and explosions look as before.
