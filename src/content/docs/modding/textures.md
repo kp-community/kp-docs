@@ -243,7 +243,7 @@ one line at load: `textures/x.tga: material from its .props (differs N)` (N is a
 |---|---|---|---|
 | `alpha` | `auto`, `opaque`, `mask [CUTOFF]`, `blend [FACTOR]` (numbers 0 to 1) | from the flags: alpha-flagged surfaces `mask` (alpha test above 0.6, or above 0.03 for a texture with a transparent border: see [Notes](#world)); 33 % translucent `blend 0.33`; 66 % `blend 0.66`; else `opaque`. A written `mask` without a number uses 0.5, a `blend` without a number 1. | `mask` cuts pixels below the cutoff. `blend` draws the surface translucent. An opaque surface with `blend` moves to the translucent pass and keeps its lightmap. |
 | `reflection strength` | 0 to 4 | 0.1 for one reflective flag, 0.3 for the other, else 0 | how strongly the surface reflects. Applies to the original reflection pass. |
-| `flow speed` | 0 to 4096 (units per second) | 32 for flowing surfaces, else 0 | speed of a surface that scrolls. A non-flowing water surface can be made to flow. |
+| `flow speed` | 0 to 4096 (units per second) | 32 for flowing surfaces, else 0 | speed at which a warped (water) surface scrolls, and the default flow of a [map overlay water material](/modding/environment/#water) that uses this texture. A non-flowing water surface can be made to flow. Map surfaces that are not warped never scroll, flowing or not. |
 | `dlight` | `auto`, `on`, `off` | `auto`: none on a specular surface while `gl_specular` is on | whether dynamic lights (muzzle flashes, explosions) light the surface |
 | `specular` | `0`, `1` | the surface's specular flag | marks a surface specular |
 | `roughness` | 0 to 1 | 1 | sharpness of highlights from dynamic lights |
