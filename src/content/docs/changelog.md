@@ -96,6 +96,11 @@ What changed for players, modders and server hosts, newest first. A line links t
 - A door, lift or other brush model with a warped (water) face draws all its other faces with their texture, and a
   translucent one keeps them translucent. The faces that came after the warped face in the model were drawn with their
   lightmap alone, a grey light gradient, or opaque on a translucent model, as in Quake II.
+- `r_fullbright 1` and `gl_saturatelighting 1` now work with multitexturing on, which is the default: the world, doors
+  and other brush models are drawn fully bright, or with their light added to the textures. Before, they had an effect
+  only with `gl_ext_multitexture 0`, as in Quake II. Like `gl_saturatelighting`, `r_fullbright` now switches the world
+  to the older drawing path, so a map overlay is not drawn while it is set. Both are cheats in a multiplayer game. See
+  [Settings](/players/settings/#lighting).
 
 ## 1.23.0 (26 December 2026)
 
