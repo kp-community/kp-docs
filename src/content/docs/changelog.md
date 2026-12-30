@@ -42,6 +42,10 @@ still 32, so the original game, its servers and its demos keep working.
   lost with them without a word. The console's `WARNING: datagram overflowed` line is gone; the server's `client.closed`
   log event counts the messages left out (`units_left_out`). See
   [Crowded scenes](/server-hosts/hosting/#frame-overflow).
+- KPNP uses libkpnp 0.4.3. Snapshots from a busy server are a little smaller: an animation's next frame costs one byte,
+  and the fields are sent in the order busy servers change them. A client on a long round trip no longer sends an
+  acknowledgement of its own for nearly every snapshot. An entity that comes back into your view on a slow connection is
+  drawn as it is now, not as it was when you last saw it, and one that was removed no longer shows again for a moment.
 - Over KPNP, a server sends the angles of entities in 16 bits instead of the original protocol's 8, so another player's
   vehicle that turns or leans at speed is drawn smoothly instead of in steps of 1.4 degrees. A client needs no change, and
   a KPNP demo recorded before plays as it did. The original network protocol is unchanged.
@@ -109,13 +113,6 @@ still 32, so the original game, its servers and its demos keep working.
   [Environment](/modding/environment/).
 - Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
   black on Windows. See [Settings](/players/settings/#lighting).
-## Next release
-
-### Changed
-
-- KPNP snapshots from a busy server are a little smaller: an animation's next frame costs one byte, and the fields are sent
-  in the order busy servers change them. A client on a long round trip no longer sends an acknowledgement of its own for
-  nearly every snapshot (libkpnp 0.4.0).
 
 ## 1.23.0 (26 December 2026)
 
