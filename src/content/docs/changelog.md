@@ -66,6 +66,10 @@ What changed for players, modders and server hosts, newest first. A line links t
 - A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
 - The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
   `con_loglevel` no longer shows it on the console; the console's own line about the module stays.
+- A server's scoreboard, status bar or other layout that gives a number out of range in one of its `leader`, `client`,
+  `ctf`, `anum` or `stat_string` entries no longer disconnects you: that entry is left out and the rest is drawn.
+- With the status bar turned off (`scr_hud 0`) on a screen more than 600 pixels high, an error that ends a game while a
+  scoreboard or other layout is being drawn no longer leaves the console and the menus laid out for a smaller screen.
 
 ## 1.23.0 (26 December 2026)
 
