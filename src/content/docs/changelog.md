@@ -39,6 +39,33 @@ What changed for players, modders and server hosts, newest first. A line links t
 - Over KPNP, a server sends the angles of entities in 16 bits instead of the original protocol's 8, so another player's
   vehicle that turns or leans at speed is drawn smoothly instead of in steps of 1.4 degrees. A client needs no change, and
   a KPNP demo recorded before plays as it did. The original network protocol is unchanged.
+### Added
+
+- Movement lines in the log: on a level whose server runs a movement module, the server and the clients that move with it
+  write when a player is stuck in something solid, held by a failed call or blocked (`move.stuck`, `move.free`), and
+  each failed call (`move.fail`); the server writes one `move.level` line at the start of every level. With
+  `log_level "info,move=debug"` they also write the path before such a moment (`move.trail`), big losses of speed
+  (`move.crash`), jumps in position (`move.set`), a sample of each player every second (`move.sample`), and the client's
+  prediction misses (`pred.miss`, `pred.settled`, `pred.reset`). They are in a new log area, `move`, which the console
+  does not show (`con_loglevel` is now `info,perf=warn,move=warn` by default). See
+  [Movement lines](/players/problem-reports/#movement-lines).
+- `mark`: a console command that puts a line in your log and, in a game, in the server's log, and passes it to the game
+  library, to mark the moment something went wrong (`mark stuck on the box`). See [Marks](/players/problem-reports/#marks).
+- `log_max_mb` (default 1, up to 1024): the size after which the log file keeps only warnings and errors. `run_id`
+  (command line only): a name for the session, written at the top of the log. The `log.start` line also has the
+  computer's clock (`wall_ms`) and the size limit, `log.full` the limit, and `log.end` the lines the limit kept out
+  (`dropped`). See [Settings](/players/settings/#logs) and [Logs of a test session](/players/problem-reports/#test-session).
+- With `log_level` at `debug` for the `perf` area, a frame of `perf_hitch_ms` (50) milliseconds or more writes a
+  `frame.hitch` line with the parts of the frame.
+- For game libraries: the read-only cvar `sv_lev`, the level's number on the server (one more at every map load), and
+  `mark` as a client command in one fixed form, so a game's own test log can be joined to the engine's. See
+  [Writing a game DLL](/modding/game-dll/#test-logs).
+
+### Changed
+
+- A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
+- The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
+  `con_loglevel` no longer shows it on the console; the console's own line about the module stays.
 
 ## 1.23.0 (26 December 2026)
 
