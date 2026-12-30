@@ -4,6 +4,31 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- Text a server sends can no longer run the diagnostics that end the game or write report folders, screenshots, frame
+  captures and traces (`r_crashtest`, `r_bugreport`, `r_shot`, `r_framecap`, `r_sample`, `r_frametrace`, `r_lagdump`,
+  `cl_lagtrace`, `cl_lagdump`, `gl_selftest`), nor turn on the frame statistics file (`log_stats`, which writes
+  `stats.log`), nor change the log's settings (`log_private`, `log_level`, `log_flush`, `log_keep`). The console says `NAME can only be used locally: COMMAND`. Your console, config files and the command line
+  use them as before. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- Text a server sends runs aliases at most 15 times in one pass of the command buffer: the 16th run and every later one
+  is refused with `ALIAS_LOOP_COUNT`. Before, an alias that called itself ran 1,023 times. Your own text keeps its limit
+  (the 1,024th run is refused). See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- `s_volume` above 1 no longer turns loud sounds into clicks. Above 1 it is a boost, and a value above 4 counts as 4. See
+  [Audio](/modding/audio/).
+- A demo recording that cannot be written (the disk is full, or the folder is not writable) ends with the console line
+  `The recording ended: FILE could not be written`, and the file holds what was written before. A KPNP recording whose
+  file cannot be closed says `KPNP: the recording ended: the file could not be written`. See
+  [Watching demos](/players/demos/#kpnp-demos).
+- Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
+  black on Windows. See [Settings](/players/settings/#lighting).
+- A player falling faster than 4,096 units a second is no longer thrown upwards.
+- Pausing a single-player game no longer makes casings jump or vanish when it resumes. See [Casings](/modding/casings/).
+- The tommy gun's muzzle flash varies from flash to flash among its three images. Before, once a flash picked one of the
+  other two, every later flash of every gun using that model showed it until the model was loaded again.
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,

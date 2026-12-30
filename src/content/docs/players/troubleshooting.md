@@ -53,7 +53,8 @@ That is `vid_nativefs 1`, the default of Community Kingpin. For a display mode c
 ## Too dark or too bright
 
 `vid_gamma` (lower is brighter) and `intensity` (higher is brighter, 1 to 2) change the
-textures as they load, so type `vid_restart` after changing them. `gl_modulate` changes the brightness of lighting.
+textures as they load, so type `vid_restart` after changing them. `gl_modulate` changes the brightness of lighting; a
+value so large that the light passes the renderer's range draws fully bright.
 
 ## Black or wrong picture after changing settings
 
@@ -126,6 +127,13 @@ Over KPNP, as over the original protocol, the files a server sends go into your 
 is never replaced: if yours has the same name and other content (a texture, a sound), yours is used. A server sends a
 `.glb` or `.md3` model only for a model you have no `.mdx` or `.md2` of; it never replaces a model you have. The files
 fetched count against 1 GiB for each server IP address while the game runs. See [Downloads](/players/online/#kpnp-downloads).
+
+## A recording ends with "could not be written" { #recording-not-written }
+
+`The recording ended: PATH could not be written` (or, over KPNP, `KPNP: the recording ended: the file could not be
+written`) means the demo file could not be written: the disk is full, or the `demos` folder is not writable. The
+recording stops there. The file holds what was written before and plays up to that point. Free some space or check the
+folder's permissions, then `record` again. See [Watching demos](/players/demos/#kpnp-demos).
 
 ## A KPNP demo does not play { #kpnp-demos }
 

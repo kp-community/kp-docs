@@ -39,7 +39,7 @@ Files are named `kingpin000.jpg` to `kingpin999.jpg`, or `<map>000.jpg` with `sc
 
 ## Capturing frames for video
 
-`r_shot` captures exact frames. It is not saved. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the game writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`).
+`r_shot` captures exact frames. It is not saved, and a server cannot set it. Set it to a list of frame numbers, for example `r_shot 100,200,300-310`. The numbers count world frames from the start of the map load. For each one, the game writes `kpshot_<N>.tga` to the game directory (not to `scrnshot`).
 
 :::danger[Not supported]
 The community patch's `screenshot nomsg`, `nohud` and `nogun` variants are not supported.
