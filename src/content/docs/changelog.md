@@ -31,6 +31,9 @@ What changed for players, modders and server hosts, newest first. A line links t
 - A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
   move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
   Kingpin 1.21's behaviour, so sparks and explosions look as before.
+- Lag compensation (`sv_antilag`) covers the players who joined over KPNP too. Before, their shots were checked against
+  where the other players were when the shot reached the server, so a player far from it had to aim ahead of his target.
+  See [Lag compensation](/server-hosts/hosting/#antilag).
 
 ## 1.23.0 (26 December 2026)
 
