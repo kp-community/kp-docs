@@ -287,6 +287,8 @@ Two security advisories are fixed in this release; each link has the details.
   spawnflag 16: stacks of pallets, tree tops) no longer shows its far faces over its near ones: where the skin is at least
   half opaque, the model looks solid, and only its see-through parts show what is behind them. See
   [Alpha rules](/modding/lookup/#alpha-rules).
+- Chat stays on screen when the game centre-prints a message (a countdown, the message of the day, a pause or vote
+  notice). Before, every centre print removed the chat lines at once.
 
 ## 1.22.0 (17 December 2026)
 
