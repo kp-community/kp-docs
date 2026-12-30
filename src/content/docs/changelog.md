@@ -101,6 +101,9 @@ What changed for players, modders and server hosts, newest first. A line links t
   only with `gl_ext_multitexture 0`, as in Quake II. Like `gl_saturatelighting`, `r_fullbright` now switches the world
   to the older drawing path, so a map overlay is not drawn while it is set. Both are cheats in a multiplayer game. See
   [Settings](/players/settings/#lighting).
+- A map overlay piece with a lightmap file of its own keeps its light, with the dynamic lights added, when more than
+  four dynamic lights reach it. It was drawn black but for a few small patches. See
+  [Environment](/modding/environment/).
 
 ## 1.23.0 (26 December 2026)
 
