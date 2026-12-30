@@ -4,6 +4,15 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- An animated fence whose texture is transparent at its edges animates, on doors and other brush models and in the
+  world, as with the community patch. Since 1.22.0 it was drawn with the first picture of its animation (the teleporter
+  glow of the Crash maps `bom_sneak_b7` and `bom_sneak_b11`, for example). Translucent surfaces still keep their first picture, as in
+  the original game. See [Notes](/modding/textures/#world).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
