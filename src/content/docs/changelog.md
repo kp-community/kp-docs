@@ -70,6 +70,19 @@ still 32, so the original game, its servers and its demos keep working.
 - Text a server sends runs aliases at most 15 times in one pass of the command buffer: the 16th run and every later one
   is refused with `ALIAS_LOOP_COUNT`. Before, an alias that called itself ran 1,023 times. Your own text keeps its limit
   (the 1,024th run is refused). See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- A public dedicated server whose `hostname`, map name or game name is longer than 189 characters (which only a game
+  library can set) cuts it to 189 characters in its answers to GameSpy queries, instead of writing past the end of the
+  space the answer is built in.
+- A protocol 32 server or demo that sends a frame of more than 2,048 entity states is disconnected with the error
+  `CL_FrameState: more than 2048 entity states in a frame`. Before, the client wrote past the end of its list of
+  looping sounds and could crash. The original game's servers never send such a frame.
+- A game library that allows more than 2,048 entities (`maxentities` above 2048) is refused when it loads, with an error
+  that names both numbers (see [Troubleshooting](/modding/troubleshooting/#start-up)). Before, a level that started with
+  more than 2,048 entities in use overwrote other data in the server's memory. Text a server sends can no longer set
+  `maxentities`. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- The original's room echo (`s_reverb 1`) counts an `s_reverb_count` above 16 as 16, an `s_reverb_delay` above 22,050
+  (one second) as 22,050, and a negative value of either as 0. Before, a negative value, which text a server sends can
+  set, froze the game for good when the echo played, and a very large count slowed it down.
 - A server's scoreboard, status bar or other layout that gives a number out of range in one of its `leader`, `client`,
   `ctf`, `anum` or `stat_string` entries no longer disconnects you: that entry is left out and the rest is drawn.
 - With the status bar turned off (`scr_hud 0`) on a screen more than 600 pixels high, an error that ends a game while a
@@ -85,12 +98,6 @@ still 32, so the original game, its servers and its demos keep working.
 - Lag compensation (`sv_antilag`) covers the players who joined over KPNP too. Before, their shots were checked against
   where the other players were when the shot reached the server, so a player far from it had to aim ahead of his target.
   See [Lag compensation](/server-hosts/hosting/#antilag).
-- A public dedicated server whose `hostname`, map name or game name is longer than 189 characters (which only a game
-  library can set) cuts it to 189 characters in its answers to GameSpy queries, instead of writing past the end of the
-  space the answer is built in.
-- A protocol 32 server or demo that sends a frame of more than 2,048 entity states is disconnected with the error
-  `CL_FrameState: more than 2048 entity states in a frame`. Before, the client wrote past the end of its list of
-  looping sounds and could crash. The original game's servers never send such a frame.
 - A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
   move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
   Kingpin 1.21's behaviour, so sparks and explosions look as before.
@@ -125,13 +132,6 @@ still 32, so the original game, its servers and its demos keep working.
   [Environment](/modding/environment/).
 - Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
   black on Windows. See [Settings](/players/settings/#lighting).
-- A game library that allows more than 2,048 entities (`maxentities` above 2048) is refused when it loads, with an error
-  that names both numbers (see [Troubleshooting](/modding/troubleshooting/#start-up)). Before, a level that started with
-  more than 2,048 entities in use overwrote other data in the server's memory. Text a server sends can no longer set
-  `maxentities`. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
-- The original's room echo (`s_reverb 1`) counts an `s_reverb_count` above 16 as 16, an `s_reverb_delay` above 22,050
-  (one second) as 22,050, and a negative value of either as 0. Before, a negative value, which text a server sends can
-  set, froze the game for good when the echo played, and a very large count slowed it down.
 
 ## 1.23.0 (26 December 2026)
 
