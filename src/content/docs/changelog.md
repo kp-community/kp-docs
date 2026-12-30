@@ -237,6 +237,10 @@ Two security advisories are fixed in this release; each link has the details.
 - With multitexturing off (`gl_ext_multitexture 0`), a map whose door, lift or other brush model has a sky face no longer
   stops the game with `Consecutive calls to LM_AllocBlock(W,H) failed (dynamic)` or returns to the console with
   `R_BuildLightMap called for non-lit surface`: the sky face is drawn with its texture.
+- A model whose skin's alpha the game asks to be drawn as transparency (such as the Crash mod's `misc_model` with
+  spawnflag 16: stacks of pallets, tree tops) no longer shows its far faces over its near ones: where the skin is at least
+  half opaque, the model looks solid, and only its see-through parts show what is behind them. See
+  [Alpha rules](/modding/lookup/#alpha-rules).
 
 ## 1.22.0 (17 December 2026)
 
