@@ -88,6 +88,11 @@ What changed for players, modders and server hosts, newest first. A line links t
   lost with them without a word. The console's `WARNING: datagram overflowed` line is gone; the server's `client.closed`
   log event counts the messages left out (`units_left_out`). See
   [Crowded scenes](/server-hosts/hosting/#frame-overflow).
+### Changed
+
+- With `hudsize -1` (classic), the scoreboard, the other layouts a game shows and the inventory grow with the screen above
+  600 pixels of height, as at the default HUD size (5), instead of keeping their 640x480 size on a large screen. The status
+  bar keeps the 1999 game's look. See [Settings](/players/settings/).
 
 ## 1.23.0 (26 December 2026)
 
