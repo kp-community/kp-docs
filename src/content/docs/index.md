@@ -26,6 +26,7 @@ These pages are the single guide to the kp-community projects around *Kingpin: L
 |---|---|---|
 | [Community Kingpin](https://github.com/kp-community/Kingpin) | The game engine (`kingpin_kpc.exe`) and its OpenGL renderer, based on the Quake II engine. It plays the original game files, `gamex86.dll`, savegames, demos and servers. | GPL |
 | [kp-tools](https://github.com/kp-community/kp-tools) | Converters, a validator, Blender add-ons and tests for modders. | MIT |
+| [kp-compilers](https://github.com/kp-community/kp-compilers) | The map compilers `kpc-bsp`, `kpc-vis` and `kpc-light`, based on ericw-tools. See [Map compilers](/modding/map-compilers/). | GPL |
 
 ## Where to start
 

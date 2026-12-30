@@ -3,7 +3,7 @@ title: "Tools"
 description: "The kp-tools scripts that convert models and make replacement, casing and sound set files."
 ---
 
-The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools) repository, under the paths named below. The scripts on this page use only the Python standard library (3.10 or newer). The validator is a small C program: see [The validator](/modding/validate/). kp-tools also holds the Blender add-ons, the map exporter and other tools; its README lists them all.
+The modding tools are in the [kp-tools](https://github.com/kp-community/kp-tools) repository, under the paths named below. The scripts on this page use only the Python standard library (3.10 or newer). The validator is a small C program: see [The validator](/modding/validate/). kp-tools also holds the Blender add-ons, the map exporter and other tools; its README lists them all. The map compilers are a separate download: see [Map compilers](/modding/map-compilers/).
 
 `mdx2gltf.py`, `mdx2md3.py` and `mkreplace.py` take the path of **your own installed copy** of the game as an argument. `gltf2mdx.py` reads only your own model.
 
