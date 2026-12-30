@@ -49,6 +49,10 @@ still 32, so the original game, its servers and its demos keep working.
 - Over KPNP, a server sends the angles of entities in 16 bits instead of the original protocol's 8, so another player's
   vehicle that turns or leans at speed is drawn smoothly instead of in steps of 1.4 degrees. A client needs no change, and
   a KPNP demo recorded before plays as it did. The original network protocol is unchanged.
+- The three movement extensions for game libraries (`KP_DRAFT_MOVE_STATE_1`, `KP_DRAFT_MOVE_VALUES_1` and
+  `KP_DRAFT_MOVE_WIDE_1`) work as in 1.23.0. Community Kingpin 1.24 replaces them with `KP_DRAFT_MOVE_1`, a single
+  extension for movement that later releases add to. Wait for it before you start new work with them. See
+  [Writing a game DLL](/modding/game-dll/).
 - A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
 - The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
   `con_loglevel` no longer shows it on the console; the console's own line about the module stays.

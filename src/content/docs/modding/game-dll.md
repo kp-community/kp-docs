@@ -135,6 +135,10 @@ and written to be copied into your sources unchanged beside `kp_ext.h`; the head
 | `KP_DRAFT_MOVE_VALUES_1` | `game/kp_move_values.h` | Sixteen values for each player that the server's movement module reads. See [Movement values](/modding/move-values/). |
 | `KP_DRAFT_MOVE_STATE_1` | `game/kp_move_state.h` | Reads and sets a player's movement state record. See [Movement modules](/modding/movement-modules/#state-library). |
 
+Community Kingpin 1.24 replaces the three movement extensions (`KP_DRAFT_MOVE_STATE_1`, `KP_DRAFT_MOVE_VALUES_1` and
+`KP_DRAFT_MOVE_WIDE_1`) with `KP_DRAFT_MOVE_1`, a single extension for movement that later releases add to. Wait for it
+before you start new work with them.
+
 ## The railgun's colour { #rail-colour }
 
 The railgun's shot is drawn in a colour that a game can choose for each shot. The colour is three decimal digits, red, green

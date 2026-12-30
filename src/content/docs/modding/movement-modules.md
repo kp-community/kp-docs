@@ -403,6 +403,11 @@ takes effect. This is a convention of the module, not an engine rule; the [examp
 
 ### For game library authors: `KP_DRAFT_MOVE_STATE_1` { #state-library }
 
+:::caution[Replaced in 1.24]
+Community Kingpin 1.24 replaces this extension with `KP_DRAFT_MOVE_1`, a single extension for movement that later
+releases add to. Wait for it before you start new work with `KP_DRAFT_MOVE_STATE_1`.
+:::
+
 A game library reads a player's record (to show the player's vehicle to others: its angles, frame and parts are the
 library's to set on the entity) and sets it at events (a spawn or a teleport inside a mode, damage) through the draft
 extension `KP_DRAFT_MOVE_STATE_1` (`KP_MOVE_STATE_DRAFT1` in the header). The header is `game/kp_move_state.h` in the
