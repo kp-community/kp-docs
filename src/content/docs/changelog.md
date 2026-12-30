@@ -109,6 +109,13 @@ still 32, so the original game, its servers and its demos keep working.
   [Environment](/modding/environment/).
 - Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
   black on Windows. See [Settings](/players/settings/#lighting).
+## Next release
+
+### Changed
+
+- KPNP snapshots from a busy server are a little smaller: an animation's next frame costs one byte, and the fields are sent
+  in the order busy servers change them. A client on a long round trip no longer sends an acknowledgement of its own for
+  nearly every snapshot (libkpnp 0.4.0).
 
 ## 1.23.0 (26 December 2026)
 
