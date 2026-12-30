@@ -126,6 +126,9 @@ still 32, so the original game, its servers and its demos keep working.
   that names both numbers (see [Troubleshooting](/modding/troubleshooting/#start-up)). Before, a level that started with
   more than 2,048 entities in use overwrote other data in the server's memory. Text a server sends can no longer set
   `maxentities`. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- The original's room echo (`s_reverb 1`) counts an `s_reverb_count` above 16 as 16, an `s_reverb_delay` above 22,050
+  (one second) as 22,050, and a negative value of either as 0. Before, a negative value, which text a server sends can
+  set, froze the game for good when the echo played, and a very large count slowed it down.
 
 ## 1.23.0 (26 December 2026)
 
