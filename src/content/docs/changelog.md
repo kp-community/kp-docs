@@ -88,6 +88,9 @@ still 32, so the original game, its servers and its demos keep working.
 - A public dedicated server whose `hostname`, map name or game name is longer than 189 characters (which only a game
   library can set) cuts it to 189 characters in its answers to GameSpy queries, instead of writing past the end of the
   space the answer is built in.
+- A protocol 32 server or demo that sends a frame of more than 2,048 entity states is disconnected with the error
+  `CL_FrameState: more than 2048 entity states in a frame`. Before, the client wrote past the end of its list of
+  looping sounds and could crash. The original game's servers never send such a frame.
 - A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
   move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
   Kingpin 1.21's behaviour, so sparks and explosions look as before.
