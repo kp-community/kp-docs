@@ -172,7 +172,7 @@ characters left out, at most 256 characters of its arguments), for example
 arguments (`cmd=unbindall args=""`). These lines are refused:
 
 - removing key bindings: `unbind`, `unbindall`;
-- a local game or demo: `map`, `gamemap`, `demomap`;
+- a local game or demo, and the entity limit it starts with: `map`, `gamemap`, `demomap`, `maxentities`;
 - the libraries the engine loads: `gl_driver`, `vid_ref`;
 - files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
   `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest` and `r_pbrtest`;

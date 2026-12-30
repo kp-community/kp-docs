@@ -122,6 +122,10 @@ still 32, so the original game, its servers and its demos keep working.
   [Environment](/modding/environment/).
 - Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
   black on Windows. See [Settings](/players/settings/#lighting).
+- A game library that allows more than 2,048 entities (`maxentities` above 2048) is refused when it loads, with an error
+  that names both numbers (see [Troubleshooting](/modding/troubleshooting/#start-up)). Before, a level that started with
+  more than 2,048 entities in use overwrote other data in the server's memory. Text a server sends can no longer set
+  `maxentities`. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
 
 ## 1.23.0 (26 December 2026)
 
