@@ -4,6 +4,14 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## Next release
+
+### Fixed
+
+- A map overlay piece with a lightmap file of its own keeps its light, with the dynamic lights added, when more than
+  four dynamic lights reach it. It was drawn black but for a few small patches. See
+  [Environment](/modding/environment/).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,
