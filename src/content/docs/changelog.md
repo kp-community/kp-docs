@@ -4,7 +4,7 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
-## 1.23.1 (DATE)
+## 1.23.1 (31 December 2026)
 
 A bug-fix release. The `version` cvar still reads `1.23` and the renderer is version 1.4.1. The network protocol is
 still 32, so the original game, its servers and its demos keep working.
