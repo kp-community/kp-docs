@@ -175,6 +175,7 @@ your frame rate or vertical sync, and an interrupted download carries on from wh
   folder. For any other file the console says `Refusing to download <file>: the game does not download a file of that
   name or type`. A PAK file that was downloaded provides only files of those types; a PAK you put in the folder yourself
   is used whole.
+- A PAK file downloaded while you join a server is used from the next start of the game.
 - With `download_main 1` (the default), maps, textures, skies and sounds go to `main`, so every mod can use them. Player
   models always go to `main`.
 - The only download switch you have is "download skins" in player setup (`allow_download_players`): off, your game does

@@ -49,7 +49,7 @@ by itself at the next frame.
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `hudsize` | 5 | yes | HUD size, with the same values and default as the community patch. 0 is the original size and 10 is the largest (screen height / 600 times the original). Values in between grow in equal steps of the HUD's virtual screen height. Values above 10 act as 10. It has an effect only above 600 pixels of screen height. Items keep their distance from the screen edges. -1 is classic: laid out as in the 1999 game, with positions stretched with the screen and pictures at their own size. |
+| `hudsize` | 5 | yes | HUD size, with the same values and default as the community patch. 0 is the original size and 10 is the largest (screen height / 600 times the original). Values in between grow in equal steps of the HUD's virtual screen height. Values above 10 act as 10. It has an effect only above 600 pixels of screen height. Items keep their distance from the screen edges. -1 is classic: the status bar is laid out as in the 1999 game, with positions stretched with the screen and pictures at their own size; the panels a game sends (the scoreboard and other layouts, and the inventory) grow with the screen as at the default size, 5, above 600 pixels of screen height. |
 | `menusize` | 0 | yes | Menu scale. 0 is automatic, as in the community patch: screen height / 600, never below 1. 1 or more is that factor (console only). `retail.cfg` sets 1, the original size. |
 | `con_start` | 0 | yes | 1 starts the game in the console instead of at the logo. |
 | `con_scale` | 0 | yes | Console text scale, as in the community patch. 0 is automatic: each character is screen height / 111 pixels wide (whole pixels, at least 8), which is 9 at 1080 and 12 at 1440 pixels high. Anything else is that factor of the original 8 pixels (2 is 16), at least 1. A size too large for 78 characters to fit across the screen is made smaller until they do. Unlike the menus, the console is not limited to a 640x480 virtual screen. The options menu's "console font size" offers auto and 100% to 200% in eighths (113%, 125%, 138% and so on: 1, 1.125, 1.25 ... 2), as in the community patch. The `say:` prompt follows the console size too: its characters are the console's width + 2 pixels apart (at least 11). |
@@ -109,10 +109,10 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
-| `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. |
+| `gl_modulate` | 1 | no | Scales lightmap brightness on the world and on models. A value so large that the light passes the renderer's range draws fully bright. |
 | `gl_dynamic` | 1 | no | 1 = dynamic lights (muzzle flashes, explosions) light the world. |
 | `gl_flashblend` | 0 | no | 1 = draw dynamic lights as glowing balls instead of lighting surfaces. |
-| `r_worldshader` | 0 | yes | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `gl_monolightmap 0`. |
+| `r_worldshader` | 0 | yes | 1 = light the world per pixel in a shader (light styles and dynamic lights computed per pixel instead of in the lightmap): smoother dynamic lights, a different look from the original. A map with its own overlay uses the shader whatever this says, because the overlay is drawn only there. Needs `gl_dynamic 1`, `gl_lightmap 0`, `gl_saturatelighting 0`, `r_fullbright 0`, `gl_monolightmap 0`. |
 | `r_directional_lighting` | 2 | yes | Directional lighting on models that ask for it: lit from the side the light comes from, rather than evenly. 0 = off, 1 = directional only (the original game's look), 2 = directional plus an ambient floor: a model is never darker than a share of the world light under it (faces pointing sideways or down at least 0.6 of it, faces pointing up at least 1.1 of it). Full-bright models get a stronger floor. Set to `1` for the original look. |
 | `r_gunflashlight` | 1 | yes | 1 = dynamic lights at a model's own position (and the player's muzzle flash close to the view weapon) light the whole model. Set to `0` for the original look. |
 | `r_lightkeephue` | 1 | yes | 1 = a model lit brighter than full keeps the colour of its light (all channels scaled down together). 0 = each channel is cut off at full separately, as in the original game; set to `0` for the original look. |
@@ -122,14 +122,14 @@ replacement in `main`. See [How files are found](/modding/lookup/).
 | `gl_shadows` | 2 | yes | Model shadows on the ground. 0 = off, 1 = always, 2 = only while the frame rate allows (they switch on above 40 fps and off at 20 fps or below). |
 | `gl_shadowstyle` | 1 | yes | 1 = the shadow is see-through, fades out as the model rises from the floor, leans away from the strongest light and is cast by translucent models too, as with the 1.2 community patch; where shadows overlap, the floor is darkened once (needs a graphics driver that gives the window a stencil buffer; without one, overlaps are darker). 0 = the original game's opaque black shadow. Set to `0` for the original look. |
 | `gl_specular` | 1 | no | 1 = dynamic lights do not light surfaces flagged as shiny (unless the texture's `.props` file says otherwise). |
-| `gl_saturatelighting` | 0 | no | 1 = draw lightmaps fully bright. Switches the world to the older drawing path. |
+| `gl_saturatelighting` | 0 | no | 1 = the map's light is added to the textures instead of multiplying them, so the world is much brighter. Switches the world to the older drawing path. A cheat in a multiplayer game (reset to 0). |
 | `gl_monolightmap` | 0 | no | Grey lightmaps for very old cards. Anything other than `0` switches the world to the older drawing path. |
-| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright. |
+| `r_fullbright` | 0 | no | 1 = no lightmaps: the world is drawn fully bright, without the map's lighting or dynamic lights. Switches the world to the older drawing path. A cheat in a multiplayer game (reset to 0). |
 | `gl_lightmap` | 0 | no | 1 = draw only the lightmaps (no textures). |
 | `r_finelightmaps` | 1 | no | 1 = draw a map's [fine lightmaps](/modding/map-lighting/#fine-lightmaps) where it has them: more detailed lightmaps the map compiler baked beside the ordinary ones. 0 = the ordinary lightmaps, as the original game draws the map; this can also load a map whose fine lightmaps need more lightmap textures than the game or the video card has room for. **next map** |
 
-When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelighting`, `gl_monolightmap` or
-`gl_dynamic 0`), map overlays are not drawn and the map looks as it did in 1999.
+When the world is drawn through the older path (`gl_lightmap`, `gl_saturatelighting`, `r_fullbright`, `gl_monolightmap`
+or `gl_dynamic 0`), map overlays are not drawn and the map looks as it did in 1999.
 
 ## World and effects
 
@@ -190,6 +190,7 @@ The sound settings are described on the [Audio](/modding/audio/) page: [music](/
 
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
+| `s_volume` | 0.7 | yes | Sound effect volume, 0 to 1. Above 1 is a boost; a value above 4 counts as 4. |
 | `ogg_enable` | 1 | yes | Play CD tracks from `music/TrackNN.ogg` or `music/NN.ogg`. 0 plays no music. |
 | `ogg_volume` | 0.7 | yes | Music volume, 0 to 1. Separate from `s_volume`. |
 | `ogg_pausewithgame` | 0 | yes | 1 pauses the music while the game is paused. |
@@ -251,9 +252,12 @@ The `screenshot` command and its settings (`screenshot_quality`, `screenshot_for
 | Setting | Default | Saved | What it does |
 |---|---|---|---|
 | `log_file` | `last-run.log` | no | The [log of the run](/players/problem-reports/#last-run-log): a file name ending in `.log`, without a folder, in the Kingpin folder (in `~/.kingpin` on Linux) whatever the game directory. Any other value prints a warning and writes no log. The file starts empty each time it is opened; the one before is kept with `.prev` before its extension (`last-run.prev.log`). Empty: no log file (`+set log_file ""` on the command line turns it off from the start). A server cannot set it. |
-| `log_level` | `info` | no | What goes into the log file: a level (`off`, `error`, `warn`, `info`, `debug`, `trace`), optionally per area, such as `info,render=debug`. |
-| `log_private` | 1 | no | 1: the log file and crash reports have the home folder as `~`, the user name as `<user>`, password values (and the word after a password's name) as `***`, internet addresses without their last number, typed `rcon`, `say` and `say_team` commands without their arguments, and no chat. 0: the text as printed. |
-| `log_flush` | 0 | no | 1: write each line at once instead of at the end of the frame (warnings and errors are always written at once). |
+| `log_level` | `info` | no | What goes into the log file: a level (`off`, `error`, `warn`, `info`, `debug`, `trace`), optionally per area, such as `info,render=debug`. The areas are `core`, `fs`, `net`, `server`, `client`, `game`, `sound`, `input`, `video`, `render`, `model`, `map`, `perf` and `move` (the [movement lines](/players/problem-reports/#movement-lines) of both sides). A server cannot set it. |
+| `con_loglevel` | `info,perf=warn,move=warn` | no | What the console shows, written as `log_level` is. The default shows everything at `info` but the frame-time and connection lines (`perf`) and the movement lines (`move`), which go to the log file only. `con_loglevel info` shows them on the console too. |
+| `log_max_mb` | 1 | no | The size, in megabytes (1 to 1024), after which the log file keeps only warnings and errors; warnings stop 3 MB later, errors are always written. A `log.full` line marks the point. Takes effect at once: raising it above what has been written lets the log go on. Any other value prints a warning (`WARNING: log_max_mb N: expected a whole number from 1 to 1024; using 1`) and 1 is used. A server cannot set it. |
+| `run_id` | (empty) | no | A name for this run, written in the `log.start` line at the top of the log (`run=NAME`), so the logs of a server, its players and its game library from one session can be matched. 1 to 64 letters, digits, `.`, `_` and `-`; any other value prints a warning (`WARNING: run_id "NAME": expected 1 to 64 letters, digits, '.', '_' or '-'; the log writes run=-`) and the log says `run=-`. Set it on the command line (`+set run_id NAME`) or in `autoexec.cfg`; the console cannot change it. A game library can read it too (see [Writing a game DLL](/modding/game-dll/#test-logs)). |
+| `log_private` | 1 | no | 1: the log file and crash reports have the home folder as `~`, the user name as `<user>`, password values (and the word after a password's name) as `***`, internet addresses without their last number, typed `rcon`, `say` and `say_team` commands without their arguments, and no chat. 0: the text as printed. A server cannot set it. |
+| `log_flush` | 0 | no | 1: write each line at once instead of at the end of the frame (warnings and errors are always written at once). A server cannot set it. |
 | `logfile` | 0 | no | Quake II's console log, `qconsole.log` in the game directory: 1 buffered, 2 written at once. |
 
 ## Console history, chat and `condump`
@@ -304,8 +308,8 @@ history (Up and Down) when the history already holds it: the older copy is dropp
 | Command | What it does |
 |---|---|
 | `screenshot` | Save a screenshot (see [Screenshots](/players/screenshots/)). |
-| `r_bugreport` | Write a problem report folder now, with an optional note (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
-| `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). |
+| `r_bugreport` | Write a problem report folder now, with an optional note (see [Problem reports](/players/problem-reports/#reporting-a-problem)). A server cannot run it. |
+| `r_crashtest` | End the game on purpose to check that problem reports work (see [Problem reports](/players/problem-reports/#reporting-a-problem)). A server cannot run it. |
 | `gl_strings` | Print the driver's vendor, renderer, version and extension list. |
 | `imagelist` | List the loaded textures: a type letter, `H` for an image that comes from the `hires/` folder, the size and the name. |
 | `modellist` | List the loaded models: `H` for a model whose file has HD frames (sub-unit vertex positions), `D` for one whose positions `r_dewobble` smoothed, the size in memory and the name. |

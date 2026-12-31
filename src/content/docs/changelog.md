@@ -4,6 +4,135 @@ title: "Changelog"
 
 What changed for players, modders and server hosts, newest first. A line links to the page with the details where there is one.
 
+## 1.23.1 (31 December 2026)
+
+A bug-fix release. The `version` cvar still reads `1.23` and the renderer is version 1.4.1. The network protocol is
+still 32, so the original game, its servers and its demos keep working.
+
+### Added
+
+- Movement lines in the log: on a level whose server runs a movement module, the server and the clients that move with it
+  write when a player is stuck in something solid, held by a failed call or blocked (`move.stuck`, `move.free`), and
+  each failed call (`move.fail`); the server writes one `move.level` line at the start of every level. With
+  `log_level "info,move=debug"` they also write the path before such a moment (`move.trail`), big losses of speed
+  (`move.crash`), jumps in position (`move.set`), a sample of each player every second (`move.sample`), and the client's
+  prediction misses (`pred.miss`, `pred.settled`, `pred.reset`). They are in a new log area, `move`, which the console
+  does not show (`con_loglevel` is now `info,perf=warn,move=warn` by default). See
+  [Movement lines](/players/problem-reports/#movement-lines).
+- `mark`: a console command that puts a line in your log and, in a game, in the server's log, and passes it to the game
+  library, to mark the moment something went wrong (`mark stuck on the box`). See [Marks](/players/problem-reports/#marks).
+- `log_max_mb` (default 1, up to 1024): the size after which the log file keeps only warnings and errors. `run_id`
+  (command line only): a name for the session, written at the top of the log. The `log.start` line also has the
+  computer's clock (`wall_ms`) and the size limit, `log.full` the limit, and `log.end` the lines the limit kept out
+  (`dropped`). See [Settings](/players/settings/#logs) and [Logs of a test session](/players/problem-reports/#test-session).
+- With `log_level` at `debug` for the `perf` area, a frame of `perf_hitch_ms` (50) milliseconds or more writes a
+  `frame.hitch` line with the parts of the frame.
+- For game libraries: the read-only cvar `sv_lev`, the level's number on the server (one more at every map load), and
+  `mark` as a client command in one fixed form, so a game's own test log can be joined to the engine's. See
+  [Writing a game DLL](/modding/game-dll/#test-logs).
+
+### Changed
+
+- With `hudsize -1` (classic), the scoreboard, the other layouts a game shows and the inventory grow with the screen above
+  600 pixels of height, as at the default HUD size (5), instead of keeping their 640x480 size on a large screen. The status
+  bar keeps the 1999 game's look. See [Settings](/players/settings/).
+- A server keeps each message a mod sends a player unreliably (a print, a sound, an effect, a layout) apart: when there is
+  no room for all of them beside the player's update, only the ones with no room are left out, and the others go in the
+  order sent. Before, they were all dropped together, and an update that a reliable message left too little room for was
+  lost with them without a word. The console's `WARNING: datagram overflowed` line is gone; the server's `client.closed`
+  log event counts the messages left out (`units_left_out`). See
+  [Crowded scenes](/server-hosts/hosting/#frame-overflow).
+- KPNP uses libkpnp 0.4.3. Snapshots from a busy server are a little smaller: an animation's next frame costs one byte,
+  and the fields are sent in the order busy servers change them. A client on a long round trip no longer sends an
+  acknowledgement of its own for nearly every snapshot. An entity that comes back into your view on a slow connection is
+  drawn as it is now, not as it was when you last saw it, and one that was removed no longer shows again for a moment.
+- Over KPNP, a server sends the angles of entities in 16 bits instead of the original protocol's 8, so another player's
+  vehicle that turns or leans at speed is drawn smoothly instead of in steps of 1.4 degrees. A client needs no change, and
+  a KPNP demo recorded before plays as it did. The original network protocol is unchanged.
+- The three movement extensions for game libraries (`KP_DRAFT_MOVE_STATE_1`, `KP_DRAFT_MOVE_VALUES_1` and
+  `KP_DRAFT_MOVE_WIDE_1`) work as in 1.23.0. Community Kingpin 1.24 replaces them with `KP_DRAFT_MOVE_1`, a single
+  extension for movement that later releases add to. Wait for it before you start new work with them. 1.24 no longer
+  offers the three old names. A game library built for 1.23 asks for them and gets NULL. It still loads and runs, but it
+  has no movement values, no state record and no wide levels. Rebuild it with `KP_DRAFT_MOVE_1` to get them back. See
+  [Writing a game DLL](/modding/game-dll/).
+- A dedicated server's wait for its next frame no longer counts as a hitch in `perf.window`'s `hitches`.
+- The `move.module` log event is in the log's `move` area (it was in `server` and `client`), so the default
+  `con_loglevel` no longer shows it on the console; the console's own line about the module stays.
+
+### Fixed
+
+- Text a server sends can no longer run the diagnostics that end the game or write report folders, screenshots, frame
+  captures and traces (`r_crashtest`, `r_bugreport`, `r_shot`, `r_framecap`, `r_sample`, `r_frametrace`, `r_lagdump`,
+  `cl_lagtrace`, `cl_lagdump`, `gl_selftest`), nor turn on the frame statistics file (`log_stats`, which writes
+  `stats.log`), nor change the log's settings (`log_private`, `log_level`, `log_flush`, `log_keep`). The console says
+  `NAME can only be used locally: COMMAND`. Your console, config files and the command line use them as before. See
+  [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- Text a server sends runs aliases at most 15 times in one pass of the command buffer: the 16th run and every later one
+  is refused with `ALIAS_LOOP_COUNT`. Before, an alias that called itself ran 1,023 times. Your own text keeps its limit
+  (the 1,024th run is refused). See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- A public dedicated server whose `hostname`, map name or game name is longer than 189 characters (which only a game
+  library can set) cuts it to 189 characters in its answers to GameSpy queries, instead of writing past the end of the
+  space the answer is built in.
+- A protocol 32 server or demo that sends a frame of more than 2,048 entity states is disconnected with the error
+  `CL_FrameState: more than 2048 entity states in a frame`. Before, the client wrote past the end of its list of
+  looping sounds and could crash. The original game's servers never send such a frame.
+- A game library that allows more than 2,048 entities (`maxentities` above 2048) is refused when it loads, with an error
+  that names both numbers (see [Troubleshooting](/modding/troubleshooting/#start-up)). Before, a level that started with
+  more than 2,048 entities in use overwrote other data in the server's memory. Text a server sends can no longer set
+  `maxentities`. See [Commands a server sends](/modding/getting-started/#commands-a-server-sends).
+- The original's room echo (`s_reverb 1`) counts an `s_reverb_count` above 16 as 16, an `s_reverb_delay` above 22,050
+  (one second) as 22,050, and a negative value of either as 0. Before, a negative value, which text a server sends can
+  set, froze the game for good when the echo played, and a very large count slowed it down.
+- A server's scoreboard, status bar or other layout that gives a number out of range in one of its `leader`, `client`,
+  `ctf`, `anum` or `stat_string` entries no longer disconnects you: that entry is left out and the rest is drawn.
+- With the status bar turned off (`scr_hud 0`) on a screen more than 600 pixels high, an error that ends a game while a
+  scoreboard or other layout is being drawn no longer leaves the console and the menus laid out for a smaller screen.
+- Chat stays on screen when the game centre-prints a message (a countdown, the message of the day, a pause or vote
+  notice). Before, every centre print removed the chat lines at once.
+- Keys pressed during a hitch no longer drive the vehicle or get lost from the chat. When the game catches up on several
+  key presses at once, the chat key now opens the chat line before the keys after it are read, so what you typed goes into
+  the line instead of moving you (with W and S bound to forward and back), and Enter says it instead of an empty line.
+- On Windows, a copy of the game running in the background no longer slows the keyboard of the game you are playing (or
+  of other programs) while it loads or is busy: the game watches the keyboard for the Windows key and Alt+Tab only while
+  it is the active window.
+- Lag compensation (`sv_antilag`) covers the players who joined over KPNP too. Before, their shots were checked against
+  where the other players were when the shot reached the server, so a player far from it had to aim ahead of his target.
+  See [Lag compensation](/server-hosts/hosting/#antilag).
+- A player, or a vehicle of a movement module, sliding along a wall or floor with a slight drift into it no longer ends a
+  move just inside it, where the next move could not start and the player stuck. Particles and other point traces keep
+  Kingpin 1.21's behaviour, so sparks and explosions look as before.
+- A player falling faster than 4,096 units a second is no longer thrown upwards.
+- `s_volume` above 1 no longer turns loud sounds into clicks. Above 1 it is a boost, and a value above 4 counts as 4. See
+  [Audio](/modding/audio/).
+- A demo recording that cannot be written (the disk is full, or the folder is not writable) ends with the console line
+  `The recording ended: FILE could not be written`, and the file holds what was written before. A KPNP recording whose
+  file cannot be closed says `KPNP: the recording ended: the file could not be written`. See
+  [Watching demos](/players/demos/#kpnp-demos).
+- Pausing a single-player game no longer makes casings jump or vanish when it resumes. See [Casings](/modding/casings/).
+- The tommy gun's muzzle flash varies from flash to flash among its three images. Before, once a flash picked one of the
+  other two, every later flash of every gun using that model showed it until the model was loaded again.
+- A model whose skin's alpha the game asks to be drawn as transparency (such as the Crash mod's `misc_model` with
+  spawnflag 16: stacks of pallets, tree tops) no longer shows its far faces over its near ones: where the skin is at least
+  half opaque, the model looks solid, and only its see-through parts show what is behind them. See
+  [Alpha rules](/modding/lookup/#alpha-rules).
+- An animated fence whose texture is transparent at its edges animates, on doors and other brush models and in the
+  world, as with the community patch. Since 1.22.0 it was drawn with the first picture of its animation (the teleporter
+  glow of the Crash maps `bom_sneak_b7` and `bom_sneak_b11`, for example). Translucent surfaces still keep their first
+  picture, as in the original game. See [Notes](/modding/textures/#world).
+- A door, lift or other brush model with a warped (water) face draws all its other faces with their texture, and a
+  translucent one keeps them translucent. The faces that came after the warped face in the model were drawn with their
+  lightmap alone, a grey light gradient, or opaque on a translucent model, as in Quake II.
+- `r_fullbright 1` and `gl_saturatelighting 1` now work with multitexturing on, which is the default: the world, doors
+  and other brush models are drawn fully bright, or with their light added to the textures. Before, they had an effect
+  only with `gl_ext_multitexture 0`, as in Quake II. Like `gl_saturatelighting`, `r_fullbright` now switches the world
+  to the older drawing path, so a map overlay is not drawn while it is set. Both are cheats in a multiplayer game. See
+  [Settings](/players/settings/#lighting).
+- A map overlay piece with a lightmap file of its own keeps its light, with the dynamic lights added, when more than
+  four dynamic lights reach it. It was drawn black but for a few small patches. See
+  [Environment](/modding/environment/).
+- Lighting at a very large `gl_modulate`, past the renderer's range, draws fully bright on every platform. Before, it drew
+  black on Windows. See [Settings](/players/settings/#lighting).
+
 ## 1.23.0 (26 December 2026)
 
 The `version` cvar reads `1.23` and the renderer is version 1.4.0. The network protocol is still 32, so the original game,

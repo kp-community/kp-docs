@@ -19,7 +19,8 @@ with an error, or did something odd, **send `last-run.log`** with your report.
   were refused (`cmd.refused`) and a line of frame times every
   10 seconds (`perf.window`). Each line starts with the time since the start, the frame number, the level and the area. It
   is written as the game runs, so it is complete up to a crash or a hang. It grows to at most a few megabytes: after
-  1 MB only warnings and errors are kept, and a line repeated many times is written once with a count.
+  1 MB (`log_max_mb`, see [Settings](/players/settings/#logs)) only warnings and errors are kept, and a line repeated
+  many times is written once with a count.
 - **Private details are taken out:** your home folder is written as `~`, your user name as `<user>`, passwords as
   `***`, internet addresses lose their last number (`203.0.113.x`), typed `rcon`, `say` and `say_team` commands lose
   their arguments, and chat is left out. Read the file before you send it if you like; it is plain text. `log_private 0` keeps everything (for
@@ -48,7 +49,8 @@ count has the same name in every line, so two connections, or the two protocols,
 - `client.closed` (the server, for a client of the original protocol): the slot, the player's name and address, the last map,
   `seconds`, the same bytes and packets, `frames_sent`, `frame_bytes_avg` and `frame_bytes_max` (a frame as written,
   before the channel's header, reliable data and compression), `rate_suppressed` (frames held back for the client's
-  `rate`), `ping_ms`, `drops`, `send_ms` (the time spent sending to that client, building its frames included) and
+  `rate`), `units_left_out` (messages the game sent the player unreliably that were left out for lack of room beside
+  a frame), `ping_ms`, `drops`, `send_ms` (the time spent sending to that client, building its frames included) and
   `via` (`drop`, or `shutdown` when the server quit). The counts cover the whole connection, across map changes.
 - KPNP (`cl_kpnp`, `sv_kpnp`), on both sides: `kpnp.open` when the other side's first message arrives, with the limits
   each side states; `kpnp.level` once a level, with the time from the level's data to ready (`ready_ms`), to entering
@@ -97,10 +99,116 @@ the same measurement: `ping_ms` is the server's ping of a client of the original
 it (so it includes the client's wait for its next frame), and `rtt_smoothed_us` is KPNP's own round trip. Set them side
 by side, not as a ratio.
 
+### Movement lines { #movement-lines }
+
+On a level whose server runs a [movement module](/server-hosts/hosting/#movement-modules), the server, and each client
+that moves with the module, write lines about how the players moved, in the log area `move`. They go to the log file and
+not to the console (`con_loglevel` shows the `move` area from warnings on; see [Settings](/players/settings/#logs)). On a
+level with the engine's own movement only `move.level` is written.
+
+The server's lines start with the keys that tie them to one player at one moment, and to the other logs of the same
+session: `slot` (the player's slot), `client` (the player's name), `conn` (a KPNP connection's, as in the
+[connection lines](#connection-lines)), `lev` (the level's number: 1 for the server's first level, one more at each
+map load, a loaded game included) and `sv_frame` (the server frame). The client's lines carry `srv_frame` (the server
+frame of the last update the client had) and `ack`. A line looks like this:
+
+```
+t=812.402 f=40125 lvl=info area=move ev=move.stuck slot=2 client="Player" lev=3 sv_frame=16020 map="kpdm1" episode=1 why=solid ...
+```
+
+Written at `info`, so they are in every log:
+
+| Event | Side | When, and what it holds |
+|---|---|---|
+| `move.level` | server | Once at the start of every level: `lev`, `map`, `fps`, `game_frame_offset` (see [Writing a game DLL](/modding/game-dll/#test-logs)), `movement` (`kp.pmove`, the engine's own, or `kp.movecode`, a module), the module's `sha256` (`none` without one), `modes` (the movement types the module runs, comma-separated; `-` for none) and `values` and `words` (how many movement values and state words it declares). |
+| `move.module` | both | A movement module was loaded or refused: the path, size, SHA-256 and the result. |
+| `move.stuck` | both | A player is stuck: a step ended inside something solid (`why=solid`), the module failed a step and the player was held in place (`why=held`, the server's), or the player asked to move and stayed where he was for half a second (`why=blocked`). One line for each time it happens (`episode`): the server's holds the command, the positions before and after, the speed, the box, what the step ended in and the module's traces. Each entity number in it (`ent`, `last_ent`, `stop_ent`; -1 none, -2 a pointer that is not one of the game's entities) is followed by keys that describe that entity, named after it: `ent_model` (the model's name, `*N` for a part of the map, `-` none, `#N` past the model list; `ent_model=world` alone for the world), `ent_solid` (`not`, `trigger`, `bbox`, `bsp`), `ent_origin`, `ent_box` (its corners, `min>max`), `ent_owner` (-1 none, -2 not an entity), `ent_svflags`, `ent_clipmask`, `ent_player` (the slot of a player, -1 for anything else) and `ent_inuse=0` for an entity not in use. The client's line has `side=client`, `srv_frame`, `ack`, the position, box and speed, and the entity's number only. |
+| `move.free` | both | The player is no longer stuck: the steps and the time it lasted (`steps`, and the server's `msec` of the player's commands or the client's `span_ms`), where it began (`stuck_at`) and where it ended (`free_at`). |
+| `move.fail` | both | A call into the module failed, with the line the console prints: the number of failures, why, the movement type and mode. Written for the first failure, then each time the count doubles. |
+
+Written at `debug` only, with `log_level "info,move=debug"`:
+
+| Event | Side | When, and what it holds |
+|---|---|---|
+| `move.set` | server | A step started more than 64 units from where the player's last step ended (a spawn, a teleport, a position the game set): `from`, `to`, `dist`, and `frames`, the server frames since the last step. |
+| `move.crash` | server | One step lost 300 units a second or more of horizontal speed against something: `speed` and `hspeed` (before`>`after), the surface's `normal`, what stopped the player (`stop_ent`, described as above). |
+| `move.trail` | server | After a logged `move.stuck`, `move.crash` or `move.set`: the player's path before it, one entry a server frame over the last 3 seconds (less at a high `sv_fps`: `span_ms` says how long). `trail=` holds the entries, oldest first, separated by `;`; the entry for server frame `first_frame + i` is `dx,dy,dz,speed,type,ground` in whole units, the first one the position itself and each later one the change from the one before; an empty entry is a frame without a step. `cut=1`: the entries did not all fit in the line, and the oldest were left out (the first one written is then the position itself). |
+| `move.sample` | server | Once a second of each player's play: position, velocity, speed, movement type and mode, the ground, the command, the view angles and the module's values and words. |
+| `pred.miss` | client | The client's prediction and the server's position differ, the first time in an episode: where it had predicted, where the server put the player, the difference. |
+| `pred.settled` | client | Half a second without a difference ends the episode: how many there were (`misses`), the largest (`max`), how long it lasted (`span_ms`) and its first and last frames. |
+| `pred.reset` | client | The client put the player where the server says, at once (`teleport=1` when the server marked it as a teleport). Not written for the first updates of a connection, when nothing was predicted yet. |
+
+Each kind of line is written at most once a second for each player; the next one says how many were left out
+(`skipped`). The client writes its movement lines only while it moves with a module. The player's positions (`from`,
+`to`, `pos`, `at`, `stuck_at`, `free_at`) are written to the eighth of a unit; other numbers have six digits. A line too
+long for the log ends with `cut=1` where a key did not fit: that key and those after it are left out.
+
+A few things to expect in a capture: a module that lets players pass through each other gives `why=solid` with the
+other player as `ent` while they overlap; a module that holds a player still while the forward key is held (a
+countdown) gives `why=blocked` on both sides; `move.crash` counts a stop against the ground as well as a wall, so read
+its `normal`.
+
+### Marks { #marks }
+
+The console command `mark` puts a line in your log, and while you play on a server sends it to the server, which logs it
+too and passes it to the game library. Use it to mark the moment something went wrong, with a few words if you like:
+`mark stuck on the box`. A mod that wants marks binds a key for it in the config it ships, such as `bind F8 "mark"`.
+
+- Each mark has a number, `n`: 1, 2, 3 and so on from the game's start. It is in your line, the server's and the game's, so
+  the three can be matched.
+- The text is at most 120 characters, the printable characters of what you typed: your game writes `"` as `'` (so
+  `mark "a b"` is logged as `'a b'`) and leaves out anything else; the server leaves out `"` and anything that is not
+  printable from what it gets. It is written as typed: `log_private` still takes out passwords, folders and addresses.
+- Your log keeps at most four marks a second (the next one written says how many were left out, `skipped`); the server
+  keeps four a second for each player. Every mark is still sent, and every one reaches the game library.
+- Not connected, or watching a demo: the mark is written to your log only. Over KPNP a command waits in the game when
+  the connection cannot take it at once (as it connects, or when it is congested); one more typed while one waits is
+  not sent, and the console says so (`The command was not sent to the server.`). Marks typed in a game in play are
+  sent at once.
+- A server whose game library does not know the command may show it as chat, as the original game does with any command
+  it does not know.
+
+Your line: `mark` with `n`, `text`, `srv_frame` (the server frame of the last update the client read, whole or not;
+the other client lines' `srv_frame` is the last whole one, usually the same), `ack`, `out` (the number of the last packet
+sent), `pos`, `connected` (1: sent to the server) and `from_server` (1 when the command came from the server's text). The
+server's: `mark` with `slot`, `client`, `conn`, `lev`, `sv_frame`, `n`, `text`, `cut` (1 when a character was left out
+or the text was cut), `pos` and `skipped`.
+
+### Logs of a test session { #test-session }
+
+When the logs of a server and of its players are to be put together after a test session, start each game with a name for
+the session and room for more lines, for example:
+
+```
+kingpin_kpc.exe +set run_id session-7 +set log_max_mb 16 +set log_level "info,move=debug,perf=debug"
+```
+
+- `log.start`, at the top of the log, then says `run` (the `run_id`), `wall_ms` (the computer's clock: milliseconds since
+  1970, in UTC, so lines of different computers can be lined up) and `max_mb`. `perf.window` carries `wall_ms` too.
+  `run_id` can also be set in `autoexec.cfg`, which runs before the log reads it; the console cannot change it.
+- With `perf=debug`, a frame that takes `perf_hitch_ms` (50) milliseconds or more writes `frame.hitch` with the parts of
+  the frame (`sv_ms`, `game_ms`, `sleep_ms`, `cl_ms`, `ref_ms`, `pump_ms`), `sv_frame`, `srv_frame` and the map, at most
+  once a second (`skipped`). A dedicated server's wait for its next frame (`sleep_ms`) is not counted: an idle server
+  writes none, and `perf.window`'s `hitches` leaves those waits out too (its frame times, such as `max_ms`, still
+  hold them). A client's `net.window` says which server frames its window covered (`srv_frame_first`,
+  `srv_frame_last`).
+- Keep `log_level` at `info` for the other areas: `debug` everywhere fills the log with network and file lines.
+
+**Is the log complete?** Look at three lines:
+
+- `log.full` (`bytes`, `cap_mb`, `kept=warn`): the log reached `log_max_mb`; lines below a warning after it are missing.
+- `log.end`, the last line, written when the game closes down: `bytes`, and `dropped`, the lines the size limit kept out
+  (a line repeated many times counts each time).
+  A log without it was cut short: the game was ended from outside, crashed, or is still running.
+- A line `area=core ev=crash`: the game crashed.
+
+A log given its own name (`log_file`) has `log.prev end=none` when no log of that name was written before.
+
 ### Play-testing KPNP: what to send { #kpnp-play-test }
 
 In a KPNP play test the figures come from the logs; nothing needs to be switched on. They are kept in the log until it
-reaches 1 MB (after that only warnings and errors are written, and a `log.full` line says so).
+reaches 1 MB, or the size `log_max_mb` sets (after that only warnings and errors are written, and a `log.full` line says
+so).
 
 **Players:** play, then leave the server (`disconnect`, or quit the game) before you send anything: the connection's
 `kpnp.closed` line is written when it ends. Then send `last-run.log` from beside `kingpin.exe` (`~/.kingpin` on Linux).
@@ -113,8 +221,8 @@ be worked out), `kpnp.open`, `kpnp.level` and any `kpnp.rate`. If you set `rate`
 `kpnp.closed` line for each player who joined over KPNP (the rate each asked for, the bytes sent and `paced_ms`), a
 `kpnp.server` line for each level and `perf.window` every 10 seconds. Each start of the server replaces it and keeps the
 one before as `last-run.prev.log`, so send it before restarting, or send both. A server that has run for a long time may
-have reached 1 MB: before the play test, type `log_file playtest.log` on its console to start a new log of that name in
-the same folder, and send that one.
+have reached its size limit: before the play test, type `log_file playtest.log` on its console to start a new log of that
+name in the same folder, and send that one (`log_max_mb 16` on the same console gives it room for a long session).
 
 ## Reporting a problem
 
@@ -148,6 +256,9 @@ the folder stays on your computer until you delete it.
 
 `r_crashtest null|driver|stack|exit|kill|error` ends the game on purpose in each of the ways above, to check that
 reports work on your computer.
+
+`r_bugreport` and `r_crashtest` work from your console, your config files and the command line only: a server cannot
+run them.
 
 The line `ref_gl: Community Kingpin <version> (abcdef123456, ...)` at startup names the exact build; the `.pdb` files
 beside `kingpin_kpc.exe` and `ref_kpc.dll` (`kingpin_kpc64.exe` and `ref_kpc64.dll` for x64) are what lets a report name functions. Keep them there.

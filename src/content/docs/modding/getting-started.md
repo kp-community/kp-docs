@@ -172,11 +172,19 @@ characters left out, at most 256 characters of its arguments), for example
 arguments (`cmd=unbindall args=""`). These lines are refused:
 
 - removing key bindings: `unbind`, `unbindall`;
-- a local game or demo: `map`, `gamemap`, `demomap`;
+- a local game or demo, and the entity limit it starts with: `map`, `gamemap`, `demomap`, `maxentities`;
 - the libraries the engine loads: `gl_driver`, `vid_ref`;
 - files the game writes under a name it is given: `log_file`, `cl_animlog`, `cl_casinglog`, `s_capture`,
   `r_lightlevel_log`, `r_fxdigest`, `r_modeldigest`, `r_modeltest`, `r_fxtest` and `r_pbrtest`;
+- the diagnostics that end the game or write report folders, screenshots, frame captures and traces: `r_crashtest`,
+  `r_bugreport`, `r_shot`, `r_framecap`, `r_sample`, `r_frametrace`, `r_lagdump`, `cl_lagtrace`, `cl_lagdump` and
+  `gl_selftest`;
+- the log's settings: `log_private`, `log_level`, `log_flush` and `log_keep`;
 - `link` and `nextserver`.
+
+A server's text also runs aliases at most 15 times in one pass of the command buffer, all its aliases together: the 16th
+run and every later one is refused, and the console says `ALIAS_LOOP_COUNT`. An alias that calls itself stops there.
+Your own text has its own, larger limit: the 1,024th run in one pass is refused.
 
 A server may bind keys (`bind`). The binding is marked as the server's: when the player presses the key, its command
 runs as the server's text, so it can only do what a server is allowed to. The player's own binding of the key is kept

@@ -403,6 +403,11 @@ takes effect. This is a convention of the module, not an engine rule; the [examp
 
 ### For game library authors: `KP_DRAFT_MOVE_STATE_1` { #state-library }
 
+:::caution[Replaced in 1.24]
+Community Kingpin 1.24 replaces this extension with `KP_DRAFT_MOVE_1`, a single extension for movement that later
+releases add to. Wait for it before you start new work with `KP_DRAFT_MOVE_STATE_1`.
+:::
+
 A game library reads a player's record (to show the player's vehicle to others: its angles, frame and parts are the
 library's to set on the entity) and sets it at events (a spawn or a teleport inside a mode, damage) through the draft
 extension `KP_DRAFT_MOVE_STATE_1` (`KP_MOVE_STATE_DRAFT1` in the header). The header is `game/kp_move_state.h` in the
@@ -498,7 +503,9 @@ the module and holds the player in place for that step: the state stays as it wa
 ground and the water are what the engine's own movement gives for the player where it stands, with no time passing and no
 jump; the view angles are the command's, clamped as `Pmove` clamps them, and the [state record](#state) stays as the step
 found it. The server and the client give the same answer, so a failure does not make them disagree. The engine prints one
-line with the reason; a module that fails every call prints the first, then one each time the count doubles.
+line with the reason; a module that fails every call prints the first, then one each time the count doubles. Each of those
+lines is also logged as a `move.fail` event (see [Movement lines](/players/problem-reports/#movement-lines)), on the
+server with the player's slot, the level and the server frame.
 
 **A module that never returns hangs the game.** Version 1 has no instruction budget: a loop with no end stops the server, or
 the client that runs it. That is by design (the module is something an operator installs, as a game library is), and a
@@ -534,6 +541,11 @@ reason it was refused.
   correction at every snapshot.
 - A module of your own movement types: set the player's `pm_type` to one of them from the game library, and back to 0, and
   check that the module starts from a fresh record each time.
+- Read the log (`last-run.log`). The server writes a [movement line](/players/problem-reports/#movement-lines) whenever a
+  player ends a step inside something solid, is held by a failed call, or asks to move and stays where he is, with what
+  the step had and did. With `+set log_level "info,move=debug"` it also writes the player's path before such a moment,
+  big losses of speed against a wall, jumps in position and a sample of each player every second, and the client writes
+  where its prediction and the server disagreed.
 
 ## A minimal module { #example }
 

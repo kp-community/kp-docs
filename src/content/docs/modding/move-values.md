@@ -8,6 +8,11 @@ Movement values are a draft extension (`KP_DRAFT_MOVE_VALUES_1`), offered to gam
 Its name and details can change before it is final; a change takes a new draft number.
 :::
 
+:::caution[Replaced in 1.24]
+Community Kingpin 1.24 replaces this extension with `KP_DRAFT_MOVE_1`, a single extension for movement that later
+releases add to. Wait for it before you start new work with `KP_DRAFT_MOVE_VALUES_1`.
+:::
+
 A [movement module](/modding/movement-modules/) sees the player's movement state and command, and nothing of the game. It
 cannot know that the player picked up a jetpack, how many jumps a double jump allows, or how strong a dash is: that is the
 game library's. With this extension the library gives each player **16 signed 32-bit values**, which the module reads in

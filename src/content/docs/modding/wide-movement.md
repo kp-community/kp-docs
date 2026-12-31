@@ -8,6 +8,11 @@ Wide movement is a draft extension (`KP_DRAFT_MOVE_WIDE_1`), offered to game lib
 and details can change before it is final.
 :::
 
+:::caution[Replaced in 1.24]
+Community Kingpin 1.24 replaces this extension with `KP_DRAFT_MOVE_1`, a single extension for movement that later
+releases add to. Wait for it before you start new work with `KP_DRAFT_MOVE_WIDE_1`.
+:::
+
 The original game keeps a player's position and speed in 16 bits, in eighths of a unit. A player can be no further than 4,096
 units from the centre of the map, and no faster than 4,096 units a second, and the network protocol (32) carries the same 16 bits.
 Maps in the QBSP layout can be far larger than that; a **wide level** is a level whose game library asks the

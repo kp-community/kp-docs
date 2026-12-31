@@ -81,8 +81,9 @@ network protocol records a `.dm2` file, as before.
 
 - **Recording.** Type `record NAME` while you are in a game, as for any demo; the file's kind follows the game's protocol.
   The console says `recording to PATH.`, and `stop` ends it. A recording also ends when you leave the game, and the file
-  is kept. If it cannot start, the console says so (`KPNP: the recording could not start (N)`, N the library's code), and when it stops by
-  itself (its size limit, a failed write) it says `KPNP: the recording ended: WHY`; the file holds what was recorded until
+  is kept. If the file cannot be written (the disk is full, or the folder is not writable), the recording ends and the
+  console says `The recording ended: PATH could not be written`; the file holds what was written before. If it cannot start, the console says so (`KPNP: the recording could not start (N)`, N the library's code), and when it stops by
+  itself (its size limit, a failed write, a file that cannot be closed) it says `KPNP: the recording ended: WHY`; the file holds what was recorded until
   then and plays to its last whole record. A demo that plays cannot be recorded: `record` says so.
 - **Playing.** `demomap NAME.kpnp` plays `demos/NAME.kpnp`; a full path (`demomap "D:\Videos\run one.kpnp"`) plays a file from
   any folder on a local drive, as for a `.dm2`. No server starts: your game plays the file itself. A `.kpnp` demo plays with

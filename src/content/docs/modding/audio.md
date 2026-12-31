@@ -116,7 +116,7 @@ On a machine with less than 128 MB of memory the game forces `s_khz 11` and `s_l
 | Name | Default | Archived | Meaning |
 |---|---|---|---|
 | `s_khz` | 22 | no | (original) mixer rate: 11, 22, 44 or 48. 48 is new. Run `snd_restart` after changing it. |
-| `s_volume` | 0.7 | yes | (original) sound effect volume |
+| `s_volume` | 0.7 | yes | (original) sound effect volume, 0 to 1. Above 1 is a boost; a value above 4 counts as 4. |
 | `s_loadas8bit` | 0 | no | (original) keeps original-format sounds as 8 bit; files that are decoded and resampled stay 16 bit. The pitch variation the game asks for plays on 8-bit sounds too, as in the community patch. |
 | `s_reverb` | 2 | yes | 0: no reverb. 1: the original's room echo (see above). 2 or more: the [room reverb](#reverb), as in the community patch. |
 | `s_async` | 1 | no | loads sounds on a thread, see [Loading sounds](#s-async) |
